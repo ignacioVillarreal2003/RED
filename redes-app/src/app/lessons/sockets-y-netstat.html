@@ -1,0 +1,53 @@
+<app-lesson slug="sockets-y-netstat">
+  <p class="big">Tienes diez pestañas abiertas, y varias son del mismo sitio. Todas usan la misma dirección y el mismo puerto de destino. Sin embargo, ninguna respuesta termina en la pestaña equivocada.</p>
+
+  <h2 id="socket">Dirección más puerto</h2>
+  <p>Un <app-term t="Socket">socket</app-term> une una dirección IP y un puerto. Se escribe con dos puntos en el medio: <code>192.168.1.7:80</code>. Uno identifica al cliente y otro, al servidor. Juntos forman un <app-term t="Par de sockets">par de sockets</app-term>, y no puede haber dos conexiones TCP simultáneas con el mismo par.</p>
+  <app-figure title="Conexiones con el mismo servidor" hint="Abre más conexiones y selecciona una para ver a quién va la respuesta." note="Las dos primeras son las de la figura del curso."><lab-sock /></app-figure>
+  <p>El puerto de origen funciona como la dirección de retorno. Alcanza con que cambie <strong>uno</strong> de los cuatro datos para que sea otra conexión.</p>
+
+  <h2 id="capas">Cada dato, en su capa</h2>
+  <p>En la figura del curso, la PC pide un archivo y una página al mismo servidor. Mira qué se repite:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Dato</th><th>Conexión FTP</th><th>Conexión web</th></tr></thead>
+    <tbody>
+      <tr><th rowspan="2">2, trama</th><td>MAC de destino</td><td colspan="2" class="num">00-07-E9-42-AC-28</td></tr>
+      <tr><td>MAC de origen</td><td colspan="2" class="num">00-07-E9-63-CE-53</td></tr>
+      <tr><th rowspan="2">3, paquete</th><td>IP de origen</td><td colspan="2" class="num">192.168.1.5</td></tr>
+      <tr><td>IP de destino</td><td colspan="2" class="num">192.168.1.7</td></tr>
+      <tr><th rowspan="2">4, segmento</th><td>Puerto de origen</td><td class="num">1305</td><td class="num">1099</td></tr>
+      <tr><td>Puerto de destino</td><td class="num">21</td><td class="num">80</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hasta la capa 3, las dos conversaciones son iguales. Solo se distinguen en la 4.</p>
+
+  <h2 id="netstat">Mira tus propias conexiones</h2>
+  <p>El comando <app-term t="netstat">netstat</app-term> muestra las conexiones de tu equipo: el protocolo, tu socket, el del otro extremo y el estado.</p>
+  <app-figure title="Lee la salida de netstat" hint="Activa las opciones y selecciona una línea." note="Tres conexiones son del ejemplo del curso. Las otras, los números de proceso y la dirección numérica del nombre son agregados."><lab-netstat /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Estado</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><code>LISTENING</code></td><td>Un programa espera que alguien se conecte</td></tr>
+      <tr><td><code>ESTABLISHED</code></td><td>La conexión está abierta</td></tr>
+      <tr><td><code>TIME_WAIT</code></td><td>Ya se cerró y el sistema espera un poco antes de olvidarla</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los nombres tardan, porque hay que consultarlos. Con <code>-n</code> la lista aparece enseguida.</p>
+
+  <h2 id="desconocida">¿Y si no reconoces una?</h2>
+  <p>El curso advierte que una conexión desconocida puede ser una amenaza. También puede ser una actualización, una copia de seguridad en la nube o una aplicación en segundo plano. Antes de alarmarte:</p>
+  <ol>
+    <li>Ejecuta <code>netstat -ano</code> y anota el número de la última columna.</li>
+    <li>Búscalo en el Administrador de tareas, en la pestaña Detalles, columna PID.</li>
+    <li>Comprueba si conoces ese programa y si tiene motivos para conectarse.</li>
+    <li>Si no lo reconoces, analiza el equipo con el antivirus. En el trabajo, avisa al área de TI.</li>
+  </ol>
+  <p>En Linux, el comando actual es <code>ss</code>. Por ejemplo, <code>ss -tunap</code> muestra una lista similar.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un socket es una dirección IP más un puerto.</li>
+    <li>Dos sockets identifican una conexión entre todas las demás.</li>
+    <li><code>netstat</code> las muestra, y <code>-n</code> evita la traducción a nombres.</li>
+  </ul>
+</app-lesson>

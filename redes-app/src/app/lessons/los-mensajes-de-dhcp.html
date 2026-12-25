@@ -1,0 +1,40 @@
+<app-lesson slug="los-mensajes-de-dhcp">
+  <p class="big">Un equipo recién conectado tiene un problema curioso: necesita una dirección para comunicarse y necesita comunicarse para conseguir una dirección. DHCP lo resuelve en cuatro mensajes.</p>
+
+  <h2 id="cuatro">Mensaje por mensaje</h2>
+  <p>En <a routerLink="/configurar-router" fragment="dhcp">Configurar un router</a> viste esta conversación resumida. Aquí puedes ver qué dice cada mensaje por dentro.</p>
+  <app-figure title="Cómo se consigue una dirección" hint="Avanza por los cuatro pasos. Después agrega un segundo servidor y repítelos." note="La oferta y el reconocimiento también pueden enviarse solo al cliente, si este indicó que puede recibirlos así."><lab-dora /></app-figure>
+  <ol>
+    <li><strong><app-term t="Descubrimiento de DHCP">Descubrimiento</app-term>.</strong> El cliente busca un servidor.</li>
+    <li><strong><app-term t="Oferta de DHCP">Oferta</app-term>.</strong> El servidor propone una dirección y los demás datos.</li>
+    <li><strong><app-term t="Solicitud de DHCP">Solicitud</app-term>.</strong> El cliente la acepta y la pide formalmente.</li>
+    <li><strong><app-term t="Reconocimiento de DHCP">Reconocimiento</app-term>.</strong> El servidor la confirma y la anota.</li>
+  </ol>
+  <p>En inglés son <em>Discover, Offer, Request</em> y <em>Acknowledge</em>. Las iniciales forman <strong>DORA</strong>, un truco conocido para recordar el orden.</p>
+  <app-note kind="precision">A veces se explica que el equipo configura la dirección al enviar la solicitud. En realidad, espera el reconocimiento. Hasta ese momento el servidor puede negarse, por ejemplo si la dirección ya no está libre.</app-note>
+
+  <h2 id="por-que-cuatro">¿Por qué no alcanza con dos?</h2>
+  <p>Pedir y recibir parecería suficiente. Pero como la pregunta llega a todos, puede haber varias respuestas. Si cada servidor diera por entregada su dirección, se desperdiciarían. La solicitud, enviada a la vista de todos, avisa a quién se eligió. Los demás recuperan la suya.</p>
+
+  <h2 id="mac">¿Cómo le contestan a quien no tiene dirección?</h2>
+  <p>Por la dirección MAC. Es lo único que identifica al cliente en ese momento, y por eso va en el primer mensaje. El servidor guarda la pareja en una tabla:</p>
+  <app-code title="Tabla del servidor (ilustrativa)" [code]="'DIRECCIÓN IP      DIRECCIÓN MAC         VENCE EN\n192.168.1.15      5C:26:0A:24:2A:60     23 h 59 min\n192.168.1.16      00:07:E9:42:AC:28     11 h 20 min'" />
+  <p>Gracias a esa tabla, cuando vuelves a casa sueles recibir la misma dirección de ayer. Muchos teléfonos usan hoy una MAC distinta en cada red para proteger la privacidad. Si además la cambian cada cierto tiempo, el servidor los verá como equipos nuevos.</p>
+
+  <h2 id="renovar">Renovar antes de que venza</h2>
+  <p>El equipo no espera al último minuto. Empieza a pedir la renovación a mitad del plazo:</p>
+  <app-figure title="Un arrendamiento de 24 horas" hint="Mueve el tiempo. Después apaga el servidor y vuelve a probar."><lab-renew /></app-figure>
+  <p>Esto explica una falla desconcertante: el servidor se apaga a la mañana y los problemas aparecen de a poco, a lo largo del día. Los primeros en notarlo son quienes acaban de llegar.</p>
+
+  <h2 id="otros-datos">Qué más puede entregar</h2>
+  <p>Además de la dirección, la máscara y la puerta de enlace, DHCP suele indicar los servidores <app-term t="DNS">DNS</app-term>, el nombre del dominio de la organización y el servidor de hora. A los teléfonos IP les dice, además, de dónde descargar su configuración.</p>
+  <app-note title="Si quieres verlo en tu equipo">En Windows, <code>ipconfig /all</code> muestra quién es tu servidor DHCP y cuándo vence el arrendamiento. Con <code>ipconfig /release</code> devuelves la dirección y con <code>ipconfig /renew</code> pides otra vez. Entre los dos comandos te quedas sin conexión.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Son cuatro mensajes: descubrimiento, oferta, solicitud y reconocimiento.</li>
+    <li>El primero es una difusión, porque el cliente no sabe dónde está el servidor.</li>
+    <li>La dirección es del cliente recién con el reconocimiento.</li>
+    <li>La renovación empieza a mitad del plazo.</li>
+  </ul>
+</app-lesson>

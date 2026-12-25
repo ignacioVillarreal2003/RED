@@ -1,0 +1,39 @@
+<app-lesson slug="difusion-ethernet">
+  <p class="big">Hay una dirección que no es de nadie y a la que todos responden. Tiene sus 48 bits en 1 y se escribe FF-FF-FF-FF-FF-FF. Es la forma de hablarle a toda la red cuando no sabes a quién dirigirte.</p>
+
+  <h2 id="tres-reacciones">La misma trama, tres reacciones</h2>
+  <p>Una trama con la <app-term t="Dirección MAC de difusión">dirección MAC de difusión</app-term> recorre toda la red local. Cada equipo la trata de otra manera:</p>
+  <app-figure title="H1 envía una difusión" hint="Avanza y mira hasta dónde llega.">
+    <app-net-map label="Una difusión en una red con un switch y un router" [nodes]="nodes" [links]="links" [zones]="zones" [steps]="steps" [height]="360" [mobileHeight]="720" />
+  </app-figure>
+  <ul>
+    <li><strong>El switch la repite</strong> por todos los puertos, menos por el que entró.</li>
+    <li><strong>Los hosts la aceptan</strong> y la procesan como si fuera para ellos.</li>
+    <li><strong>El router la recibe</strong>, pero no la pasa a otras redes.</li>
+  </ul>
+
+  <h2 id="filtro">Recibir no es lo mismo que aceptar</h2>
+  <p>La tarjeta de red funciona como un filtro. Mira la MAC de destino y, si no es la suya ni la de difusión, descarta la trama. El sistema operativo ni se entera.</p>
+  <app-figure title="¿Quién se queda con la trama?" hint="Cambia el destino y lo que sabe el switch." note="Direcciones MAC simplificadas."><lab-nic /></app-figure>
+  <p>Ahí está el costo de una difusión. Una trama ajena la descarta la tarjeta. Una difusión pasa el filtro, y cada equipo tiene que abrirla para saber si le interesa.</p>
+  <app-note title="Una tercera posibilidad">La tarjeta también acepta tramas de <app-term t="Multidifusión">multidifusión</app-term> de los grupos a los que se unió. Y existe un modo, llamado promiscuo, en el que acepta todo: lo usan los programas que analizan el tráfico.</app-note>
+
+  <h2 id="contener">Tres áreas, tres dominios</h2>
+  <p>En la figura del curso, un router separa Producción, Ventas y Marketing. Cada área es un <app-term t="Dominio de difusión">dominio de difusión</app-term>, aunque tenga más de un switch.</p>
+  <app-figure title="Un router entre tres áreas" hint="Selecciona cada elemento.">
+    <app-net-map label="Producción, Ventas y Marketing unidas por un router" [nodes]="areas" [links]="alinks" [zones]="azones" [height]="400" [mobileHeight]="780" />
+  </app-figure>
+  <p>Una difusión de Ventas no molesta en Marketing. El precio es que tampoco le llega cuando haría falta: para comunicarse, las dos áreas dependen del router. En <a routerLink="/dominios-de-difusion" fragment="grande">Dominios de difusión</a> puedes ver el cálculo con 400 usuarios.</p>
+  <app-note kind="precision">«Una red con switches es un dominio de difusión» vale para una configuración básica. Con <app-term t="VLAN">VLAN</app-term>, un mismo switch puede tener varios.</app-note>
+
+  <h2 id="necesidad">Entonces, ¿por qué se usan?</h2>
+  <p>Porque a veces no hay alternativa. H1 tiene que enviar datos a 192.168.1.7 y no sabe qué equipo usa esa dirección. No puede preguntarle a él, porque justamente no sabe quién es. Solo le queda preguntar a todos, y eso hace <a routerLink="/como-funciona-arp">ARP</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La difusión Ethernet usa la dirección FF-FF-FF-FF-FF-FF.</li>
+    <li>Los switches la propagan, los hosts la procesan y los routers la contienen.</li>
+    <li>Una tarjeta acepta lo que va dirigido a su MAC y las difusiones.</li>
+    <li>Demasiados hosts en un dominio generan demasiado tráfico de difusión.</li>
+  </ul>
+</app-lesson>

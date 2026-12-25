@@ -1,0 +1,47 @@
+<app-lesson slug="cable-coaxial">
+  <p class="big">Es el cable redondo y algo rígido que llega al televisor. Fue uno de los primeros que se usaron en redes de computadoras, y todavía lleva Internet a millones de casas.</p>
+
+  <h2 id="capas">Un cable dentro de otro</h2>
+  <p>El par trenzado tiene ocho hilos finos. El <app-term t="Cable coaxial">coaxial</app-term> tiene <strong>un único núcleo de cobre rígido</strong>, rodeado de capas. El nombre lo describe: todas comparten el mismo eje.</p>
+  <app-figure title="Pela el cable" hint="Mueve el control o selecciona una capa."><lab-peel kind="coax" /></app-figure>
+  <p>El <app-term t="Blindaje">blindaje</app-term> tiene dos trabajos. Protege de la <app-term t="EMI">interferencia electromagnética</app-term> y, además, es el segundo conductor que cierra el circuito. La señal viaja, en rigor, en el espacio entre el núcleo y la malla. Por eso queda encerrada y casi no molesta a los cables vecinos.</p>
+
+  <h2 id="conectores">Dos conectores</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Tipo F</th><th>BNC</th></tr></thead>
+    <tbody>
+      <tr><th>Cómo se une</th><td>Se atornilla</td><td>Se empuja y se gira un cuarto de vuelta</td></tr>
+      <tr><th>Dónde se ve</th><td>Televisión por cable, módems, antenas satelitales</td><td>Video profesional, cámaras de seguridad, instrumentos</td></tr>
+      <tr><th>Detalle</th><td>El propio núcleo del cable hace de contacto central</td><td>Se conecta y desconecta rápido sin aflojarse</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">Suele mostrarse un conector <app-term t="BNC">BNC</app-term> al hablar de la televisión por cable. En una casa, lo normal es encontrar el <app-term t="Conector F">tipo F</app-term>, el que se atornilla.</app-note>
+  <p>Un conector F flojo es una causa clásica de imagen con cuadros o de cortes de Internet. Antes de llamar al proveedor, vale la pena apretarlo con la mano.</p>
+
+  <h2 id="banda-ancha">Muchas señales en un solo cable</h2>
+  <p>El coaxial transporta bien las frecuencias altas. Eso permite repartirlas, como las emisoras en el dial de una radio, y enviar muchas señales a la vez sin que se mezclen. Es el sentido original de <strong>banda ancha</strong>.</p>
+  <app-figure title="Lo que lleva el cable de la calle" hint="Selecciona cada franja, de menor a mayor frecuencia." note="Reparto simplificado y sin escala. Varía según el país y el proveedor."><app-anatomy label="Franjas de frecuencia" [parts]="bandas" [blocks]="true" /></app-figure>
+  <p>En la entrada de la casa, un divisor reparte la misma señal hacia el televisor y hacia el módem. Cada uno toma lo suyo y descarta el resto. Los detalles del servicio están en <a routerLink="/conectividad-al-isp">Conectividad al ISP</a>.</p>
+
+  <h2 id="bus">Cuando una oficina era un solo cable</h2>
+  <p>Las primeras redes Ethernet no tenían switches. Un cable coaxial recorría la oficina y todas las computadoras se conectaban a él. Esa forma se llama <app-term t="Bus">bus</app-term>. Era barata, porque usaba poco cable, y tenía un gran defecto.</p>
+  <app-figure title="Corta un cable" hint="Selecciona un tramo en cada una de las dos redes."><lab-bus /></app-figure>
+  <p>Había otro problema: si dos computadoras transmitían a la vez, sus señales chocaban y las dos tenían que repetir. Con más equipos había más choques. El par trenzado con un switch resolvió ambas cosas, y el coaxial desapareció de las oficinas.</p>
+  <app-figure title="Más de un siglo de coaxial" hint="Selecciona una fecha."><app-timeline label="Historia del cable coaxial" [items]="eras" /></app-figure>
+
+  <h2 id="hoy">Dónde sigue siendo útil</h2>
+  <ul>
+    <li><strong>Televisión e Internet por cable.</strong> La fibra suele llegar hasta el barrio y el coaxial recorre el último tramo.</li>
+    <li><strong>Sistemas satelitales.</strong> Une la antena con el receptor y con los demás componentes.</li>
+    <li><strong>Antenas en general.</strong> Desde la de un router hasta las de una torre celular.</li>
+    <li><strong>Redes en casas con cableado de TV.</strong> Existen adaptadores, llamados MoCA, que aprovechan esos cables para llevar la red a otra habitación.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Tiene un núcleo de cobre, un aislante, un blindaje metálico y una funda.</li>
+    <li>Transporta señales de alta frecuencia, y muchas a la vez.</li>
+    <li>Usa conectores tipo F o BNC.</li>
+    <li>Dejó las redes locales, pero sigue en la televisión por cable y los sistemas satelitales.</li>
+  </ul>
+</app-lesson>

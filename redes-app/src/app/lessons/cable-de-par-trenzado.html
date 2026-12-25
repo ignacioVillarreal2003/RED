@@ -1,0 +1,55 @@
+<app-lesson slug="cable-de-par-trenzado">
+  <p class="big">Es el cable que probablemente tienes más cerca: el que sale de un router con una pestaña de plástico que hace clic. Por fuera parece uno. Por dentro son ocho.</p>
+
+  <h2 id="por-que">El cable más común</h2>
+  <p><app-term t="Ethernet">Ethernet</app-term> es la base de la mayoría de las redes locales y suele usar <app-term t="Par trenzado">par trenzado</app-term>. Por eso es el cableado de red más instalado. El tipo habitual es el <app-term t="UTP">UTP</app-term>, que no lleva blindaje.</p>
+  <p>Sus ocho hilos de cobre se agrupan de a dos y cada par va enrollado sobre sí mismo. Ese trenzado <strong>reduce la interferencia</strong>. El motivo exacto, con un simulador para comprobarlo, está en <a routerLink="/tecnologias-del-hogar" fragment="cables">Tecnologías de red en el hogar</a>. En una frase: los dos hilos reciben el mismo ruido y el receptor lo cancela.</p>
+
+  <h2 id="colores">Un código de colores</h2>
+  <p>Si los ocho hilos fueran iguales, al llegar al otro extremo sería imposible saber cuál es cuál. Cada par tiene un color. Uno de los hilos es de <strong>color sólido</strong> y su compañero tiene <strong>rayas del mismo color sobre fondo blanco</strong>. Los pares son azul, naranja, verde y marrón, los mismos cuatro colores que usa este sitio.</p>
+
+  <h2 id="conector">El conector</h2>
+  <p>El <app-term t="RJ-45">RJ-45</app-term> une el cable con una tarjeta de red o con un puerto de un switch o de un router. Tiene ocho contactos de metal, y cada uno atraviesa el plástico de un hilo al apretarlo con una pinza. A eso se lo llama terminar, o crimpar, el cable.</p>
+  <p>El orden importa. Hay dos normas, <app-term t="T568B">T568B</app-term> y T568A, que solo se diferencian en que intercambian el par naranja con el verde. Cualquiera sirve si se usa <strong>la misma en los dos extremos</strong>.</p>
+  <app-figure title="Arma un cable y pruébalo" hint="Compara los ejemplos o selecciona dos hilos de un extremo para intercambiarlos."><lab-crimp /></app-figure>
+  <p>¿Por qué los contactos 3 y 6 comparten un par, si no están juntos? Es una herencia del teléfono, que usaba los contactos del centro. Ethernet se acomodó alrededor. Quien no conoce esta rareza arma cables con los «pares separados».</p>
+  <app-note kind="precision">El nombre técnico de este conector es <strong>8P8C</strong>: ocho posiciones y ocho contactos. «RJ-45» designaba originalmente otra conexión telefónica, pero hoy todo el mundo lo usa para Ethernet.</app-note>
+
+  <h2 id="buena-terminacion">Un buen extremo, un buen cable</h2>
+  <p>La mayoría de las fallas de cableado está en las puntas. Una terminación cuidada sigue algunas reglas:</p>
+  <ul>
+    <li><strong>Destrenza lo mínimo.</strong> Como máximo unos 13 milímetros. En la parte sin trenzar, los hilos pierden su protección.</li>
+    <li><strong>Mete la cubierta dentro del conector.</strong> Así los tirones los recibe el plástico y no el cobre.</li>
+    <li><strong>Comprueba los hilos antes de apretar.</strong> El conector no se puede reutilizar.</li>
+    <li><strong>No dobles el cable en ángulo recto.</strong> Una curva amplia mantiene los pares en su lugar.</li>
+    <li><strong>Aléjalo de los cables eléctricos.</strong> Si tienen que cruzarse, que sea en ángulo recto.</li>
+  </ul>
+
+  <h2 id="blindaje">Con blindaje o sin él</h2>
+  <p>Además del ruido exterior existe la <app-term t="Diafonía">diafonía</app-term>: cada par molesta a sus vecinos. Se combate dándole a cada par un trenzado de distinta longitud. Cuando eso no alcanza, se agrega metal.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>UTP</th><th><app-term t="STP">STP</app-term></th></tr></thead>
+    <tbody>
+      <tr><th>Protección</th><td>Solo el trenzado</td><td>Trenzado y una lámina o malla metálica</td></tr>
+      <tr><th>Ventajas</th><td>Barato, fino y flexible</td><td>Resiste ambientes con mucha interferencia</td></tr>
+      <tr><th>Cuidados</th><td>Lejos de motores y cables eléctricos</td><td>El blindaje debe conectarse a tierra, o puede empeorar las cosas</td></tr>
+      <tr><th>Lugar típico</th><td>Casas y oficinas</td><td>Fábricas, hospitales, centros de datos</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="leer">Lee lo que dice el cable</h2>
+  <p>La cubierta lleva impresos sus datos. Parece un código secreto, pero cada parte tiene sentido:</p>
+  <app-figure title="Un texto típico" hint="Selecciona cada parte."><app-anatomy label="Marcas de un cable" [parts]="marca" /></app-figure>
+  <p>Mira el cable de tu router. Si dice <code>CAT 5E</code> o un número mayor, admite 1 Gbps. Si dice <code>CAT 5</code> a secas y tu conexión no pasa de 100 Mbps, puede que hayas encontrado el motivo.</p>
+
+  <h3>Una pista en los números</h3>
+  <p>Gigabit Ethernet necesita los cuatro pares. La versión de 100 Mbps usa solo dos. Si un equipo moderno se conecta a exactamente 100 Mbps, es muy probable que uno de los ocho hilos esté cortado o mal apretado. Antes de cambiar el router, cambia el cable.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Ocho hilos de cobre forman cuatro pares, y el trenzado reduce la interferencia.</li>
+    <li>Los colores permiten reconocer el mismo hilo en los dos extremos.</li>
+    <li>El conector RJ-45 debe seguir la misma norma en ambas puntas.</li>
+    <li>Una mala terminación arruina un buen cable.</li>
+  </ul>
+</app-lesson>

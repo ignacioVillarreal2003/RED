@@ -1,0 +1,53 @@
+<app-lesson slug="redes-y-hosts">
+  <p class="big">Hay miles de millones de equipos en Internet y ningún router los conoce a todos. Tampoco lo intenta. El truco está en la forma de las direcciones.</p>
+
+  <h2 id="mascara">Dónde termina la red</h2>
+  <p>A simple vista, 192.168.5.11 no dice dónde está el corte entre red y host. Lo indica un segundo número que siempre la acompaña, la <app-term t="Máscara de subred">máscara de subred</app-term>.</p>
+  <div class="tw"><table>
+    <tbody class="num">
+      <tr><th>Dirección</th><td>192</td><td>168</td><td>5</td><td>11</td></tr>
+      <tr><th>Máscara</th><td>255</td><td>255</td><td>255</td><td>0</td></tr>
+      <tr><th>Parte</th><td>Red</td><td>Red</td><td>Red</td><td>Host</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un 255 significa «este octeto es de red», y un 0, «este es de host». El motivo se ve en binario: donde la máscara tiene un uno, el bit es de red.</p>
+  <app-figure title="La máscara, bit por bit" hint="Mueve el corte y mira cuántos equipos caben."><lab-mask /></app-figure>
+  <p>La cantidad de unos se abrevia con una barra: 255.255.255.0 es lo mismo que <strong>/24</strong>. Eso es el <app-term t="Prefijo">prefijo</app-term>.</p>
+
+  <h3>Por qué siempre faltan dos</h3>
+  <p>Con ocho bits de host hay 256 combinaciones, pero caben 254 equipos. La primera, toda en ceros, es la <app-term t="Dirección de red">dirección de red</app-term> y nombra al conjunto: 192.168.5.0. La última, toda en unos, es la <app-term t="Dirección de difusión">dirección de difusión</app-term> y significa «todos los de esta red»: 192.168.5.255.</p>
+  <p>Las dos se pierden cada vez que divides. Partir una red en <app-term t="Subred">subredes</app-term> da más orden, a cambio de algunas direcciones.</p>
+
+  <h2 id="jerarquia">Los routers no conocen a nadie</h2>
+  <p>Este sistema se llama <app-term t="Direccionamiento jerárquico">direccionamiento jerárquico</app-term>. Un router solo necesita saber <strong>cómo llegar a cada red</strong>. De encontrar al host exacto se ocupa el último tramo.</p>
+  <app-figure title="La lista de un router" hint="Agrega equipos y compara las dos listas."><lab-routes /></app-figure>
+  <p>Los teléfonos funcionan igual. Quien llama desde otro país no necesita que su central conozca tu número, solo tu código de país:</p>
+  <app-figure title="Un número telefónico también es jerárquico" hint="Selecciona cada parte." note="Número ficticio."><app-anatomy label="Número de teléfono" [parts]="tel" /></app-figure>
+  <app-note kind="precision">La comparación tiene un límite. En la mayoría de los países, hoy puedes cambiar de compañía y conservar el número, así que sus cifras ya no siempre indican dónde está el teléfono. Con las direcciones IP, la parte de red sí tiene que corresponder.</app-note>
+
+  <h2 id="logicas">Un cable, dos redes</h2>
+  <p>La red <strong>física</strong> son los cables y los equipos. La red <strong>lógica</strong> la definen las direcciones. No siempre coinciden: en un mismo switch pueden convivir dos <app-term t="Red lógica">redes lógicas</app-term>.</p>
+  <app-figure title="Conectados, pero no comunicados" hint="Envía un mensaje dentro de una red y luego hacia la otra. Después conecta el router." note="Todos usan la máscara 255.255.255.0. Con el router conectado, se supone que cada equipo lo tiene como puerta de enlace."><lab-logic /></app-figure>
+  <p>Que los cables se toquen no alcanza. Entre dos redes hace falta <app-term t="Enrutamiento">enrutamiento</app-term>, incluso si los equipos están uno al lado del otro.</p>
+  <app-note kind="precision">Esta separación ordena, pero no protege. Los equipos comparten el switch, y cualquiera puede cambiar su dirección para pasar a la otra red. Cuando importa la seguridad, se separan con VLAN, que es una función del propio switch.</app-note>
+
+  <h2 id="misma-direccion">El error más difícil de ver</h2>
+  <p>Una máscara equivocada produce fallas desconcertantes, porque la dirección parece correcta. Imagina un equipo con la 192.168.5.11 y máscara 255.255.0.0, en una red que usa 255.255.255.0:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Quiere llegar a</th><th>Qué cree</th><th>Qué pasa</th></tr></thead>
+    <tbody>
+      <tr><th class="num">192.168.5.22</th><td>Es un vecino</td><td>Funciona</td></tr>
+      <tr><th class="num">192.168.18.57</th><td>Es un vecino, y se equivoca</td><td>Lo busca en su red local y normalmente no lo encuentra</td></tr>
+      <tr><th class="num">203.0.113.10</th><td>Está afuera</td><td>Funciona: se lo entrega al router</td></tr>
+    </tbody>
+  </table></div>
+  <p>Internet anda y los vecinos también, pero la otra oficina no aparece. Ante un síntoma así, revisa la máscara. Puedes ver cómo decide un equipo en <a routerLink="/la-burbuja-de-un-dispositivo" fragment="misma-red">La burbuja de un dispositivo</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La máscara de subred separa la parte de red de la parte de host.</li>
+    <li>Con 255.255.255.0, los tres primeros octetos son la red y caben 254 equipos.</li>
+    <li>Los routers saben llegar a redes, no a cada host.</li>
+    <li>Una red física puede tener varias redes lógicas, que se comunican por medio de un router.</li>
+  </ul>
+</app-lesson>

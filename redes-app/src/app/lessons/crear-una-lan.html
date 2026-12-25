@@ -1,0 +1,56 @@
+<app-lesson slug="crear-una-lan">
+  <p class="big">«Local» ya no quiere decir «en la misma sala». La LAN de una universidad puede ocupar treinta edificios y seguir siendo una. Lo que la define no es el tamaño, sino quién la administra.</p>
+
+  <h2 id="que-es">Qué hace que sea una LAN</h2>
+  <p>Una <app-term t="LAN">LAN</app-term> es una red local, o un grupo de redes locales conectadas entre sí, bajo el <strong>mismo control administrativo</strong>. Alguien elige las direcciones, los equipos y las reglas de todas ellas.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Antes</th><th>Ahora</th></tr></thead>
+    <tbody>
+      <tr><th>Lugar</th><td>Una sala o un piso</td><td>Uno o varios edificios</td></tr>
+      <tr><th>Tamaño</th><td>Unos pocos equipos</td><td>Cientos o miles</td></tr>
+      <tr><th>Redes adentro</th><td>Una</td><td>Una o muchas, unidas por routers</td></tr>
+      <tr><th>Qué se mantiene</th><td colspan="2">Una sola administración, velocidad alta y, casi siempre, Ethernet o Wi-Fi</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cuando es privada y solo pueden entrar los miembros de una organización, se la llama <app-term t="Intranet">intranet</app-term>.</p>
+
+  <h2 id="uno-o-varios">¿Un segmento o varios?</h2>
+  <p>Con diez equipos puedes ponerlos todos en la misma red. O separarlos con un router. Ninguna opción es mejor siempre:</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Todos en un segmento</th><th>Separados por un router</th></tr></thead>
+    <tbody>
+      <tr><th>Costo y configuración</th><td>Menor, más simple</td><td>Mayor: hace falta un router y planificar direcciones</td></tr>
+      <tr><th>Se encuentran solos</th><td>Sí, todos ven a todos</td><td>Solo los del mismo segmento</td></tr>
+      <tr><th>Difusiones</th><td>Llegan a todos</td><td>Se quedan en cada lado</td></tr>
+      <tr><th>Velocidad entre equipos</th><td>Comunicación directa</td><td>Puede haber una demora al cruzar</td></tr>
+      <tr><th>Reglas y prioridades</th><td>Más difícil aplicarlas</td><td>El router es un buen lugar para hacerlo</td></tr>
+      <tr><th>Al crecer</th><td>El rendimiento empeora</td><td>Se agrega otro segmento</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una red de casa funciona bien con uno solo. En una oficina, el momento de dividir llega cuando hay grupos que necesitan reglas distintas, o demasiados equipos en una misma red.</p>
+  <app-note kind="precision">El curso dice que los hosts de otro segmento quedan «invisibles». No aparecen en las búsquedas por difusión, pero si alguien conoce su dirección IP puede llegar a ellos a través del router. Para impedirlo hace falta una regla.</app-note>
+  <app-note title="¿El router hace lenta la red?">En una casa, casi nunca se nota. En las empresas se usan mucho los <app-term t="Switch de capa 3">switches de capa 3</app-term>, que enrutan entre redes locales a la velocidad de sus puertos.</app-note>
+
+  <h2 id="construir">Conéctala por completo</h2>
+  <p>En la figura del curso, un router une tres redes: 192.168.1.0, 192.168.2.0 y 192.168.3.0. Esta versión tiene dos problemas. Encuéntralos.</p>
+  <app-figure title="Tres redes y un router" hint="Corrige la configuración hasta que todas se comuniquen." note="«Sus vecinos» son los demás equipos de la misma red, bien configurados."><lab-lan /></app-figure>
+  <p>Fíjate en algo que confunde mucho: si a PC2 le falta la puerta de enlace, tampoco funcionan los mensajes que <strong>recibe</strong> de otras redes. Le llegan, pero no puede contestar. Toda comunicación necesita la ida y la vuelta.</p>
+
+  <h2 id="revisar">En qué orden revisar</h2>
+  <ol>
+    <li>Las conexiones: cables firmes y luces encendidas.</li>
+    <li>La dirección y la máscara de cada equipo. Deben corresponder a su red.</li>
+    <li>Un <code>ping</code> a un vecino.</li>
+    <li>Un <code>ping</code> a la puerta de enlace.</li>
+    <li>Un <code>ping</code> a un equipo de otra red. Si solo falla este, revisa el otro extremo, las reglas y las rutas.</li>
+  </ol>
+  <p>Cada paso agrega una sola cosa al anterior. Por eso, el primero que falla indica dónde mirar.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una LAN puede tener varias redes y edificios, con una sola administración.</li>
+    <li>Un único segmento es simple y directo. Varios contienen las difusiones y facilitan el control.</li>
+    <li>Para comunicar segmentos hace falta enrutamiento.</li>
+    <li>Cada equipo necesita una dirección de su red y la puerta de enlace correcta.</li>
+  </ul>
+</app-lesson>

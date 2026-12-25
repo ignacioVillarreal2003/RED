@@ -1,0 +1,95 @@
+<app-lesson slug="internet-y-redes-locales">
+  <p class="big">Imagina dos computadoras sobre una mesa. Un cable las une, pero ninguna sabe qué hacer con él. ¿Quién habla primero? ¿Cómo se avisa que un mensaje terminó? Una red empieza cuando esas preguntas tienen respuesta.</p>
+
+  <h2 id="que-es">Qué es una red</h2>
+  <p>Una <app-term t="Red">red</app-term> es un conjunto de dispositivos conectados para intercambiar información y compartir recursos. Puede tener dos computadoras o cientos de miles de equipos. El tamaño cambia, pero siempre hacen falta tres cosas:</p>
+  <ol>
+    <li><strong>Un camino físico.</strong> Un cable, una fibra óptica o el aire. Sin él, la señal no tiene por dónde ir.</li>
+    <li><strong>Una forma de identificar a cada participante.</strong> Si hay más de dos equipos, el mensaje tiene que decir para quién es.</li>
+    <li><strong>Reglas comunes.</strong> Las dos partes deben interpretar igual lo que se envía. Esas reglas se llaman <app-term t="Protocolo">protocolos</app-term>.</li>
+  </ol>
+  <h3>Un protocolo es un acuerdo</h3>
+  <p>Piensa en una llamada telefónica. Quien atiende dice «hola», y eso significa «te escucho, puedes hablar». Si no se oye bien, alguien pide que repitan. Al final, ambos se despiden. Nadie escribió esas reglas para ti, pero sin ellas la conversación sería un caos.</p>
+  <p>Las computadoras necesitan lo mismo, solo que sin ambigüedad. Un protocolo define el formato de los mensajes, el orden en que se envían y qué hacer cuando algo falla. Como el protocolo es público, un teléfono fabricado en Corea puede hablar con un servidor instalado en Brasil sin que sus fabricantes se conozcan.</p>
+  <app-note title="Dos imágenes que ayudan">Se puede comparar a los protocolos con un <strong>idioma común</strong>, porque permiten hablar con cualquiera, y con un <strong>rompecabezas</strong>, porque al principio parecen piezas sueltas y después encajan. Si algo no cierra todavía, es normal.</app-note>
+
+  <h2 id="por-que-compartir">Por qué no conectar todo con todo</h2>
+  <p>La idea más simple para armar una red sería unir cada equipo con todos los demás. Funciona con dos o tres. Después, la cantidad de cables se dispara.</p>
+  <app-figure title="Cuántos cables hacen falta" hint="Mueve el control y compara las dos formas de conexión."><lab-links /></app-figure>
+  <p>Con <em>n</em> equipos conectados todos entre sí, la cantidad de cables es:</p>
+  <p class="formula">cables = n × (n − 1) ÷ 2</p>
+  <p>La solución es poner un equipo intermedio que reciba los mensajes y los entregue a quien corresponda. Eso hace un <app-term t="Switch">switch</app-term>, y es el motivo por el que existen los <a routerLink="/componentes-de-la-red">dispositivos intermediarios</a>. Internet aplica la misma idea a mayor escala: no une todas las redes entre sí, sino que las encadena.</p>
+
+  <h2 id="internet">Internet, una red de redes</h2>
+  <p>Internet es una colección mundial de redes interconectadas que usan estándares comunes. El nombre viene de <em>internetwork</em>, interconexión de redes. Solemos imaginarla como un lugar sin forma, una nube a la que «se entra». En realidad está hecha de cosas que se pueden tocar: cables telefónicos, fibra óptica enterrada y submarina, antenas y satélites.</p>
+  <app-figure title="Una solicitud que atraviesa cuatro redes" hint="Avanza por el recorrido o selecciona cualquier equipo.">
+    <app-net-map label="Redes que forman Internet" [nodes]="nodes" [links]="links" [steps]="steps" [height]="360" [mobileHeight]="720" />
+  </app-figure>
+  <p>Observa que ningún equipo conoce el viaje completo. Cada red solo decide cuál es el paso siguiente. Por eso Internet puede crecer: agregar una red nueva no obliga a avisar a todas las demás ni a pedir permiso a un centro.</p>
+  <h3>Entonces, ¿de quién es?</h3>
+  <p>De nadie en particular. Cada tramo tiene dueño (una empresa, una universidad, un gobierno), pero el conjunto no. Lo que lo mantiene unido es que a todos les conviene cooperar y respetar los mismos estándares.</p>
+  <p>Sí existen organizaciones que coordinan partes concretas. La IETF publica los documentos técnicos de muchos protocolos, y la ICANN coordina los nombres de dominio y el reparto de direcciones. Coordinar no es poseer: ninguna de ellas puede «apagar» Internet.</p>
+  <h3>Internet no es la Web</h3>
+  <p>Suelen usarse como sinónimos, pero la Web es solo uno de los servicios que funcionan sobre Internet. El correo, las videollamadas y los juegos en línea también la usan sin ser páginas web. Una buena comparación: Internet es la red de calles, y la Web es uno de los tipos de vehículo que circulan por ella.</p>
+
+  <h2 id="historia">Cómo llegó a existir</h2>
+  <p>Internet no se inventó en un día ni salió de un único laboratorio. Creció por capas, y cada etapa resolvió un problema que la anterior había dejado abierto.</p>
+  <app-figure title="Medio siglo de decisiones" hint="Selecciona una fecha."><app-timeline [items]="historia" /></app-figure>
+  <p>La fecha más importante de la lista quizá sea la menos conocida: 1983. Hasta entonces, cada red hablaba su propio idioma. Que todas adoptaran TCP/IP es lo que convirtió varias redes en <strong>una red de redes</strong>. Observa también cuánto tiempo pasó entre los protocolos y la Web: Internet ya tenía veinte años cuando apareció la primera página.</p>
+  <h3>De qué está hecha la nube</h3>
+  <p>Más del 95 % de los datos que cruzan de un continente a otro no pasa por satélites. Viaja por cables submarinos de fibra óptica, muchos de ellos no más gruesos que una manguera de jardín en aguas profundas. En las ciudades, las redes se encuentran en edificios llamados <strong>puntos de intercambio</strong>, donde decenas o cientos de empresas conectan sus equipos en las mismas salas para entregarse tráfico directamente.</p>
+
+  <h2 id="tamanos">Redes de distintos tamaños</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Quién la usa</th><th>Un caso concreto</th></tr></thead>
+    <tbody>
+      <tr><th>Doméstica pequeña</th><td>Una familia</td><td>Dos portátiles, un televisor y una impresora que comparten la conexión.</td></tr>
+      <tr><th>SOHO</th><td>Una oficina pequeña o alguien que trabaja desde casa</td><td>Una contadora que accede desde su casa a los archivos de su empresa.</td></tr>
+      <tr><th>Mediana a grande</th><td>Empresas, escuelas, hospitales</td><td>Un hospital con varias sedes y miles de equipos interconectados.</td></tr>
+      <tr><th>Mundial</th><td>Todos</td><td>Internet.</td></tr>
+    </tbody>
+  </table></div>
+  <p><app-term t="SOHO">SOHO</app-term> son las siglas en inglés de «oficina pequeña u oficina en casa». La diferencia con una red grande no es solo la cantidad de equipos. En una casa, si falla la red, alguien reinicia el router. En un hospital, la falla de un equipo no puede detener al resto, así que hay enlaces duplicados, personal dedicado y servidores que centralizan la información.</p>
+  <app-note kind="precision">Se habla a veces de «cientos de millones de computadoras» conectadas a Internet. Si se cuentan todos los dispositivos (teléfonos, televisores, sensores), hoy son miles de millones.</app-note>
+
+  <h2 id="para-que">Qué problema resuelve</h2>
+  <p>Antes de las redes, compartir un archivo era llevar un disco de una mesa a otra. Compartir una impresora era turnarse para usar la computadora que la tenía conectada. Una red elimina ese traslado físico, y de ahí salen casi todos sus beneficios:</p>
+  <dl>
+    <dt>Recursos compartidos</dt><dd>Una impresora o una conexión a Internet sirven a todos los equipos.</dd>
+    <dt>Información en un solo lugar</dt><dd>En una empresa, los datos se guardan en servidores. Todos trabajan sobre la misma versión y hacer copias de respaldo es más fácil.</dd>
+    <dt>Comunicación rápida y barata</dt><dd>Un correo llega en segundos y cuesta mucho menos que una carta o una llamada de larga distancia.</dd>
+  </dl>
+  <p>También trae costos. Un equipo conectado puede ser atacado desde lejos, y un servicio centralizado puede dejar a todos sin trabajar si falla. Estos dos problemas vuelven a aparecer en <a routerLink="/redes-entre-pares">Redes entre pares</a> y en <a routerLink="/configurar-router">Configurar un router doméstico</a>.</p>
+
+  <h2 id="paquetes">Cómo comparten el mismo cable</h2>
+  <p>Queda una pregunta: si miles de personas usan el mismo enlace, ¿por qué no tienen que esperar turno?</p>
+  <p>Porque los datos no viajan enteros. Se dividen en trozos pequeños llamados <strong>paquetes</strong>. Cada uno lleva escrita la dirección de destino, como una carta. Los paquetes de muchas personas se intercalan en el mismo enlace, y el equipo de destino los vuelve a ordenar.</p>
+  <p>Compáralo con la telefonía antigua, que reservaba una línea completa durante toda la llamada, incluso en los silencios. Con paquetes, el enlace solo se ocupa cuando hay algo que enviar. A cambio, si llegan demasiados a la vez, algunos esperan o se pierden y hay que reenviarlos. Esa espera es una de las causas de la <a routerLink="/ancho-de-banda-y-rendimiento" fragment="latencia">latencia</a>.</p>
+
+  <app-figure title="Dos maneras de repartir un enlace" hint="Suma personas en cada modo y compara cuántas entran." note="Modelo simplificado: tres carriles y veinte instantes. Cada letra es una persona."><lab-packet /></app-figure>
+  <p>El simulador muestra por qué ganó la segunda idea. Las personas rara vez transmiten todas a la vez, así que sus paquetes llenan los huecos que dejan las demás. Reservar una línea es más predecible, pero desperdicia casi todo.</p>
+
+  <h2 id="capas">Un mensaje dentro de otro</h2>
+  <p>Abrir una página exige resolver problemas muy distintos: qué contenido se pide, cómo detectar lo que se perdió, a qué equipo del mundo va y cómo cruzar el próximo cable. En lugar de un solo protocolo gigante, se usan varios, y cada uno resuelve un problema. Al enviar, cada capa <strong>envuelve</strong> a la anterior y le agrega su propia información. Se llama <strong>encapsulación</strong>.</p>
+  <app-figure title="Un paquete por fuera y por dentro" hint="Selecciona cada parte para ver quién la escribe y quién la lee."><app-anatomy label="Capas de un mensaje" [parts]="capas" [blocks]="true" /></app-figure>
+  <p>Al recibir ocurre lo contrario: cada capa quita su envoltura, la lee y entrega el resto a la siguiente. La ventaja es enorme, porque una capa puede cambiar sin que las demás se enteren. Cuando pasaste de un cable a Wi-Fi, los sitios web no tuvieron que modificar nada: solo cambió la envoltura exterior.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Pregunta que resuelve</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><th>Aplicación</th><td>¿Qué quiere la persona?</td><td>HTTP, DNS, correo</td></tr>
+      <tr><th>Transporte</th><td>¿Llegó todo, en orden y al programa correcto?</td><td>TCP, UDP</td></tr>
+      <tr><th>Internet</th><td>¿A qué equipo del mundo va?</td><td>IP</td></tr>
+      <tr><th>Acceso a la red</th><td>¿Cómo cruza el próximo tramo?</td><td>Ethernet, Wi-Fi</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Si un paquete se pierde</h3>
+  <p>IP no promete que los paquetes lleguen. Hace lo posible y nada más. Quien se ocupa de las pérdidas es TCP: numera los datos, espera confirmaciones y reenvía lo que nadie confirmó. Cuando la rapidez importa más que la perfección, como en una llamada, se usa UDP, que no espera ni repite. Un instante de silencio molesta menos que oír una sílaba con dos segundos de retraso.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una red necesita un camino, una forma de identificar a los equipos y reglas comunes.</li>
+    <li>Los equipos intermedios evitan tener que conectar todo con todo.</li>
+    <li>Internet une redes independientes. No tiene un dueño único y no es lo mismo que la Web.</li>
+    <li>Los datos viajan divididos en paquetes, y por eso muchos pueden compartir un enlace.</li>
+  </ul>
+</app-lesson>

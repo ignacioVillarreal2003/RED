@@ -1,0 +1,39 @@
+<app-lesson slug="transferencia-ftp">
+  <p class="big">Descargar un archivo parece una sola tarea. FTP la divide en dos conversaciones simultáneas: en una se dan las órdenes y por la otra pasa el archivo.</p>
+
+  <h2 id="para-que">Más que copiar</h2>
+  <p><app-term t="FTP">FTP</app-term> permite subir y descargar archivos. También acepta órdenes para administrarlos a distancia, como borrar o cambiar un nombre. Durante años fue la forma habitual de publicar un sitio web.</p>
+  <p>En el video se usa FileZilla. El escritorio propio aparece a la izquierda y el servidor, a la derecha. Alcanza con arrastrar un archivo de un lado al otro.</p>
+
+  <h2 id="dos-conexiones">Dos conexiones</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Conexión</th><th>Qué transporta</th><th>Cuánto dura</th></tr></thead>
+    <tbody>
+      <tr><th>De control</th><td>Usuario, contraseña y órdenes. Puerto 21 del servidor</td><td>Toda la sesión</td></tr>
+      <tr><th>De datos</th><td>Los archivos y las listas de archivos</td><td>Una transferencia</td></tr>
+    </tbody>
+  </table></div>
+  <p>La diferencia importante es quién abre la segunda. De eso depende que funcione o no detrás de un firewall.</p>
+  <app-figure title="¿Quién llama a quién?" hint="Recorre los dos modos y mira qué hace el firewall." note="Los números altos son de ejemplo. Algunos firewalls reconocen FTP y permiten también el modo activo."><lab-steps [nodes]="nodes" [cases]="cases" label="Modo de FTP" /></app-figure>
+  <app-note kind="precision">El curso mezcla los dos modos. El texto habla del puerto 20, que es del modo activo. La figura muestra al cliente abriendo las dos conexiones, que es el <app-term t="FTP pasivo">modo pasivo</app-term>. Los dos existen; el segundo es el más usado.</app-note>
+
+  <h2 id="hoy">FTP hoy</h2>
+  <p>FTP es anterior a que la seguridad fuera una preocupación. No cifra nada: ni la contraseña ni los archivos. El video dice que con un usuario y una contraseña se transfiere «de manera segura», pero esos datos solo controlan quién entra. No protegen lo que viaja.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Opción</th><th>Cómo protege</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="SFTP">SFTP</app-term></th><td>Es otro protocolo, que funciona sobre SSH. Usa una sola conexión, en el puerto 22</td></tr>
+      <tr><th>FTPS</th><td>Es FTP con cifrado TLS</td></tr>
+      <tr><th>HTTPS</th><td>Lo más común para descargar archivos públicos</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Ya no está en el navegador">El curso menciona que la mayoría de los navegadores incluye un cliente FTP. Chrome y Firefox lo quitaron en 2021. Hoy hace falta un programa aparte.</app-note>
+  <p>Algunos servidores públicos aceptan el usuario <code>anonymous</code>, sin contraseña, como el del video. Sirve para archivos que cualquiera puede ver.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>FTP usa una conexión de control y otra de datos.</li>
+    <li>El control va al puerto 21. Los datos usan el 20 en modo activo o un puerto alto en modo pasivo.</li>
+    <li>No cifra. Para archivos privados conviene SFTP.</li>
+  </ul>
+</app-lesson>

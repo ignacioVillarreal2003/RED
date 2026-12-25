@@ -1,0 +1,38 @@
+<app-lesson slug="direcciones-de-uso-especial">
+  <p class="big">Un equipo puede enviarse mensajes a sí mismo. También puede inventarse una dirección cuando nadie le da una. Para casos así, algunas direcciones están apartadas y significan algo especial.</p>
+
+  <h2 id="mapa">El mapa de las direcciones</h2>
+  <p>El primer número ya dice mucho. Aquí están los 256 valores posibles:</p>
+  <app-figure title="Según el primer octeto" hint="Selecciona un número." note="Se muestran los bloques especiales más conocidos. Hay otros más pequeños."><lab-octet /></app-figure>
+  <p>Además, en cada red hay dos direcciones que no se asignan a ningún equipo: la <app-term t="Dirección de red">de red</app-term>, que es la primera, y la <app-term t="Dirección de difusión">de difusión</app-term>, que es la última.</p>
+
+  <h2 id="bucle">Hablar solo: 127.0.0.1</h2>
+  <p>La <app-term t="Dirección de bucle local">dirección de bucle invertido</app-term>, o <em>loopback</em>, siempre es el propio equipo. Lo que se envía ahí da la vuelta adentro del sistema operativo y <strong>nunca sale al cable</strong>.</p>
+  <p>Quienes programan la usan todos los días. El nombre <code>localhost</code> apunta a ella, y permite probar un sitio web en la misma computadora antes de publicarlo. De ahí el chiste «no hay lugar como 127.0.0.1».</p>
+  <p>El bloque completo es 127.0.0.0/8. En la consola de Windows del ejemplo del curso, 127.1.1.1 responde igual que 127.0.0.1:</p>
+  <app-code title="Probar el propio equipo" [code]="'C:\\> ping 127.0.0.1\n\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\n\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)'" />
+  <p>Por el tiempo, menor a un milisegundo, se nota que el mensaje no viajó a ningún lado. El <app-term t="TTL">TTL</app-term> tampoco bajó: no atravesó ningún router.</p>
+
+  <h2 id="ping">De adentro hacia afuera</h2>
+  <p><app-term t="Ping">Ping</app-term> envía un mensaje corto y espera la respuesta. Si pruebas destinos cada vez más lejanos, el primero que no contesta señala dónde está el problema.</p>
+  <app-figure title="Encuentra la falla" hint="Elige qué está roto y prueba los cuatro destinos en orden." note="El switch y el router del ejemplo son equipos separados. Los tiempos son ilustrativos."><lab-ping /></app-figure>
+  <app-note kind="precision">Que 127.0.0.1 responda solo demuestra que el software de red funciona. No dice nada sobre la tarjeta, el cable ni la dirección que tiene asignada el equipo. Y si otro equipo no responde, tampoco es seguro que esté apagado: muchos firewalls bloquean ping.</app-note>
+
+  <h2 id="enlace-local">Arreglárselas solo: 169.254</h2>
+  <p>Cuando un equipo pide una dirección por <app-term t="DHCP">DHCP</app-term> y nadie contesta, puede asignarse una <app-term t="Dirección de enlace local">de enlace local</app-term>, entre 169.254.0.1 y 169.254.255.254. Microsoft la llama <app-term t="APIPA">APIPA</app-term>.</p>
+  <p>La elige al azar y antes de usarla pregunta si alguien ya la tiene. Con ella puede hablar con otros equipos que estén en la misma situación y en la misma red, por ejemplo dos portátiles unidos por un cable. A Internet no llega.</p>
+  <h3>Qué hacer si la ves</h3>
+  <ol>
+    <li><strong>Revisa la conexión:</strong> el cable, o si estás en la red Wi-Fi correcta.</li>
+    <li><strong>Mira a los demás.</strong> Si a todos les pasa, el problema está en el router o en el servidor DHCP.</li>
+    <li><strong>Vuelve a pedir una dirección.</strong> Alcanza con desconectarse y conectarse. En Windows también sirve <code>ipconfig /renew</code>.</li>
+    <li><strong>Reinicia el router</strong> si nada de lo anterior funcionó.</li>
+  </ol>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>127.0.0.1 es siempre el propio equipo, y sirve para probar su software de red.</li>
+    <li>169.254.x.x aparece cuando el equipo no consiguió una dirección.</li>
+    <li>La primera y la última dirección de cada red no se asignan a equipos.</li>
+  </ul>
+</app-lesson>

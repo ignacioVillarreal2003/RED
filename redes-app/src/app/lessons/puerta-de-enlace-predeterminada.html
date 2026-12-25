@@ -1,0 +1,43 @@
+<app-lesson slug="puerta-de-enlace-predeterminada">
+  <p class="big">Para salir al pasillo hay que pasar por la puerta de la habitación. A un mensaje le ocurre lo mismo: si su destino está en otra red, primero tiene que llegar al router. Y para eso, tu equipo necesita saber dónde está.</p>
+
+  <h2 id="que-es">Una dirección para todo lo demás</h2>
+  <p>La <app-term t="Puerta de enlace predeterminada">puerta de enlace predeterminada</app-term> es la dirección del router que tu equipo usa cuando el destino está en una <app-term t="Red remota">red remota</app-term>. Se llama «predeterminada» porque es la opción que queda cuando no hay una más específica.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que tiene configurado</th><th>Hasta dónde llega</th></tr></thead>
+    <tbody>
+      <tr><th>Dirección IP y máscara</th><td>Su propia red: la impresora, la PC de al lado</td></tr>
+      <tr><th>Además, la puerta de enlace</th><td>Cualquier otra red, incluida Internet</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="decision">La pregunta antes de cada envío</h2>
+  <p>Tu equipo no tiene un mapa. Solo se pregunta: «¿el destino está en mi red?». Para saberlo, aplica su máscara a las dos direcciones con la <app-term t="Operación AND">operación AND</app-term> y compara los resultados.</p>
+  <app-figure title="¿Vecino o de afuera?" hint="Elige quién envía y a quién. Después equivócate con la puerta de enlace." note="La del servidor es la dirección que usa el curso en el video de NAT. Las direcciones MAC son de ejemplo."><lab-gate /></app-figure>
+  <p>Fíjate en los dos últimos datos cuando el destino está afuera. La <strong>dirección IP</strong> es la del servidor, porque hacia allí va el mensaje. La <strong>dirección MAC</strong> es la del router, porque es quien debe recibirlo ahora. Es como darle a un mensajero un paquete con la dirección de otra ciudad.</p>
+  <p>Si quieres ver el AND bit por bit, está en <a routerLink="/redes-y-hosts" fragment="mascara">Redes y hosts</a>.</p>
+
+  <h2 id="arp">Encontrar la puerta</h2>
+  <p>El equipo conoce la IP de la puerta de enlace, pero para armar la trama necesita su MAC. La consigue con <app-term t="ARP">ARP</app-term>, que pregunta a toda la red local.</p>
+  <app-figure title="La primera página del día" hint="Avanza mensaje por mensaje."><app-sequence alt="ARP hacia la puerta de enlace y envío del primer paquete" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <p>La respuesta queda guardada un tiempo en la <app-term t="Caché ARP">caché ARP</app-term>, así que no hace falta preguntar por cada paquete.</p>
+
+  <h2 id="error">El error que no parece un error</h2>
+  <p>Una consulta ARP no sale de la red local. Por eso, la puerta de enlace <strong>tiene que estar en la misma red que el equipo</strong>. Si alguien escribe 192.168.11.1 donde iba 192.168.1.1, el equipo no puede alcanzarla.</p>
+  <p>Lo confuso es que casi todo parece estar bien. La impresora funciona, los archivos compartidos también, y solo falla lo que está afuera. Ante ese síntoma, revisa en este orden:</p>
+  <ol>
+    <li>Mira la configuración con <code>ipconfig</code> y compara la puerta de enlace con tu dirección: la parte de red debe ser igual.</li>
+    <li>Haz <code>ping</code> a la puerta de enlace.</li>
+    <li>Consulta con <code>arp -a</code> si apareció su dirección MAC.</li>
+  </ol>
+  <app-code title="Comprobación en Windows, con datos de ejemplo" lang="consola" [code]="code" />
+  <app-note title="Si el ping no responde">No siempre significa que la puerta de enlace esté mal: algunos routers no contestan. Si su MAC aparece en la lista de ARP, sí hay contacto con ella.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Con la máscara, el equipo decide si el destino está en su red.</li>
+    <li>Si está afuera, le entrega el paquete a la puerta de enlace.</li>
+    <li>La IP de destino es la del destino final. La MAC es la del router.</li>
+    <li>La puerta de enlace siempre pertenece a la misma red que el equipo.</li>
+  </ul>
+</app-lesson>

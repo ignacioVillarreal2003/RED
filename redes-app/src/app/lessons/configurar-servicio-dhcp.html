@@ -1,0 +1,67 @@
+<app-lesson slug="configurar-servicio-dhcp">
+  <p class="big">Tres computadoras, un router como el de cualquier casa y ninguna dirección asignada. Hay que decidir qué direcciones se reparten, activar el servicio y comprobar que las tres se comuniquen.</p>
+
+  <h2 id="simulador">Hazlo aquí</h2>
+  <app-figure title="Un router y tres computadoras" hint="Activa DHCP en PC0, PC1 y PC2. Después cambia el rango o agrega la impresora." note="Las computadoras piden su dirección en orden: PC0, PC1 y PC2."><lab-service /></app-figure>
+
+  <h2 id="pasos">Los mismos pasos en Packet Tracer</h2>
+  <h3>En el router</h3>
+  <ol>
+    <li>Abre su interfaz gráfica y ve a los ajustes básicos.</li>
+    <li>Comprueba que el servidor DHCP esté <strong>habilitado</strong>. Suele venir así de fábrica.</li>
+    <li>Mira la dirección del router en la red local. Los equipos la recibirán como puerta de enlace.</li>
+    <li>Elige la primera dirección del rango. En el ejemplo del curso es <code>172.16.0.100</code>.</li>
+    <li><strong>Guarda.</strong> Es el paso que más se olvida: si cierras la ventana sin guardar, no cambia nada.</li>
+  </ol>
+  <h3>En cada computadora</h3>
+  <ol>
+    <li>Abre <strong>Escritorio</strong> y luego <strong>Configuración de IP</strong>.</li>
+    <li>Cambia de <strong>Estática</strong> a <strong>DHCP</strong>. En un momento aparecen los datos.</li>
+  </ol>
+  <h3>Para comprobar</h3>
+  <p>PC0 recibe la 100, PC1 la 101 y PC2 la 102. Desde PC0, abre el símbolo del sistema y haz ping a las otras dos:</p>
+  <app-code title="Prueba desde PC0" lang="consola" [code]="'C:\\> ping 172.16.0.101\nC:\\> ping 172.16.0.102'" />
+  <p>Si nunca abriste el programa, empieza por <a routerLink="/practica-packet-tracer">Práctica en Packet Tracer</a>.</p>
+  <app-note kind="precision">Que salgan en orden es propio de este ejemplo. Otros servidores eligen de otra manera, así que no cuentes con que el tercer equipo reciba siempre la tercera dirección.</app-note>
+
+  <h2 id="rango">Elegir bien el rango</h2>
+  <p>¿Por qué empezar en 100 y no en 2? Para dejar lugar a los equipos con dirección fija. Un reparto común:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Direcciones</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><th class="num">172.16.0.1</th><td>El router</td></tr>
+      <tr><th class="num">.2 a .99</th><td>Impresoras, servidores y otros equipos configurados a mano</td></tr>
+      <tr><th class="num">.100 a .199</th><td>El rango de DHCP</td></tr>
+      <tr><th class="num">.200 a .254</th><td>Libres, para crecer</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si una dirección escrita a mano queda dentro del rango, tarde o temprano el servidor se la dará a otro. Pruébalo en el simulador con la impresora.</p>
+  <app-note kind="precision">A veces se llama «direcciones reservadas» a las del rango, porque se apartan para repartirlas. No es lo mismo que una <app-term t="Reserva de DHCP">reserva de DHCP</app-term>, que une una dirección con un equipo determinado.</app-note>
+
+  <h2 id="ios">En un router profesional</h2>
+  <p>Los routers de Cisco para empresas se configuran con comandos. Verás la misma información que en el panel gráfico, escrita de otra manera:</p>
+  <app-code title="El mismo servicio en Cisco IOS" [code]="ios" />
+  <p>La primera línea aparta las direcciones que no se deben repartir. Las siguientes indican la red, la puerta de enlace, el servidor DNS y la duración, en días. Con <code>show ip dhcp binding</code> se ve a quién se le dio cada una.</p>
+
+  <h2 id="fallas">Si algo no funciona</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que ves</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Todos los equipos tienen 169.254</td><td>El servicio está apagado o el servidor no responde</td><td>Revisar el router</td></tr>
+      <tr><td>Un solo equipo tiene 169.254</td><td>El cable, el puerto o el Wi-Fi de ese equipo</td><td>Probar con otro cable y pedir de nuevo</td></tr>
+      <tr><td>Solo fallan los últimos en llegar</td><td>Se agotó el rango</td><td>Ampliarlo o acortar el arrendamiento</td></tr>
+      <tr><td>Aviso de dirección repetida</td><td>Hay una estática dentro del rango</td><td>Sacarla del rango o crear una reserva</td></tr>
+      <tr><td>La dirección es de otra red</td><td>Hay un segundo servidor DHCP</td><td>Buscarlo y apagarlo</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="intruso">El servidor que nadie instaló</h3>
+  <p>El último caso merece atención. Los clientes le creen a cualquiera que conteste, así que un router conectado por error puede dejar sin red a una oficina. Y alguien malintencionado podría anunciarse como puerta de enlace para que el tráfico pase por su equipo. Es un <app-term t="Servidor DHCP no autorizado">servidor DHCP no autorizado</app-term>. Los switches de empresa se defienden con la <app-term t="Inspección de DHCP">inspección de DHCP</app-term>: solo aceptan ofertas que lleguen por el puerto donde está el servidor legítimo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Hay que habilitar el servicio, elegir el rango y guardar.</li>
+    <li>Los equipos reciben como puerta de enlace la dirección del router.</li>
+    <li>Las direcciones escritas a mano deben quedar fuera del rango.</li>
+    <li>Un ping entre equipos confirma que todo funciona.</li>
+  </ul>
+</app-lesson>

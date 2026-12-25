@@ -1,0 +1,41 @@
+<app-lesson slug="routers-como-puertas-de-enlace">
+  <p class="big">Administración y Contabilidad consultan el mismo servidor, por el mismo router. Sin embargo, sus equipos tienen configuradas puertas de enlace distintas. Las dos son correctas.</p>
+
+  <h2 id="interfaces">Un router, varias puertas</h2>
+  <p>Un router se conecta a varias redes a la vez, y tiene una <app-term t="Interfaz del router">interfaz</app-term> en cada una. Cada interfaz lleva su propia dirección IP. Un pasillo tiene muchas puertas, pero desde tu habitación solo puedes usar la tuya.</p>
+  <app-figure title="Dos departamentos y un servidor" hint="Avanza y mira por qué interfaz entra cada uno.">
+    <app-net-map label="Un router que une dos departamentos con Internet" [nodes]="nodes" [links]="links" [zones]="zones" [steps]="steps" [height]="380" [mobileHeight]="620" />
+  </app-figure>
+
+  <h2 id="separadas">Cada interfaz, una red diferente</h2>
+  <p>El trabajo del router es elegir por dónde enviar. Si dos interfaces tuvieran la misma red, no podría decidir. Prueba a configurarlas:</p>
+  <app-figure title="Configura las tres interfaces" hint="Cambia las direcciones y elige dónde conectar la PC." note="La PC siempre termina en 25; el resto depende de la red."><lab-iface /></app-figure>
+  <app-note kind="precision">Los puertos LAN de un router doméstico no son interfaces separadas. Forman un pequeño switch, y todos comparten una sola red con el Wi-Fi. La otra interfaz es la de Internet.</app-note>
+
+  <h2 id="como-se-entera">Cómo se entera cada equipo</h2>
+  <p>Hay dos maneras de darle la dirección: escribirla a mano o entregarla por <app-term t="DHCP">DHCP</app-term>. En una casa ocurre lo segundo. El router inalámbrico reparte direcciones y, junto con cada una, anuncia la suya como puerta de enlace.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Router inalámbrico</th><th>Host de la red local</th></tr></thead>
+    <tbody>
+      <tr><th>Papel</th><td>Servidor DHCP</td><td>Cliente DHCP</td></tr>
+      <tr><th>Dirección</th><td class="num">192.168.1.1</td><td class="num">192.168.1.101</td></tr>
+      <tr><th>Máscara</th><td class="num">255.255.255.0</td><td class="num">255.255.255.0</td></tr>
+      <tr><th>Puerta de enlace</th><td>La recibe del proveedor, para el lado de Internet</td><td class="num">192.168.1.1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Que termine en 1 es una costumbre, no una regla. En algunas redes el router usa la última dirección, como 192.168.1.254.</p>
+
+  <h2 id="reenvio">Qué hace el router con el paquete</h2>
+  <p>Abre la trama, mira la IP de destino, elige el <app-term t="Siguiente salto">siguiente salto</app-term> y arma otra trama. Se repite en cada router del camino.</p>
+  <app-figure title="Tres tramas para un paquete" hint="Avanza y compara lo que cambia con lo que se mantiene." note="Es un recorrido dentro de una empresa, entre dos redes privadas. Por eso no interviene NAT."><lab-relay /></app-figure>
+  <p>Las direcciones MAC valen para un tramo. Las IP valen para todo el viaje, salvo que en el medio haya <a routerLink="/traduccion-de-direcciones-nat">una traducción</a>.</p>
+  <app-note title="Los routers también tienen puerta de enlace">Tu router no conoce todas las redes de Internet. Lo que no reconoce se lo envía al del proveedor, por una ruta predeterminada. Es la misma idea, un nivel más arriba.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada interfaz de un router está en una red distinta.</li>
+    <li>La puerta de enlace de un equipo es la interfaz que está en su propia red.</li>
+    <li>En una casa, el router inalámbrico la informa por DHCP.</li>
+    <li>En cada salto cambia la trama y se conserva el paquete.</li>
+  </ul>
+</app-lesson>

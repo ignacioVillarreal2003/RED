@@ -1,0 +1,91 @@
+<app-lesson slug="senales-y-medios">
+  <p class="big">Un bit es una idea: no pesa, no brilla, no se mueve. Para que llegue a otra habitación hay que apoyarlo en algo que sí pueda viajar.</p>
+
+  <h2 id="tres-palabras">Datos, señal y medio</h2>
+  <p>Son tres palabras que se confunden con facilidad. Una comparación ayuda: cuando hablas, el <strong>mensaje</strong> es lo que quieres decir, la <strong>señal</strong> es el sonido de tu voz y el <strong>medio</strong> es el aire. Si llamas por teléfono, el mensaje es el mismo aunque la señal ahora sea eléctrica y el medio sea un cable.</p>
+  <dl>
+    <dt>Datos</dt><dd>La información, representada con bits. Por ejemplo, <code>01000001</code>.</dd>
+    <dt><app-term t="Señal">Señal</app-term></dt><dd>El patrón físico que representa esos bits: pulsos de voltaje, destellos u ondas.</dd>
+    <dt><app-term t="Medio">Medio</app-term></dt><dd>Por dónde viaja la señal: cobre, vidrio o aire.</dd>
+  </dl>
+
+  <h2 id="ver-senal">Una letra convertida en señal</h2>
+  <p>Aquí puedes ver los ocho bits de una letra transformados en señal. Arriba están los bits que se envían. Abajo, los que interpreta el receptor. Entre ambos está el mundo real, con sus imperfecciones.</p>
+  <app-figure title="Del bit a la señal, y de vuelta" hint="Cambia el medio, sube el ruido y vuelve a enviar varias veces." note="Es un modelo simplificado. Los sistemas reales usan codificaciones más complejas que un nivel por bit."><lab-signal /></app-figure>
+  <p>Con poco ruido, la señal llega deformada y aun así el resultado es perfecto. El receptor no intenta medir con exactitud: solo decide si el nivel es alto o bajo. Esa es la gran ventaja de lo digital. En una grabación analógica, cada copia suma defectos. En una digital, mientras no se cruce el umbral, el defecto desaparece por completo.</p>
+  <p>Cuando el ruido es demasiado, el error es total: un 1 se lee como 0. Por eso se agregan bits de control que permiten detectar que algo falló y pedir el reenvío.</p>
+
+  <h2 id="metodos">Tres maneras de transmitir</h2>
+  <h3>Electricidad por cobre</h3>
+  <p>El emisor cambia el voltaje del cable y el receptor lo mide. Es barato, fácil de instalar y común en casas y oficinas. Sus límites vienen de la física: la señal se debilita con la distancia, y el cable actúa como antena, así que capta interferencias de motores y otros cables. En Ethernet de cobre, cada tramo llega a unos 100 metros.</p>
+  <h3>Luz por fibra óptica</h3>
+  <p>Un láser o un LED emite pulsos de luz que avanzan por un hilo de vidrio más o menos tan fino como un cabello. La luz no se ve afectada por la interferencia eléctrica y se debilita muy poco, por eso la fibra une ciudades y continentes. A cambio, los equipos y las reparaciones son más delicados.</p>
+  <h3>Ondas por el aire</h3>
+  <p>El emisor hace vibrar una onda de radio, de microondas o infrarroja, y varía alguna de sus características para representar los bits. No hace falta cable, pero el aire es de todos: las señales se mezclan, las paredes las debilitan y cualquiera que esté cerca puede recibirlas. De ahí que el cifrado sea imprescindible en <a routerLink="/wifi-y-datos-moviles">Wi-Fi</a>.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Cobre</th><th>Fibra óptica</th><th>Inalámbrico</th></tr></thead>
+    <tbody>
+      <tr><th>Señal</th><td>Pulsos eléctricos</td><td>Pulsos de luz</td><td>Ondas electromagnéticas</td></tr>
+      <tr><th>Distancia</th><td>Unos 100 m por tramo Ethernet</td><td>Kilómetros</td><td>De centímetros a kilómetros</td></tr>
+      <tr><th>Interferencia</th><td>Le afecta</td><td>No le afecta la eléctrica</td><td>Le afecta mucho</td></tr>
+      <tr><th>Movilidad</th><td>No</td><td>No</td><td>Sí</td></tr>
+      <tr><th>Lugar típico</th><td>Casas y oficinas</td><td>Proveedores y enlaces largos</td><td>Dispositivos móviles</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="fibra-dentro">Cómo se queda la luz dentro del vidrio</h2>
+  <p>El vidrio es transparente. ¿Por qué la luz no se sale por los costados? La fibra tiene dos capas de vidrio apenas diferentes: un <strong>núcleo</strong> por donde viaja la luz y un <strong>revestimiento</strong> que lo rodea. Cuando la luz llega al borde de forma muy rasante, se refleja por completo. Ocurre algo parecido cuando buceas y miras hacia arriba en diagonal: la superficie del agua parece un espejo.</p>
+  <app-figure title="Reflexión total" hint="Aumenta el ángulo hasta que la luz se escape." note="Sin escala. El ángulo límite depende del tipo de vidrio."><lab-fiber /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Monomodo</th><th>Multimodo</th></tr></thead>
+    <tbody>
+      <tr><th>Núcleo</th><td>Unos 9 micras</td><td>50 o 62.5 micras</td></tr>
+      <tr><th>La luz</th><td>Sigue un solo camino</td><td>Sigue varios a la vez, que llegan con leves diferencias</td></tr>
+      <tr><th>Distancia</th><td>Decenas de kilómetros</td><td>Cientos de metros</td></tr>
+      <tr><th>Uso</th><td>Proveedores y hogares</td><td>Dentro de edificios y centros de datos</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="modulacion">Escribir bits en una onda</h2>
+  <p>Una onda de radio que siempre es igual no dice nada, como una nota musical sostenida. Para transmitir hay que modificarla según los datos. A eso se lo llama <strong>modulación</strong>, y de ahí viene la palabra módem: <em>modulador y demodulador</em>.</p>
+  <app-figure title="Los mismos ocho bits, tres maneras" hint="Cambia qué característica de la onda se modifica."><lab-modulation /></app-figure>
+  <p>Los sistemas modernos combinan varias a la vez. Si en lugar de dos formas distintas se usan 16, cada una representa 4 bits de golpe. Con 256, son 8. El límite lo pone el ruido: cuanto más se parecen las formas entre sí, más fácil es confundirlas. Por eso tu Wi-Fi baja la velocidad cuando te alejas: pasa a formas más sencillas, que se entienden mejor.</p>
+
+  <h2 id="errores">Darse cuenta de que algo llegó mal</h2>
+  <p>El receptor no puede comparar con el original, porque justamente eso es lo que le falta. La solución es enviar algo de más. El método más simple es el <strong>bit de paridad</strong>: se agrega un bit para que la cantidad total de unos sea siempre par.</p>
+  <app-figure title="Un byte con control" hint="Selecciona cada grupo."><app-anatomy label="Paridad" [parts]="paridad" /></app-figure>
+  <p>Si un bit cambia en el camino, el total queda impar y el error se nota. Si cambian dos, vuelve a ser par y pasa inadvertido. Por eso las redes usan métodos más fuertes. Ethernet agrega al final de cada trama un control de 32 bits llamado CRC. Si no coincide, la trama se descarta, y un protocolo superior pide que se repita.</p>
+
+  <h2 id="conversiones">Una señal que cambia de forma</h2>
+  <p>En un viaje real, los bits casi nunca usan un solo medio. Cada equipo intermedio lee la señal, recupera los bits y los emite de nuevo en la forma que necesita el tramo siguiente.</p>
+  <app-figure title="Tres conversiones en un solo mensaje" hint="Avanza y observa qué cambia en cada equipo.">
+    <app-net-map label="Conversión de señales entre medios" [nodes]="nodes" [links]="links" [steps]="steps" [height]="210" [mobileHeight]="640" />
+  </app-figure>
+  <p>Hay un efecto secundario muy útil. Como cada equipo reconstruye los bits antes de reenviarlos, también <strong>elimina el ruido acumulado</strong>. La señal sale limpia en cada tramo. Es lo que permite que un mensaje cruce un océano sin degradarse.</p>
+
+  <h3>El problema de la distancia</h3>
+  <p>Regenerar funciona solo si la señal todavía se distingue del ruido. Si esperas demasiado, ya no queda nada que rescatar.</p>
+  <app-figure title="Cuántos repetidores hacen falta" hint="Alarga el enlace hasta que falle y luego agrega repetidores." note="Modelo con una pérdida de 0.2 decibelios por kilómetro, típica de la fibra moderna."><lab-repeater /></app-figure>
+  <p>La señal no pierde una cantidad fija por kilómetro, sino una <strong>proporción</strong>. En fibra se reduce a la mitad cada 15 kilómetros, más o menos. Los cables submarinos llevan amplificadores en el fondo del mar a intervalos de varias decenas de kilómetros, alimentados con electricidad desde la costa. A diferencia de los repetidores del modelo, esos equipos refuerzan la luz directamente, sin convertirla en bits.</p>
+  <app-figure title="Cruzar el Atlántico" hint="Selecciona cada cable."><app-timeline [items]="mar" label="Cables transatlánticos" /></app-figure>
+
+  <h2 id="velocidad">¿La fibra es más rápida porque usa luz?</h2>
+  <p>Es una idea común, y no es correcta. En la fibra, la luz avanza a unos 200 000 km por segundo, más o menos dos tercios de su velocidad en el vacío. En un cable de cobre, la señal eléctrica viaja a una velocidad parecida. Y las ondas de radio, por el aire, van incluso más rápido.</p>
+  <p>La ventaja de la fibra es otra: permite <strong>muchos más pulsos por segundo</strong> sin que se confundan entre sí. No es que cada bit llegue antes, sino que llegan muchos más a la vez. Esa distinción entre demora y capacidad se explica en <a routerLink="/ancho-de-banda-y-rendimiento">Ancho de banda y rendimiento</a>.</p>
+
+  <h2 id="elegir">Cómo se elige un medio</h2>
+  <p>Conviene hacerse cuatro preguntas, en este orden: ¿qué distancia hay?, ¿los equipos se mueven?, ¿hay interferencias?, ¿cuánta capacidad se necesita? Algunos casos:</p>
+  <ul>
+    <li><strong>Una PC de escritorio junto al router:</strong> cobre. Es estable, económico y sobra capacidad.</li>
+    <li><strong>Una fábrica con motores grandes:</strong> fibra, porque no le afecta la interferencia eléctrica.</li>
+    <li><strong>Un teléfono:</strong> inalámbrico, porque la movilidad es el requisito principal.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Los datos son la información, la señal es su forma física y el medio es el camino.</li>
+    <li>Hay tres métodos comunes: eléctrico, óptico e inalámbrico.</li>
+    <li>La señal puede cambiar de forma muchas veces sin que cambien los bits.</li>
+    <li>La fibra destaca por capacidad y distancia, no porque la luz «corra más».</li>
+  </ul>
+</app-lesson>

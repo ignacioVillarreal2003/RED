@@ -1,0 +1,49 @@
+<app-lesson slug="trama-de-ethernet">
+  <p class="big">Todo lo que sale por un cable de red, sea una foto, un pago o una partida de ajedrez, va dentro del mismo molde. Son siete campos, siempre en el mismo orden.</p>
+
+  <h2 id="quien">De una tarjeta a otra</h2>
+  <p><app-term t="Ethernet">Ethernet</app-term> es la tecnología más usada en las redes locales. Su trabajo tiene un límite muy claro: llevar datos de una tarjeta de red a otra <strong>dentro de la misma red</strong>. Del resto del viaje se ocupa IP.</p>
+  <p>Cada tarjeta de red, o <app-term t="NIC">NIC</app-term>, trae de fábrica una dirección única, la <app-term t="Dirección MAC">dirección MAC</app-term>. El nombre viene de «control de acceso al medio». Mide 48 bits y se escribe con doce dígitos hexadecimales. Su primera mitad, el <app-term t="OUI">OUI</app-term>, identifica al fabricante, como se ve en <a routerLink="/datos-y-bits" fragment="hexadecimal">Datos y bits</a>.</p>
+  <app-note kind="precision">Suele decirse que la dirección MAC es permanente. Es cierto que está grabada en la tarjeta, pero el sistema operativo puede usar otra. Los teléfonos actuales muestran una aleatoria en cada red Wi-Fi, para que no se pueda seguir a una persona de un lugar a otro.</app-note>
+
+  <h2 id="campos">Los siete campos</h2>
+  <app-figure title="Una trama Ethernet" hint="Selecciona un campo. Después cambia la cantidad de datos." note="El tamaño de una trama se cuenta desde la MAC de destino hasta la FCS. El preámbulo y el SFD no se incluyen."><lab-ethernet /></app-figure>
+  <p>El video del curso recuerda un detalle útil: los tamaños se dan en bytes, y para obtener bits se multiplica por ocho. Puedes cambiar la unidad en la figura.</p>
+
+  <h3>Preparar el oído</h3>
+  <p>Los dos primeros campos no llevan información. El <app-term t="Preámbulo">preámbulo</app-term> es un patrón regular que permite a la tarjeta receptora <strong>sincronizarse</strong>. El <app-term t="SFD">delimitador de inicio</app-term> rompe ese patrón y avisa: «ahora sí». Es lo mismo que decir «uno, dos, tres» antes de levantar un mueble entre dos personas.</p>
+
+  <h3>Ni muy chica ni muy grande</h3>
+  <p>Los datos ocupan entre 46 y 1500 bytes. Si hay menos, se agrega <app-term t="Relleno">relleno</app-term>. El mínimo es una herencia de los cables compartidos: una trama demasiado corta podía terminar de enviarse antes de que se notara un choque en el otro extremo. El máximo evita que un solo equipo ocupe la red demasiado tiempo.</p>
+
+  <h2 id="tipo">El campo con dos significados</h2>
+  <p>Los dos bytes que siguen a las direcciones pueden indicar la <strong>longitud</strong> de los datos o su <app-term t="Tipo"><strong>tipo</strong></app-term>. ¿Cómo sabe el receptor cuál de los dos es? Por el valor.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Valor</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><th>Hasta 1500</th><td>Es una longitud. Tiene sentido, porque los datos nunca superan esa cifra</td></tr>
+      <tr><th>0x0800 (2048)</th><td>Los datos son un paquete IPv4</td></tr>
+      <tr><th>0x0806 (2054)</th><td>Es un mensaje de ARP, que averigua qué MAC corresponde a una IP</td></tr>
+      <tr><th>0x86DD (34525)</th><td>Los datos son un paquete IPv6</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hoy casi todas las tramas usan el tipo. Es como la etiqueta de una caja: no describe el contenido en detalle, pero indica a qué departamento llevarla.</p>
+
+  <h2 id="fcs">Comprobar que llegó bien</h2>
+  <p>Al final viaja la <app-term t="FCS">FCS</app-term>, la secuencia de verificación de trama. El origen hace un cálculo con todos los bits, llamado <app-term t="CRC">CRC</app-term>, y escribe el resultado. El destino repite el cálculo y compara.</p>
+  <app-figure title="Altera un solo bit" hint="Selecciona un carácter para dañarlo en el camino." note="El cálculo es real, el mismo CRC-32 de Ethernet. Para simplificar, se aplica solo al texto y no a la trama entera."><lab-fcs /></app-figure>
+  <p>Un solo bit cambia el resultado por completo, y por eso el error salta a la vista. Pero la FCS solo <strong>detecta</strong>. No corrige, y tampoco protege de alguien malintencionado, que podría cambiar los datos y recalcular el valor. Para eso existe el cifrado.</p>
+
+  <h2 id="real">Una trama de verdad</h2>
+  <p>Programas como Wireshark muestran las tramas que pasan por tu tarjeta. A primera vista son una pared de números, pero ya sabes leerla:</p>
+  <app-figure title="Los bytes, tal como viajan" hint="Selecciona cada grupo." note="Ejemplo ilustrativo, sin preámbulo ni SFD. Los valores están en hexadecimal."><app-anatomy label="Trama en hexadecimal" [parts]="hex" /></app-figure>
+  <p>Ethernet no mira lo que hay en los datos. Podría ser un paquete IPv4 con TCP y HTTP adentro, o un protocolo inventado mañana. Esa indiferencia es la razón por la que un estándar de 1980 sigue sirviendo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Ethernet entrega datos de una NIC a otra en la misma red.</li>
+    <li>La trama lleva preámbulo, SFD, MAC de destino, MAC de origen, tipo o longitud, datos y FCS.</li>
+    <li>El tipo indica qué protocolo va adentro.</li>
+    <li>La FCS detecta errores, y la trama dañada se descarta.</li>
+  </ul>
+</app-lesson>

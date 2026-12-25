@@ -1,0 +1,47 @@
+<app-lesson slug="tcp-y-udp">
+  <p class="big">En medio de una videollamada, a Kishori se le pierden dos palabras. La computadora está conectada y nada está roto. Alguien decidió que era mejor perderlas que esperarlas.</p>
+
+  <h2 id="dos-formas">Dos formas de enviar lo mismo</h2>
+  <p>La capa de transporte recibe los datos de un programa, los divide y le pone a cada parte un número de origen y otro de destino. Después los entrega a la red, que puede perder algunas partes o desordenarlas. Lo que ocurre entonces depende del protocolo.</p>
+  <app-figure title="Qué hacer con lo que se pierde" hint="Selecciona partes para que se pierdan y cambia de protocolo." note="Es una simplificación: en una llamada real, cada parte lleva unas centésimas de segundo de sonido y no una palabra."><lab-voice /></app-figure>
+  <p>Ninguno es mejor. En la llamada, un dato que llega tarde ya no sirve. En una transferencia bancaria, un dato que falta la arruina.</p>
+
+  <h2 id="comparacion">Comparados</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th><app-term t="TCP">TCP</app-term></th><th><app-term t="UDP">UDP</app-term></th></tr></thead>
+    <tbody>
+      <tr><th>¿Confirma lo que llegó?</th><td>Sí</td><td>No</td></tr>
+      <tr><th>¿Numera los datos?</th><td>Sí</td><td>No</td></tr>
+      <tr><th>Si algo se pierde</th><td><app-term t="Retransmisión">Lo retransmite</app-term></td><td>Sigue adelante</td></tr>
+      <tr><th>Si algo llega desordenado</th><td>Lo ordena antes de entregarlo</td><td>Lo entrega como llegó</td></tr>
+      <tr><th>Antes de empezar</th><td>Abre una conexión</td><td>Envía directamente</td></tr>
+      <tr><th>Encabezado</th><td>20 bytes o más</td><td>8 bytes</td></tr>
+      <tr><th>Se usa en</th><td>Páginas web, correo, archivos</td><td>Llamadas, videollamadas, juegos, consultas DNS</td></tr>
+    </tbody>
+  </table></div>
+  <p>A la forma de trabajar de UDP se la llama <app-term t="Mejor esfuerzo">mejor esfuerzo</app-term>: hace lo posible, sin prometer nada. IP funciona igual. TCP agrega la garantía por encima.</p>
+
+  <h2 id="elegir">¿Quién elige?</h2>
+  <p>El protocolo lo eligen los programadores de cada aplicación, no quien la usa. La pregunta que se hacen es: si falta un dato, ¿conviene esperarlo?</p>
+  <div class="tw"><table>
+    <thead><tr><th>Situación</th><th>¿Conviene esperar?</th><th>Lo habitual</th></tr></thead>
+    <tbody>
+      <tr><th>Descargar un contrato</th><td>Sí. Debe llegar idéntico</td><td>TCP</td></tr>
+      <tr><th>Hablar por <app-term t="VoIP">VoIP</app-term></th><td>No. La palabra ya pasó</td><td>UDP</td></tr>
+      <tr><th>Ver una película</th><td>Sí. Hay varios segundos guardados de reserva</td><td>TCP, o QUIC</td></tr>
+      <tr><th>Preguntar una dirección a DNS</th><td>Es una pregunta corta: si no responden, se repite</td><td>UDP</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">El video asocia UDP con la «transmisión». Vale para lo que ocurre en vivo y con diálogo. Las plataformas de películas suelen enviar el video por HTTP, sobre TCP o sobre <app-term t="QUIC">QUIC</app-term>. Tampoco DNS es tráfico en tiempo real: usa UDP porque la pregunta y la respuesta son breves.</app-note>
+  <app-note title="Segmentos y datagramas">El curso llama «segmentos» a las partes de los dos protocolos. Lo más común es decir segmento en TCP y <app-term t="Datagrama">datagrama</app-term> en UDP.</app-note>
+
+  <h2 id="kishori">¿Qué puede hacer Kishori?</h2>
+  <p>Perder una palabra cada tanto es normal. Si se repite, el protocolo no es la causa: hay pérdidas en la conexión. Conviene probar con cable en lugar de Wi-Fi, cerrar descargas y revisar si a otras personas de la reunión les ocurre lo mismo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>TCP confirma, ordena y repite. UDP solo envía.</li>
+    <li>TCP conviene cuando no puede faltar nada; UDP, cuando importa más el momento.</li>
+    <li>Un programa de llamadas tolera pérdidas pequeñas para evitar las pausas.</li>
+  </ul>
+</app-lesson>

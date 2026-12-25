@@ -1,0 +1,41 @@
+<app-lesson slug="partes-de-una-uri">
+  <p class="big">Una dirección web parece una sola cosa, pero es una lista de instrucciones para distintos destinatarios. Saber leerla sirve también para no caer en una estafa.</p>
+
+  <h2 id="partes">Cada parte, una instrucción</h2>
+  <p>Una <app-term t="URI">URI</app-term> es una cadena de texto que identifica un recurso: una página, una imagen, un buzón. Escribe la que quieras y mira cómo se divide.</p>
+  <app-figure title="Desarma una dirección" hint="Escribe una URI o elige un ejemplo. Prueba «Una trampa»." note="El análisis se hace en esta página. No se conecta con ningún sitio."><lab-uri /></app-figure>
+  <p>El <app-term t="Fragmento">fragmento</app-term> es la única parte que no sale de tu computadora. Le indica al navegador a qué lugar de la página debe ir.</p>
+
+  <h2 id="tres-nombres">URI, URL y URN</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Qué responde</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="URN">URN</app-term></th><td>¿Qué es?</td><td><code>urn:isbn:9780131103627</code></td></tr>
+      <tr><th><app-term t="URL">URL</app-term></th><td>¿Dónde está y cómo llego?</td><td><code>https://www.example.com/author/book.html</code></td></tr>
+      <tr><th>URI</th><td colspan="2">El nombre general. Las otras dos son tipos de URI</td></tr>
+    </tbody>
+  </table></div>
+  <p>Es la diferencia entre el título de un libro y su lugar en el estante. Si lo mudan, el título sigue siendo el mismo.</p>
+  <app-note kind="precision">En la figura del curso, <code>www.example.com/author/book.html</code> aparece como URN. Quitarle el <code>https://</code> a una URL no la convierte en eso. Las URN de verdad empiezan con <code>urn:</code>, y rara vez las verás en un navegador.</app-note>
+
+  <h2 id="leer">Cómo leerla sin que te engañen</h2>
+  <ol>
+    <li>Busca la primera barra simple después de <code>https://</code>.</li>
+    <li>Si antes de esa barra hay una <code>@</code>, ignora todo lo que está a su izquierda.</li>
+    <li>Lee lo que queda de derecha a izquierda. El dominio real está al final.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Dirección</th><th>El sitio es</th></tr></thead>
+    <tbody>
+      <tr><td><code>https://cuentas.banco.example/entrar</code></td><td>banco.example</td></tr>
+      <tr><td><code>https://banco.example.entrar.example/</code></td><td>entrar.example</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una URI identifica un recurso. Una URL, además, dice cómo llegar.</li>
+    <li>Sus partes principales son el esquema, el host, la ruta y el fragmento.</li>
+    <li>El host decide a qué sitio vas. Es lo primero que conviene mirar.</li>
+  </ul>
+</app-lesson>

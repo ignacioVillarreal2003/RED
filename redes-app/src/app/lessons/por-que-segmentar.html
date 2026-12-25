@@ -1,0 +1,40 @@
+<app-lesson slug="por-que-segmentar">
+  <p class="big">Un hospital podría conectar todo a una misma red: los monitores de los pacientes, la computadora de Kishori, las cámaras y el Wi-Fi de la sala de espera. Funcionaría. Hasta el día en que alguien abre el archivo equivocado.</p>
+
+  <h2 id="razones">Tres razones</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Razón</th><th>Qué cambia</th><th>En el hospital</th></tr></thead>
+    <tbody>
+      <tr><th>Rendimiento</th><td>Hay menos tráfico general, porque las difusiones no cruzan de una subred a otra</td><td>Las consultas del Wi-Fi de visitas no llegan a los monitores</td></tr>
+      <tr><th>Seguridad</th><td>El administrador decide qué subredes pueden hablar entre sí</td><td>La sala de espera no llega a los registros médicos</td></tr>
+      <tr><th>Contención</th><td>Una falla o un ataque afecta a menos equipos</td><td>Una tarjeta dañada en Administración no detiene Urgencias</td></tr>
+    </tbody>
+  </table></div>
+  <p>Separar una red en partes se llama <app-term t="Segmentación de red">segmentación</app-term>. Es la misma idea de las puertas cortafuego de un edificio: no evitan el incendio, pero le ponen un límite.</p>
+
+  <h2 id="criterios">¿Por dónde se corta?</h2>
+  <p>No hay una única respuesta. El curso muestra tres criterios, con las mismas direcciones y el mismo router:</p>
+  <app-figure title="Tres planes para una organización" hint="Compara los criterios." note="Las subredes y las interfaces son las de las figuras del curso."><lab-plan /></app-figure>
+  <p>En la práctica se mezclan. Un hospital puede tener una subred por piso para el personal, otra para los equipos médicos, sin importar dónde estén, y una más para las visitas. Sirve cualquier división que tenga sentido para esa red.</p>
+  <p>Elegir números que digan algo ayuda mucho. Si el piso 3 usa 10.0.3.0/24, quien vea la 10.0.3.57 en un aviso ya sabe adónde subir.</p>
+
+  <h2 id="reglas">Dividir no alcanza</h2>
+  <p>Aquí hay un malentendido muy común. Las subredes por sí solas no bloquean nada: el router las conecta, y ese es su trabajo. La seguridad aparece cuando se le agregan reglas.</p>
+  <app-figure title="¿Hasta dónde llega el problema?" hint="Elige dónde aparece un equipo infectado y quita permisos entre subredes." note="Ejemplo simplificado. Las reglas reales suelen distinguir también el servicio y el sentido de la comunicación."><lab-policy /></app-figure>
+  <p>El criterio más seguro es partir de todo cerrado y abrir solo lo necesario. Contabilidad quizá deba consultar un servidor de Recursos Humanos. Eso no significa que deba ver todos sus equipos.</p>
+  <app-note title="Un switch, varias redes">No hace falta comprar un switch para cada subred. Con <app-term t="VLAN">VLAN</app-term>, un mismo switch se comporta como si fuera varios, y cada puerto se asigna a una red. Así, dos personas en escritorios vecinos pueden estar en subredes distintas.</app-note>
+
+  <h2 id="en-casa">En tu casa también</h2>
+  <p>La <app-term t="Red de invitados">red de invitados</app-term> del router es segmentación. Las visitas navegan, pero no ven tu computadora ni tus carpetas compartidas. Es también un buen lugar para la bombilla, el televisor y otros aparatos que rara vez reciben actualizaciones. Se activa como se explica en <a routerLink="/configurar-router" fragment="configurar">Configurar un router</a>.</p>
+
+  <h2 id="cuanto">¿Cuántas subredes son demasiadas?</h2>
+  <p>Cada subred agrega trabajo: direcciones que planificar, reglas que mantener y tráfico que pasa por el router. También cambia lo cotidiano. Algunos aparatos se encuentran entre sí con difusiones o multidifusión, y dejan de verse si están en subredes distintas. Es lo que ocurre cuando tu teléfono está en la red de invitados y no encuentra el televisor.</p>
+  <p>Una buena pregunta para decidir: ¿estos equipos necesitan reglas distintas? Si la respuesta es no, y no son demasiados, pueden quedarse juntos.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Segmentar mejora el rendimiento, permite aplicar reglas y limita las fallas.</li>
+    <li>Se puede dividir por ubicación, por grupo o por tipo de dispositivo.</li>
+    <li>La seguridad depende de las reglas entre subredes, no solo de separarlas.</li>
+  </ul>
+</app-lesson>

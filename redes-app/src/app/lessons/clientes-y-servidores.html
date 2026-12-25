@@ -1,0 +1,94 @@
+<app-lesson slug="clientes-y-servidores">
+  <p class="big">Kishori escribe una nota médica en una portátil, la cierra y camina hasta otra computadora. La nota ya está ahí. Nadie copió nada. ¿Dónde estaba?</p>
+
+  <h2 id="roles">Dos roles, no dos máquinas</h2>
+  <p>Todo equipo que participa en la comunicación de una red es un <app-term t="Host">host</app-term>. En cada conversación, un host cumple uno de estos dos roles:</p>
+  <dl>
+    <dt><app-term t="Cliente">Cliente</app-term></dt><dd>Inicia la conversación. Pide algo y muestra el resultado.</dd>
+    <dt><app-term t="Servidor">Servidor</app-term></dt><dd>Espera solicitudes y las responde.</dd>
+  </dl>
+  <p>Se parece a un restaurante. Tú eliges y pides; la cocina prepara y entrega. La cocina no sale a buscarte: espera a que alguien pida. Y puede atender a muchas mesas a la vez.</p>
+  <p>Es habitual imaginar un servidor como un armario lleno de luces. Muchos lo son, porque atienden a millones de personas, pero el rol no depende del tamaño. <strong>Lo define el software instalado.</strong> Una misma computadora puede ser cliente, servidor o ambas cosas.</p>
+
+  <h2 id="parejas">Cada servicio necesita una pareja</h2>
+  <p>El correo, la Web y los archivos usan reglas distintas. Por eso cada servicio tiene un programa para pedir y otro para responder, y ambos deben hablar el mismo protocolo.</p>
+  <app-figure title="Activa los programas y mira qué funciona" hint="La red entre los dos equipos está bien. Solo cambia el software."><lab-roles /></app-figure>
+  <p>Este experimento enseña algo útil para resolver problemas: que un servicio no responda no significa que la red falle. Puede ser que, del otro lado, el programa esté apagado.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Servicio</th><th>Qué hace el servidor</th><th>Programas de cliente</th></tr></thead>
+    <tbody>
+      <tr><th>Web</th><td>Entrega páginas</td><td>Chrome, Edge, Safari, Firefox</td></tr>
+      <tr><th>Correo</th><td>Guarda, envía y recibe mensajes</td><td>Microsoft Outlook</td></tr>
+      <tr><th>Archivos</th><td>Los almacena en un lugar central</td><td>Explorador de archivos de Windows</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">Algunos textos todavía mencionan Internet Explorer. Microsoft lo retiró en 2022 y su reemplazo es Edge.</app-note>
+
+  <h2 id="paso-a-paso">Qué pasa al abrir una página</h2>
+  <p>Entre el momento en que presionas Enter y el momento en que ves la página ocurren varios intercambios. Se suelen resumir en «el cliente pide y el servidor responde». Este diagrama muestra también los pasos previos.</p>
+  <app-figure title="De una dirección a una página" hint="Avanza mensaje por mensaje."><app-sequence alt="Secuencia para abrir una página web" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <p>Fíjate en que intervienen <strong>dos servidores distintos</strong>. El de <app-term t="DNS">DNS</app-term> traduce el nombre a una dirección; el servidor web entrega el contenido. Si falla el primero, ninguna página abre por su nombre, aunque la conexión a Internet funcione.</p>
+
+  <h3>El servidor que no sabe, pero sabe a quién preguntar</h3>
+  <p>Ningún servidor DNS conoce todos los nombres del mundo. El trabajo está repartido en niveles, y el nombre se resuelve de derecha a izquierda. Así se busca <code>www.tienda.example</code>:</p>
+  <app-figure title="Una consulta DNS completa" hint="Avanza por cada pregunta."><app-sequence alt="Resolución de un nombre por DNS" [actors]="dnsA" [msgs]="dnsM" /></app-figure>
+  <p>Parece mucho trabajo, pero casi nunca se hace entero. Cada respuesta se guarda durante un tiempo, así que la mayoría de las consultas se resuelve en el primer paso. Es también la razón por la que un sitio que cambia de servidor puede tardar horas en verse bien para todos: algunos todavía recuerdan la dirección anterior.</p>
+
+  <h2 id="url">Leer una dirección web</h2>
+  <p>Una dirección reúne todo lo que el navegador necesita para armar la solicitud. Cada parte tiene un destinatario diferente.</p>
+  <app-figure title="Una dirección por partes" hint="Selecciona cada fragmento."><app-anatomy label="Dirección web" [parts]="url" /></app-figure>
+
+  <h2 id="http">La conversación por dentro</h2>
+  <p>La Web usa un protocolo llamado HTTP. Una de sus virtudes es que sus mensajes se pueden leer. Esto es lo que envía el navegador:</p>
+  <app-code title="Solicitud del cliente" lang="http" [code]="req" />
+  <p>La primera línea dice qué se quiere hacer (<code>GET</code>, obtener) y con qué recurso (<code>/menu</code>). Las siguientes agregan contexto: a qué sitio se dirige, qué formato acepta y en qué idioma prefiere la respuesta.</p>
+  <app-code title="Respuesta del servidor" lang="http" [code]="res" />
+  <p>El número de la primera línea es el <strong>código de estado</strong>. Conviene conocer las familias:</p>
+  <ul>
+    <li><strong>200 a 299:</strong> todo salió bien.</li>
+    <li><strong>300 a 399:</strong> el recurso está en otro lugar, y se indica dónde.</li>
+    <li><strong>400 a 499:</strong> el problema está en la solicitud. El 404 significa que ese recurso no existe.</li>
+    <li><strong>500 a 599:</strong> el servidor tuvo un problema al responder.</li>
+  </ul>
+  <p>Que aparezca cualquiera de estos códigos ya es una buena noticia para la red: el mensaje llegó y la respuesta volvió.</p>
+
+  <h3>Un servidor sin memoria</h3>
+  <p>HTTP trata cada solicitud como si fuera la primera. ¿Cómo sabe entonces una tienda qué tienes en el carrito? En la primera respuesta, el servidor entrega un identificador llamado <strong>cookie</strong>, y el navegador lo adjunta en cada solicitud posterior. Es como el número que te dan en un guardarropa: no dice qué abrigo es el tuyo, pero permite encontrarlo.</p>
+  <p>Por eso, quien roba esa cookie puede hacerse pasar por ti sin conocer tu contraseña. Y por eso cerrar la sesión en una computadora ajena es importante: le indica al servidor que ese número ya no vale.</p>
+
+  <h2 id="kishori">El misterio de la nota</h2>
+  <p>Volvamos al hospital. La explicación más probable es que ninguna de las dos computadoras guarda las notas. Las dos son clientes de un mismo servidor. La portátil envía la nota, el servidor la almacena y la computadora de escritorio la solicita.</p>
+  <p>El programa no pide una página completa, sino solo los datos. Un ejemplo ilustrativo:</p>
+  <app-code title="La computadora de escritorio pide las notas" lang="http" [code]="reqJson" />
+  <app-code title="El servidor devuelve los datos" lang="json" [code]="resJson" />
+  <p>Que la información esté en un solo lugar tiene grandes ventajas: todos ven la misma versión, hacer copias de respaldo es sencillo y se puede controlar quién lee qué. También tiene un riesgo evidente. Si ese servidor se detiene, nadie accede a ninguna nota. La <a routerLink="/redes-entre-pares">página sobre redes entre pares</a> explora qué pasa cuando se elimina el servidor central.</p>
+
+  <h2 id="muchos">Muchos papeles a la vez</h2>
+  <p>Los roles se combinan de todas las maneras posibles:</p>
+  <ul>
+    <li><strong>Un servidor, muchos clientes.</strong> Es lo normal. El programa atiende varias solicitudes en paralelo.</li>
+    <li><strong>Una máquina, varios servidores.</strong> En un negocio pequeño, una sola PC puede ofrecer archivos, web y correo.</li>
+    <li><strong>Una persona, varios clientes.</strong> Mientras lees el correo, escuchas radio por Internet y chateas, tu equipo conversa con varios servidores.</li>
+  </ul>
+  <h3>¿Cómo no se mezclan?</h3>
+  <p>Si una máquina ofrece varios servicios con una sola dirección, hace falta algo más para distinguirlos. Se usan los <strong>puertos</strong>, números que identifican a cada programa. La dirección es como la calle y el número de un edificio, y el puerto es el departamento. La Web segura usa por convención el 443. No hay que confundirlos con los puertos físicos de un router, donde se conectan los cables.</p>
+
+  <h2 id="escala">Cuando un servidor no alcanza</h2>
+  <p>Un sitio con mucho público no se atiende con una sola máquina. Se instalan varias iguales y, delante, un <strong>balanceador de carga</strong> que reparte las solicitudes. Los clientes ven una sola dirección.</p>
+  <app-figure title="Reparte el trabajo" hint="Sube la demanda y agrega servidores hasta que quede margen para una falla." note="Cada servidor de este modelo atiende hasta 200 solicitudes por segundo."><lab-load /></app-figure>
+  <p>El cálculo correcto no es «que alcance», sino «que alcance <strong>aunque uno falle</strong>». Es la manera de quitar el punto único de falla sin renunciar a un sistema centralizado.</p>
+  <h3>Acercar el contenido</h3>
+  <p>Agregar servidores no acorta la distancia. Para eso existen las <strong>redes de distribución de contenido</strong>, o CDN: guardan copias en muchas ciudades y atienden a cada persona desde la más cercana.</p>
+  <app-figure title="La copia más cercana" hint="Compara la primera visita con la segunda.">
+    <app-net-map label="Red de distribución de contenido" [nodes]="cdn" [links]="cdnL" [steps]="cdnS" [height]="280" [mobileHeight]="560" />
+  </app-figure>
+  <p>Funciona muy bien con lo que es igual para todos: imágenes, videos, programas. El saldo de tu cuenta bancaria, en cambio, tiene que venir siempre del servidor original.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El software define el rol: quien pide es cliente y quien responde es servidor.</li>
+    <li>Cada servicio necesita su propio par de programas.</li>
+    <li>Un servidor atiende a muchos clientes, y un cliente usa muchos servidores.</li>
+    <li>Centralizar ordena la información, pero crea un punto del que todos dependen.</li>
+  </ul>
+</app-lesson>

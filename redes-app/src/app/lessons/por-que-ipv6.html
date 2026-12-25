@@ -1,0 +1,48 @@
+<app-lesson slug="por-que-ipv6">
+  <p class="big">Kishori le cuenta a Rina, muy orgullosa, todo lo que aprendió sobre las direcciones IPv4. Rina la felicita y le pregunta: ¿y de IPv6, qué sabes? Kishori deja el tenedor. ¿Hay otra?</p>
+
+  <h2 id="numeros">Se acabaron los números</h2>
+  <p>IPv4 permite unos 4300 millones de direcciones. <app-term t="IPv6">IPv6</app-term> usa 128 bits en lugar de 32. Parece solo cuatro veces más, pero cada bit <strong>duplica</strong> la cantidad. El resultado es 340 seguido de 36 ceros.</p>
+  <app-figure title="¿Para cuántos alcanza?" hint="Elige entre qué repartir todas las direcciones." note="Las cantidades de personas, granos de arena y superficie son estimaciones."><lab-space /></app-figure>
+  <app-note kind="precision">Suele leerse que son «340 undecillones». Es una traducción literal del inglés, que usa otra escala. En español, 340 seguido de 36 ceros son 340 <strong>sextillones</strong>.</app-note>
+
+  <h2 id="agotamiento">Un registro tras otro</h2>
+  <p>Las direcciones IPv4 las reparten cinco registros regionales, y sus reservas se terminaron en este orden:</p>
+  <app-figure title="Agotamiento de IPv4 por región" hint="Selecciona una fecha." note="«Agotado» no quiere decir que IPv4 dejó de funcionar, sino que ya no hay bloques libres para repartir con normalidad."><app-timeline label="Fechas de agotamiento" [items]="fechas" /></app-figure>
+  <p>Cómo funciona ese reparto se explica en <a routerLink="/clases-y-asignacion" fragment="quien">Clases y asignación</a>.</p>
+
+  <h2 id="nat">NAT ayudó, pero cobra</h2>
+  <p>Las direcciones privadas y <app-term t="NAT">NAT</app-term> estiraron IPv4 durante décadas. El precio se paga en tres lugares:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Problema</th><th>Por qué ocurre</th><th>Cómo se nota</th></tr></thead>
+    <tbody>
+      <tr><th>Entre pares</th><td>Desde afuera no se puede iniciar una conversación con un equipo que está detrás de NAT</td><td>Juegos y llamadas que necesitan un servidor en el medio</td></tr>
+      <tr><th>Demora</th><td>El router modifica cada paquete y consulta una tabla</td><td>Un poco más de latencia</td></tr>
+      <tr><th>Aplicaciones</th><td>Algunas escriben la dirección dentro de sus propios datos, y NAT no la ve</td><td>Programas que fallan sin explicación</td></tr>
+    </tbody>
+  </table></div>
+  <p>Con IPv6, cada dispositivo puede tener una dirección única en el mundo, y NAT deja de ser necesario para ahorrar.</p>
+  <app-note title="¿No es peligroso quedar a la vista?">Una dirección pública no significa puertas abiertas. Quien protege es el firewall del router, que por lo general bloquea lo que nadie pidió, con NAT o sin él. Tampoco es fácil encontrar un equipo al azar: una sola red IPv6 suele tener tantas direcciones como todo IPv4 multiplicado por sí mismo.</app-note>
+
+  <h2 id="mejoras">No solo es más largo</h2>
+  <p>El IETF aprovechó para corregir otras cosas. Algunos cambios importantes:</p>
+  <ul>
+    <li><strong>Configuración automática.</strong> Con <app-term t="ICMPv6">ICMPv6</app-term>, el router anuncia la red y cada equipo <app-term t="Configuración automática de direcciones">forma su propia dirección</app-term>. DHCP pasa a ser opcional.</li>
+    <li><strong>Resolución de direcciones incorporada.</strong> ICMPv6 también hace el trabajo de ARP. En IPv4 son protocolos separados.</li>
+    <li><strong>Sin difusiones.</strong> Las reemplaza la <a routerLink="/unidifusion-difusion-multidifusion" fragment="multidifusion">multidifusión</a>.</li>
+    <li><strong>Un encabezado más simple.</strong> Tiene menos campos y mide siempre 40 bytes. Puedes recorrerlo en <a routerLink="/encapsulacion" fragment="ipv6">Encapsulación</a>.</li>
+  </ul>
+
+  <h2 id="quien">Quizá ya lo usas</h2>
+  <p>Las redes de telefonía móvil van adelante, porque conectaron miles de millones de aparatos cuando ya no quedaban direcciones. Los dos principales operadores de Estados Unidos informan que más del 90 % de su tráfico usa IPv6. YouTube, Facebook y Netflix también lo ofrecen.</p>
+  <p>Y falta lo que viene. El <app-term t="IoT">Internet de las cosas</app-term> suma automóviles, sensores en cultivos, equipos médicos y electrodomésticos. En el hospital de Kishori, cada bomba de infusión y cada monitor podría necesitar su propia dirección.</p>
+  <app-note kind="precision">Los porcentajes son los que cita el curso, y algunos datos de ese apartado son de 2018. La adopción cambia cada año y varía mucho de un país a otro.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>IPv4 tiene unos 4300 millones de direcciones, y los bloques libres se agotaron.</li>
+    <li>IPv6 usa 128 bits y ofrece una cantidad prácticamente inagotable.</li>
+    <li>NAT demoró el problema, pero complica la comunicación directa entre equipos.</li>
+    <li>IPv6 también trae mejoras, como la configuración automática.</li>
+  </ul>
+</app-lesson>

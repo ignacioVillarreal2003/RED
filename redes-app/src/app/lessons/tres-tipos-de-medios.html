@@ -1,0 +1,62 @@
+<app-lesson slug="tres-tipos-de-medios">
+  <p class="big">En la estación de enfermería, Kishori nota que su computadora de escritorio tiene la red inalámbrica desactivada. Sin embargo, los registros de los pacientes se abren sin problemas. ¿Por dónde están llegando?</p>
+
+  <h2 id="misterio">El misterio de la computadora sin Wi-Fi</h2>
+  <p>Un <app-term t="Medio">medio de red</app-term> es el canal por el que viaja un mensaje desde el origen hasta el destino. El Wi-Fi es uno, pero no el único. La respuesta más probable está detrás del escritorio: un cable.</p>
+  <app-figure title="Un piso del hospital" hint="Selecciona cada elemento para ver cómo se conecta." note="Ejemplo ilustrativo. Línea punteada: radio. Línea fina: cobre. Línea gruesa: fibra.">
+    <app-net-map label="Medios en un hospital" [nodes]="nodes" [links]="links" [height]="330" [mobileHeight]="720" />
+  </app-figure>
+  <p>Un registro que Kishori abre en la tableta atraviesa los tres tipos de medio en menos de un segundo. Ella no lo nota porque el mensaje es el mismo. Solo cambia la forma de transportarlo.</p>
+
+  <h2 id="tres">Tres canales, tres señales</h2>
+  <dl>
+    <dt>Hilos metálicos dentro de cables</dt><dd>Los datos se convierten en <strong>impulsos eléctricos</strong>. Es el medio más común en redes cableadas.</dd>
+    <dt>Fibras de vidrio o plástico</dt><dd>Los datos se convierten en <strong>pulsos de luz</strong>. Se usa para distancias largas y grandes volúmenes.</dd>
+    <dt>Transmisión inalámbrica</dt><dd>Los datos se representan con la <app-term t="Modulación">modulación</app-term> de <strong>ondas electromagnéticas</strong> de ciertas frecuencias. Aquí no hay nada físico que tender.</dd>
+  </dl>
+  <p>En <a routerLink="/senales-y-medios">Señales y medios</a> puedes ver cómo se convierte un bit en cada una de esas señales. Esta página trata de otra cosa: cuándo conviene usar cada una.</p>
+
+  <h2 id="criterios">Cuatro preguntas para elegir</h2>
+  <p>Ningún medio es el mejor en todo. Para decidir hacen falta cuatro datos:</p>
+  <ol>
+    <li><strong>Distancia.</strong> ¿Hasta dónde puede llevar la señal sin que se deteriore?</li>
+    <li><strong>Entorno.</strong> ¿Dónde se va a instalar? Importan la humedad, los motores, las paredes y si el equipo se mueve.</li>
+    <li><strong>Datos y velocidad.</strong> ¿Cuánto hay que transmitir y con qué rapidez?</li>
+    <li><strong>Costo.</strong> ¿Cuánto valen el medio y su instalación?</li>
+  </ol>
+  <app-figure title="Elige un medio" hint="Cambia las condiciones y observa qué opción queda en pie." note="Reglas generales. Un proyecto real considera también las normas locales y los equipos disponibles."><lab-media /></app-figure>
+  <p>Prueba a mover una sola condición por vez. La distancia descarta al cobre de golpe, el movimiento descarta a todos los cables y la velocidad extrema deja sola a la fibra.</p>
+
+  <h3>Hasta dónde llega cada uno</h3>
+  <app-figure title="Alcance típico de un tramo" note="Fibra: a 10 Gbps, según el tipo de fibra y de transmisor. El alcance del Wi-Fi depende mucho de las paredes."><app-bars [items]="alcance" [log]="true" /></app-figure>
+  <p>El límite del cobre no significa que una red termine a los 100 metros. Se puede poner un switch en el camino, que regenera la señal, y empezar otro tramo.</p>
+
+  <h2 id="costo">El costo que no se ve</h2>
+  <p>El precio por metro del cable suele ser la parte menor. Pasarlo por un techo, romper una pared o detener una oficina durante un día cuesta mucho más. De ahí salen dos consejos de quienes instalan redes:</p>
+  <ul>
+    <li><strong>Si ya abriste la pared, pasa más de un cable.</strong> El segundo cuesta casi nada ahora y muchísimo dentro de dos años.</li>
+    <li><strong>Piensa en cuánto durará.</strong> Un switch se cambia en minutos. Un cable empotrado puede quedarse veinte años.</li>
+  </ul>
+  <app-note kind="precision">Que una conexión sea inalámbrica no quiere decir que la red lo sea. En una casa, el tramo de radio va del teléfono al router. Todo lo que sigue, hasta el otro extremo del mundo, es casi siempre cable y fibra.</app-note>
+
+  <h2 id="mezcla">Lo normal es combinarlos</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lugar</th><th>Medio habitual</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><th>Teléfonos y tabletas</th><td>Inalámbrico</td><td>Se mueven</td></tr>
+      <tr><th>Escritorios, televisores, cámaras</th><td>Cobre</td><td>Están fijos y cerca de un switch</td></tr>
+      <tr><th>Entre pisos o edificios</th><td>Fibra</td><td>Hay distancia y pasa el tráfico de todos</td></tr>
+      <tr><th>Televisión por cable</th><td>Coaxial</td><td>Ya está instalado en la calle y en las casas</td></tr>
+      <tr><th>Entre ciudades y países</th><td>Fibra</td><td>Ningún otro cable llega tan lejos con tanta capacidad</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las páginas siguientes abren cada cable: <a routerLink="/cable-de-par-trenzado">par trenzado</a>, <a routerLink="/cable-coaxial">coaxial</a> y <a routerLink="/cable-de-fibra-optica">fibra óptica</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Hay tres tipos de medios: cobre, fibra e inalámbrico.</li>
+    <li>Usan electricidad, luz y ondas de radio, en ese orden.</li>
+    <li>Se eligen por distancia, entorno, cantidad de datos y costo.</li>
+    <li>Un mismo mensaje suele pasar por varios.</li>
+  </ul>
+</app-lesson>

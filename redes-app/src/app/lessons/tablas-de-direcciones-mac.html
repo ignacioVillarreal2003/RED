@@ -1,0 +1,63 @@
+<app-lesson slug="tablas-de-direcciones-mac">
+  <p class="big">Sacas un switch de su caja, lo enchufas y conectas los cables. No le dices quién está en cada puerto. Unos segundos después ya lo sabe. ¿Quién se lo contó?</p>
+
+  <h2 id="dos-preguntas">Dos preguntas por cada trama</h2>
+  <p>La respuesta está en las propias tramas. Cada una lleva escrito quién la envía, y el switch solo tiene que prestar atención. Con cada trama que llega se hace dos preguntas, siempre en este orden:</p>
+  <ol>
+    <li><strong>¿Aprendí algo?</strong> Mira la MAC de <strong>origen</strong>. Si no está en la <app-term t="Tabla de direcciones MAC">tabla</app-term>, la anota junto con el puerto por el que entró.</li>
+    <li><strong>¿Adónde la envío?</strong> Mira la MAC de <strong>destino</strong>. Si está en la tabla, usa ese puerto. Si no, la envía por todos, menos por el de entrada.</li>
+  </ol>
+  <p>Funciona como un portero nuevo en un edificio. No le dieron una lista de vecinos, pero cada vez que alguien sale de un departamento, toma nota.</p>
+
+  <h2 id="simulador">Mira cómo aprende</h2>
+  <app-figure title="Un switch recién encendido" hint="Elige quién envía y para quién. Avanza paso a paso por cada trama."><lab-learn /></app-figure>
+  <p>Este es el recorrido del curso, que puedes repetir en el simulador:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Trama</th><th>Aprende</th><th>Reenvía por</th></tr></thead>
+    <tbody>
+      <tr><th>H1 a H4</th><td>AA-AA está en Fa0/1</td><td>Fa0/2, Fa0/3 y Fa0/4, porque no conoce DD-DD</td></tr>
+      <tr><th>H4 a H1</th><td>DD-DD está en Fa0/4</td><td>Solo Fa0/1</td></tr>
+      <tr><th>H1 a H4</th><td>Nada nuevo</td><td>Solo Fa0/4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bastó una respuesta para que la conversación pasara a ser privada. Como casi toda comunicación tiene ida y vuelta, el switch aprende muy rápido.</p>
+
+  <h2 id="desconocida">Cuando no conoce el destino</h2>
+  <p>Enviar por todos los puertos una trama dirigida a un solo equipo se llama <app-term t="Unidifusión desconocida">unidifusión desconocida</app-term>. Por un instante, el switch se comporta como un hub. Los equipos que no son el destino comparan la MAC con la suya, ven que no coincide y descartan la trama sin leer el resto.</p>
+  <p>No es un error, sino una decisión prudente. Descartar la trama cortaría la comunicación. Enviarla de más solo gasta un poco de capacidad, y una sola vez.</p>
+
+  <h3>Tres clases de destino</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Clase</th><th>Para quién</th><th>Qué hace el switch</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="Unidifusión">Unidifusión</app-term></th><td>Un equipo</td><td>Un puerto si lo conoce. Todos, si no</td></tr>
+      <tr><th>Multidifusión</th><td>Un grupo de equipos</td><td>Todos, salvo que sepa quiénes están en el grupo</td></tr>
+      <tr><th><app-term t="Difusión">Difusión</app-term></th><td>Todos, con la dirección FF-FF-FF-FF-FF-FF</td><td>Siempre todos</td></tr>
+    </tbody>
+  </table></div>
+  <p>La difusión sirve cuando no se sabe a quién preguntar. Una PC que acaba de conectarse la usa para buscar un servidor <app-term t="DHCP">DHCP</app-term>. Los switches la dejan pasar y los routers no. Por eso una difusión nunca sale de la red local.</p>
+
+  <h2 id="olvidar">También hay que olvidar</h2>
+  <p>El switch conserva cada dirección unos <strong>cinco minutos</strong> desde la última vez que la vio. Si no hubiera un plazo, la tabla se llenaría de equipos que ya no están.</p>
+  <p>¿Y si llevas tu computadora a otro escritorio antes de que se cumpla? No hay problema. En cuanto envía su primera trama desde el nuevo puerto, el switch nota que la misma MAC entra por otro lado y corrige la tabla. Lo mismo pasa con un teléfono que camina entre dos puntos de acceso.</p>
+
+  <h2 id="varios">Varias direcciones en un puerto</h2>
+  <p>Una tabla puede tener muchas direcciones en un mismo puerto. Es lo normal cuando detrás hay otro switch o un punto de acceso.</p>
+  <app-figure title="Dos switches unidos" hint="Selecciona cada elemento para ver qué se sabe de él.">
+    <app-net-map label="Dos switches conectados entre sí" [nodes]="nodes" [links]="links" [height]="300" [mobileHeight]="620" />
+  </app-figure>
+  <p>Ningún switch tiene el mapa completo, y no lo necesita. Le basta con saber por qué puerto se llega a cada dirección. Es la misma idea de <a routerLink="/la-burbuja-de-un-dispositivo">la burbuja de un dispositivo</a>.</p>
+
+  <h2 id="ver">Ver la tabla en un switch real</h2>
+  <p>En un switch de Cisco, este comando la muestra:</p>
+  <app-code title="Tabla de un switch, con direcciones de ejemplo" lang="consola" [code]="tabla" />
+  <p>«DYNAMIC» indica que la aprendió solo. Las dos direcciones de <code>Gi0/1</code> revelan que en ese puerto hay otro switch. Quien administra una red usa esta tabla para encontrar en qué lugar físico está conectado un equipo: busca su MAC y sigue el puerto.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El switch aprende con la MAC de origen y reenvía con la de destino.</li>
+    <li>Si no conoce el destino, envía por todos los puertos menos el de entrada.</li>
+    <li>Olvida las direcciones que no ve durante unos cinco minutos.</li>
+    <li>Un puerto puede tener muchas direcciones detrás.</li>
+  </ul>
+</app-lesson>

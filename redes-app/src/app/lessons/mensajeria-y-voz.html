@@ -1,0 +1,33 @@
+<app-lesson slug="mensajeria-y-voz">
+  <p class="big">Un correo puede esperar. Un chat o una llamada, no: la otra persona está ahí, ahora. Eso cambia la forma en que conviene enviar los datos.</p>
+
+  <h2 id="mensajes">Mensajes al instante</h2>
+  <p>La <app-term t="Mensajería instantánea">mensajería instantánea</app-term> tiene muchos nombres: chat, mensajes directos, mensajes privados. Está en aplicaciones propias, como WhatsApp o Microsoft Teams, y dentro de redes sociales, donde por lo general solo permite escribir a usuarios del mismo sitio.</p>
+  <app-figure title="¿Con intermediario o sin él?" hint="Cambia el recorrido y desconecta al destinatario."><lab-chat /></app-figure>
+  <app-note kind="precision">La figura del curso muestra dos equipos que se envían mensajes directamente. Así se entiende la idea, pero las aplicaciones que nombra (Webex, Teams, WhatsApp, Messenger) usan servidores. Lo notas cuando recibes, al encender el teléfono, lo que te escribieron durante la noche.</app-note>
+  <app-note title="Un SMS es otra cosa">El curso habla de «mensajería de texto». Los SMS tradicionales viajan por la red del operador móvil y funcionan sin Internet.</app-note>
+
+  <h2 id="llamadas">La voz también son datos</h2>
+  <p><app-term t="VoIP">VoIP</app-term> convierte la voz en números y los reparte en paquetes. Hacen falta un micrófono, un altavoz y un programa, o un teléfono IP que incluya todo.</p>
+  <app-figure title="Una llamada por Internet" hint="Compara los dos destinos." note="Recorrido general. Los protocolos y los puertos cambian según el programa."><lab-steps [nodes]="nodes" [cases]="cases" label="A quién llamas" /></app-figure>
+  <p>La puerta de enlace hacia la <app-term t="PSTN">PSTN</app-term> no es la de tu router. Comparten el nombre porque las dos unen redes distintas. Esta conecta el mundo de los paquetes con el de los teléfonos.</p>
+
+  <h2 id="calidad">Por qué a veces suena mal</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que escuchas</th><th>Causa probable</th></tr></thead>
+    <tbody>
+      <tr><th>Faltan sílabas</th><td>Se pierden paquetes, y UDP no los repite</td></tr>
+      <tr><th>Se pisan al hablar</th><td>Mucha <app-term t="Latencia">latencia</app-term>: la voz tarda en llegar</td></tr>
+      <tr><th>Voz entrecortada o robótica</th><td>Los paquetes llegan a intervalos irregulares</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una llamada necesita muy poco ancho de banda, unos 100 kbps. Le importa más la regularidad que la velocidad. En <a routerLink="/tcp-y-udp" fragment="dos-formas">TCP y UDP</a> puedes ver por qué prefiere perder una palabra a esperarla.</p>
+  <app-note title="Llamadas de emergencia">Un teléfono por Internet deja de funcionar si se corta la luz o la conexión, y puede no informar tu ubicación. Averigua cómo se comporta el tuyo antes de necesitarlo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La mensajería y las llamadas ocurren en tiempo real.</li>
+    <li>La mayoría de las aplicaciones usa servidores para ubicar a las personas y guardar mensajes.</li>
+    <li>Para llamar a un teléfono común hace falta una puerta de enlace hacia la PSTN.</li>
+  </ul>
+</app-lesson>

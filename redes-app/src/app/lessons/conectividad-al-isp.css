@@ -1,0 +1,5 @@
+.dsl{width:100%;height:auto;display:block}
+.dsl text{font-size:14px}
+.a{fill:var(--ink-2);opacity:.45}.b{fill:var(--acc);opacity:.5}.c{fill:var(--acc)}
+.dsl line{stroke:var(--ink-2)}
+@media(max-width:680px){.dsl{min-width:520px}.sc{overflow-x:auto}}

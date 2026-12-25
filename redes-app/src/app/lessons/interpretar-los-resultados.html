@@ -1,0 +1,53 @@
+<app-lesson slug="interpretar-los-resultados">
+  <p class="big">Un ping falló. ¿Y ahora? Por sí solo dice poco. Comparado con otros dos, señala con bastante precisión dónde está el problema.</p>
+
+  <h2 id="combinar">Cuatro pruebas, un lugar</h2>
+  <p>Marca lo que obtuviste y la figura te dice dónde buscar. Puedes usarla con un problema real.</p>
+  <app-figure title="Del resultado a la causa" hint="Indica qué funciona y qué falla." note="Direcciones del ejemplo del curso. En tu red, usa tu propia puerta de enlace. La conclusión es orientativa."><lab-verdict /></app-figure>
+  <p>El razonamiento es siempre el mismo:</p>
+  <ul>
+    <li><strong>Por dirección sí, por nombre no:</strong> falla DNS.</li>
+    <li><strong>Los dos responden, pero el programa no:</strong> falla el servicio del destino.</li>
+    <li><strong>Ninguno responde:</strong> prueba la puerta de enlace. Si contesta, el problema está más allá; si no, en tu red.</li>
+  </ul>
+  <p>Para practicar con una red que se rompe en distintos puntos, está el diagnóstico de <a routerLink="/direcciones-de-uso-especial">Direcciones de uso especial</a>.</p>
+
+  <h2 id="mensajes">No todos los errores dicen lo mismo</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Mensaje</th><th>Qué pasó</th><th>Dónde mirar</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="Tiempo de espera agotado">Tiempo de espera agotado</app-term></th><td>No volvió nada</td><td>El destino, el camino o un firewall</td></tr>
+      <tr><th>Host de destino inaccesible</th><td>Alguien avisó que no hay cómo llegar</td><td>Quién envía el aviso. Si es tu equipo, el destino no contesta en tu red local</td></tr>
+      <tr><th>No se pudo encontrar el host</th><td>El nombre no se tradujo</td><td>DNS, o cómo está escrito</td></tr>
+      <tr><th><app-term t="Error general">Error general</app-term></th><td>Tu equipo no pudo enviar</td><td>Tu tarjeta de red y tu configuración</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Una trampa del resumen">Si contesta un router para decir que el destino es inaccesible, Windows cuenta ese aviso como «recibido». Puedes ver «0 % perdidos» en un ping que falló. Lee las líneas, no solo el total.</app-note>
+
+  <h2 id="engano">Cuando ping miente</h2>
+  <p>Un <app-term t="Firewall">firewall</app-term> puede descartar los ecos en tu equipo, en el destino o en el camino. Windows suele hacerlo con los que recibe de otros equipos. El servidor funciona, la página abre y el ping falla.</p>
+  <p>La conclusión no es simétrica:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Si el ping…</th><th>Entonces…</th></tr></thead>
+    <tbody>
+      <tr><th>responde</th><td>Hay conexión con esa dirección</td></tr>
+      <tr><th>falla</th><td>Puede que no haya conexión, o que alguien ignore los pings. Hace falta otra prueba</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="contar">Contarlo bien</h2>
+  <p>Si tienes que pedir ayuda, este resumen ahorra la mitad de las preguntas:</p>
+  <ul>
+    <li>Qué intentabas hacer y qué mensaje apareció, tal como estaba escrito.</li>
+    <li>Desde cuándo ocurre y qué había cambiado.</li>
+    <li>Si les pasa a otros equipos.</li>
+    <li>Qué pruebas hiciste, con sus resultados.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Compara un ping a una dirección con uno a un nombre.</li>
+    <li>La puerta de enlace separa los problemas locales de los externos.</li>
+    <li>Un ping que falla no demuestra que la red esté caída.</li>
+  </ul>
+</app-lesson>

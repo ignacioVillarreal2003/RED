@@ -1,0 +1,42 @@
+<app-lesson slug="dominios-de-difusion">
+  <p class="big">«Dejaron las luces de un auto gris encendidas.» El correo llega a las 400 personas de la empresa. Una de ellas tiene un auto gris. Las otras 399 interrumpieron lo que hacían para leerlo.</p>
+
+  <h2 id="quien">Por qué los equipos gritan</h2>
+  <p>En una red local, las difusiones son necesarias. Sirven cuando un equipo no sabe a quién preguntarle:</p>
+  <ul>
+    <li><strong><app-term t="ARP">ARP</app-term>:</strong> «¿quién tiene la 192.168.0.25? Dime tu dirección MAC».</li>
+    <li><strong><app-term t="DHCP">DHCP</app-term>:</strong> «acabo de llegar, ¿alguien me da una dirección?».</li>
+  </ul>
+  <p>Puedes ver una consulta ARP mensaje por mensaje en <a routerLink="/practica-packet-tracer">Práctica en Packet Tracer</a> y una de DHCP en <a routerLink="/configurar-router" fragment="dhcp">Configurar un router</a>.</p>
+
+  <h2 id="limite">Hasta dónde llega el grito</h2>
+  <p>El conjunto de equipos que escuchan una difusión es un <app-term t="Dominio de difusión">dominio de difusión</app-term>. Los switches la repiten por todos sus puertos, salvo por el que entró. Los routers la detienen.</p>
+  <app-figure title="Un dominio de difusión" hint="Selecciona cada elemento para ver qué hace con ella.">
+    <app-net-map label="Cuatro switches y un router" [nodes]="nodes" [links]="links" [zones]="zones" [height]="380" [mobileHeight]="600" />
+  </app-figure>
+  <p>De ahí sale una regla fácil de recordar: <strong>cada interfaz de un router es un dominio de difusión distinto</strong>.</p>
+
+  <h2 id="grande">Cuando son demasiados</h2>
+  <p>En un dominio grande aparecen dos problemas. La red se llena de tráfico que casi nadie necesita, y cada equipo gasta tiempo en leer mensajes que no son para él. No puede descartarlos sin mirar, porque alguno podría interesarle.</p>
+  <p>En el ejemplo del curso hay 400 usuarios en la red 172.16.0.0/16. La solución es la <app-term t="División en subredes">división en subredes</app-term>.</p>
+  <app-figure title="400 usuarios" hint="Divide la red y envía una difusión." note="Cada cuadrado es un usuario. Para el cálculo se supone que cada equipo envía una difusión cada 10 segundos."><lab-domain /></app-figure>
+  <p>Con dos subredes de 200, 172.16.0.0/24 y 172.16.1.0/24, una difusión de la primera ya no llega a la segunda. Entre ellas se comunican igual, pero a través del router.</p>
+
+  <h2 id="prestar">De dónde salen las subredes</h2>
+  <p>Las direcciones siguen teniendo 32 bits. Lo que se mueve es el corte: algunos bits que eran de host pasan a identificar la subred. Por eso el prefijo creció de /16 a /24.</p>
+  <app-figure title="Pide bits prestados" hint="Divide la red 192.168.1.0/24." note="S es un bit de subred y H, uno de host."><lab-borrow /></app-figure>
+  <p>No se gana ni una dirección. Al contrario: en cada subred se pierden dos, la de red y la de difusión. Lo que se gana es orden y silencio.</p>
+  <app-note title="¿Red o subred?">Se usan casi como sinónimos. La mayoría de las redes son una subred de un bloque más grande.</app-note>
+
+  <h2 id="tormenta">Cuando una difusión no termina</h2>
+  <p>Si alguien conecta por error los dos extremos de un cable al mismo switch, o une dos switches con dos cables, las difusiones pueden dar vueltas sin fin y multiplicarse. Es una <strong>tormenta de difusión</strong>, y puede dejar sin servicio a la red en segundos.</p>
+  <p>Los switches administrables detectan esos círculos y bloquean un puerto. Aun así, dividir la red ayuda: la tormenta se queda en una sola subred.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un dominio de difusión son todos los equipos que reciben una misma difusión.</li>
+    <li>Los switches la propagan y los routers la detienen.</li>
+    <li>Dividir en subredes crea dominios más pequeños.</li>
+    <li>Las subredes se forman con bits que eran de la parte de host.</li>
+  </ul>
+</app-lesson>

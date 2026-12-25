@@ -1,0 +1,51 @@
+<app-lesson slug="hexadecimal-y-hextetos">
+  <p class="big">Si IPv6 se escribiera como IPv4, una dirección tendría dieciséis números: 32.1.13.184.0.10.0.1.192.18.154.255.254.154.25.172. Hacía falta algo más corto.</p>
+
+  <h2 id="hexadecimal">Dieciséis dígitos</h2>
+  <p>El sistema <app-term t="Hexadecimal">hexadecimal</app-term> usa dieciséis símbolos: del 0 al 9 y de la A a la F. La A vale 10 y la F, 15. Encaja muy bien con el binario, porque <strong>cada dígito equivale a cuatro bits</strong>, sin sobras.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Hexadecimal</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+    <tbody class="num"><tr><th>Binario</th><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td></tr></tbody>
+    <thead><tr><th>Hexadecimal</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+    <tbody class="num"><tr><th>Binario</th><td>1000</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></tbody>
+  </table></div>
+  <p>Ya apareció en las direcciones MAC. Hay más ejemplos en <a routerLink="/datos-y-bits" fragment="hexadecimal">Datos y bits</a>.</p>
+
+  <h2 id="hexteto">El hexteto</h2>
+  <p>Cuatro dígitos juntos son 16 bits, y a ese grupo se lo llama <app-term t="Hexteto">hexteto</app-term>. Es el equivalente en IPv6 del octeto de IPv4.</p>
+  <app-figure title="De dieciséis bits a cuatro dígitos" hint="Cambia los bits o elige un ejemplo."><lab-hextet /></app-figure>
+  <app-note kind="precision">«Hexteto» no es un término oficial, y en rigor «hex» significa seis, no dieciséis. Los estándares hablan de «campos de 16 bits». Aun así, todo el mundo lo entiende.</app-note>
+  <p>¿Ves <code>cafe</code> entre los ejemplos? Con las letras de la A a la F se pueden formar palabras. Quienes administran redes lo aprovechan para crear direcciones fáciles de recordar.</p>
+
+  <h2 id="direccion">Ocho hextetos</h2>
+  <p>Una dirección IPv6 son ocho hextetos separados por dos puntos: 32 dígitos, 128 bits. Escrita así, completa, está en <app-term t="Formato preferido">formato preferido</app-term>.</p>
+  <app-figure title="Una dirección completa" hint="Selecciona cada parte."><app-anatomy label="Dirección IPv6" [parts]="dir" /></app-figure>
+  <p>El nombre engaña. «Preferido» no significa que sea la forma recomendada de escribirla. De hecho, casi siempre se <a routerLink="/acortar-direcciones-ipv6">abrevia</a>.</p>
+
+  <h2 id="comparar">IPv4 e IPv6, lado a lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead>
+    <tbody>
+      <tr><th>Bits</th><td>32</td><td>128</td></tr>
+      <tr><th>Grupos</th><td>4 octetos</td><td>8 hextetos</td></tr>
+      <tr><th>Se escribe en</th><td>Decimal</td><td>Hexadecimal</td></tr>
+      <tr><th>Separador</th><td>Punto</td><td>Dos puntos</td></tr>
+      <tr><th>Rango de cada grupo</th><td>0 a 255</td><td>0000 a ffff</td></tr>
+      <tr><th>Ejemplo</th><td class="num">203.0.113.10</td><td class="num">2001:db8::10</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las mayúsculas y las minúsculas valen lo mismo: <code>2001:DB8::A</code> y <code>2001:db8::a</code> son la misma dirección. Se recomiendan las minúsculas, porque la B y el 8 o la D y el 0 se confunden con facilidad.</p>
+
+  <h2 id="navegador">Un detalle en el navegador</h2>
+  <p>En una dirección web, los dos puntos ya tenían un uso: separar el número de puerto. Para evitar la confusión, IPv6 se escribe entre corchetes:</p>
+  <app-code title="Una dirección IP en la barra del navegador" [code]="'IPv4    http://203.0.113.10:8080\nIPv6    http://[2001:db8::10]:8080'" />
+  <p>Por suerte, casi nunca hace falta escribirla. Para eso está DNS, y con direcciones tan largas es más útil que nunca.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un dígito hexadecimal representa cuatro bits.</li>
+    <li>Un hexteto son cuatro dígitos, es decir, 16 bits.</li>
+    <li>Una dirección IPv6 tiene ocho hextetos separados por dos puntos.</li>
+    <li>El formato preferido muestra los 32 dígitos.</li>
+  </ul>
+</app-lesson>

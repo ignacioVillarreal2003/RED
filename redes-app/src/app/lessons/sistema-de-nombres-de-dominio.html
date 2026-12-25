@@ -1,0 +1,37 @@
+<app-lesson slug="sistema-de-nombres-de-dominio">
+  <p class="big">Las personas recuerdan nombres. Los routers solo entienden direcciones. Entre unos y otros hay un servicio que consultas cientos de veces por día sin saberlo.</p>
+
+  <h2 id="consulta">Preguntar antes de hablar</h2>
+  <p><app-term t="DNS">DNS</app-term> asocia un nombre con una dirección IP. Tu equipo pregunta a un solo servidor, el <app-term t="Servidor recursivo">recursivo</app-term>. Si no tiene la respuesta, él la busca por ti.</p>
+  <app-figure title="¿Quién sabe la dirección?" hint="Compara la primera consulta con la siguiente." note="La dirección es la del ejemplo del curso; hoy puede ser otra."><lab-steps [nodes]="nodes" [cases]="cases" label="Consulta" /></app-figure>
+  <p>El video muestra un único servidor DNS que «busca y encuentra». Es lo que ve tu equipo. Por detrás, el trabajo se reparte entre el <app-term t="Servidor raíz">servidor raíz</app-term>, el del dominio superior y el <app-term t="Servidor autoritativo">autoritativo</app-term>. La <app-term t="Caché DNS">caché</app-term> evita repetir casi todas esas consultas.</p>
+
+  <h2 id="de-donde">¿Qué servidor uso?</h2>
+  <p>En una casa, el proveedor le informa su servidor DNS al router, y el router lo reparte por <app-term t="DHCP">DHCP</app-term>. Muchos routers se ofrecen ellos mismos como servidor y reenvían las preguntas.</p>
+  <p>Si configuras un equipo a mano, es el cuarto dato que debes escribir, después de la dirección, la máscara y la puerta de enlace. Sin él, <code>ping 192.168.1.1</code> funciona y <code>www.cisco.com</code> no abre.</p>
+
+  <h2 id="registros">No solo direcciones</h2>
+  <p>DNS guarda distintos tipos de registros para un mismo nombre:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Registro</th><th>Qué contiene</th></tr></thead>
+    <tbody>
+      <tr><td><code>A</code></td><td>Una dirección IPv4</td></tr>
+      <tr><td><code>AAAA</code></td><td>Una dirección IPv6</td></tr>
+      <tr><td><code>CNAME</code></td><td>Otro nombre: «es lo mismo que…»</td></tr>
+      <tr><td><code>MX</code></td><td>Qué servidor recibe el correo del dominio</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="nslookup">Pregunta tú mismo</h2>
+  <p>Con <app-term t="nslookup">nslookup</app-term> haces la consulta a mano. Existe en Windows y en Linux.</p>
+  <app-figure title="Tres respuestas posibles" hint="Cambia de sistema y de consulta." note="Salidas de ejemplo. El texto exacto varía según la versión."><lab-nslook /></app-figure>
+  <p>«Non-authoritative answer» no es un error. Significa que la respuesta viene de una copia guardada y no del servidor que tiene el dato oficial.</p>
+  <app-note title="El verificador de sintaxis del curso">Es una herramienta para practicar comandos sin riesgo. Solo avanza si escribes el comando exacto y completo. Packet Tracer es más flexible y acepta abreviaturas, como los equipos reales.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>DNS convierte nombres en direcciones IP, antes de cualquier conexión.</li>
+    <li>El servidor DNS suele llegar por DHCP.</li>
+    <li>Con <code>nslookup</code> puedes saber si el problema es el nombre o la conexión.</li>
+  </ul>
+</app-lesson>

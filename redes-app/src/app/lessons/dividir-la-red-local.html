@@ -1,0 +1,35 @@
+<app-lesson slug="dividir-la-red-local">
+  <p class="big">Una empresa empieza con diez personas en una sala y una sola red. Años después son trescientas, en tres pisos, y la red sigue siendo una. Nadie decidió que fuera así: solo fueron agregando switches.</p>
+
+  <h2 id="tres-razones">Tres razones, una empresa</h2>
+  <p>El video dibuja una empresa con tres departamentos unidos por switches. Todos comparten un solo <app-term t="Dominio de difusión">dominio de difusión</app-term>. Prueba qué cambia al agregar un router.</p>
+  <app-figure title="Administración, Contabilidad y Ventas" hint="Elige un suceso y compara las tres opciones." note="Las direcciones de las tres redes son de ejemplo."><lab-divide /></app-figure>
+  <ul>
+    <li><strong>Difusiones.</strong> Cada equipo tiene que abrirlas para saber si le interesan. En una red grande, son una interrupción constante.</li>
+    <li><strong>Seguridad.</strong> Ventas no debería usar los servidores de Contabilidad, ni Contabilidad los equipos que controlan la red.</li>
+    <li><strong>Ubicación.</strong> Un departamento se muda a un lugar que la red local no alcanza.</li>
+  </ul>
+  <app-note kind="precision">El video presenta la división como una medida de seguridad. Ayuda, porque obliga al tráfico a pasar por un punto de control. Pero el router comunica las redes mientras no le digas lo contrario: el bloqueo lo hace una regla, como una <app-term t="Lista de acceso">lista de acceso</app-term>.</app-note>
+
+  <h2 id="una-interfaz">Una interfaz, una red</h2>
+  <p>Cuando el router queda en el medio, cada una de sus interfaces define una red independiente. Eso significa dos cosas al mismo tiempo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que se separa</th><th>Qué quiere decir</th></tr></thead>
+    <tbody>
+      <tr><th>El dominio de difusión</th><td>Lo que se difunde en una red no se escucha en las otras</td></tr>
+      <tr><th>La red IP</th><td>Cada red tiene su propio conjunto de direcciones, que la identifica</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hay que hacer las dos. Si separas los cables pero dejas las mismas direcciones, los equipos creerán que siguen siendo vecinos y buscarán en vano a los que quedaron del otro lado.</p>
+
+  <h2 id="en-casa">Ya tienes una división</h2>
+  <p>En tu casa hay por lo menos una: el router separa tu red de Internet. Sin él, tus difusiones irían a parar a la red del proveedor. En <a routerLink="/por-que-segmentar">Razones para segmentar</a> puedes ver con qué criterios se divide una red y cómo se aplican las reglas.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una red se divide para contener difusiones, mejorar la seguridad o llegar a otra ubicación.</li>
+    <li>El router es el equipo que hace la división.</li>
+    <li>Cada interfaz define un dominio de difusión y una red IP.</li>
+    <li>Separar no bloquea: para eso hacen falta reglas.</li>
+  </ul>
+</app-lesson>

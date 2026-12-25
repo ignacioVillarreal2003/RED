@@ -1,0 +1,78 @@
+<app-lesson slug="acortar-direcciones-ipv6">
+  <p class="big">fe80:0000:0000:0000:0000:0000:0000:0001 y fe80::1 son la misma dirección. Para pasar de una a la otra bastan dos reglas.</p>
+
+  <h2 id="probar">Pruébalas</h2>
+  <app-figure title="Acorta cualquier dirección" hint="Escribe una o elige un ejemplo. También puedes pegar una abreviada para verla completa." note="Los dígitos tachados son los que quita la primera regla. En naranja, los hextetos que reemplaza la segunda."><lab-zip /></app-figure>
+
+  <h2 id="regla-1">Regla 1: fuera los ceros de la izquierda</h2>
+  <p>En cada hexteto se pueden omitir los ceros <strong>iniciales</strong>. Es lo que hacemos siempre con los números: nadie escribe que tiene 0042 años.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Hexteto</th><th>Abreviado</th><th>Qué se quitó</th></tr></thead>
+    <tbody>
+      <tr><th class="num">01ab</th><td class="num">1ab</td><td>Un cero</td></tr>
+      <tr><th class="num">09f0</th><td class="num">9f0</td><td>Solo el primero. El del final se queda</td></tr>
+      <tr><th class="num">0a00</th><td class="num">a00</td><td>Solo el primero</td></tr>
+      <tr><th class="num">00ab</th><td class="num">ab</td><td>Dos ceros</td></tr>
+      <tr><th class="num">0000</th><td class="num">0</td><td>Tres. Hay que dejar uno</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los ceros <strong>finales</strong> no se tocan. Si también se pudieran quitar, al leer <code>abc</code> no sabríamos si era <code>0abc</code> o <code>abc0</code>, que son valores muy distintos.</p>
+
+  <h2 id="regla-2">Regla 2: dos puntos dobles</h2>
+  <p>Los <app-term t="Dos puntos dobles">dos puntos dobles</app-term>, <code>::</code>, reemplazan una cadena seguida de hextetos en cero. Al usar las dos reglas se obtiene el <app-term t="Formato comprimido">formato comprimido</app-term>.</p>
+  <p>Funciona porque siempre son ocho hextetos. En <code>fe80::1</code> hay dos a la vista, así que los otros seis son cero. No hace falta decirlo.</p>
+
+  <h3>Solo una vez</h3>
+  <p>Con dos <code>::</code> en la misma dirección, la cuenta ya no alcanza. Sabemos cuántos ceros faltan en total, pero no cómo se reparten:</p>
+  <app-figure title="Una dirección que no se puede leer" hint="Mueve el control para repartir los ceros de otra manera."><lab-guess /></app-figure>
+
+  <h3>Si hay más de una cadena de ceros</h3>
+  <ul>
+    <li><strong>Se abrevia la más larga.</strong> 2001:db8:0:0:ab00:0:0:0 tiene una de dos y otra de tres. Queda 2001:db8:0:0:ab00::</li>
+    <li><strong>Si son iguales, la primera.</strong> 2001:db8:0:0:1:0:0:1 queda 2001:db8::1:0:0:1.</li>
+  </ul>
+  <app-note kind="precision">Son recomendaciones: si abrevias la otra cadena, la dirección sigue siendo válida. Pero conviene que todos la escriban igual, para poder buscarla en un registro. Por el mismo motivo, el documento RFC 5952 aconseja usar minúsculas y no gastar <code>::</code> en un solo hexteto.</app-note>
+
+  <h2 id="ejemplos">De la más larga a la más corta</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Formato preferido</th><th>Comprimido</th></tr></thead>
+    <tbody class="num">
+      <tr><td>2001:0db8:0000:1111:0000:0000:0000:0200</td><td>2001:db8:0:1111::200</td></tr>
+      <tr><td>2001:0db8:aaaa:0001:0000:0000:0000:0000</td><td>2001:db8:aaaa:1::</td></tr>
+      <tr><td>fe80:0000:0000:0000:0123:4567:89ab:cdef</td><td>fe80::123:4567:89ab:cdef</td></tr>
+      <tr><td>fe80:0000:0000:0000:0000:0000:0000:0001</td><td>fe80::1</td></tr>
+      <tr><td>0000:0000:0000:0000:0000:0000:0000:0001</td><td>::1</td></tr>
+      <tr><td>0000:0000:0000:0000:0000:0000:0000:0000</td><td>::</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las dos últimas son viejas conocidas. <code>::1</code> es el propio equipo, como <a routerLink="/direcciones-de-uso-especial" fragment="bucle">127.0.0.1</a> en IPv4. Y <code>::</code> significa «todavía no tengo dirección», como 0.0.0.0.</p>
+  <p>Cuando una dirección termina en <code>::</code>, como 2001:db8:aaaa:1::, suele nombrar a una red entera, igual que las que terminan en 0 en IPv4.</p>
+
+  <h2 id="al-reves">El camino inverso</h2>
+  <p>Para expandir una dirección, haz lo contrario:</p>
+  <ol>
+    <li><strong>Cuenta</strong> los hextetos visibles. En <code>2001:db8:cafe:1::1</code> hay cinco.</li>
+    <li><strong>Reemplaza</strong> <code>::</code> por los que faltan hasta ocho. Faltan tres: 2001:db8:cafe:1:0:0:0:1.</li>
+    <li><strong>Completa</strong> cada hexteto con ceros a la izquierda: 2001:0db8:cafe:0001:0000:0000:0000:0001.</li>
+  </ol>
+
+  <h2 id="errores">Errores frecuentes</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Escribieron</th><th>Qué está mal</th><th>Correcto</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2001:db8::1::5</td><td>Dos veces <code>::</code></td><td>Depende de cuál era la dirección</td></tr>
+      <tr><td class="num">2001:db8:a:1:0:0:5</td><td>Hay siete hextetos</td><td class="num">2001:db8:a:1::5</td></tr>
+      <tr><td class="num">2001:db8::ab, en lugar de ab00</td><td>Se quitaron ceros finales</td><td class="num">2001:db8::ab00</td></tr>
+      <tr><td class="num">2001:db8::g1</td><td>La G no es hexadecimal</td><td>Revisar el original</td></tr>
+    </tbody>
+  </table></div>
+  <p>El tercero es el más peligroso, porque el resultado parece válido. Solo que es la dirección de otro equipo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Se omiten los ceros iniciales de cada hexteto, nunca los finales.</li>
+    <li>Los dos puntos dobles reemplazan una cadena de hextetos en cero, una sola vez.</li>
+    <li>Si hay varias cadenas, se abrevia la más larga. Si empatan, la primera.</li>
+    <li>Para expandir, se completa hasta llegar a ocho hextetos.</li>
+  </ul>
+</app-lesson>

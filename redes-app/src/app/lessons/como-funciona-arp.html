@@ -1,0 +1,52 @@
+<app-lesson slug="como-funciona-arp">
+  <p class="big">Llegas a una sala de espera con un sobre para «la señora Gómez». No sabes quién es, así que preguntas en voz alta. Todos te oyen y una sola persona levanta la mano. Así funciona ARP.</p>
+
+  <h2 id="pasos">Mirar, preguntar, anotar</h2>
+  <p>Antes de preguntar, el equipo revisa su <app-term t="Tabla ARP">tabla ARP</app-term>. Si la respuesta no está, empieza un proceso de tres pasos:</p>
+  <ol>
+    <li>Envía una <app-term t="Solicitud ARP">solicitud ARP</app-term> a la dirección MAC de difusión.</li>
+    <li>Todos comparan la IPv4 buscada con la suya. Solo el que coincide envía una <app-term t="Respuesta ARP">respuesta ARP</app-term>.</li>
+    <li>El que preguntó guarda la pareja de direcciones en su tabla.</li>
+  </ol>
+  <app-figure title="H1 busca una dirección MAC" hint="Avanza paso a paso. Prueba los tres destinos y la opción de la tabla." note="H1 es 192.168.1.5 y su MAC simplificada, 11-11-11. Es la red de la animación del curso, más un router."><lab-arp /></app-figure>
+  <p>El tercer destino muestra algo importante. ARP <strong>nunca pregunta por un equipo de otra red</strong>, porque la difusión no llegaría. Pregunta por la puerta de enlace.</p>
+
+  <h2 id="mensaje">Qué dice la solicitud</h2>
+  <p>El mensaje es corto: 28 bytes. Incluye los datos de quien pregunta, y por eso la respuesta puede ir solo a ese equipo.</p>
+  <app-figure title="Una solicitud ARP por dentro" hint="Selecciona cada parte." note="Se omiten los campos que indican el tipo y el tamaño de las direcciones."><app-anatomy label="Contenido de una solicitud ARP" [parts]="parts" [blocks]="true" /></app-figure>
+  <p>ARP viaja directamente dentro de la trama Ethernet, sin un paquete IP. Es otra razón por la que un router no puede reenviarlo.</p>
+
+  <h2 id="tabla">Una memoria que caduca</h2>
+  <p>Guardar la respuesta evita una difusión por cada paquete. Pero los datos envejecen: alguien cambia una tarjeta de red, o DHCP entrega la misma IP a otro equipo. Por eso cada entrada tiene un plazo.</p>
+  <app-figure title="La tabla de H1" hint="Envía datos varias veces, deja pasar el tiempo y cambia la tarjeta de H4." note="Aquí las entradas duran 3 minutos. En la realidad depende del sistema: de segundos en una PC a unas 4 horas en un router Cisco."><lab-cache /></app-figure>
+  <p>En la práctica, un equipo que cambia de tarjeta suele avisar a todos con un <app-term t="ARP gratuito">ARP gratuito</app-term>. El mismo mensaje sirve para descubrir un <app-term t="Conflicto de direcciones">conflicto de direcciones</app-term>: si alguien contesta, la dirección ya está en uso.</p>
+
+  <h2 id="ver">Mira tu propia tabla</h2>
+  <app-code title="Tabla ARP en Windows, con datos de ejemplo" lang="consola" [code]="code" />
+  <p>La primera línea es el router. La última es la difusión, que figura como estática porque no hay nada que averiguar. En Linux, el comando es <code>ip neigh</code>, y en un router Cisco, <code>show ip arp</code>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que ves</th><th>Qué puede significar</th></tr></thead>
+    <tbody>
+      <tr><th>El equipo aparece con su MAC</th><td>La capa 2 funciona. Si el ping falla, sospecha de un firewall</td></tr>
+      <tr><th>No aparece después de un ping</th><td>Está apagado, desconectado o en otra red</td></tr>
+      <tr><th>La MAC no es la esperada</th><td>Hay una dirección IP repetida, una entrada vieja o alguien se hace pasar por él</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="confianza">Le cree a cualquiera</h2>
+  <p>ARP nació en 1982, en redes donde todos se conocían. No comprueba quién contesta. Un equipo malicioso puede decir «la puerta de enlace soy yo» y recibir el tráfico de los demás. Se llama <app-term t="Suplantación de ARP">suplantación de ARP</app-term>.</p>
+  <p>El atacante tiene que estar en la misma red local. Así se reduce el riesgo:</p>
+  <ul>
+    <li>En una empresa, los switches pueden usar <app-term t="Inspección dinámica de ARP">inspección dinámica de ARP</app-term>, que descarta las respuestas falsas.</li>
+    <li>En una Wi-Fi pública, el aislamiento de clientes impide que los equipos se hablen entre sí.</li>
+    <li>En tu equipo, HTTPS o una <app-term t="VPN">VPN</app-term> cifran los datos, aunque pasen por manos ajenas.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>ARP averigua la MAC que corresponde a una IPv4 de la red local.</li>
+    <li>La solicitud es una difusión. La respuesta va solo a quien preguntó.</li>
+    <li>El resultado se guarda en la tabla ARP durante un tiempo.</li>
+    <li>Para un destino remoto, se busca la MAC de la puerta de enlace.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,92 @@
+<app-lesson slug="tecnologias-del-hogar">
+  <p class="big">La luz que entra por la ventana, la radio del auto y el Wi-Fi de tu casa son el mismo fenómeno. Lo único que cambia es la frecuencia, y con ella cambia todo lo demás.</p>
+
+  <h2 id="espectro">Dónde vive el Wi-Fi</h2>
+  <p>Una onda electromagnética sube y baja cierta cantidad de veces por segundo. Esa cantidad es su <strong>frecuencia</strong> y se mide en hercios. Un gigahercio (GHz) son mil millones de oscilaciones por segundo.</p>
+  <app-figure title="El espectro electromagnético" hint="Elige una tecnología para ubicarla. Cada marca de la escala es mucho mayor que la anterior."><lab-spectrum /></app-figure>
+  <p>Hay una regla general que explica casi todas las decisiones de una red doméstica: <strong>a mayor frecuencia, más capacidad y menos alcance</strong>. Las ondas altas tienen más espacio para transportar datos, pero se debilitan más con la distancia y con los obstáculos.</p>
+  <h3>Quién puede usar el aire</h3>
+  <p>La mayoría de las frecuencias requiere una licencia, para que una radio no tape a otra. Algunas franjas están reservadas para uso libre, y por eso puedes instalar un router sin pedirle permiso a nadie. El precio es que tu vecino tampoco lo pide, y ambos comparten el mismo espacio.</p>
+  <app-note kind="precision">Algunos diagramas ubican 802.11ad en las bandas de 2.4 y 5 GHz, pero su banda característica es la de 60 GHz. La de 5 GHz comienza cerca de los 5.15 GHz.</app-note>
+
+  <h3>El tamaño de una onda</h3>
+  <p>Frecuencia y longitud van en sentido contrario: cuanto más rápido vibra, más corta es la onda.</p>
+  <p class="formula">longitud en metros = 300 ÷ frecuencia en MHz</p>
+  <app-figure title="Longitud de onda" note="Calculada con la fórmula anterior."><app-bars [items]="ondas" [log]="true" /></app-figure>
+  <p>Ese tamaño explica muchas cosas. Una antena funciona bien cuando mide una fracción de la onda, como un cuarto: para 2.4 GHz son unos 3 centímetros, y por eso caben dentro de un teléfono. La radio FM, en cambio, necesita una varilla de unos 75 centímetros. También explica por qué la puerta del microondas tiene una malla: sus agujeros son mucho menores que los 12 centímetros de la onda, así que la luz pasa y las microondas no.</p>
+  <h3>Leer la señal en dBm</h3>
+  <p>Las aplicaciones de diagnóstico muestran la potencia con números negativos. Más cerca de cero es mejor, y la escala engaña: <strong>cada 10 unidades, la potencia se divide por diez</strong>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Señal</th><th>Cómo se siente</th></tr></thead>
+    <tbody>
+      <tr><th>−30 dBm</th><td>Estás al lado del router</td></tr>
+      <tr><th>−60 dBm</th><td>Muy buena para cualquier uso, con mil veces menos potencia que la anterior</td></tr>
+      <tr><th>−70 dBm</th><td>Suficiente para navegar; el video puede bajar de calidad</td></tr>
+      <tr><th>−80 dBm</th><td>Inestable</td></tr>
+      <tr><th>−90 dBm</th><td>Casi se confunde con el ruido</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="bandas">2.4 GHz o 5 GHz</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>2.4 GHz</th><th>5 GHz</th></tr></thead>
+    <tbody>
+      <tr><th>Alcance</th><td>Mayor; atraviesa mejor las paredes</td><td>Menor</td></tr>
+      <tr><th>Velocidad</th><td>Menor</td><td>Mayor</td></tr>
+      <tr><th>Interferencias</th><td>Muchas: Bluetooth, microondas, vecinos</td><td>Pocas</td></tr>
+      <tr><th>Conviene para</th><td>Sensores, equipos alejados o antiguos</td><td>Video, juegos y trabajo cerca del router</td></tr>
+    </tbody>
+  </table></div>
+  <p>Muchos routers ofrecen las dos con el mismo nombre y dejan que el equipo elija. Suele funcionar bien. Si un teléfono insiste en usar la banda lenta estando cerca, puedes darles nombres distintos y elegir tú.</p>
+  <p>¿Por qué el microondas molesta al Wi-Fi? Calienta la comida con ondas de unos 2.45 GHz, justo en esa banda. Su blindaje evita cualquier peligro, pero una fuga mínima alcanza para competir con una señal tan débil como la de un router.</p>
+
+  <h2 id="bt-wifi">Bluetooth y Wi-Fi no compiten</h2>
+  <p>Ambos usan la banda de 2.4 GHz, con objetivos opuestos. Bluetooth transmite con poca potencia, a corta distancia y a baja velocidad: ideal para un mouse o unos auriculares. Wi-Fi transmite con mucha más potencia, lo que le da alcance y rendimiento para una casa entera, a costa de más batería. La <a routerLink="/bluetooth" fragment="interno">página de Bluetooth</a> explica cómo evitan estorbarse.</p>
+
+  <h2 id="por-que-cable">Por qué seguimos usando cables</h2>
+  <p>En el Wi-Fi, todos los equipos comparten el mismo aire y deben turnarse. Si uno transmite, los demás esperan. Un cable conectado a un <app-term t="Switch">switch</app-term> es un camino exclusivo: nadie más habla en él, y puede enviar y recibir a la vez.</p>
+  <p>El resultado es una conexión con velocidad y latencia estables. Para una computadora de escritorio, una consola o un televisor que no se mueven, el cable sigue siendo la mejor opción.</p>
+  <h3>Ethernet</h3>
+  <p><app-term t="Ethernet">Ethernet</app-term> es el conjunto de protocolos más usado en redes cableadas. Define desde la forma de las señales hasta el formato de los mensajes, y admite distintos tipos de cable. En las casas se usa el de par trenzado sin blindaje, <app-term t="UTP">UTP</app-term>, con conectores <app-term t="RJ-45">RJ-45</app-term>.</p>
+
+  <h2 id="cables">Qué hay dentro de un cable</h2>
+  <app-figure title="Tres cables en corte" hint="Cambia de cable y selecciona cada parte."><lab-cable /></app-figure>
+  <h3>El secreto del trenzado</h3>
+  <p>Si dos hilos corrieran paralelos, uno siempre estaría más cerca de la fuente de ruido. Al trenzarlos se alternan las posiciones y los dos reciben prácticamente la misma interferencia. Como transportan la señal con polaridad opuesta, el receptor <strong>resta uno del otro</strong>: la señal se refuerza y el ruido, que es igual en ambos, desaparece.</p>
+  <p class="formula">(señal + ruido) − (−señal + ruido) = 2 × señal</p>
+  <p>Cada par tiene además un trenzado de distinta longitud, para que tampoco se molesten entre ellos.</p>
+  <h3>Qué significa «categoría»</h3>
+  <p>Es la calidad certificada del cable. La <app-term t="Categoría 5e">5e</app-term>, muy común en las casas, admite 1 Gbps hasta 100 metros. En instalaciones nuevas se suele elegir categoría 6 o superior, que permite velocidades mayores. La velocidad final la fija siempre el componente más lento: un cable excelente no acelera un puerto viejo.</p>
+
+  <app-figure title="La categoría, en números" note="Velocidad máxima. En categoría 6, los 10 Gbps valen hasta unos 55 metros; en categoría 8, los 40 Gbps valen hasta unos 30."><app-bars [items]="cats" /></app-figure>
+  <h3>Mira cómo desaparece el ruido</h3>
+  <app-figure title="Resta dos hilos" hint="Sube el ruido y desactiva el trenzado."><lab-twist /></app-figure>
+  <h3>El orden de los colores</h3>
+  <p>Un conector RJ-45 tiene ocho contactos. El orden más usado se llama T568B. Mirando los contactos de frente, con la lengüeta hacia atrás, va de izquierda a derecha:</p>
+  <app-figure title="Los ocho hilos" hint="Selecciona cada contacto."><app-anatomy label="Orden T568B" [parts]="hilos" [blocks]="true" /></app-figure>
+  <p>Lo esencial es que los dos extremos sigan el <strong>mismo orden</strong> y que cada par quede en los contactos que le tocan. Si alguien arma un cable «de colores parejos» en ambos lados sin respetar los pares, la prueba de continuidad pasará, pero los hilos de una misma señal no estarán trenzados entre sí y la conexión será lenta o inestable.</p>
+  <h3>Electricidad por el cable de red</h3>
+  <p>Con <strong>PoE</strong> (<em>Power over Ethernet</em>), el mismo cable lleva datos y energía. Permite instalar una cámara o un punto de acceso en un techo sin poner un enchufe. El switch pregunta primero si el equipo lo admite, así que conectar una PC común no la daña.</p>
+
+  <h2 id="sin-obras">Si no puedes pasar un cable</h2>
+  <p>Muchas viviendas modernas tienen tomas de red en las paredes. Cuando no las hay, existen adaptadores que envían los datos por la <strong>instalación eléctrica</strong>. Se enchufa uno junto al router y otro en la habitación lejana. Son prácticos, pero su rendimiento depende mucho del estado de la instalación, y suelen funcionar mal entre circuitos separados.</p>
+  <p>Otra opción actual es un sistema Wi-Fi de malla: varios puntos de acceso repartidos que se comunican entre sí y muestran una sola red.</p>
+
+  <h2 id="decidir">Un plan para una casa real</h2>
+  <p>Imagina un departamento con el router en la sala, un televisor al lado, una PC de trabajo en otra habitación, dos teléfonos y un sensor de temperatura en el balcón. Un reparto razonable sería:</p>
+  <ul>
+    <li><strong>Televisor:</strong> cable. Está cerca y consume mucho.</li>
+    <li><strong>PC de trabajo:</strong> cable si se puede. Si no, línea eléctrica o Wi-Fi de 5 GHz, según cuál dé mejor resultado al probar.</li>
+    <li><strong>Teléfonos:</strong> Wi-Fi de 5 GHz cerca del router y de 2.4 GHz en los extremos.</li>
+    <li><strong>Sensor:</strong> Wi-Fi de 2.4 GHz. Envía muy poco y está lejos.</li>
+    <li><strong>Mouse y auriculares:</strong> Bluetooth.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>A mayor frecuencia, más capacidad y menos alcance.</li>
+    <li>2.4 GHz llega más lejos. 5 GHz es más rápida y está menos congestionada.</li>
+    <li>El cable ofrece un camino exclusivo y estable.</li>
+    <li>El trenzado cancela el ruido. La fibra lo evita porque no usa electricidad.</li>
+  </ul>
+</app-lesson>

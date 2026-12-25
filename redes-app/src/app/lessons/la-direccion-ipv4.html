@@ -1,0 +1,57 @@
+<app-lesson slug="la-direccion-ipv4">
+  <p class="big">Kishori sabe que el código postal lleva un paquete a la oficina de correos correcta. ¿Las computadoras usan algo así? Rina le responde que sí, y que ningún mensaje sale a Internet sin eso.</p>
+
+  <h2 id="para-que">Para qué sirve</h2>
+  <p>Una dirección <app-term t="IPv4">IPv4</app-term> identifica a un <app-term t="Host">host</app-term> en la red, como la dirección de una casa identifica dónde vive alguien. Hace falta para usar Internet y casi cualquier red local.</p>
+  <p>Es una <app-term t="Dirección lógica">dirección lógica</app-term>: no viene grabada en el equipo, sino que se configura según la red en la que está. Ahí está la diferencia con la <app-term t="Dirección MAC">dirección MAC</app-term>.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Dirección IPv4</th><th>Dirección MAC</th></tr></thead>
+    <tbody>
+      <tr><th>Se parece a</th><td>El domicilio</td><td>El número de documento</td></tr>
+      <tr><th>De dónde sale</th><td>De la configuración</td><td>De la fábrica</td></tr>
+      <tr><th>Si te mudas de red</th><td>Cambia</td><td>Sigue siendo la de la tarjeta</td></tr>
+      <tr><th>Indica dónde estás</th><td>Sí</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+  <p>Por qué se necesitan las dos se explica en <a routerLink="/componentes-de-la-red" fragment="dos-direcciones">Componentes de la red</a>.</p>
+
+  <h2 id="origen-destino">Dos direcciones en cada paquete</h2>
+  <p>Todo <app-term t="Paquete">paquete</app-term> lleva la dirección de <strong>destino</strong>, para llegar, y la de <strong>origen</strong>, para que la respuesta pueda volver.</p>
+  <app-figure title="Ida y vuelta" hint="Elige un servidor y avanza. Después quita la dirección de origen." note="Las direcciones de los servidores son las de la figura del curso. En la realidad, un sistema operativo no deja el origen en blanco."><lab-trip /></app-figure>
+  <p>Una página web no es una entrega, sino una conversación. Sin origen, hay pregunta pero no respuesta.</p>
+
+  <h2 id="interfaz">La dirección es de la conexión</h2>
+  <p>Solemos decir «la IP de mi computadora». En rigor, la dirección se asigna a su <app-term t="Interfaz de red">interfaz de red</app-term>, que casi siempre es una <app-term t="NIC">NIC</app-term>. Si un equipo tiene varias, cada una lleva la suya.</p>
+  <app-figure title="¿Quién tiene una dirección?" hint="Selecciona cada elemento." note="Red de ejemplo.">
+    <app-net-map label="Red de una oficina con sus direcciones" [nodes]="nodes" [links]="links" [height]="360" [mobileHeight]="640" />
+  </app-figure>
+  <p>Tu portátil probablemente también tenga dos: una por Wi-Fi y otra por cable. Si conectas ambos, el mismo equipo aparece dos veces en la red, con dos direcciones.</p>
+
+  <h2 id="unica">Única, pero ¿dónde?</h2>
+  <p>Una dirección debe ser única dentro de la red local, para la comunicación con los vecinos. Y debe ser única en el mundo, para la comunicación remota. Si dos casas tuvieran el mismo domicilio, el cartero no sabría a cuál ir.</p>
+  <app-note kind="precision">Tu computadora quizá tenga la 192.168.0.10, igual que millones de otras. No es una contradicción: es una <app-term t="Dirección privada">dirección privada</app-term>, que solo vale puertas adentro. Hacia Internet, el router la reemplaza por una <app-term t="Dirección pública">pública</app-term>, que sí es única. Se explica en <a routerLink="/conectividad-al-isp" fragment="en-casa">Conectividad al ISP</a>.</app-note>
+  <div class="tw"><table>
+    <thead><tr><th>Direcciones privadas</th><th>Dónde se ven</th></tr></thead>
+    <tbody>
+      <tr><th class="num">10.0.0.0 a 10.255.255.255</th><td>Empresas grandes y universidades</td></tr>
+      <tr><th class="num">172.16.0.0 a 172.31.255.255</th><td>Empresas y servicios en la nube</td></tr>
+      <tr><th class="num">192.168.0.0 a 192.168.255.255</th><td>Casas y oficinas pequeñas</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ver">Encuentra la tuya</h2>
+  <ul>
+    <li><strong>Windows:</strong> escribe <code>ipconfig</code> en una consola y busca «Dirección IPv4».</li>
+    <li><strong>macOS y Linux:</strong> mira los detalles de la red en la configuración. En Linux también sirve <code>ip addr</code>.</li>
+    <li><strong>Teléfono:</strong> abre los detalles de la red Wi-Fi a la que estás conectado.</li>
+  </ul>
+  <p>Verás la privada. Para conocer la pública, busca «cuál es mi IP» en la web: el sitio te mostrará la dirección desde la que le llegó tu pedido.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una dirección IPv4 identifica a un host y depende de la red en la que está.</li>
+    <li>Cada paquete lleva una de origen y otra de destino.</li>
+    <li>Se asigna a la interfaz de red. Un equipo puede tener varias.</li>
+    <li>Debe ser única en su red. Las públicas son únicas en el mundo.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,89 @@
+<app-lesson slug="dispositivos-conectados">
+  <p class="big">Un refrigerador conectado a Internet suena a capricho, hasta que te avisa que la temperatura subió mientras estabas de viaje. La conexión no cambia lo que hace el aparato: cambia quién se entera.</p>
+
+  <h2 id="que-gana">Qué gana un objeto al conectarse</h2>
+  <p>Casi todos los beneficios se reducen a tres capacidades. Sirven para analizar cualquier dispositivo, incluso los que todavía no existen:</p>
+  <dl>
+    <dt>Informar</dt><dd>El objeto envía su estado a alguien que está lejos. Un monitor hospitalario avisa cuando un signo vital sale de rango.</dd>
+    <dt>Obedecer</dt><dd>El objeto recibe órdenes a distancia. Se puede encender el horno o bajar la calefacción desde el teléfono.</dd>
+    <dt>Coordinarse</dt><dd>Varios objetos actúan juntos sin que intervenga una persona. Es el caso del riego automático que verás más abajo.</dd>
+  </dl>
+  <p>Al conjunto de objetos cotidianos conectados se lo llama <app-term t="IoT">Internet de las cosas</app-term>, o IoT por sus siglas en inglés.</p>
+
+  <h2 id="en-la-mano">Los que llevas encima</h2>
+  <p>Un <strong>teléfono inteligente</strong> reúne lo que antes eran varios aparatos: teléfono, cámara, receptor GPS, reproductor de música y computadora con pantalla táctil. Lo que lo hace especial como dispositivo de red es que se conecta desde casi cualquier lugar, porque puede usar <a routerLink="/redes-inalambricas">varias redes distintas</a>.</p>
+  <p>Una <strong>tableta</strong> ofrece lo mismo en una pantalla más grande, cómoda para leer o escribir. Muchas solo tienen Wi-Fi, así que fuera de casa dependen de otra red.</p>
+  <p>Un <strong>reloj inteligente</strong> muestra alertas, mide la frecuencia cardíaca y cuenta pasos. En general no se conecta solo a Internet: le pide prestada la conexión al teléfono. Las <strong>gafas inteligentes</strong> muestran datos dentro del campo visual, igual que la pantalla frontal de un piloto de combate (<app-term t="HUD">HUD</app-term>), y se manejan con un panel táctil en el costado.</p>
+
+  <h2 id="en-casa">Los que viven en tu casa</h2>
+  <app-figure title="Una casa conectada" hint="Selecciona cada dispositivo para ver cómo usa la red.">
+    <app-net-map label="Dispositivos de una casa conectada" [nodes]="nodes" [links]="links" [height]="380" [mobileHeight]="520" />
+  </app-figure>
+  <p>Aunque comparten el router, sus necesidades son muy diferentes. El televisor descarga mucho y tolera una breve pausa, porque guarda unos segundos de video por adelantado. El sensor de clima envía unos pocos bytes, pero si se queda sin red no puede avisar. Una consola de juegos transmite poco y, sin embargo, sufre con cualquier demora. Esa diferencia entre cantidad y demora se explica en <a routerLink="/ancho-de-banda-y-rendimiento">Ancho de banda y rendimiento</a>.</p>
+
+  <h2 id="afuera">Los que están en el resto del mundo</h2>
+  <h3>Automóviles</h3>
+  <p>Un auto conectado muestra mapas y contenido, pero también puede avisar si intentan robarlo, pedir asistencia después de un accidente o enviar al teléfono alertas de mantenimiento.</p>
+  <h3>Etiquetas RFID</h3>
+  <p><app-term t="RFID">RFID</app-term> significa identificación por radiofrecuencia. Una etiqueta es un chip diminuto con una antena que responde con un número cuando un lector le envía ondas de radio.</p>
+  <p>Lo llamativo es que la mayoría <strong>no tiene batería</strong>. La energía de las ondas del lector alcanza para encender el chip durante un instante, lo justo para que conteste. Por eso son baratas y duran años. A diferencia de un código de barras, no hace falta verlas: un lector puede registrar una caja completa sin abrirla.</p>
+  <app-note kind="precision">La sigla viene de <em>Radio Frequency Identification</em>. A veces se la traduce mal como «indicación».</app-note>
+  <h3>Dispositivos médicos</h3>
+  <p>Marcapasos, bombas de insulina y monitores hospitalarios envían información y alertas a los pacientes o al personal médico. Aquí la red deja de ser una comodidad. Una alerta que no llega puede costar una vida, y por eso estos equipos están diseñados para seguir funcionando aunque se corte la conexión.</p>
+
+  <h2 id="lazo">Sensores y accionadores: cerrar el lazo</h2>
+  <p>Un <app-term t="Sensor">sensor</app-term> convierte algo físico (temperatura, humedad, viento) en datos. Un <app-term t="Accionador">accionador</app-term> hace lo contrario: convierte una orden en una acción física, como abrir una válvula. Entre los dos hay una estación que decide.</p>
+  <p>Juntos forman un <strong>lazo de control</strong>. La acción cambia el entorno, el sensor mide ese cambio y la decisión siguiente ya lo tiene en cuenta. El sistema se corrige solo.</p>
+  <app-figure title="Riego automático" hint="Inicia la simulación. Cuando se estabilice, corta la red y observa qué pasa con el suelo." note="Los tiempos están acelerados y los valores son ilustrativos."><lab-irrigation /></app-figure>
+  <p>La simulación muestra dos detalles de diseño que se usan en sistemas reales:</p>
+  <ul>
+    <li><strong>La válvula no se cierra en el mismo valor en que se abre.</strong> Si lo hiciera, se abriría y cerraría sin parar alrededor del umbral. Esa separación se llama <em>histéresis</em>, y también la usa el termostato de tu casa.</li>
+    <li><strong>El corte de red es peligroso según el momento.</strong> Si ocurre con la válvula abierta, nadie ordena cerrarla. Un buen accionador tiene un plan propio, como cerrarse solo después de cierto tiempo.</li>
+  </ul>
+
+  <h2 id="donde-decidir">¿Quién decide: el objeto o la nube?</h2>
+  <p>La estación del riego puede estar en el jardín o en un centro de datos a miles de kilómetros. Decidir lejos tiene ventajas: más potencia de cálculo, y la posibilidad de combinar información de muchos lugares. El precio es el viaje. Para un jardín, medio segundo no importa. Para un vehículo, sí.</p>
+  <app-figure title="Cuánto avanza un auto antes de reaccionar" hint="Cambia la velocidad y la demora de la red." note="Solo se cuenta el recorrido hasta que llega la orden, no la distancia de frenado."><lab-edge /></app-figure>
+  <p>Por eso las decisiones urgentes se toman en el propio aparato o muy cerca, lo que se conoce como <strong>computación en el borde</strong> (<em>edge computing</em>). A la nube se envía lo que puede esperar: estadísticas, mapas nuevos, informes.</p>
+
+  <h2 id="redes-iot">Cada cosa con su red</h2>
+  <p>Un sensor a pilas en medio del campo y un televisor enchufado en la sala no pueden usar la misma tecnología. La elección depende de la distancia, de cuántos datos envía y de cuánto debe durar la batería.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tecnología</th><th>Alcance</th><th>Caso típico</th><th>Por qué se elige</th></tr></thead>
+    <tbody>
+      <tr><th>Bluetooth de baja energía</th><td>Una habitación</td><td>Reloj, báscula</td><td>Se comunica directamente con el teléfono</td></tr>
+      <tr><th>Zigbee y Thread</th><td>Una casa</td><td>Bombillas, sensores</td><td>Los aparatos enchufados retransmiten para los demás</td></tr>
+      <tr><th>Wi-Fi</th><td>Una casa</td><td>Cámara, televisor</td><td>Mucha capacidad; necesita un enchufe o cargas frecuentes</td></tr>
+      <tr><th>LoRaWAN</th><td>Kilómetros</td><td>Riego en el campo</td><td>Muy pocos datos, y una batería que dura años</td></tr>
+      <tr><th>Celular</th><td>Donde haya cobertura</td><td>Auto, camión</td><td>Se mueve por cualquier lugar</td></tr>
+    </tbody>
+  </table></div>
+  <p>La cantidad de datos también varía muchísimo. Un sensor puede tardar años en enviar lo que una cámara transmite en un minuto:</p>
+  <app-figure title="Datos en un día" note="Cálculos aproximados: sensor con 100 bytes cada 10 minutos, música a 160 kbps, video a 5 Mbps y cámara a 2 Mbps."><app-bars [items]="consumo" [log]="true" /></app-figure>
+
+  <h2 id="mensajes">Qué se dicen por dentro</h2>
+  <p>Un dato de sensor suele viajar como un texto corto con nombres y valores. El formato más común es JSON. Este ejemplo es ilustrativo:</p>
+  <app-code title="Lo que informa el sensor" lang="json" [code]="json" />
+  <p>Cada campo responde una pregunta: quién habla, qué midió, cuánto, en qué unidad y cuándo. La hora es más importante de lo que parece. Sin ella, la estación no puede distinguir un dato nuevo de uno que llegó tarde.</p>
+  <app-code title="Lo que ordena la estación" lang="json" [code]="orden" />
+  <p>El último campo resuelve el problema del corte de red: aunque la orden de cerrar nunca llegue, la válvula se cierra sola a los 20 minutos.</p>
+
+  <h3>El tablón de anuncios</h3>
+  <p>¿Y si diez aparatos necesitan el mismo dato? El sensor podría enviarlo diez veces, pero gastaría batería y tendría que conocerlos a todos. Se usa un intermediario: el sensor publica una sola vez en un <strong>tema</strong>, y quien esté interesado se suscribe. El protocolo más difundido para esto se llama MQTT.</p>
+  <app-figure title="Publicar una vez, avisar a todos" hint="Avanza y observa que el sensor no conoce a los destinatarios.">
+    <app-net-map label="Publicación y suscripción" [nodes]="mq" [links]="mqLinks" [steps]="mqSteps" [height]="300" [mobileHeight]="480" />
+  </app-figure>
+  <p>El sensor no sabe quién lee sus datos. Mañana se puede agregar una pantalla en la cocina sin tocarlo. En ingeniería, a esa independencia se la llama <strong>desacoplamiento</strong>.</p>
+
+  <h2 id="riesgos">El precio de estar conectado</h2>
+  <p>Cada dispositivo que se conecta es también una puerta más. Muchos son baratos, se instalan y se olvidan: quedan años con la contraseña de fábrica y sin actualizaciones. En 2016, un programa llamado Mirai tomó el control de cientos de miles de cámaras y routers probando una lista corta de contraseñas de fábrica, y los usó para dejar sin servicio a sitios muy conocidos.</p>
+  <p>Tres hábitos evitan la mayor parte del problema: cambiar la contraseña inicial, instalar las actualizaciones y poner estos equipos en una red separada, como la <a routerLink="/configurar-router" fragment="invitados">red de invitados</a> del router.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Conectar un objeto le permite informar, obedecer o coordinarse con otros.</li>
+    <li>El sensor mide, la estación decide y el accionador actúa.</li>
+    <li>Las etiquetas RFID identifican objetos por radio y, en su mayoría, funcionan sin batería.</li>
+    <li>Un buen diseño contempla qué pasa cuando la red falla.</li>
+  </ul>
+</app-lesson>

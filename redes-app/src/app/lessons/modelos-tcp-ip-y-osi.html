@@ -1,0 +1,88 @@
+<app-lesson slug="modelos-tcp-ip-y-osi">
+  <p class="big">«Es un problema de capa 1.» Quien trabaja con redes entiende al instante que hay que revisar el cable. Esa frase usa un modelo que no describe exactamente cómo funciona Internet, y aun así es utilísimo.</p>
+
+  <h2 id="por-que">Por qué pensar en capas</h2>
+  <p>Una red resuelve muchos problemas a la vez, desde el voltaje de un cable hasta el botón de una página. Un modelo en capas los separa. Cada <app-term t="Capa">capa</app-term> hace un trabajo, usa los servicios de la que tiene debajo y ofrece los suyos a la de arriba.</p>
+  <app-figure title="Cambia una pieza" hint="Elige otra tecnología en una capa y mira qué pasa con el resto."><lab-swap /></app-figure>
+  <p>Eso que acabas de hacer resume las ventajas de los modelos:</p>
+  <ul>
+    <li><strong>Ayudan a diseñar.</strong> Quien crea un protocolo sabe qué recibe de cada lado y qué debe entregar.</li>
+    <li><strong>Fomentan la competencia.</strong> Productos de distintos proveedores trabajan juntos.</li>
+    <li><strong>Aíslan los cambios.</strong> Una capa puede renovarse sin tocar las demás.</li>
+    <li><strong>Dan un idioma común</strong> para describir qué hace cada cosa.</li>
+  </ul>
+
+  <h2 id="tcp-ip">El modelo TCP/IP</h2>
+  <p>Fue el primer modelo en capas para comunicar redes entre sí. Nació a principios de la década de 1970 y también se lo llama modelo de Internet, porque los protocolos de Internet siguen su estructura. Tiene cuatro capas:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Qué hace</th><th>Protocolos</th></tr></thead>
+    <tbody>
+      <tr><th>Aplicación</th><td>Representa los datos para el usuario y controla la codificación y el diálogo</td><td>HTTP, DNS, DHCP</td></tr>
+      <tr><th>Transporte</th><td>Permite la comunicación entre dispositivos a través de distintas redes</td><td>TCP, UDP</td></tr>
+      <tr><th>Internet</th><td>Determina el mejor camino a través de la red</td><td>IPv4, IPv6, ICMPv6</td></tr>
+      <tr><th>Acceso a la red</th><td>Controla el hardware y los medios</td><td>Ethernet, Wi-Fi</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cómo trabajan juntas en un mensaje real se ve paso a paso en <a routerLink="/la-pila-de-protocolos" fragment="envolver">La pila de protocolos</a>.</p>
+
+  <h2 id="dos-tipos">Describir lo que hay o lo que debería haber</h2>
+  <p>Existen dos clases de modelos, y la diferencia explica por qué conviven TCP/IP y OSI.</p>
+  <dl>
+    <dt><app-term t="Modelo de protocolo">Modelo de protocolo</app-term></dt><dd>Sigue de cerca una <app-term t="Suite de protocolos">suite</app-term> concreta. TCP/IP lo es: describe lo que hacen sus protocolos en cada capa. Se parece al plano de una casa ya construida.</dd>
+    <dt><app-term t="Modelo de referencia">Modelo de referencia</app-term></dt><dd>Dice qué funciones debe cumplir cada capa, pero no cómo. OSI es el más conocido. Se parece a un código de construcción: exige una salida de emergencia sin decir de qué color es la puerta.</dd>
+  </dl>
+
+  <h2 id="osi">El modelo OSI</h2>
+  <p>Lo creó el proyecto Interconexión de Sistemas Abiertos de la <app-term t="ISO">ISO</app-term>, la Organización Internacional de Estandarización. Se usa para diseñar redes, escribir especificaciones y resolver problemas. Tiene siete capas, numeradas de abajo hacia arriba.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Función</th></tr></thead>
+    <tbody>
+      <tr><th>7. Aplicación</th><td>Protocolos para la comunicación entre procesos</td></tr>
+      <tr><th>6. Presentación</th><td>Una representación común de los datos</td></tr>
+      <tr><th>5. Sesión</th><td>Organiza el diálogo y administra el intercambio</td></tr>
+      <tr><th>4. Transporte</th><td>Segmenta, transfiere y reensambla los datos</td></tr>
+      <tr><th>3. Red</th><td>Intercambia datos entre equipos identificados</td></tr>
+      <tr><th>2. Enlace de datos</th><td>Intercambia tramas en un medio común</td></tr>
+      <tr><th>1. Física</th><td>Medios mecánicos y eléctricos para transmitir bits</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Para recordar el orden">De la 7 a la 1, las iniciales son A, P, S, T, R, E, F. Una frase posible: «<strong>A</strong>lgunas <strong>p</strong>ersonas <strong>s</strong>olo <strong>t</strong>oman <strong>r</strong>efrescos <strong>e</strong>n <strong>f</strong>iestas».</app-note>
+
+  <h2 id="comparar">Uno frente al otro</h2>
+  <app-figure title="Capas equivalentes" hint="Selecciona una capa de cualquiera de los dos modelos."><lab-models /></app-figure>
+  <p>Las coincidencias están en el centro. Transporte es igual en los dos, y la capa de red de OSI corresponde a la de Internet. Las diferencias están en los extremos:</p>
+  <ul>
+    <li><strong>Arriba,</strong> TCP/IP reúne en una sola capa lo que OSI divide en tres. Las capas 5, 6 y 7 sirven de guía a quienes desarrollan aplicaciones.</li>
+    <li><strong>Abajo,</strong> TCP/IP no especifica qué protocolos usar en el medio físico ni cómo codificar las señales. OSI separa ese trabajo en dos capas, y por eso se lo cita al hablar de cables, tramas o switches.</li>
+  </ul>
+  <app-note kind="precision">A menudo se describe la capa de transporte como «entrega ordenada y confiable». Eso vale para TCP. UDP pertenece a la misma capa y no ofrece ninguna de las dos cosas.</app-note>
+
+  <h2 id="historia">Por qué quedaron los dos</h2>
+  <app-figure title="Dos modelos, una historia" hint="Selecciona una fecha."><app-timeline [items]="eras" /></app-figure>
+  <p>OSI llegó con protocolos propios que casi no se usan hoy. Cuando estuvieron listos, TCP/IP ya funcionaba y se conseguía con facilidad. Lo que sobrevivió fue su modelo, más detallado y con números, que son muy cómodos para conversar.</p>
+  <p>De ahí salen expresiones de todos los días. Un «switch de capa 2» trabaja con direcciones MAC, y uno «de capa 3» también sabe enrutar. En broma, un «problema de capa 8» es el que está sentado frente a la pantalla.</p>
+
+  <h2 id="diagnostico">Usar el modelo para encontrar fallas</h2>
+  <p>Cada capa depende de las que tiene debajo, así que revisar en orden ahorra tiempo. Si el cable está suelto, no sirve de nada reinstalar el navegador.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que ves</th><th>Capa probable</th><th>Qué revisar</th></tr></thead>
+    <tbody>
+      <tr><th>La luz del puerto está apagada</th><td>1, física</td><td>Cable, conector, energía</td></tr>
+      <tr><th>Hay enlace, pero no llegas ni al router</th><td>2 o 3</td><td>Clave de Wi-Fi, dirección IP</td></tr>
+      <tr><th>Llegas al router, pero no a Internet</th><td>3, red</td><td>Puerta de enlace, conexión del proveedor</td></tr>
+      <tr><th>Funciona por dirección, no por nombre</th><td>7, aplicación</td><td>Servidor DNS</td></tr>
+      <tr><th>Falla un solo sitio</th><td>7, aplicación</td><td>Probablemente no sea tu red</td></tr>
+    </tbody>
+  </table></div>
+  <p>Tres comandos recorren buena parte de esa lista. Reemplaza las direcciones por la de tu router y la de un equipo que sepas que responde:</p>
+  <app-code title="De abajo hacia arriba" lang="consola" [code]="cmd" />
+  <p>Un <code>ping</code> sin respuesta no prueba por sí solo que haya una falla, porque algunos equipos están configurados para no contestar. Una respuesta, en cambio, confirma de una vez que las capas 1, 2 y 3 funcionan.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un modelo en capas separa los problemas y permite cambiar una parte sin tocar el resto.</li>
+    <li>TCP/IP tiene cuatro capas y describe los protocolos que usa Internet.</li>
+    <li>OSI tiene siete y sirve de referencia para diseñar, explicar y resolver problemas.</li>
+    <li>Transporte coincide en ambos, y red equivale a Internet. Los extremos se dividen distinto.</li>
+  </ul>
+</app-lesson>

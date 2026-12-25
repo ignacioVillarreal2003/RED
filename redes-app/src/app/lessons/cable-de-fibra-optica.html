@@ -1,0 +1,57 @@
+<app-lesson slug="cable-de-fibra-optica">
+  <p class="big">Un hilo de vidrio del grosor de un cabello puede llevar a la vez las llamadas, los videos y los mensajes de una ciudad entera. Y le da igual pasar junto a un motor, a un rayo o al fondo del mar.</p>
+
+  <h2 id="dentro">Qué hay dentro</h2>
+  <p>La <app-term t="Fibra óptica">fibra óptica</app-term> puede ser de vidrio o de plástico. En el centro está el <app-term t="Núcleo">núcleo</app-term>, por donde viaja la luz. Lo rodea una segunda capa, el <app-term t="Revestimiento">revestimiento</app-term>, que funciona como un espejo. Todo lo demás está para proteger a esas dos.</p>
+  <app-figure title="Pela el cable" hint="Mueve el control o selecciona una capa." note="Sin escala: en un cable real, el vidrio es una parte mínima del grosor."><lab-peel kind="fibra" /></app-figure>
+  <p>¿Por qué la luz no se escapa por los costados? El simulador de <a routerLink="/senales-y-medios" fragment="fibra-dentro">Señales y medios</a> lo muestra: si llega al borde muy rasante, se refleja por completo.</p>
+  <app-figure title="Tamaños reales" note="Una micra es la milésima parte de un milímetro. El grosor del cabello varía mucho de una persona a otra."><app-bars [items]="micras" /></app-figure>
+
+  <h2 id="ventajas">Cuatro ventajas</h2>
+  <dl>
+    <dt>Inmune a la interferencia</dt><dd>Lleva luz, no electricidad. La <app-term t="EMI">interferencia electromagnética</app-term> de un motor o de un cable eléctrico no le hace nada.</dd>
+    <dt>Llega muy lejos</dt><dd>Donde el cobre necesita un equipo cada 100 metros, la fibra recorre decenas de kilómetros.</dd>
+    <dt>Transporta muchísimo</dt><dd>Su ancho de banda es muy amplio. Además, por una misma fibra pueden viajar varios colores de luz a la vez, cada uno con sus datos. Se llama <app-term t="WDM">WDM</app-term>.</dd>
+    <dt>Se puede renovar sin cambiarla</dt><dd>La velocidad depende sobre todo de los equipos que emiten y reciben la luz. Una fibra instalada hace años puede ir más rápido con solo cambiar lo que está en las puntas.</dd>
+  </dl>
+  <p>Hay una quinta, menos conocida: no conduce electricidad. Si cae un rayo cerca de un edificio unido a otro por fibra, la descarga no viaja por el cable hasta los equipos.</p>
+
+  <h2 id="tipos">Dos fibras distintas</h2>
+  <p>Desde afuera parecen iguales. La diferencia está en el grosor del núcleo, y decide hasta dónde se puede llegar.</p>
+  <app-figure title="Uno o varios caminos" hint="Alarga la fibra y compara los pulsos que llegan." note="Modelo simplificado a 10 Gbps. Los núcleos no están a escala."><lab-mode /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th></th><th><app-term t="Fibra multimodo">Multimodo</app-term></th><th><app-term t="Fibra monomodo">Monomodo</app-term></th></tr></thead>
+    <tbody>
+      <tr><th>Fuente de luz</th><td>LED o láser económico</td><td>Láser de precisión</td></tr>
+      <tr><th>Equipos</th><td>Más baratos</td><td>Más caros</td></tr>
+      <tr><th>Color habitual del cable</th><td>Naranja o celeste verdoso</td><td>Amarillo</td></tr>
+      <tr><th>Uso</th><td>Dentro de un edificio o un centro de datos</td><td>Entre edificios, ciudades y continentes, y hasta las casas</td></tr>
+    </tbody>
+  </table></div>
+  <p>No se pueden mezclar en un mismo enlace. Un transmisor para una y un cable de la otra casi siempre dan como resultado una conexión que no funciona.</p>
+
+  <h2 id="ida-vuelta">Por qué suelen ser dos</h2>
+  <p>Los cables que unen equipos de red dentro de un edificio llevan por lo general dos fibras: una para enviar y otra para recibir. En el conector más común, el <app-term t="LC">LC</app-term>, vienen juntas en una pieza doble. Si se invierten en un extremo, los dos equipos hablan por la misma fibra y ninguno escucha. Es lo primero que se revisa cuando un enlace nuevo no enciende.</p>
+  <p>En la fibra que llega a una casa hay una sola. La ida y la vuelta comparten el mismo hilo porque usan colores de luz distintos.</p>
+
+  <h2 id="cuidados">Vidrio que hay que cuidar</h2>
+  <ul>
+    <li><strong>Nunca mires el extremo de una fibra conectada.</strong> La luz es infrarroja, no se ve, y puede dañar los ojos.</li>
+    <li><strong>No la dobles demasiado.</strong> En una curva cerrada, la luz se escapa y la señal se debilita aunque el vidrio no se rompa.</li>
+    <li><strong>Mantén limpias las puntas.</strong> Una mota de polvo puede tapar un núcleo de 9 micras. Por eso los conectores traen tapas.</li>
+    <li><strong>Deja los empalmes a quien tenga la herramienta.</strong> Para unir dos fibras hay que alinearlas con precisión de micras y fundir el vidrio.</li>
+  </ul>
+  <app-note kind="precision">Se dice que la fibra es «más rápida», y conviene aclarar en qué sentido. Transmite muchos más datos por segundo, pero la luz no recorre el vidrio mucho más rápido que la señal eléctrica el cobre. La diferencia se explica en <a routerLink="/senales-y-medios" fragment="velocidad">Señales y medios</a>.</app-note>
+
+  <h2 id="usos">Dónde se usa</h2>
+  <p>En las redes, la fibra ocupa los lugares donde se junta el tráfico de muchos: <app-term t="Red troncal">redes troncales</app-term>, grandes empresas, centros de datos y compañías de telefonía. En cada vez más ciudades llega además hasta el interior de las casas.</p>
+  <p>También trabaja lejos de las redes. En medicina, permite ver dentro del cuerpo con un endoscopio y guiar un láser en un tratamiento. En ingeniería mecánica, sirve para inspeccionar el interior de un motor sin desarmarlo. En todos los casos hace lo mismo: llevar luz por un camino con curvas.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La luz viaja por el núcleo y el revestimiento la refleja hacia adentro.</li>
+    <li>No le afecta la interferencia eléctrica, llega lejos y tiene mucha capacidad.</li>
+    <li>Multimodo para distancias cortas, monomodo para las largas.</li>
+    <li>Une troncales, empresas y centros de datos, y se usa también en medicina.</li>
+  </ul>
+</app-lesson>

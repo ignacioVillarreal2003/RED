@@ -1,0 +1,66 @@
+<app-lesson slug="protocolos-de-comunicacion">
+  <p class="big">Kishori habla marathi. Srinivas, el paciente que acaba de ingresar, habla telugu. Ninguno conoce el idioma del otro, pero los dos hablan inglés. Antes de hablar de medicinas, tienen que descubrirlo.</p>
+
+  <h2 id="acuerdos">Tres acuerdos antes de hablar</h2>
+  <p>Hacemos esto todo el tiempo sin notarlo. No se escribe igual en un chat entre amigos que en una entrevista de trabajo, porque cada situación tiene sus reglas. Al empezar una conversación se resuelven tres preguntas: qué <strong>método</strong> usar, en qué <strong>idioma</strong> hablar y si hace falta <strong>confirmar</strong> que el mensaje llegó.</p>
+  <app-figure title="Ponerse de acuerdo" hint="Elige uno de los tres acuerdos."><lab-talk /></app-figure>
+  <p>En el hospital, la confirmación no es una formalidad. Kishori puede pedirle a Srinivas que firme un documento para verificar que entendió las instrucciones de cuidado. Haber dicho algo no es lo mismo que haber sido comprendido.</p>
+
+  <h2 id="fundamentos">Lo que comparten personas y redes</h2>
+  <p>Un <app-term t="Protocolo">protocolo</app-term> es ese conjunto de reglas. Los que usamos entre personas tienen cinco elementos, y cada uno tiene un equivalente en una red.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Entre personas</th><th>En una red</th></tr></thead>
+    <tbody>
+      <tr><th>Un emisor y un receptor identificados</th><td>Direcciones de origen y destino</td></tr>
+      <tr><th>Un método acordado: en persona, teléfono, carta, fotografía</th><td>Un medio: cable, fibra o radio</td></tr>
+      <tr><th>Idioma y gramática comunes</th><td>Un mismo formato y una misma codificación</td></tr>
+      <tr><th>Velocidad y momento de entrega</th><td>Sincronización</td></tr>
+      <tr><th>Confirmación o acuse de recibo</th><td>Mensajes que avisan qué llegó</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="comun">Un protocolo en común</h2>
+  <p>Imagina una sala en la que cada persona habla un idioma distinto. Todas hablan bien y nadie se entiende. En una red local ocurre lo mismo: con cable o sin él, los hosts tienen que <strong>compartir un protocolo</strong>. Que estén conectados al mismo switch no alcanza.</p>
+  <app-figure title="¿Se entienden?" hint="Marca lo que sabe cada uno y busca que coincidan en algo." note="TLS es el protocolo que cifra las páginas seguras. Las versiones 1.0 y 1.1 están retiradas por inseguras."><lab-agree /></app-figure>
+  <p>No hace falta que las dos partes sepan lo mismo, sino que tengan <strong>al menos una opción compartida</strong>. Por eso muchos protocolos empiezan con una negociación en la que cada lado informa qué admite.</p>
+
+  <h2 id="seis">Las seis reglas de un protocolo</h2>
+  <p>«Hablar el mismo idioma» es una buena imagen, pero queda corta. Un protocolo de red define varias cosas a la vez, y basta con que falle una para que el mensaje se pierda o no se entienda.</p>
+  <app-figure title="Rompe una regla" hint="Elige qué falla y compara lo que sale con lo que llega."><lab-rules /></app-figure>
+  <dl>
+    <dt>Formato del mensaje</dt><dd>La estructura: qué campos hay y en qué orden. Depende del tipo de mensaje y del canal.</dd>
+    <dt>Tamaño del mensaje</dt><dd>Cuánto puede medir cada parte. Las reglas son estrictas y cambian según el canal.</dd>
+    <dt><app-term t="Sincronización">Sincronización</app-term></dt><dd>A qué velocidad van los bits, cuándo puede transmitir un host y cuánto puede enviar cada vez.</dd>
+    <dt><app-term t="Codificación">Codificación</app-term></dt><dd>Cómo se convierten los bits en sonido, luz o impulsos eléctricos. El destino hace el camino inverso. Puedes verlo en <a routerLink="/senales-y-medios">Señales y medios</a>.</dd>
+    <dt><app-term t="Encapsulamiento">Encapsulamiento</app-term></dt><dd>Qué información se agrega para poder entregarlo: las direcciones de origen y destino, y a qué aplicación va.</dd>
+    <dt>Patrón del mensaje</dt><dd>Si hay que esperar una respuesta antes de seguir, o si se envía sin preguntar.</dd>
+  </dl>
+
+  <h2 id="tamano">Por qué conviene dividir</h2>
+  <p>Un mensaje largo se parte en trozos por la misma razón por la que una mudanza se hace en cajas. Si se cae una, se repone esa. Además, un trozo pequeño deja pasar a los demás entre uno y otro.</p>
+  <app-figure title="Partir un mensaje" hint="Cambia el tamaño y pierde algunas partes." note="Cada parte lleva hasta 1460 bytes de datos y 40 de encabezados TCP e IP, lo habitual en Ethernet con IPv4."><lab-segment /></app-figure>
+  <p>El límite viene del enlace. En Ethernet, un paquete mide como máximo 1500 bytes, un valor llamado <app-term t="MTU">MTU</app-term>. Dividir tiene un costo, porque cada parte necesita su propio encabezado. Con partes demasiado pequeñas, la red transportaría más sobres que cartas.</p>
+
+  <h2 id="patron">¿Confirmar o no confirmar?</h2>
+  <p>El patrón más común es el de solicitud y respuesta, con <app-term t="Acuse de recibo">acuse de recibo</app-term>. Así se recupera algo que se perdió:</p>
+  <app-figure title="Un envío con confirmación" hint="Avanza hasta la pérdida y observa quién la descubre."><app-sequence alt="Envío con acuse de recibo y una pérdida" [actors]="actors" [msgs]="con" /></app-figure>
+  <p>Confirmar todo parece lo más seguro, pero esperar cuesta tiempo. Hay mensajes que se envían sin comprobar si llegaron, y es una decisión razonable:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Si envías…</th><th>Conviene</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><th>Un archivo o una página</th><td>Confirmar</td><td>Si falta un trozo, el resultado no sirve</td></tr>
+      <tr><th>Un pago</th><td>Confirmar</td><td>Hay que saber con certeza si se hizo</td></tr>
+      <tr><th>Una videollamada</th><td>No esperar</td><td>Una imagen que llega dos segundos tarde ya no interesa</td></tr>
+      <tr><th>La temperatura, cada segundo</th><td>No esperar</td><td>El próximo dato reemplaza al que se perdió</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Pruébalo con tus mensajes">Las marcas de «enviado», «entregado» y «leído» de una aplicación de mensajería son acuses de recibo distintos. El primero lo da el servidor, el segundo el teléfono de la otra persona y el tercero, la aplicación cuando se abre el chat.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un protocolo es un acuerdo previo sobre cómo comunicarse.</li>
+    <li>Sin al menos un protocolo en común no hay comunicación, aunque haya conexión.</li>
+    <li>Define seis cosas: formato, tamaño, sincronización, codificación, encapsulamiento y patrón.</li>
+    <li>Dividir los mensajes permite repetir solo lo que se perdió.</li>
+  </ul>
+</app-lesson>

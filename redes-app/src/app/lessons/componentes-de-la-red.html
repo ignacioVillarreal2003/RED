@@ -1,0 +1,87 @@
+<app-lesson slug="componentes-de-la-red">
+  <p class="big">Un diagrama de red puede parecer un jeroglífico. En realidad usa muy pocos símbolos, y todos pertenecen a una de tres familias.</p>
+
+  <h2 id="tres-familias">Extremos, intermediarios y caminos</h2>
+  <p>La <app-term t="Infraestructura de red">infraestructura de red</app-term> es la plataforma que permite que la comunicación ocurra. Se compone de tres tipos de piezas. El correo postal ofrece una buena comparación:</p>
+  <dl>
+    <dt>Dispositivos finales</dt><dd>Son las personas que escriben y reciben las cartas. Ahí empieza o termina cada mensaje.</dd>
+    <dt>Dispositivos intermediarios</dt><dd>Son las oficinas de correo y los centros de clasificación. No les importa qué dice la carta, sino adónde va.</dd>
+    <dt>Medios</dt><dd>Son las calles y las rutas aéreas. Por ellos viaja todo.</dd>
+  </dl>
+  <p>Por lo general son cosas visibles: aparatos y cables. La excepción es el medio inalámbrico, donde los mensajes viajan por el aire como radiofrecuencias u ondas infrarrojas.</p>
+
+  <h2 id="simbolos">El alfabeto de los diagramas</h2>
+  <app-figure title="Símbolos de red" hint="Selecciona cada uno para ver qué representa.">
+    <div class="lab"><div class="sy">@for (s of symbols; track s.n; let i = $index) { <button type="button" [attr.aria-pressed]="sel() === i" (click)="sel.set(i)"><app-icon [name]="s.i" [size]="44" />{{ s.n }}</button> }</div>
+      <p class="say" aria-live="polite"><strong>{{ cur().n }}.</strong> {{ cur().g === 'Representación' ? '' : 'Dispositivo ' + cur().g.toLowerCase() + '. ' }}{{ cur().t }}</p></div>
+  </app-figure>
+  <p>En los diagramas de Cisco, los medios también tienen su dibujo: una línea negra para la red local (<app-term t="LAN">LAN</app-term>), un rayo rojo para los enlaces de larga distancia (<app-term t="WAN">WAN</app-term>) y ondas azules para los inalámbricos.</p>
+  <app-note title="Dos nombres para lo mismo">Verás los términos en español y en inglés. <strong>Switch</strong> y conmutador son el mismo equipo, igual que <strong>router</strong> y enrutador. Aquí usamos switch y router porque son los nombres que verás en los equipos y en la mayoría de la documentación.</app-note>
+
+  <h2 id="topologias">La forma de una red</h2>
+  <p>La manera en que se unen los equipos se llama <strong>topología</strong>. Hay cuatro formas básicas, y las redes reales las combinan.</p>
+  <app-figure title="Cuatro formas de conectar"><div class="lab topo">
+    <div><svg viewBox="0 0 100 80" role="img" aria-label="Topología en estrella" style="width:100%;max-width:170px" stroke="var(--acc)" stroke-width="2.5"><line x1="50" y1="40" x2="15" y2="15" /><line x1="50" y1="40" x2="85" y2="15" /><line x1="50" y1="40" x2="15" y2="65" /><line x1="50" y1="40" x2="85" y2="65" /><circle cx="15" cy="15" r="6" fill="var(--bg)" /><circle cx="85" cy="15" r="6" fill="var(--bg)" /><circle cx="15" cy="65" r="6" fill="var(--bg)" /><circle cx="85" cy="65" r="6" fill="var(--bg)" /><rect x="41" y="33" width="18" height="14" rx="3" fill="var(--acc)" /></svg><strong>Estrella</strong><span>Todos se unen a un centro. Si falla un cable, solo cae un equipo. Es la de tu casa.</span></div>
+    <div><svg viewBox="0 0 100 80" role="img" aria-label="Topología en bus" style="width:100%;max-width:170px" stroke="var(--acc)" stroke-width="2.5"><line x1="5" y1="40" x2="95" y2="40" /><line x1="20" y1="40" x2="20" y2="18" /><line x1="50" y1="40" x2="50" y2="62" /><line x1="80" y1="40" x2="80" y2="18" /><circle cx="20" cy="14" r="6" fill="var(--bg)" /><circle cx="50" cy="66" r="6" fill="var(--bg)" /><circle cx="80" cy="14" r="6" fill="var(--bg)" /></svg><strong>Bus</strong><span>Todos comparten un único cable. Así eran las primeras redes Ethernet: un corte afectaba a todos.</span></div>
+    <div><svg viewBox="0 0 100 80" role="img" aria-label="Topología en anillo" style="width:100%;max-width:170px" stroke="var(--acc)" stroke-width="2.5"><line x1="15" y1="15" x2="85" y2="15" /><line x1="85" y1="15" x2="85" y2="65" /><line x1="85" y1="65" x2="15" y2="65" /><line x1="15" y1="65" x2="15" y2="15" /><circle cx="15" cy="15" r="6" fill="var(--bg)" /><circle cx="85" cy="15" r="6" fill="var(--bg)" /><circle cx="15" cy="65" r="6" fill="var(--bg)" /><circle cx="85" cy="65" r="6" fill="var(--bg)" /></svg><strong>Anillo</strong><span>Cada uno se une a dos vecinos. Si se corta en un punto, se puede ir por el otro lado.</span></div>
+    <div><svg viewBox="0 0 100 80" role="img" aria-label="Topología en malla" style="width:100%;max-width:170px" stroke="var(--acc)" stroke-width="2.5"><line x1="15" y1="15" x2="85" y2="15" /><line x1="85" y1="15" x2="85" y2="65" /><line x1="85" y1="65" x2="15" y2="65" /><line x1="15" y1="65" x2="15" y2="15" /><line x1="15" y1="15" x2="85" y2="65" /><line x1="85" y1="15" x2="15" y2="65" /><circle cx="15" cy="15" r="6" fill="var(--bg)" /><circle cx="85" cy="15" r="6" fill="var(--bg)" /><circle cx="15" cy="65" r="6" fill="var(--bg)" /><circle cx="85" cy="65" r="6" fill="var(--bg)" /></svg><strong>Malla</strong><span>Todos con todos. Es la más resistente y también la más cara.</span></div>
+  </div></app-figure>
+  <p>Un diagrama puede mostrar dos cosas distintas. El <strong>físico</strong> dice dónde está cada equipo: «switch, segundo piso, armario 3». El <strong>lógico</strong> dice cómo circulan los datos y qué direcciones se usan. Para cambiar un cable necesitas el primero. Para entender por qué dos equipos no se ven, el segundo.</p>
+
+  <h2 id="finales">Dispositivos finales</h2>
+  <p>Un <app-term t="Dispositivo final">dispositivo final</app-term>, o host, es la frontera entre las personas y la red. La lista incluye computadoras y teléfonos, pero también impresoras de red, cámaras de seguridad, equipos de videoconferencia, lectores de tarjetas y escáneres de códigos de barras.</p>
+  <app-note kind="precision">A veces se define a los hosts como «las PC conectadas a la red», pero el término abarca cualquier dispositivo final. Los servidores también son hosts.</app-note>
+  <h3>Cómo se identifican</h3>
+  <p>Cada host tiene una dirección que lo distingue. Cuando un equipo inicia una comunicación, escribe en el mensaje la dirección del destino, y también la suya, para que puedan contestarle. Los equipos intermedios solo necesitan leer ese dato.</p>
+
+  <h2 id="intermediarios">Qué hace cada intermediario</h2>
+  <p>La diferencia más importante es la que hay entre un switch y un router, y se entiende con una pregunta: <strong>¿el destino está en mi red o en otra?</strong></p>
+  <h3>Switch: dentro de la red</h3>
+  <p>Cuando un equipo envía un mensaje, el switch anota por qué puerto entró y quién lo envió. Con el tiempo arma una tabla: «la impresora está en el puerto 3». Desde entonces, lo que va hacia la impresora sale solo por ese puerto y no molesta a los demás. Si todavía no conoce al destinatario, envía el mensaje por todos los puertos y aprende de la respuesta.</p>
+  <h3>Router: entre redes</h3>
+  <p>El router tiene, por lo menos, un pie en cada una de dos redes. Consulta una tabla de rutas que dice «para llegar a tal red, envía por aquí». No guarda el camino completo, solo el próximo paso.</p>
+  <h3>Punto de acceso y firewall</h3>
+  <p>El <strong>punto de acceso</strong> cumple un papel parecido al del switch, pero por radio. El <strong>firewall</strong> no busca el camino: decide si el mensaje tiene permiso para pasar. En una casa, los cuatro suelen estar en la misma caja, como se ve en <a routerLink="/componentes-red-domestica">Componentes de una red doméstica</a>.</p>
+  <p>Existe además el <strong>switch multicapa</strong>, un switch que también puede dirigir tráfico entre redes. Se usa en empresas que dividen su red interna en varias partes.</p>
+
+  <h3>Mira cómo aprende un switch</h3>
+  <p>Envía un mensaje de la PC a la impresora, después uno de la impresora a la PC y, por último, repite el primero.</p>
+  <app-figure title="Cuatro puertos y una tabla vacía" hint="Elige quién envía y quién recibe."><lab-switch /></app-figure>
+  <p>Nadie configura esa tabla. El switch la arma leyendo el <strong>remitente</strong> de cada mensaje, y borra las entradas que no se usan durante unos minutos. Si mudas un equipo de puerto, se corrige con el primer mensaje que envía.</p>
+
+  <h2 id="dos-direcciones">Por qué hay dos direcciones</h2>
+  <p>Cada equipo tiene una dirección IP y una dirección física, o MAC. Parece redundante, pero responden preguntas distintas. La <strong>IP</strong> dice adónde quiere llegar el mensaje. La <strong>MAC</strong> dice quién debe recibirlo en el próximo tramo. En un viaje con dos escalas, la IP es tu destino final y la MAC es el próximo aeropuerto.</p>
+  <app-figure title="Lo que cambia y lo que permanece" hint="Avanza tramo por tramo. En color, lo que cambió." note="Las direcciones son de ejemplo. El recorrido real tendría más saltos."><lab-frame /></app-figure>
+  <h3>La tabla de un router</h3>
+  <p>Para elegir el tramo siguiente, el router busca el destino en una tabla. Esta es una versión reducida:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Red de destino</th><th>Enviar por</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td><code>192.168.0.0/24</code></td><td>Puertos LAN</td><td>Es mi propia red: entrega directa.</td></tr>
+      <tr><td><code>10.8.0.0/16</code></td><td>Router de la sucursal</td><td>Alguien me informó de esa red.</td></tr>
+      <tr><td><code>0.0.0.0/0</code></td><td>Proveedor</td><td>Todo lo demás. Es la ruta predeterminada.</td></tr>
+    </tbody>
+  </table></div>
+  <p>El número después de la barra indica cuántos bits debe tener en común el destino. Si coinciden varias filas, gana la más específica. Un router doméstico tiene dos o tres filas. Los de la red troncal, alrededor de un millón.</p>
+
+  <h2 id="rutas">Un mensaje, varios caminos posibles</h2>
+  <p>El simulador muestra dos redes locales unidas por cuatro routers en <app-term t="Malla completa">malla completa</app-term>: cada uno conectado con todos los demás. ¿Para qué tantos enlaces, si uno alcanza para llegar? Compruébalo.</p>
+  <app-figure title="Corta enlaces e intenta aislar el destino" hint="Selecciona un enlace entre routers para cortarlo o repararlo." note="El simulador elige la ruta con menos saltos. Los routers reales también pueden considerar la velocidad y el costo de cada enlace."><lab-route /></app-figure>
+  <p>Para dejar incomunicado al destino hay que cortar al menos tres enlaces. Esa capacidad de seguir funcionando se llama <strong>tolerancia a fallas</strong>, y se consigue con caminos redundantes. Su costo también está a la vista: con cuatro routers ya son seis enlaces, y la <a routerLink="/internet-y-redes-locales" fragment="por-que-compartir">cantidad crece muy rápido</a>. Por eso la malla completa se reserva para el núcleo de las redes importantes.</p>
+  <p>Observa también dónde <em>no</em> hay redundancia: los enlaces entre cada extremo y su router. En una casa pasa lo mismo. Si se corta la conexión con el proveedor, no hay ruta alternativa, salvo que uses los datos del teléfono.</p>
+
+  <h2 id="tu-red">Tu propia red</h2>
+  <p>Un ejercicio que vale la pena: haz una lista de los componentes de tu casa y clasifícalos en las tres familias. Dos casos que suelen generar dudas:</p>
+  <ul>
+    <li><strong>El televisor inteligente</strong> es un dispositivo final, aunque nunca lo pienses como una computadora.</li>
+    <li><strong>El aire de tu sala</strong> es un medio, en cuanto un equipo transmite por Wi-Fi.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Toda red combina dispositivos finales, intermediarios y medios.</li>
+    <li>El switch trabaja dentro de una red. El router une redes distintas.</li>
+    <li>Cada router decide solo el próximo paso.</li>
+    <li>Los caminos redundantes permiten que la red sobreviva a una falla.</li>
+  </ul>
+</app-lesson>

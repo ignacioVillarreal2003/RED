@@ -1,0 +1,48 @@
+<app-lesson slug="destino-en-otra-red">
+  <p class="big">Un paquete viaja de una ciudad a otra. En cada escala cambia de vehículo, pero nadie toca la etiqueta con el domicilio final. Entre redes ocurre lo mismo: el vehículo es la trama y la etiqueta, la IP.</p>
+
+  <h2 id="primer-tramo">La MAC del router, la IP del destino</h2>
+  <p>PC1 está en 192.168.10.0/24 y PC2, en 10.1.1.0/24. PC1 no puede entregarle una trama directamente. Se la envía a su <app-term t="Puerta de enlace predeterminada">puerta de enlace</app-term>, y por eso la MAC de destino es la del router.</p>
+  <app-figure title="Las direcciones en cada tramo" hint="Selecciona un tramo y compara. Después mira la respuesta de PC2." note="Es la topología del curso, con direcciones MAC simplificadas."><lab-legs /></app-figure>
+  <p>Recorre los tres tramos y observa lo que no se mueve: las dos direcciones IP. En la respuesta se intercambian el origen y el destino, y tampoco cambian en el camino.</p>
+
+  <h2 id="router">Lo que hace cada router</h2>
+  <ol>
+    <li><strong>Abre la trama.</strong> Estaba dirigida a él, así que quita la capa 2 y se queda con el paquete.</li>
+    <li><strong>Decide.</strong> Mira la IP de destino y busca en su tabla el <app-term t="Siguiente salto">siguiente salto</app-term>.</li>
+    <li><strong>Arma otra trama.</strong> La MAC de origen es la de su interfaz de salida. La de destino, la del siguiente salto.</li>
+  </ol>
+  <p>La trama nueva no tiene por qué ser Ethernet: depende de la tecnología de ese enlace. Un mismo paquete puede salir por Wi-Fi, seguir por fibra y terminar en un cable de cobre. Puedes ver cómo cambia el TTL en <a routerLink="/routers-como-puertas-de-enlace" fragment="reenvio">Routers como puertas de enlace</a>.</p>
+  <app-note kind="precision">La descripción de la figura del curso indica 10.10.10.10 para PC2, pero los paquetes van a 10.1.1.10. La segunda es la correcta, porque pertenece a la red 10.1.1.0/24. Además, las IP se conservan siempre que no haya <a routerLink="/traduccion-de-direcciones-nat">NAT</a> en el camino.</app-note>
+
+  <h2 id="quien-averigua">Cada uno averigua solo lo suyo</h2>
+  <p>PC1 nunca conoce la MAC de PC2, ni la necesita. Cada equipo averigua la del próximo y nada más:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Quién</th><th>Qué IP consulta</th><th>Qué MAC obtiene</th></tr></thead>
+    <tbody>
+      <tr><th>PC1</th><td class="num">192.168.10.1</td><td class="num">bb-bb-bb</td></tr>
+      <tr><th>R1</th><td class="num">209.165.200.226</td><td class="num">dd-dd-dd</td></tr>
+      <tr><th>R2</th><td class="num">10.1.1.10</td><td class="num">55-55-55</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ipv6">La misma idea en IPv6</h2>
+  <p>IPv6 no usa ARP. Hace el trabajo con la <app-term t="Detección de vecinos">detección de vecinos</app-term>, que forma parte de <app-term t="ICMPv6">ICMPv6</app-term>.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead>
+    <tbody>
+      <tr><th>Protocolo</th><td>ARP</td><td>ICMPv6, detección de vecinos (ND)</td></tr>
+      <tr><th>La pregunta</th><td>Solicitud ARP</td><td>Solicitud de vecino</td></tr>
+      <tr><th>A quién llega</th><td>A todos, por difusión</td><td>A muy pocos, por multidifusión</td></tr>
+      <tr><th>La respuesta</th><td>Respuesta ARP</td><td>Anuncio de vecino</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Si el destino está en otra red, la MAC de destino es la de la puerta de enlace.</li>
+    <li>Cada router quita una trama y arma otra, con direcciones MAC nuevas.</li>
+    <li>Las IP de origen y destino se mantienen, salvo que haya NAT.</li>
+    <li>En IPv4 la MAC se averigua con ARP y en IPv6, con la detección de vecinos.</li>
+  </ul>
+</app-lesson>

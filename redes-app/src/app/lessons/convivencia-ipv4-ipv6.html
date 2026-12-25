@@ -1,0 +1,42 @@
+<app-lesson slug="convivencia-ipv4-ipv6">
+  <p class="big">IPv4 e IPv6 no se entienden. Un equipo que solo habla uno no puede leer un paquete del otro. Y como nadie puede apagar Internet un domingo para cambiarlo todo, las dos versiones llevan años compartiendo los mismos cables.</p>
+
+  <h2 id="sin-fecha">Una mudanza sin fecha</h2>
+  <p>No hay un día fijado para dejar IPv4. Cada proveedor, empresa y sitio web avanza a su ritmo. Mientras tanto, hacen falta formas de que todos sigan comunicados. El IETF creó tres:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Técnica</th><th>En una frase</th><th>Se parece a</th></tr></thead>
+    <tbody>
+      <tr><th>Doble pila</th><td>El equipo habla las dos versiones</td><td>Una persona bilingüe</td></tr>
+      <tr><th>Tunelización</th><td>Un paquete IPv6 viaja dentro de uno IPv4</td><td>Una carta en un idioma, dentro de un sobre rotulado en otro</td></tr>
+      <tr><th>Traducción</th><td>Un paquete IPv6 se convierte en uno IPv4</td><td>Un intérprete</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="tecnicas">Mira viajar el paquete</h2>
+  <app-figure title="Tres maneras de llegar" hint="Elige una técnica y avanza. Fíjate en cómo cambia el paquete." note="Azul para IPv6 y naranja para IPv4."><lab-bridge /></app-figure>
+
+  <h3>Doble pila</h3>
+  <p>Con <app-term t="Doble pila">doble pila</app-term>, cada dispositivo tiene una dirección de cada tipo y usa la que corresponda. Si la red también tiene conexión IPv6 con su proveedor, se habla de <app-term t="IPv6 nativo">IPv6 nativo</app-term>. Es la opción más limpia. Lo malo es que hay que mantener dos redes en una: dos juegos de direcciones, dos de reglas.</p>
+
+  <h3>Tunelización</h3>
+  <p>La <app-term t="Tunelización">tunelización</app-term> sirve cuando hay IPv6 en los extremos y solo IPv4 en el medio. Es <a routerLink="/encapsulacion">encapsulación</a> una vez más. El costo es que el sobre exterior ocupa lugar, así que en cada paquete caben menos datos.</p>
+
+  <h3>Traducción</h3>
+  <p><app-term t="NAT64">NAT64</app-term> comunica a un equipo que solo tiene IPv6 con otro que solo tiene IPv4. Suele trabajar junto con <app-term t="DNS64">DNS64</app-term>: cuando el sitio no tiene dirección IPv6, se le entrega al equipo una inventada que lleva hasta el traductor.</p>
+
+  <h2 id="quien-con-quien">¿Quién puede hablar con quién?</h2>
+  <app-figure title="Prueba las combinaciones" hint="Cambia lo que tiene cada lado."><lab-dual /></app-figure>
+  <p>Tu equipo se entera de qué ofrece un sitio al preguntar por su nombre. El DNS responde con un registro A si hay dirección IPv4 y con un <app-term t="Registro AAAA">registro AAAA</app-term> si hay IPv6. Si están los dos, los navegadores prueban casi al mismo tiempo y se quedan con el que responde primero, con ventaja para IPv6.</p>
+
+  <h2 id="cual">Cuál conviene</h2>
+  <p>La tunelización y la traducción son puentes para la transición. Resuelven un problema concreto y agregan piezas que pueden fallar. La meta es la comunicación IPv6 nativa, de origen a destino.</p>
+  <app-note title="Comprueba tu conexión">Mira los detalles de tu red en el teléfono o la computadora. Si solo ves una dirección que empieza con <code>fe80</code>, no tienes salida por IPv6: esa sirve únicamente dentro de la red local. Si hay otra que empieza con 2 o con 3, probablemente ya la uses. También existen sitios que lo prueban: busca «test IPv6».</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>IPv4 e IPv6 no son compatibles entre sí y van a convivir durante años.</li>
+    <li>Doble pila usa las dos versiones a la vez.</li>
+    <li>La tunelización envuelve IPv6 en IPv4. NAT64 traduce de una versión a la otra.</li>
+    <li>El objetivo es IPv6 nativo de origen a destino.</li>
+  </ul>
+</app-lesson>

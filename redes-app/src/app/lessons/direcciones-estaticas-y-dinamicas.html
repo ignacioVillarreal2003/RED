@@ -1,0 +1,45 @@
+<app-lesson slug="direcciones-estaticas-y-dinamicas">
+  <p class="big">La portátil nueva de enfermería enciende bien, acepta la contraseña de Kishori y no abre ni una historia clínica. Madhav revisa el cable: está conectado. Entonces mira la lista de direcciones de la planta y lo encuentra. Alguien la escribió a mano y se equivocó.</p>
+
+  <h2 id="a-mano">Escribirla a mano</h2>
+  <p>En una <app-term t="Asignación estática">asignación estática</app-term>, una persona configura los datos de red en cada equipo. Como mínimo son tres:</p>
+  <dl>
+    <dt>Dirección IP</dt><dd>Identifica al equipo en la red.</dd>
+    <dt>Máscara de subred</dt><dd>Indica a qué red pertenece.</dd>
+    <dt>Puerta de enlace predeterminada</dt><dd>Es el router por el que se llega a las demás redes.</dd>
+  </dl>
+  <p>Los tres deben ser correctos y coherentes entre sí. El equipo solo hace comprobaciones básicas: rechaza un 300, pero acepta sin protestar una dirección de otra red.</p>
+  <app-figure title="La portátil de Kishori" hint="Prueba los errores típicos o escribe tus propios datos." note="La planta usa la red 10.1.4.0 con máscara 255.255.255.0. El router está en 10.1.4.1."><lab-static /></app-figure>
+  <p>Fíjate en los dos errores más engañosos. Con la puerta de enlace equivocada, la impresora funciona y el servidor no. Con la máscara equivocada pasa lo mismo, pero por otro motivo. Ante un «a veces anda», conviene mirar los tres datos y no solo la dirección.</p>
+
+  <h2 id="automatica">Dejar que alguien la reparta</h2>
+  <p>En un hospital entran y salen equipos todo el día. Configurar cada uno a mano sería lento y llenaría la red de errores. Con la <app-term t="Asignación dinámica">asignación dinámica</app-term>, un servidor <app-term t="DHCP">DHCP</app-term> entrega los datos completos cuando el equipo se conecta.</p>
+  <p>Además, no los entrega para siempre. Es un <app-term t="Arrendamiento">arrendamiento</app-term>: al vencer, si nadie renovó, la dirección vuelve al <app-term t="Pool de direcciones">pool</app-term> y la puede usar otro.</p>
+  <app-note kind="precision">Se suele decir que la dirección vuelve al pool cuando el equipo se apaga. Normalmente no es tan rápido. El servidor no se entera de que apagaste la portátil, y la dirección sigue ocupada hasta que vence el plazo. Solo vuelve antes si el equipo avisa que la libera.</app-note>
+
+  <h2 id="comparar">Cuál usar</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Estática</th><th>Dinámica</th></tr></thead>
+    <tbody>
+      <tr><th>Quién pone los datos</th><td>Una persona, equipo por equipo</td><td>El servidor DHCP</td></tr>
+      <tr><th>Cuánto dura</th><td>Hasta que alguien la cambie</td><td>Un plazo, que se renueva</td></tr>
+      <tr><th>Riesgo principal</th><td>Errores de escritura y direcciones repetidas</td><td>Si el servidor falla, los equipos nuevos no entran</td></tr>
+      <tr><th>Si cambia la red</th><td>Hay que corregir cada equipo</td><td>Se cambia en un solo lugar</td></tr>
+      <tr><th>Conviene para</th><td>Routers, servidores, impresoras</td><td>Portátiles, teléfonos, PC de escritorio</td></tr>
+    </tbody>
+  </table></div>
+  <p>La pregunta que ayuda a decidir es: <strong>¿otros tienen que encontrar este equipo?</strong> Si todas las PC de la planta imprimen en 10.1.4.10, esa dirección no puede cambiar de un día para otro. A tu teléfono, en cambio, nadie lo busca por su número.</p>
+  <app-note title="Lo mejor de ambos">Una <app-term t="Reserva de DHCP">reserva de DHCP</app-term> le da siempre la misma dirección a un equipo, sin configurarlo a mano. Está explicada en <a routerLink="/configurar-router" fragment="concesion">Configurar un router</a>.</app-note>
+
+  <h2 id="inventario">La lista que nadie quiere hacer</h2>
+  <p>Con direcciones estáticas hay que llevar un registro de cuál tiene cada equipo. Fue lo que le permitió a Madhav ver el problema en un minuto. Sin él, tarde o temprano alguien elige una que «parece libre» y provoca un <app-term t="Conflicto de direcciones">conflicto</app-term>. Un buen registro anota, por lo menos:</p>
+  <app-code title="Registro de direcciones de la planta" [code]="'DIRECCIÓN     EQUIPO                  ASIGNACIÓN\n10.1.4.1      Router                  estática\n10.1.4.10     Impresora               estática\n10.1.4.20 a\n10.1.4.200    PC, portátiles          DHCP'" />
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una configuración estática necesita dirección, máscara y puerta de enlace.</li>
+    <li>El equipo no detecta la mayoría de los errores al escribirlas.</li>
+    <li>DHCP entrega los datos automáticamente y por un plazo.</li>
+    <li>Estática para lo que otros deben encontrar, y dinámica para casi todo lo demás.</li>
+  </ul>
+</app-lesson>

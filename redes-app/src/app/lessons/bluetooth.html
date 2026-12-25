@@ -1,0 +1,81 @@
+<app-lesson slug="bluetooth">
+  <p class="big">La primera vez que conectas un auricular hay que presionar botones y elegir en una lista. Las siguientes, solo lo enciendes. ¿Qué aprendieron el uno del otro en ese primer encuentro?</p>
+
+  <h2 id="por-que">Qué problema resuelve</h2>
+  <p>Wi-Fi y la red celular necesitan infraestructura: un punto de acceso, una torre, alguien que las configure. Para llevar música del bolsillo a los oídos es demasiado. Un cable funciona, pero se enreda y se rompe.</p>
+  <p><app-term t="Bluetooth">Bluetooth</app-term> ocupa ese espacio. Conecta dos equipos cercanos de forma directa, sin nada en el medio, y gasta tan poca energía que un auricular diminuto puede funcionar durante horas.</p>
+
+  <p>El nombre viene de Harald Bluetooth, un rey del siglo X que unificó a los daneses. La idea era unificar aparatos. El logotipo combina las dos runas de sus iniciales.</p>
+  <app-figure title="Cómo creció" hint="Selecciona una versión."><app-timeline [items]="versiones" /></app-figure>
+
+  <h2 id="usos">Para qué se usa</h2>
+  <ul>
+    <li><strong>Audio:</strong> auriculares manos libres, altavoces portátiles, el estéreo de la casa o del auto.</li>
+    <li><strong>Control:</strong> teclados y mouse para un teléfono, una tableta o una computadora.</li>
+    <li><strong>Llamadas en el auto:</strong> un altavoz con micrófono que permite conversar sin tocar el teléfono.</li>
+    <li><strong><app-term t="Anclaje de red">Anclaje de red</app-term>:</strong> compartir la conexión a Internet del teléfono con otro equipo. También se puede hacer por Wi-Fi, que es más rápido, o por cable USB, que además lo carga.</li>
+  </ul>
+
+  <h3>Dos Bluetooth con el mismo nombre</h3>
+  <p>Desde la versión 4.0 conviven dos sistemas diferentes. Muchos teléfonos tienen ambos y eligen según el accesorio:</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Clásico</th><th>De baja energía (LE)</th></tr></thead>
+    <tbody>
+      <tr><th>Conexión</th><td>Continua</td><td>Despierta, envía y vuelve a dormir</td></tr>
+      <tr><th>Uso típico</th><td>Auriculares, manos libres</td><td>Relojes, sensores, llaves, etiquetas</td></tr>
+      <tr><th>Batería</th><td>Horas o días</td><td>Meses o años, incluso con una pila de botón</td></tr>
+      <tr><th>Canales</th><td>79</td><td>40, más anchos</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una etiqueta para encontrar llaves muestra bien el segundo sistema. No tiene GPS ni Internet. Solo emite un breve anuncio cada tanto: «estoy aquí». Los teléfonos que pasan cerca lo oyen y reportan dónde fue.</p>
+
+  <h2 id="emparejar">Emparejar es presentarse</h2>
+  <p>El <app-term t="Emparejamiento">emparejamiento</app-term> establece confianza entre dos equipos que nunca se vieron. Sigue el intercambio completo:</p>
+  <app-figure title="Del botón al primer sonido" hint="Avanza mensaje por mensaje."><app-sequence alt="Emparejamiento Bluetooth" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <p>Lo costoso ocurre una sola vez. Después alcanza con que ambos demuestren que tienen la clave. Se parece a registrarse en un hotel: la primera vez muestras tus documentos, y luego entras con la llave.</p>
+  <h3>¿Para qué sirve el PIN?</h3>
+  <p>El aire es compartido. Sin una comprobación, podrías emparejarte por error con el altavoz de tu vecino, o alguien podría hacerse pasar por tu teclado y leer lo que escribes. El PIN, o la comparación de códigos, confirma que los dos equipos son los que tienes delante.</p>
+  <p>Los accesorios sin pantalla ni teclas no pueden comprobarlo, así que aceptan directamente. Por eso es buena idea emparejarlos en un lugar tranquilo y no en una estación llena de gente.</p>
+
+  <h2 id="hacerlo">Cómo hacerlo</h2>
+  <div class="row" role="group" aria-label="Sistema">@for (x of guides; track x.n; let i = $index) { <button class="btn" type="button" [attr.aria-pressed]="g() === i" (click)="g.set(i)">{{ x.n }}</button> }</div>
+  <ol style="margin-top:1.2rem">@for (s of guide().s; track s) { <li>{{ s }}</li> }</ol>
+  <p>Los menús cambian con las actualizaciones, pero la lógica es siempre la misma: hacer visible el accesorio, buscarlo desde el otro equipo y confirmar.</p>
+  <app-note kind="precision">El soporte general de Windows 10 terminó en octubre de 2025. Si todavía lo usas, hay dos caminos más: el Centro de actividades, en la esquina inferior derecha, y el Panel de control, con la opción Agregar un dispositivo.</app-note>
+
+  <h2 id="interno">Cómo convive con el Wi-Fi</h2>
+  <p>Bluetooth usa la banda de 2.4 GHz, la misma que muchas redes Wi-Fi, hornos de microondas y otros aparatos. Debería ser un caos. Lo evita con una técnica llamada <strong>salto de frecuencia</strong>.</p>
+  <p>En su versión clásica, la banda se divide en 79 canales y los dos equipos cambian de canal 1600 veces por segundo, siguiendo una secuencia que solo ellos conocen. Si un canal está ocupado, se pierde un fragmento mínimo y el siguiente va por otro. Además, detectan los canales que el Wi-Fi mantiene ocupados y dejan de usarlos.</p>
+  <h3>Una red diminuta</h3>
+  <p>Los equipos conectados forman una <em>piconet</em>. Uno marca el ritmo de los saltos y puede tener hasta siete equipos activos. De ahí sale el límite de ocho dispositivos que se suele mencionar. En la práctica, el audio exige bastante, y muchos teléfonos solo reproducen música en uno o dos auriculares a la vez.</p>
+
+  <app-figure title="Esquivar al vecino" hint="Compara los choques con y sin la opción de evitar canales." note="Se muestran 14 saltos y los canales están agrupados. En la realidad ocurren 1600 por segundo."><lab-hop /></app-figure>
+  <h3>Por qué suena distinto que un cable</h3>
+  <p>La música de un CD ocupa unos 1400 kbps. Es demasiado para el enlace clásico en condiciones reales, así que el teléfono la comprime con un <strong>códec</strong> antes de enviarla, y el auricular la descomprime.</p>
+  <app-figure title="Lo que viaja por segundo" note="Valores habituales. Cada equipo negocia el suyo."><app-bars [items]="codecs" /></app-figure>
+  <p>Los dos extremos deben admitir el mismo códec. Si no coinciden, usan SBC, el que todos tienen. Ese proceso y la memoria de seguridad del auricular agregan una demora de 100 a 200 milisegundos. Al ver una película no se nota, porque la imagen se retrasa a propósito. En un juego, sí.</p>
+  <p>Y si al atender una llamada la música empeora, tampoco es una falla. El auricular pasa a otro modo, que debe transportar tu voz en sentido contrario y deja menos espacio para el sonido que escuchas.</p>
+
+  <h2 id="problemas">Cuando no funciona</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que ves</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><th>No aparece en la lista</th><td>No está en modo visible</td><td>Repite el gesto del manual y busca enseguida: ese modo suele durar pocos minutos.</td></tr>
+      <tr><th>Rechaza el PIN</th><td>El código no es el correcto</td><td>Búscalo en el manual del accesorio.</td></tr>
+      <tr><th>Ya no se conecta solo</th><td>Uno de los dos perdió la clave</td><td>Olvida el dispositivo en ambos lados y empareja de nuevo.</td></tr>
+      <tr><th>Se conecta a otro equipo</th><td>Está unido a tu portátil</td><td>Desactiva Bluetooth en la portátil o elige el equipo a mano.</td></tr>
+      <tr><th>El sonido se corta</th><td>Distancia u obstáculos</td><td>Acércate. El cuerpo humano también bloquea la señal de 2.4 GHz.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="tres-a-la-vez">Tres radios trabajando juntas</h2>
+  <p>Hay un experimento sencillo: usar los tres servicios al mismo tiempo. Puedes escuchar música (Bluetooth), investigar un tema (Wi-Fi) y recibir un mensaje de texto (celular). Prueba a apagar uno por vez y observa qué deja de funcionar. Es la mejor manera de comprobar que son <a routerLink="/redes-inalambricas">redes independientes</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Bluetooth une equipos cercanos sin infraestructura y con muy poca energía.</li>
+    <li>Para emparejar, un equipo busca y el otro debe estar en modo visible.</li>
+    <li>La clave que se genera la primera vez permite reconectarse y cifrar.</li>
+    <li>Salta de canal continuamente para convivir con otras redes.</li>
+  </ul>
+</app-lesson>

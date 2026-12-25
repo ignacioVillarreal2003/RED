@@ -1,0 +1,40 @@
+<app-lesson slug="necesidad-del-enrutamiento">
+  <p class="big">Separaste la red en partes y ahora no se hablan. Hace falta alguien que conozca más de una y sepa por dónde seguir. Ese trabajo se llama enrutamiento.</p>
+
+  <h2 id="cuando">Cuándo hace falta</h2>
+  <p>La regla es corta: si la parte de red del origen y la del destino <strong>no coinciden</strong>, tiene que intervenir un router. El destino es entonces un <app-term t="Host remoto">host remoto</app-term>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Origen</th><th>Destino</th><th>¿Hace falta un router?</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1.1.1.10</td><td class="num">1.1.1.25</td><td>No. Los dos están en 1.1.1.0</td></tr>
+      <tr><td class="num">1.1.1.10</td><td class="num">5.5.5.8</td><td>Sí. Uno está en 1.1.1.0 y el otro, en 5.5.5.0</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los ejemplos usan una máscara de 24 bits. Con otra máscara, la respuesta puede cambiar, como se ve en <a routerLink="/redes-y-hosts" fragment="mascara">Redes y hosts</a>.</p>
+
+  <h2 id="que-lee">Qué lee cada equipo</h2>
+  <p>Un switch y un router pueden recibir la misma trama y sacar conclusiones distintas, porque no miran lo mismo.</p>
+  <app-figure title="Una trama, dos lecturas" hint="Cambia el equipo que la recibe." note="Las direcciones son las de la animación del curso."><lab-reader /></app-figure>
+  <p>El router no busca el equipo 192.168.1.5. Busca la <strong>red</strong> a la que pertenece. Es como el correo entre ciudades: primero importa la ciudad y recién al final, la calle y el número.</p>
+
+  <h2 id="pasos">Los cuatro movimientos del router</h2>
+  <ol>
+    <li>Recibe la trama y quita su encabezado.</li>
+    <li>Lee la IP de destino del paquete.</li>
+    <li>Busca en su tabla el mejor camino hacia esa red.</li>
+    <li>Pone el paquete en una trama nueva y la envía.</li>
+  </ol>
+  <p>En <a routerLink="/mensajes-dentro-y-entre-redes">Mensajes dentro y entre redes</a> puedes seguirlos uno por uno.</p>
+
+  <h2 id="lugar">Su lugar en la red</h2>
+  <p>En el diseño de una red, los switches donde se enchufan los equipos forman la <app-term t="Capa de acceso">capa de acceso</app-term>. Los routers que unen esas redes trabajan en la <app-term t="Capa de distribución">capa de distribución</app-term>. Es un buen lugar para controlar: todo lo que va de una red a otra pasa por ahí.</p>
+  <app-note title="No confundas estas capas">Las de acceso y distribución describen el diseño de una red. No son las del modelo OSI ni las de TCP/IP, aunque compartan la palabra.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El enrutamiento identifica la mejor ruta hacia una red de destino.</li>
+    <li>Hace falta cuando el origen y el destino están en redes distintas.</li>
+    <li>El switch decide con la MAC y el router, con la IP.</li>
+    <li>El router busca redes, no equipos.</li>
+  </ul>
+</app-lesson>

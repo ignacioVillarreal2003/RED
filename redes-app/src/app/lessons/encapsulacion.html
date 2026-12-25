@@ -1,0 +1,44 @@
+<app-lesson slug="encapsulacion">
+  <p class="big">Durante el almuerzo, Kishori le pregunta a Rina, de soporte técnico, si su computadora con cable y su tableta sin cable se comunican de manera distinta. Rina le responde con otra pregunta: ¿cómo les envías paquetes a tus parientes en Estados Unidos?</p>
+
+  <h2 id="rina">La respuesta de Rina</h2>
+  <p>Si Kishori manda el mismo regalo a dos países, el contenido es idéntico. Lo que cambia es la forma de escribir la dirección y, quizás, el embalaje. En una red pasa lo mismo: el mensaje no varía, pero el envoltorio depende del medio que lo va a transportar.</p>
+  <app-figure title="Un contenido, dos envoltorios" hint="Compara lo que agrega el cable con lo que agrega el Wi-Fi." note="Campos principales. Una trama Wi-Fi puede llevar otros, por ejemplo los del cifrado."><lab-wrap /></app-figure>
+  <p>El paquete de adentro es igual en ambos casos. Por eso el servidor de registros no puede saber si Kishori lo consulta desde el escritorio o desde la tableta: cuando el mensaje llega, los envoltorios de su lado ya no están.</p>
+
+  <h2 id="carta">La carta y el sobre</h2>
+  <p>Poner un mensaje con cierto formato dentro de otro se llama <app-term t="Encapsulamiento">encapsulación o encapsulamiento</app-term>. Es lo que haces al meter una carta en un sobre. Cuando la otra persona la saca, hace lo contrario: el <app-term t="Desencapsulamiento">desencapsulamiento</app-term>.</p>
+  <app-figure title="Cada parte tiene su equivalente" hint="Selecciona una parte del sobre. Después ábrelo."><lab-letter /></app-figure>
+  <p>Fíjate en lo que puede leer el cartero. Ve dos direcciones y nada más, y con eso le alcanza. Esa separación es la idea central: <strong>quien transporta no necesita entender lo que transporta</strong>.</p>
+  <p>También importa el orden. Si intercambias remitente y destinatario, la carta vuelve a tu casa. Si escribes la dirección en el reverso, quizá no llegue nunca. Un mensaje de red sin el formato correcto corre la misma suerte: no se entrega, o el destino no lo puede procesar.</p>
+
+  <h2 id="trama">La trama, el sobre de cada red</h2>
+  <p>Antes de salir a la red, cada mensaje se encapsula en una <app-term t="Trama">trama</app-term>. Contiene la dirección de destino y la de origen, y su formato depende de dos cosas: qué tipo de mensaje es y por qué canal viaja.</p>
+  <app-note kind="precision">En la comparación clásica, el sello representa el «fin de la trama». Es una licencia: Ethernet no tiene un campo que diga «aquí termina». Lo último que se envía es un control de errores, y el final se reconoce porque la señal se detiene.</app-note>
+
+  <h2 id="dos-sobres">Un sobre dentro de otro</h2>
+  <p>El protocolo <app-term t="IP">IP</app-term> también funciona como un sobre: indica de dónde sale el mensaje y adónde va. Entonces, ¿para qué hacen falta los dos?</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Paquete IP</th><th>Trama</th></tr></thead>
+    <tbody>
+      <tr><th>Alcance</th><td>Todo el viaje, por una o más redes</td><td>Un solo tramo, dentro de una red</td></tr>
+      <tr><th>Direcciones</th><td>IP</td><td>MAC</td></tr>
+      <tr><th>En cada router</th><td>Se conserva</td><td>Se quita y se crea una nueva</td></tr>
+      <tr><th>Se parece a</th><td>La dirección final de una encomienda</td><td>La etiqueta que pone cada transportista</td></tr>
+    </tbody>
+  </table></div>
+  <p>Puedes seguir ese cambio de sobres, tramo por tramo, en <a routerLink="/componentes-de-la-red">Componentes de la red</a>, y ver todas las capas juntas en <a routerLink="/la-pila-de-protocolos" fragment="envolver">La pila de protocolos</a>.</p>
+
+  <h2 id="ipv6">El sobre de IPv6</h2>
+  <p>Así es el encabezado de un paquete <app-term t="IPv6">IPv6</app-term>. Mide siempre 40 bytes, y 32 de ellos son las dos direcciones.</p>
+  <app-figure title="Cuarenta bytes" hint="Selecciona un campo." note="El ancho muestra los bits de cada campo. Las direcciones, de 16 bytes, no están a escala."><lab-ip6 /></app-figure>
+  <p>No hace falta memorizarlo. Lo interesante es ver que un encabezado no es más que un formulario: cada dato está siempre en la misma posición, así que un router encuentra el destino sin tener que buscarlo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Encapsular es poner un mensaje dentro de otro formato, como una carta en un sobre.</li>
+    <li>La trama es el sobre de cada red, y cambia según el medio.</li>
+    <li>El paquete IP lleva las direcciones de todo el recorrido.</li>
+    <li>El contenido puede ser idéntico por cable y por Wi-Fi.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,29 @@
+<app-lesson slug="comando-ipconfig">
+  <p class="big">Antes de culpar a la red, conviene mirar el propio equipo. Con una dirección equivocada, la mejor conexión del mundo no sirve de nada.</p>
+
+  <h2 id="leer">Leer la salida</h2>
+  <p><app-term t="ipconfig">ipconfig</app-term> muestra la configuración IP de cada tarjeta de red. Con <code>/all</code> agrega la dirección MAC, DNS y los datos de DHCP. Cuatro de estos cinco equipos tienen un problema.</p>
+  <app-figure title="¿Qué le pasa a cada equipo?" hint="Selecciona las líneas, decide qué está mal y mira el diagnóstico." note="El primero usa los datos del ejemplo del curso. Los nombres de las líneas pueden variar según la versión de Windows."><lab-ipconf /></app-figure>
+  <p>En la salida real aparecen todas las tarjetas, incluidas las que no usas. Es normal que una diga «medios desconectados»: si trabajas por Wi-Fi, la de cable no tiene nada enchufado. Busca la que estás usando.</p>
+
+  <h2 id="orden">Tres datos, en este orden</h2>
+  <ol>
+    <li><strong>La dirección IPv4.</strong> Si falta o empieza con 169.254, no sigas: el problema es ese.</li>
+    <li><strong>La puerta de enlace.</strong> Tiene que ser de la misma red que tu equipo.</li>
+    <li><strong>Los servidores DNS.</strong> Se ven con <code>/all</code>.</li>
+  </ol>
+  <app-note title="El signo % de IPv6">En <code>fe80::a1cc:4239:d3ab:2675%6</code>, el <code>%6</code> no es parte de la dirección. Indica a qué tarjeta de tu equipo pertenece, porque las direcciones de enlace local se repiten en todas.</app-note>
+
+  <h2 id="renovar">Pedir una configuración nueva</h2>
+  <p>Si la dirección llega por DHCP, puedes devolverla y pedir otra. Es útil cuando los datos quedaron viejos, por ejemplo después de cambiar el router.</p>
+  <app-figure title="Liberar y renovar" hint="Usa los comandos con el servidor encendido y apagado."><lab-lease /></app-figure>
+  <p>Si no se renueva, mira la luz de enlace de la tarjeta. Apagada, falta la conexión física. Encendida, el problema está en el servidor DHCP o en el camino hacia él.</p>
+  <p>Hay otra opción que no aparece en el curso y conviene conocer: <code>ipconfig /flushdns</code>. Borra las respuestas de DNS guardadas en tu equipo, y ayuda cuando un sitio cambió de dirección y tú sigues yendo a la anterior.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li><code>ipconfig</code> muestra la dirección, la máscara y la puerta de enlace.</li>
+    <li><code>/all</code> agrega la dirección MAC, DNS y DHCP.</li>
+    <li><code>/release</code> devuelve la configuración y <code>/renew</code> pide otra.</li>
+  </ul>
+</app-lesson>

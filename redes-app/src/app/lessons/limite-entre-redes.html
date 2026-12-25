@@ -1,0 +1,48 @@
+<app-lesson slug="limite-entre-redes">
+  <p class="big">La caja con antenas de tu casa está en dos lugares a la vez. Una de sus caras pertenece a tu red y la otra, a la del proveedor. La frontera pasa justo por el medio.</p>
+
+  <h2 id="dos-lados">Adentro y afuera</h2>
+  <p>Todo lo que se conecta al router por cable o por Wi-Fi forma la <app-term t="Red interna">red interna</app-term>. Del otro lado, donde llega el proveedor, está la <app-term t="Red externa">red externa</app-term>. El router tiene una dirección en cada una y un papel distinto en cada una.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Adentro</th><th>Afuera</th></tr></thead>
+    <tbody>
+      <tr><th>El router es</th><td>Servidor DHCP: reparte</td><td>Cliente DHCP: pide</td></tr>
+      <tr><th>Su dirección</th><td>Privada, casi siempre la primera de la red</td><td>La que asigna el proveedor</td></tr>
+      <tr><th>En la figura del curso</th><td class="num">192.168.1.1</td><td class="num">192.150.45.3</td></tr>
+      <tr><th>Quién la decide</th><td>Tú</td><td>El proveedor</td></tr>
+    </tbody>
+  </table></div>
+  <app-figure title="Las dos caras del router" hint="Cambia quién le da la dirección externa y qué red usas adentro." note="El primer caso usa las direcciones de la figura del curso. Las demás son de ejemplo."><lab-border /></app-figure>
+
+  <h2 id="choque">Cuando los dos lados se llaman igual</h2>
+  <p>El tercer caso del simulador ocurre en muchas casas. Compras un router y lo conectas al que instaló el proveedor. Si los dos vienen de fábrica con 192.168.1.0/24, el nuevo queda con la misma red a ambos lados y no puede separarlas.</p>
+  <p>Algunos modelos lo detectan y cambian su red interna solos. Si el tuyo no lo hace, tienes dos soluciones: cambiar tú la red interna o configurarlo como punto de acceso. Con la segunda deja de ser un límite, y además evitas el <app-term t="Doble NAT">doble NAT</app-term>.</p>
+
+  <h2 id="proteccion">¿El límite protege?</h2>
+  <p>El curso explica que las direcciones privadas impiden, en forma predeterminada, llegar directamente a la red interna desde Internet. Es cierto, pero conviene saber qué hace cada pieza:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pieza</th><th>Qué aporta</th><th>Qué no hace</th></tr></thead>
+    <tbody>
+      <tr><th>Dirección privada</th><td>Desde Internet no hay ruta hacia ella</td><td>No impide que un equipo de adentro abra una conexión peligrosa</td></tr>
+      <tr><th>NAT</th><td>Sin una línea en la tabla, no sabe a quién entregar lo que llega</td><td>No revisa si el contenido es malicioso</td></tr>
+      <tr><th><app-term t="Firewall">Firewall</app-term></th><td>Decide con reglas qué pasa y qué se bloquea</td><td>No reemplaza a las actualizaciones</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">Las dos primeras dificultan el acceso como efecto secundario. La única pensada para proteger es el firewall. Esto importa con IPv6, donde los equipos suelen tener direcciones públicas y no hay NAT.</app-note>
+
+  <h2 id="ver">Encuentra tu propio límite</h2>
+  <ol>
+    <li>Mira la puerta de enlace en tu equipo: es la cara interna.</li>
+    <li>Escríbela en el navegador para entrar al router y busca la dirección de «WAN» o «Internet»: es la cara externa.</li>
+    <li>Compárala con la que muestra una página del tipo «cuál es mi IP».</li>
+  </ol>
+  <p>Si las dos últimas coinciden, tu router tiene una dirección pública propia. Si son distintas, hay otra traducción más adelante: un segundo router en tu casa o el <app-term t="CGNAT">CGNAT</app-term> del proveedor. Desactiva la VPN antes de comparar, porque también cambia el resultado.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El router es el límite entre la red interna y la externa.</li>
+    <li>Adentro reparte direcciones privadas. Afuera recibe una del proveedor.</li>
+    <li>Las dos redes deben ser distintas.</li>
+    <li>Las direcciones privadas no reemplazan al firewall.</li>
+  </ul>
+</app-lesson>

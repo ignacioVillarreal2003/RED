@@ -1,0 +1,39 @@
+<app-lesson slug="servidores-dhcp">
+  <p class="big">Entras a una cafetería, eliges su Wi-Fi y ya puedes navegar. En ese segundo, tu teléfono pidió una dirección y alguien se la dio. ¿Quién? Casi siempre, la cajita que está detrás del mostrador.</p>
+
+  <h2 id="quien">Quién reparte</h2>
+  <p>Un <app-term t="Servidor DHCP">servidor DHCP</app-term> no es un tipo de aparato, sino un programa. Puede ejecutarse en equipos muy distintos:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lugar</th><th>Quién suele hacerlo</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><th>Casa o comercio pequeño</th><td>El router inalámbrico</td><td>Ya está ahí y viene listo para usar</td></tr>
+      <tr><th>Empresa mediana o grande</th><td>Un servidor dedicado, con Windows Server o Linux</td><td>Administra miles de equipos y muchas redes desde un solo lugar</td></tr>
+      <tr><th>Equipo conectado directamente al proveedor</th><td>El servidor del ISP</td><td>No hay un router propio en el medio</td></tr>
+      <tr><th>Algunas oficinas</th><td>Un router profesional o un switch de capa 3</td><td>Evita comprar un servidor</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="dos-papeles">El router que pide y reparte</h2>
+  <p>El router de tu casa cumple dos papeles a la vez. Hacia afuera es <app-term t="Cliente DHCP">cliente</app-term> del proveedor. Hacia adentro, es el servidor de todos tus equipos.</p>
+  <app-figure title="Cliente de un lado, servidor del otro" hint="Avanza y mira cómo cambia de papel.">
+    <app-net-map label="El router entre el servidor del proveedor y los equipos de la casa" [nodes]="nodes" [links]="links" [steps]="steps" [height]="340" [mobileHeight]="560" />
+  </app-figure>
+  <p>Por eso hay una <a routerLink="/direcciones-publicas-y-privadas">dirección pública</a> afuera y direcciones privadas adentro. El router las conecta con NAT.</p>
+  <app-note title="Un problema clásico">Si conectas un segundo router para ampliar el Wi-Fi, habrá dos servidores DHCP. Según cómo lo conectes, algunos equipos recibirán los datos de uno y otros, los del otro. La solución habitual es configurar el segundo como punto de acceso, lo que apaga su servidor.</app-note>
+
+  <h2 id="alcanza">¿Alcanzan las direcciones?</h2>
+  <p>El dueño de la cafetería nota que por la tarde los clientes se quejan: el Wi-Fi conecta, pero no funciona. Las mesas están medio vacías. El problema es cuánto duran los arrendamientos.</p>
+  <app-figure title="Un día en la cafetería" hint="Cambia la duración del arrendamiento y mira las barras." note="Modelo simplificado: abre a las 8, cada cliente se queda 45 minutos con un solo dispositivo y se va sin avisar. El número de abajo es la hora."><lab-pool /></app-figure>
+  <p>Donde la gente entra y sale, conviene un plazo corto. En una oficina, donde siempre están los mismos, uno largo evita trabajo innecesario al servidor y da más margen si se cae.</p>
+
+  <h2 id="otras-redes">Un servidor para muchas redes</h2>
+  <p>El pedido de DHCP es una <a routerLink="/dominios-de-difusion">difusión</a>, y los routers no la dejan pasar. ¿Hace falta entonces un servidor en cada subred? No. Se configura un <app-term t="Agente de retransmisión DHCP">agente de retransmisión</app-term> en el router: escucha el pedido, se lo lleva al servidor central y trae la respuesta. También le dice de qué red viene, para que el servidor entregue una dirección que corresponda.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cualquier equipo con el programa adecuado puede ser servidor DHCP.</li>
+    <li>El router doméstico es cliente del proveedor y servidor de la casa.</li>
+    <li>La duración del arrendamiento determina cuántas direcciones hacen falta.</li>
+    <li>Con un agente de retransmisión, un solo servidor atiende varias redes.</li>
+  </ul>
+</app-lesson>

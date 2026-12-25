@@ -1,0 +1,42 @@
+<app-lesson slug="utilidades-de-red">
+  <p class="big">Un sitio no abre. Kishori revisa el cable, prueba con otra computadora y hace un ping. Cuando llega el técnico, la mitad del trabajo ya está hecha. No sabe más de redes que antes: sabe qué preguntar.</p>
+
+  <h2 id="cinco">Cinco comandos, cinco preguntas</h2>
+  <p>Ya vienen con el sistema operativo y se escriben en la <app-term t="CLI">línea de comandos</app-term>. En Windows, presiona la tecla Windows, escribe <code>cmd</code> y pulsa Enter.</p>
+  <app-figure title="¿Cuál usarías?" hint="Elige una pregunta y después un comando."><lab-toolbox /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Windows</th><th>Linux</th><th>Dónde se explica</th></tr></thead>
+    <tbody>
+      <tr><td><code>ipconfig</code></td><td><code>ip address</code></td><td><a routerLink="/comando-ipconfig">El comando ipconfig</a></td></tr>
+      <tr><td><code>ping</code></td><td><code>ping</code></td><td><a routerLink="/comando-ping">El comando ping</a></td></tr>
+      <tr><td><code>tracert</code></td><td><code>traceroute</code></td><td><a routerLink="/utilidades-de-red" fragment="tracert">En esta página</a></td></tr>
+      <tr><td><code>nslookup</code></td><td><code>nslookup</code> o <code>dig</code></td><td><a routerLink="/sistema-de-nombres-de-dominio" fragment="nslookup">Sistema de nombres de dominio</a></td></tr>
+      <tr><td><code>netstat</code></td><td><code>ss</code></td><td><a routerLink="/sockets-y-netstat" fragment="netstat">Sockets y netstat</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="tracert">tracert: hasta dónde llega</h2>
+  <p><app-term t="tracert">tracert</app-term> aprovecha un detalle de IP. Cada router resta 1 al <app-term t="TTL">TTL</app-term> del paquete y, si llega a cero, lo descarta y avisa. El comando envía paquetes con TTL 1, 2, 3… y anota quién avisa cada vez.</p>
+  <app-figure title="Un router por vez" hint="Avanza y después prueba con el corte." note="Direcciones de ejemplo. El comando real envía tres paquetes por salto y muestra tres tiempos."><lab-tracert /></app-figure>
+  <app-note kind="precision">El curso dice que tracert muestra la ruta «exacta». Muestra los routers que contestaron en ese momento. Algunos no lo hacen, el camino puede cambiar entre un paquete y otro, y la vuelta quizá sea distinta.</app-note>
+
+  <h2 id="kishori">El caso, paso a paso</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Prueba</th><th>Resultado</th><th>Qué descarta</th></tr></thead>
+    <tbody>
+      <tr><td>Mirar el cable</td><td>Está bien</td><td>El cable suelto</td></tr>
+      <tr><td>Abrir el sitio en la portátil</td><td>Falla</td><td>Un problema de una sola computadora</td></tr>
+      <tr><td>Ping a otro sitio</td><td>Falla</td><td>Que solo ese sitio esté caído</td></tr>
+      <tr><td>Ping a la puerta de enlace</td><td>Responde</td><td>La red local</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cada prueba elimina una explicación. Ese es el método: no buscar la causa, sino achicar la lista.</p>
+  <app-note kind="precision">Madhav concluye que falló el proveedor. Es lo más probable, pero falta una prueba. Si los pings usaron nombres, el culpable también podría ser DNS. Un ping a una dirección IP externa lo aclara.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada comando responde una pregunta distinta.</li>
+    <li><code>tracert</code> muestra en qué tramo del camino se pierden los paquetes.</li>
+    <li>Una buena prueba descarta una posibilidad.</li>
+  </ul>
+</app-lesson>

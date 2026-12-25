@@ -1,0 +1,36 @@
+<app-lesson slug="interaccion-cliente-servidor">
+  <p class="big">Kishori abre la ficha de un paciente. Lo hizo cientos de veces, pero hoy se pregunta de dónde viene. La respuesta empieza así: su computadora la pidió y otra se la dio.</p>
+
+  <h2 id="pareja">Dos programas que se entienden</h2>
+  <p>Un <app-term t="Servidor">servidor</app-term> es un host con un programa que ofrece algo. Un <app-term t="Cliente">cliente</app-term> usa otro programa para pedirlo. Funcionan aunque los hayan hecho empresas distintas, porque los dos respetan los mismos protocolos.</p>
+  <p>Una sola PC puede ser cliente de varios servicios a la vez: lees el correo, miras una página y escuchas música. En <a routerLink="/clientes-y-servidores">Clientes y servidores</a> puedes probar cómo se reparten esos papeles.</p>
+
+  <h2 id="conversacion">Una página, cinco pasos</h2>
+  <p>Este es el recorrido del primer video. Fíjate en que el servidor web recién aparece en el tercer paso.</p>
+  <app-figure title="Abrir www.learnip.com" hint="Avanza y después prueba las dos fallas." note="Direcciones y puertos del video del curso. Las fallas son un agregado."><lab-steps [nodes]="nodes" [cases]="cases" /></app-figure>
+  <p>Ese par de direcciones con sus puertos es el <app-term t="Par de sockets">par de sockets</app-term>. Se repite en todos los paquetes de la conversación, invertido en las respuestas.</p>
+  <app-note kind="precision">La transcripción dice que el puerto aleatorio se elige «abajo de 1024». Es al revés: por encima de 1023, como el 5507. Los números bajos son de los servicios conocidos.</app-note>
+
+  <h2 id="servicios">Los servicios de siempre</h2>
+  <p>La figura del curso muestra un centro de datos con seis servidores. Apágalos para descubrir para qué sirve cada uno.</p>
+  <app-figure title="¿Quién lo necesitaba?" hint="Selecciona un servicio para apagarlo o encenderlo." note="Simplificado: en la práctica, algunas respuestas de DNS podrían estar guardadas y seguir funcionando un rato."><lab-outage /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Protocolo</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><th><a routerLink="/sistema-de-nombres-de-dominio">DNS</a></th><td>Traducir nombres a direcciones IP</td></tr>
+      <tr><th><a routerLink="/http-y-html">HTTP</a></th><td>Pedir y enviar páginas web</td></tr>
+      <tr><th><a routerLink="/transferencia-ftp">FTP</a></th><td>Transferir archivos</td></tr>
+      <tr><th><a routerLink="/telnet-y-ssh">SSH</a></th><td>Administrar equipos a distancia</td></tr>
+      <tr><th><a routerLink="/correo-electronico">SMTP, POP3, IMAP</a></th><td>Enviar y leer el correo</td></tr>
+      <tr><th><a routerLink="/direcciones-estaticas-y-dinamicas">DHCP</a></th><td>Repartir direcciones IP</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">La tabla del curso dice que DNS «recupera los mensajes de correo electrónico». Es un error: eso lo hacen POP e IMAP.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El cliente inicia la conversación y el servidor responde.</li>
+    <li>Antes de pedir una página hacen falta DNS y una conexión TCP.</li>
+    <li>Cada servicio tiene su protocolo, su programa cliente y su programa servidor.</li>
+  </ul>
+</app-lesson>

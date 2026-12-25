@@ -1,0 +1,63 @@
+<app-lesson slug="la-pila-de-protocolos">
+  <p class="big">Entre personas, ningún protocolo funciona solo. En una entrevista de trabajo hay un idioma, un saludo, un trato formal y hasta una manera de vestir. Una computadora hace lo mismo con cada mensaje.</p>
+
+  <h2 id="varios">Un mensaje, varios protocolos</h2>
+  <p>Cuando pides una página web, el mensaje que sale de tu tarjeta de red no usa «el protocolo de Internet». Usa por lo menos cuatro, uno dentro de otro.</p>
+  <app-figure title="Lo que lleva un mensaje web" hint="Selecciona cada parte para ver de qué se ocupa."><app-anatomy label="Protocolos de un mensaje" [parts]="msg" [blocks]="true" /></app-figure>
+  <p>El conjunto se llama <app-term t="Pila de protocolos">pila de protocolos</app-term>. La palabra es literal: se dibujan uno encima de otro porque cada uno se apoya en el servicio del que tiene debajo. HTTP no sabe nada de pérdidas porque confía en TCP. TCP no sabe de rutas porque confía en IP. IP no sabe de cables porque confía en Ethernet.</p>
+
+  <h2 id="cuatro">Los cuatro oficios</h2>
+  <dl>
+    <dt><app-term t="HTTP">HTTP</app-term>, en la capa de aplicación</dt><dd>Se encarga de pedir y entregar páginas escritas en <app-term t="HTML">HTML</app-term>. También transporta imágenes, video y los datos de muchas aplicaciones.</dd>
+    <dt><app-term t="TCP">TCP</app-term>, en la capa de transporte</dt><dd>Numera, confirma, repite lo que falta y reordena lo que llegó fuera de orden.</dd>
+    <dt><app-term t="IP">IP</app-term>, en la capa de Internet</dt><dd>Lleva el paquete hasta el destino final, esté en la misma red o al otro lado del mundo. Hay dos versiones en uso, IPv4 e IPv6.</dd>
+    <dt><app-term t="Ethernet">Ethernet</app-term>, en la capa de acceso a la red</dt><dd>Lo mueve de una tarjeta de red a la siguiente. En una red inalámbrica, ese lugar lo ocupa Wi-Fi.</dd>
+  </dl>
+  <app-note kind="precision">«Confiable» no significa infalible. Si el cable está cortado, TCP no puede entregar nada. Lo que hace es no darte por bueno un mensaje incompleto: o llega todo y en orden, o el programa se entera de que la conexión falló.</app-note>
+
+  <h2 id="envolver">Envolver y desenvolver</h2>
+  <p>Al enviar, el mensaje baja por la pila y cada capa agrega su propio <app-term t="Encabezado">encabezado</app-term>. Es el <app-term t="Encapsulamiento">encapsulamiento</app-term>. Al recibir, sube y cada capa quita el suyo. Con cada envoltura cambia también el nombre de la unidad.</p>
+  <app-figure title="El viaje por la pila" hint="Avanza y mira cómo crece y se reduce el mensaje."><lab-stack /></app-figure>
+  <p>Observa que cada capa del destino lee exactamente lo que escribió su equivalente en el origen. Es como si TCP hablara directamente con TCP, y HTTP con HTTP, aunque los bits hayan bajado y subido por todas las demás.</p>
+
+  <h3>Un nombre para cada envoltura</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Unidad</th><th>Direcciones que agrega</th></tr></thead>
+    <tbody>
+      <tr><th>Aplicación</th><td>Datos o mensaje</td><td>Ninguna de red</td></tr>
+      <tr><th>Transporte</th><td><app-term t="Segmento">Segmento</app-term></td><td>Puertos: qué programa</td></tr>
+      <tr><th>Internet</th><td><app-term t="Paquete">Paquete</app-term></td><td>IP: qué equipo del mundo</td></tr>
+      <tr><th>Acceso a la red</th><td><app-term t="Trama">Trama</app-term></td><td>MAC: qué tarjeta de esta red</td></tr>
+    </tbody>
+  </table></div>
+  <p>En la conversación diaria se dice «paquete» para todo, y se entiende. Los nombres exactos ayudan cuando hay que encontrar un problema.</p>
+
+  <h2 id="quien-lee">Quién lee cada parte</h2>
+  <p>En el camino hay muchos equipos, y ninguno necesita abrir todo el mensaje. Cada uno mira hasta la capa que le hace falta.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Equipo</th><th>Lee hasta</th><th>Para decidir</th></tr></thead>
+    <tbody>
+      <tr><th>Switch</th><td>Ethernet</td><td>Por qué puerto sacar la trama</td></tr>
+      <tr><th>Router</th><td>IP</td><td>A qué router o red enviarlo después</td></tr>
+      <tr><th>Tu computadora y el servidor</th><td>Todo</td><td>Qué mostrar y qué responder</td></tr>
+    </tbody>
+  </table></div>
+  <p>Esto explica por qué los routers del centro de Internet pueden mover cantidades enormes de datos: no les importa si es una película o un correo. Un router doméstico es una excepción, porque también mira los puertos para repartir las respuestas entre los equipos de la casa.</p>
+
+  <h2 id="costo">Cuánto pesan los sobres</h2>
+  <p>Los encabezados ocupan lugar. En un paquete lleno de Ethernet, la proporción es muy buena:</p>
+  <app-figure title="Reparto de una trama completa" note="Valores habituales con IPv4 y sin opciones adicionales. HTTP viaja dentro de los datos."><app-bars [items]="bytes" /></app-figure>
+  <p>Son 58 bytes de envoltura para 1460 de contenido, cerca del 4 %. Pero si envías un solo carácter, los 58 siguen ahí. Por eso los programas suelen juntar datos antes de enviarlos.</p>
+
+  <h2 id="udp">Cuando TCP sobra</h2>
+  <p>La capa de transporte tiene otra opción, <app-term t="UDP">UDP</app-term>. No confirma, no reordena ni repite. Su encabezado mide 8 bytes en lugar de 20 y no necesita establecer una conexión antes de empezar. Lo usan las consultas DNS, las llamadas y los juegos en línea, donde repetir tarde es peor que perder.</p>
+  <p>La Web también está cambiando. La versión más reciente de HTTP, la 3, ya no usa TCP: se apoya en UDP y en un protocolo nuevo, QUIC, que se ocupa de las pérdidas de otra manera. Las páginas son las mismas. Se cambió una pieza de la pila y casi nadie lo notó.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada mensaje usa varios protocolos a la vez, uno por capa.</li>
+    <li>Ethernet cubre un tramo, IP todo el camino, TCP la confiabilidad y HTTP el contenido.</li>
+    <li>El origen agrega encabezados de arriba hacia abajo y el destino los quita al revés.</li>
+    <li>Conocer la pila ayuda a configurar redes y a encontrar fallas.</li>
+  </ul>
+</app-lesson>

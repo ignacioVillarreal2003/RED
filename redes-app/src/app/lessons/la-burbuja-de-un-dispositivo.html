@@ -1,0 +1,53 @@
+<app-lesson slug="la-burbuja-de-un-dispositivo">
+  <p class="big">Un diagrama de red se parece a un mapa visto desde un avión. Los dispositivos no viajan en ese avión: están en la calle, con los ojos vendados, y solo saben su propia dirección.</p>
+
+  <h2 id="dos-miradas">Nuestra mirada y la suya</h2>
+  <p>Las personas entendemos una red con un <strong>diagrama de <app-term t="Topología">topología</app-term></strong>. Muestra los dispositivos finales, como computadoras y servidores, y los intermedios, como switches y routers. También puede incluir los datos de cada uno: su <app-term t="Dirección MAC">dirección MAC</app-term>, su dirección IP, su puerta de enlace y su servidor DNS.</p>
+  <p>Ahora imagina que eres una de esas computadoras. No tienes el diagrama. No sabes cuántos equipos hay, dónde están ni qué forma tiene la red. Estás dentro de una burbuja y lo único que conoces es <strong>tu propia información de direccionamiento</strong>.</p>
+  <app-figure title="Entra en la burbuja" hint="Cambia de punto de vista. Después quita uno de los datos." note="Direcciones de ejemplo. La máscara /24 indica que los tres primeros números identifican a la red."><lab-bubble /></app-figure>
+  <p>Con tres datos sobre sí misma, esa computadora se comunica con cualquier servidor del mundo. El secreto está en que no necesita conocer el camino, sino a quién entregarle el mensaje a continuación.</p>
+
+  <h2 id="misma-red">¿Está en mi red o afuera?</h2>
+  <p>Es la primera decisión ante cada envío. La PC compara la parte de red de su propia dirección con la del destino, usando la máscara.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Destino</th><th>Comparación con 192.168.0.10 /24</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><th class="num">192.168.0.50</th><td>Los tres primeros números coinciden</td><td>Lo envía directamente</td></tr>
+      <tr><th class="num">192.168.5.50</th><td>El tercero es distinto</td><td>Lo entrega a la puerta de enlace</td></tr>
+      <tr><th class="num">203.0.113.10</th><td>Todos son distintos</td><td>Lo entrega a la puerta de enlace</td></tr>
+    </tbody>
+  </table></div>
+  <p>La <app-term t="Puerta de enlace predeterminada">puerta de enlace</app-term> es la dirección del router. Funciona como el buzón de la esquina: no hace falta saber qué ruta seguirá la carta, solo dónde dejarla. Cada router del camino repite la misma pregunta y elige el siguiente paso.</p>
+
+  <h2 id="preguntas">Las preguntas y quién las responde</h2>
+  <p>Todo lo que un dispositivo ignora lo averigua por medio de protocolos. Cada uno se ocupa de una tarea.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><th>¿Cómo me conecto físicamente?</th><td><app-term t="Ethernet">Ethernet</app-term> o un protocolo inalámbrico, como Wi-Fi</td></tr>
+      <tr><th>¿Cuál es mi dirección y en qué red estoy?</th><td><app-term t="DHCP">DHCP</app-term> o <app-term t="ICMPv6">ICMPv6</app-term></td></tr>
+      <tr><th>¿A quién le entrego lo que va afuera?</th><td>A la puerta de enlace, que también informan DHCP o ICMPv6</td></tr>
+      <tr><th>¿Qué dirección tiene ese nombre?</th><td><app-term t="DNS">DNS</app-term></td></tr>
+      <tr><th>¿Cómo llega hasta el destino final?</th><td><app-term t="IP">IP</app-term></td></tr>
+      <tr><th>¿Llegó todo? ¿Repito algo?</th><td><app-term t="TCP">TCP</app-term></td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">ICMPv6 solo interviene en redes IPv6. Allí, el router anuncia de qué red se trata y cuál es la puerta de enlace, y el dispositivo puede formar su dirección por su cuenta. En IPv4, lo habitual es que todo llegue por DHCP, como se ve en <a routerLink="/configurar-router" fragment="dhcp">Configurar un router doméstico</a>.</app-note>
+
+  <h2 id="recorrido">De no saber nada a ver una página</h2>
+  <p>Este recorrido empieza con una PC recién conectada y termina con una página en la pantalla. En cada paso, un protocolo le da el dato que le faltaba.</p>
+  <app-figure title="Abrir www.example.com" hint="Avanza y fíjate en qué sabe la PC después de cada mensaje." note="Versión simplificada: se omiten el inicio de la conexión TCP y el cifrado."><app-sequence alt="Desde la conexión a la red hasta la página" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <p>La información viaja en unidades pequeñas llamadas <app-term t="Paquete">paquetes</app-term>, y cada uno puede perderse o llegar desordenado. IP los transporta sin prometer nada. TCP detecta los huecos y pide que se repitan.</p>
+
+  <h2 id="ver">Mira tu propia burbuja</h2>
+  <p>En Windows, un comando muestra lo que tu computadora sabe de sí misma. Abre el símbolo del sistema y escribe <code>ipconfig /all</code>. Entre muchas líneas, aparecerán estas:</p>
+  <app-code title="Resultado resumido, con datos de ejemplo" lang="consola" [code]="'C:\\> ipconfig /all\n\nDirección física. . . . . . . : 00-00-5E-00-53-1A\nDirección IPv4. . . . . . . . : 192.168.0.10\nMáscara de subred . . . . . . : 255.255.255.0\nPuerta de enlace predeterminada : 192.168.0.1\nServidores DNS. . . . . . . . : 192.0.2.53'" />
+  <p>Si algo no funciona, esta lista es un buen comienzo. Sin puerta de enlace no hay salida a Internet. Sin servidor DNS no abren las páginas por su nombre. Y si la dirección empieza con <code>169.254</code>, la PC se la inventó porque nadie respondió a su pedido.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un dispositivo no ve la red: solo conoce sus propios datos de direccionamiento.</li>
+    <li>Ante cada envío decide si el destino está en su red. Si no lo está, usa la puerta de enlace.</li>
+    <li>Lo demás se lo informan los protocolos, cada uno con una tarea distinta.</li>
+  </ul>
+</app-lesson>

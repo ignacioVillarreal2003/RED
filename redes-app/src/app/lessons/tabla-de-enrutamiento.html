@@ -1,0 +1,48 @@
+<app-lesson slug="tabla-de-enrutamiento">
+  <p class="big">El GPS de Kishori encuentra otro camino cuando el habitual está congestionado. Un router también elige caminos. Lo hace con una lista corta, millones de veces por segundo, y sin mirar el tránsito.</p>
+
+  <h2 id="leer">Cómo se lee</h2>
+  <p>La <app-term t="Tabla de enrutamiento">tabla de enrutamiento</app-term> no contiene una línea por equipo, sino una por red. Esta es la de la figura del curso, con un router entre dos switches:</p>
+  <app-figure title="Una entrada de la tabla" hint="Selecciona cada parte."><app-anatomy label="Entrada de una tabla de enrutamiento" [parts]="parts" [blocks]="true" /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Red</th><th>Puerto</th><th>Quién está ahí</th></tr></thead>
+    <tbody>
+      <tr><th>C</th><td class="num">10.0.0.0/8</td><td>FastEthernet0/0</td><td>H1 a H4, de 10.1.21.1 a 10.1.21.4</td></tr>
+      <tr><th>C</th><td class="num">172.16.0.0/16</td><td>FastEthernet0/1</td><td>H5 a H8, de 172.16.1.3 a 172.16.1.6</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="elegir">Cómo elige</h2>
+  <p>El router compara el destino con cada línea. Si coincide más de una, usa la del <app-term t="Prefijo más largo">prefijo más largo</app-term>, porque describe mejor el lugar. «Calle Mayor 14» es más útil que «España».</p>
+  <app-figure title="Busca una ruta" hint="Escribe un destino y quita rutas para ver qué pasa." note="Las dos rutas con C son las de la figura del curso. Las otras tres son un agregado para mostrar los demás tipos."><lab-rtable /></app-figure>
+  <p>La <app-term t="Ruta predeterminada">ruta predeterminada</app-term> se escribe 0.0.0.0/0. No exige ningún bit en común, así que coincide con todo y gana solo cuando no hay nada mejor. Sin ella, lo desconocido se descarta.</p>
+
+  <h2 id="origen">De dónde salen las rutas</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>En Cisco</th><th>Quién la agrega</th><th>Cuándo conviene</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="Ruta conectada directamente">Conectada</app-term></th><td>C</td><td>Aparece sola al activar una interfaz con dirección</td><td>Siempre está</td></tr>
+      <tr><th><app-term t="Ruta estática">Estática</app-term></th><td>S</td><td>Un administrador</td><td>Redes pequeñas, o una única salida</td></tr>
+      <tr><th><app-term t="Ruta dinámica">Dinámica</app-term></th><td>O, D, R, B</td><td>El router, con lo que le informan otros</td><td>Redes grandes o con caminos de reserva</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las letras de las dinámicas indican el <app-term t="Protocolo de enrutamiento">protocolo de enrutamiento</app-term>: O es <app-term t="OSPF">OSPF</app-term>, D es EIGRP, R es RIP y B es BGP.</p>
+  <app-figure title="¿Se dan cuenta solos?" hint="Corta el enlace directo con cada tipo de rutas. Después prueba la congestión."><lab-dyn /></app-figure>
+
+  <h2 id="congestion">La pregunta de Kishori</h2>
+  <p>¿Las redes encuentran un camino más rápido cuando hay congestión? En general, no por sí solas. Los protocolos más usados comparan caminos con una <app-term t="Métrica">métrica</app-term>, como la cantidad de saltos o la velocidad del enlace, y esos valores no cambian con el tráfico del momento.</p>
+  <p>Si lo hicieran, todos se desviarían a la vez, congestionarían el otro camino y volverían. Contra la congestión se usan otras herramientas: repartir el tráfico entre caminos equivalentes, dar prioridad a lo urgente con <app-term t="QoS">QoS</app-term>, dividir la red o contratar más capacidad. Hay equipos que sí miden cada enlace y eligen según el resultado, sobre todo entre sucursales. Se conocen como SD-WAN.</p>
+  <app-note kind="precision">El curso dice que las tablas no tienen relación con hosts individuales. Es la idea correcta, con excepciones: un router Cisco muestra sus propias direcciones con la letra L y /32, y se puede crear una ruta hacia un solo equipo.</app-note>
+
+  <h2 id="ver">Mira una de verdad</h2>
+  <app-code title="La tabla del simulador, en un router Cisco (simplificada)" [code]="code" />
+  <p>Entre corchetes van dos números. El primero indica cuánto se confía en la fuente y el segundo es la métrica. En ambos, menos es mejor. Tu computadora también tiene una tabla: en Windows se ve con <code>route print</code> y en Linux, con <code>ip route</code>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La tabla contiene redes y el camino hacia cada una.</li>
+    <li>Las rutas remotas se escriben a mano o se aprenden de otros routers.</li>
+    <li>Si coinciden varias, gana la más específica.</li>
+    <li>Sin una ruta ni una ruta predeterminada, el paquete se descarta.</li>
+  </ul>
+</app-lesson>

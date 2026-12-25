@@ -1,0 +1,46 @@
+<app-lesson slug="unidifusion-difusion-multidifusion">
+  <p class="big">Kishori recibe a una paciente nueva, Divya, que habla telugu y muy poco inglés. ¿Alguien del próximo turno conoce ese idioma? Puede escribirle a una compañera, a todo el hospital o solo a las enfermeras de ese turno.</p>
+
+  <h2 id="tres">Uno, todos o algunos</h2>
+  <p>Un equipo tiene las mismas tres opciones, y la diferencia está solo en la <strong>dirección de destino</strong>.</p>
+  <app-figure title="El mismo switch, tres resultados" hint="Cambia el tipo de transmisión y mira quién procesa el paquete." note="Red 172.16.4.0/24. La dirección del grupo es de ejemplo."><lab-cast /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Unidifusión</th><th>Difusión</th><th>Multidifusión</th></tr></thead>
+    <tbody>
+      <tr><th>En el hospital</th><td>Un correo a una compañera</td><td>Un correo a todo el personal</td><td>Un correo al próximo turno</td></tr>
+      <tr><th>Para quién</th><td>Un equipo</td><td>Todos los de la red</td><td>Los suscriptos a un grupo</td></tr>
+      <tr><th>Destino</th><td class="num">172.16.4.253</td><td class="num">255.255.255.255</td><td class="num">224.0.0.5</td></tr>
+      <tr><th>Se usa para</th><td>Casi todo: web, correo, impresión</td><td>Buscar algo sin saber quién lo tiene</td><td>Televisión por IP y avisos entre routers</td></tr>
+    </tbody>
+  </table></div>
+  <p>La dirección de <strong>origen</strong> siempre es de unidifusión. Un mensaje puede tener muchos lectores, pero lo escribe uno solo.</p>
+
+  <h2 id="unidifusion">Unidifusión: de uno a uno</h2>
+  <p>La <app-term t="Unidifusión">unidifusión</app-term> es lo normal. Las direcciones que sirven para esto terminan en 223.255.255.255, y dentro de ese rango hay varias con usos reservados, que se ven en <a routerLink="/direcciones-de-uso-especial">Direcciones de uso especial</a>.</p>
+
+  <h2 id="difusion">Difusión: de uno a todos</h2>
+  <p>En una <app-term t="Difusión">difusión</app-term>, todos los bits de la parte de host valen uno. Hay dos maneras de escribirla:</p>
+  <ul>
+    <li><strong><app-term t="Difusión limitada">Limitada</app-term>:</strong> 255.255.255.255. Significa «todos los que están aquí». Sirve incluso cuando el equipo todavía no sabe en qué red está.</li>
+    <li><strong><app-term t="Difusión dirigida">Dirigida</app-term>:</strong> 172.16.4.255. Significa «todos los de la red 172.16.4.0/24».</li>
+  </ul>
+  <p>El switch la copia en todos los puertos y el router no la deja pasar. Es una suerte: si las difusiones cruzaran los routers, cada equipo del mundo recibiría las de todos los demás.</p>
+  <app-note kind="precision">La difusión dirigida podría enviarse desde otra red, y en los años noventa se abusó de eso para inundar a una víctima con las respuestas de cientos de equipos. Desde entonces, los routers la bloquean de fábrica.</app-note>
+  <p>Cada difusión interrumpe a <em>todos</em>, incluso a los que no les interesa. En una red grande eso se nota, y es el motivo de <a routerLink="/dominios-de-difusion">dividirla</a>. IPv6 directamente la eliminó y usa multidifusión en su lugar.</p>
+
+  <h2 id="multidifusion">Multidifusión: de uno a un grupo</h2>
+  <p>En la <app-term t="Multidifusión">multidifusión</app-term>, el origen envía <strong>un solo paquete</strong> a la dirección de un <app-term t="Grupo de multidifusión">grupo</app-term>. Las direcciones de grupo van de 224.0.0.0 a 239.255.255.255. Un equipo se suscribe por medio de un programa y, desde ese momento, atiende dos direcciones: la suya y la del grupo.</p>
+  <app-figure title="Un video de 5 Mbps para muchos" hint="Cambia cuántos equipos hay y cuántos quieren ver el video."><lab-cost /></app-figure>
+  <p>Los routers la usan entre ellos. Los que hablan <app-term t="OSPF">OSPF</app-term>, un protocolo para intercambiar rutas, se escuchan en 224.0.0.5. Los demás equipos reciben esos paquetes y los ignoran.</p>
+  <h3>¿Cómo sabe la red quién se suscribió?</h3>
+  <p>Con <app-term t="IGMP">IGMP</app-term>, el equipo avisa que quiere unirse a un grupo. Muchos switches escuchan esos avisos y entregan los paquetes solo en los puertos correspondientes. Los más sencillos los copian en todos.</p>
+  <app-note title="¿Y las transmisiones en vivo de Internet?">Casi siempre son unidifusión. Los routers de Internet no suelen reenviar multidifusión entre proveedores, así que cada espectador recibe su propia copia, desde un servidor cercano.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La unidifusión va a uno, la difusión a todos y la multidifusión a un grupo.</li>
+    <li>El origen siempre es una dirección de unidifusión.</li>
+    <li>Los routers no reenvían las difusiones.</li>
+    <li>La multidifusión ahorra tráfico y usa de 224.0.0.0 a 239.255.255.255.</li>
+  </ul>
+</app-lesson>

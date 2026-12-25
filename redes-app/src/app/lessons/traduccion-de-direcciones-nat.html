@@ -1,0 +1,54 @@
+<app-lesson slug="traduccion-de-direcciones-nat">
+  <p class="big">Internet no sabe llegar a 192.168.1.15. Aun así, el equipo que tiene esa dirección abre páginas todo el día. Alguien le presta otra identidad al salir y recuerda a quién devolverle las respuestas.</p>
+
+  <h2 id="problema">Una dirección que no sale</h2>
+  <p>Las direcciones <app-term t="Dirección privada">privadas</app-term> funcionan bien dentro de una organización, incluso entre varias de sus redes. Pero Internet solo transporta las <app-term t="Dirección pública">públicas</app-term>. <app-term t="NAT">NAT</app-term> es el puente entre las dos.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Red privada</th><th>Máscara habitual</th><th>Equipos por red</th><th>Dónde se ve</th></tr></thead>
+    <tbody>
+      <tr><th class="num">192.168.x.x</th><td>24 bits</td><td>254</td><td>Casas y oficinas pequeñas</td></tr>
+      <tr><th class="num">172.16.x.x</th><td>16 bits</td><td>65 534</td><td>Organizaciones medianas</td></tr>
+      <tr><th class="num">10.x.x.x</th><td>8 bits</td><td>16 777 214</td><td>Empresas muy grandes, casi siempre dividida en subredes</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">El video menciona solo 172.16, pero el bloque reservado llega hasta 172.31. Las máscaras tampoco son fijas: puedes usar 10.0.0.0 con 24 bits en tu casa. Los límites exactos están en <a routerLink="/direcciones-publicas-y-privadas" fragment="rangos">Direcciones públicas y privadas</a>.</app-note>
+
+  <h2 id="tabla">La tabla que lo hace posible</h2>
+  <p>El router guarda una <app-term t="Tabla de traducción">tabla de traducción</app-term>. Cada línea une una dirección privada con la que la representa en Internet. Este es el ejemplo del video:</p>
+  <app-figure title="Ida y vuelta de un paquete" hint="Avanza y mira en qué momento cambia cada dirección." note="Son las direcciones del video. Las públicas pueden pertenecer a alguien en la realidad: no las uses para hacer pruebas."><lab-trans /></app-figure>
+  <p>Hay una simetría útil para recordarlo: al salir cambia el <strong>origen</strong> y al volver cambia el <strong>destino</strong>. La dirección del servidor no se modifica nunca.</p>
+
+  <h2 id="tipos">¿Una dirección para cada uno?</h2>
+  <p>En el video, cada host recibe su propia dirección registrada. Es fácil de entender, pero gasta una por equipo. Existen tres variantes:</p>
+  <ul>
+    <li><strong><app-term t="NAT estático">Estático</app-term>:</strong> la pareja es siempre la misma. Se usa para un servidor que debe ser accesible desde afuera.</li>
+    <li><strong><app-term t="NAT dinámico">Dinámico</app-term>:</strong> el router toma una dirección libre de un grupo y la devuelve cuando ya no se usa.</li>
+    <li><strong><app-term t="PAT">PAT</app-term>, o NAT con sobrecarga:</strong> todos comparten una dirección y se distinguen por el número de puerto. Es lo que hace el router de tu casa.</li>
+  </ul>
+  <app-figure title="¿Cuántos pueden salir?" hint="Cambia el tipo de NAT, la cantidad de equipos y las direcciones disponibles." note="La tabla muestra hasta cinco líneas: las cuatro primeras y la última."><lab-natpool /></app-figure>
+  <p>Con PAT, una dirección dispone de unos 64 000 puertos por protocolo. No es infinito: un equipo puede tener decenas de conexiones abiertas a la vez.</p>
+
+  <h2 id="desde-afuera">Llegar desde afuera</h2>
+  <p>La tabla se completa cuando alguien sale. Si la conexión empieza en Internet, no hay ninguna línea que la explique. Para ver una cámara a distancia o alojar una partida, se agrega una regla fija llamada <app-term t="Reenvío de puertos">reenvío de puertos</app-term>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que llega</th><th>Con esta regla</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><th>Conexión al puerto 8443</th><td class="num">8443 → 192.168.1.40:443</td><td>El router la entrega a la cámara</td></tr>
+      <tr><th>Conexión al puerto 23</th><td>Ninguna</td><td>Se descarta</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Antes de abrir un puerto">Queda abierto para todo Internet, no solo para ti. Usa contraseñas propias y equipos actualizados. Cuando sea posible, prefiere una <app-term t="VPN">VPN</app-term>.</app-note>
+
+  <h2 id="cisco">En un router profesional</h2>
+  <p>Este es un ejemplo de PAT en Cisco IOS. Indica qué lado es el interno, cuál es el externo y qué direcciones se traducen.</p>
+  <app-code title="PAT con la dirección de la interfaz externa en Cisco IOS" [code]="code" />
+  <p>La palabra <code>overload</code> es la que permite compartir la dirección. Con <code>show ip nat translations</code> se ve la tabla.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>NAT permite que un equipo con dirección privada se comunique por Internet.</li>
+    <li>Al salir cambia el origen. Al volver, la tabla permite reponer el destino.</li>
+    <li>Con PAT, muchos equipos comparten una sola dirección pública.</li>
+    <li>Para recibir conexiones desde afuera hace falta una regla.</li>
+  </ul>
+</app-lesson>

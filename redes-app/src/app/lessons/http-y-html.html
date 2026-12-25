@@ -1,0 +1,33 @@
+<app-lesson slug="http-y-html">
+  <p class="big">HTTP y HTML se parecen hasta en el nombre, pero uno es el camión y el otro, la carga. HTTP lleva la página. HTML es la página.</p>
+
+  <h2 id="dos-siglas">Dos siglas, dos trabajos</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th><app-term t="HTTP">HTTP</app-term></th><th><app-term t="HTML">HTML</app-term></th></tr></thead>
+    <tbody>
+      <tr><th>Qué es</th><td>Un protocolo</td><td>Un lenguaje de etiquetas</td></tr>
+      <tr><th>De qué se ocupa</th><td>De pedir y entregar</td><td>De describir qué es cada parte de la página</td></tr>
+      <tr><th>Quién lo usa</th><td>El navegador y el servidor, para hablar entre sí</td><td>El navegador, para mostrar la página</td></tr>
+    </tbody>
+  </table></div>
+  <p>El orden siempre es el mismo: DNS da la dirección, el navegador pide la página por HTTP, el servidor envía el HTML y el navegador lo interpreta. En <a routerLink="/clientes-y-servidores" fragment="http">Clientes y servidores</a> puedes leer una solicitud y su respuesta por dentro.</p>
+
+  <h2 id="etiquetas">De código a página</h2>
+  <p>Una <app-term t="Etiqueta HTML">etiqueta</app-term> rodea el texto e indica qué es: un título, un párrafo, algo importante. Modifica el código y mira el resultado.</p>
+  <app-figure title="Escribe una página" hint="Cambia el texto, agrega etiquetas o quítalas todas."><lab-html /></app-figure>
+  <p>Sin etiquetas, el navegador no sabe qué es un título y qué es una lista. El texto está completo, pero perdió su estructura.</p>
+  <p>Para ver el código de una página real, presiona Ctrl + U en Chrome, Edge o Firefox. Además de HTML encontrarás referencias a otros archivos: imágenes, estilos y programas. Cada uno se pide aparte.</p>
+
+  <h2 id="https">Lo que ve quien escucha</h2>
+  <p>HTTP envía todo como texto común. <app-term t="HTTPS">HTTPS</app-term> es el mismo protocolo, pero protegido por <app-term t="TLS">TLS</app-term>.</p>
+  <app-figure title="Kishori abre una ficha desde una red pública" hint="Cambia de protocolo." note="Datos inventados."><lab-https /></app-figure>
+  <app-note kind="precision">El texto del curso dice que «las solicitudes de HTTP se envían al puerto 443». Son las de HTTPS. Las de HTTP van al 80.</app-note>
+  <app-note title="El candado no certifica honestidad">HTTPS asegura que nadie lea ni altere lo que envías, y que el sitio controla ese dominio. No dice si sus dueños son de fiar: un sitio de estafas también puede tenerlo. Por eso conviene <a routerLink="/partes-de-una-uri" fragment="leer">leer bien la dirección</a>.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>HTTP define cómo se pide y se entrega. HTML, qué contiene la página.</li>
+    <li>HTTP usa el puerto 80 y HTTPS, el 443.</li>
+    <li>Con HTTP, cualquiera que esté en el camino puede leer los datos.</li>
+  </ul>
+</app-lesson>

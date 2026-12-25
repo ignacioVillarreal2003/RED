@@ -1,0 +1,37 @@
+<app-lesson slug="direccion-mac-y-direccion-ip">
+  <p class="big">Kishori mira su teléfono en el hospital y después en su casa. La dirección IP cambió. La MAC, no. ¿Para qué necesita dos direcciones un mismo aparato?</p>
+
+  <h2 id="kishori">Una depende del lugar, la otra del aparato</h2>
+  <p>La IP la entrega cada red por <app-term t="DHCP">DHCP</app-term>, así que cambia con el lugar. La MAC viene grabada en la tarjeta de red. Se parecen al domicilio y al nombre de una persona: si te mudas, cambia uno y el otro sigue igual.</p>
+  <app-figure title="Un teléfono en tres lugares" hint="Cambia de lugar. Después activa la MAC aleatoria y vuelve a recorrerlos." note="Las direcciones son de ejemplo."><lab-phone /></app-figure>
+  <app-note kind="precision">El curso dice que la MAC es siempre la misma. La de fábrica sí, pero muchos teléfonos actuales muestran una <app-term t="Dirección MAC aleatoria">MAC aleatoria</app-term> distinta en cada red Wi-Fi, para que no se los pueda seguir de un lugar a otro.</app-note>
+
+  <h2 id="funciones">Dos preguntas distintas</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th><app-term t="Dirección física">Dirección física</app-term> (MAC)</th><th><app-term t="Dirección lógica">Dirección lógica</app-term> (IP)</th></tr></thead>
+    <tbody>
+      <tr><th>Qué responde</th><td>¿Quién recibe esto ahora?</td><td>¿Adónde va finalmente?</td></tr>
+      <tr><th>Capa</th><td>2, enlace de datos</td><td>3, red</td></tr>
+      <tr><th>Dónde viaja</th><td>En la trama</td><td>En el paquete</td></tr>
+      <tr><th>Hasta dónde sirve</th><td>Dentro de la red local</td><td>De un extremo al otro</td></tr>
+      <tr><th>Quién la mira</th><td>El switch y la tarjeta de red</td><td>El router y el sistema operativo</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="misma-red">El caso simple: están en la misma red</h2>
+  <p>PC1 quiere enviarle algo a PC2. Las dos están en 192.168.10.0/24, así que la trama va directamente de una tarjeta a la otra. Las dos direcciones de destino señalan al mismo equipo.</p>
+  <app-figure title="La trama de PC1 a PC2" hint="Selecciona cada parte." note="El curso usa direcciones MAC simplificadas de 6 dígitos. Una real tiene 12."><app-anatomy label="Direcciones de la trama y del paquete" [parts]="parts" [blocks]="true" /></app-figure>
+  <p>El destino va primero en la trama. Así, el switch y la tarjeta que la recibe saben cuanto antes si les interesa.</p>
+
+  <h2 id="falta">El dato que falta</h2>
+  <p>PC1 conoce la IP de PC2, porque alguien la escribió o porque la obtuvo de un nombre. Pero nadie le dijo su MAC, y sin ella no puede completar la trama. Averiguarla se llama <app-term t="Resolución de direcciones">resolución de direcciones</app-term>, y es el trabajo de <app-term t="ARP">ARP</app-term>. Lo verás en <a routerLink="/como-funciona-arp">Cómo funciona ARP</a>.</p>
+  <app-note title="¿Por qué no usar solo la MAC?">Una MAC no dice dónde está el equipo. Para llegar a una entre miles de millones, cada router de Internet tendría que conocerlas todas. La IP resuelve eso porque agrupa los equipos por red.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La IP lleva el paquete hasta el destino final. La MAC lleva la trama hasta el próximo equipo.</li>
+    <li>La IP depende de la red. La MAC, de la tarjeta.</li>
+    <li>Si el destino está en la misma red, la MAC de destino es la suya.</li>
+    <li>Conocer la IP no alcanza: hay que averiguar la MAC.</li>
+  </ul>
+</app-lesson>

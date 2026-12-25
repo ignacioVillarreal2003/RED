@@ -1,0 +1,36 @@
+<app-lesson slug="como-trabaja-tcp">
+  <p class="big">TCP no puede evitar que la red pierda datos. Lo que logra es que el programa nunca se entere. Lo hace con dos ideas simples: numerar todo y pedir confirmación.</p>
+
+  <h2 id="secuencia">Numerar para ordenar</h2>
+  <p>Cada segmento lleva un <app-term t="Número de secuencia">número de secuencia</app-term>, además de los puertos. El destino responde con un <app-term t="Acuse de recibo">acuse de recibo</app-term> que no dice «recibí el 3», sino <strong>«espero el 4»</strong>. Con eso confirma todo lo anterior.</p>
+  <app-figure title="Seis segmentos en camino" hint="Avanza y mira qué se entrega, qué espera y qué se responde." note="Como en el video, se numeran segmentos. En la realidad, TCP numera bytes, y puede confirmar varios segmentos con un solo acuse."><lab-order /></app-figure>
+  <p>El programa siempre recibe los datos completos y en orden. Lo que llega antes de tiempo se guarda, pero no se entrega hasta que se completa el hueco.</p>
+
+  <h2 id="ventana">Cuánto enviar antes de esperar</h2>
+  <p>Si TCP esperara una confirmación por cada segmento, pasaría casi todo el tiempo sin hacer nada. Por eso envía varios seguidos. Esa cantidad es la <app-term t="Ventana">ventana</app-term>, y cambia según cómo responda la red.</p>
+  <app-figure title="La ventana en movimiento" hint="Cambia la calidad de la conexión y la cantidad de segmentos. En rojo, las vueltas con una pérdida." note="Modelo simplificado: se pierde un segmento cada vez que la ventana llega a 10 o más, y el máximo es 32."><lab-window /></app-figure>
+  <p>Una conexión buena termina enviando mucho y esperando poco. Una mala avanza en tramos cortos, así cada pérdida obliga a repetir menos.</p>
+  <app-note kind="precision">Son dos límites que actúan juntos. El destino anuncia cuánto espacio le queda para recibir, y el origen estima cuánto soporta el camino. Lo segundo se llama <app-term t="Control de congestión">control de congestión</app-term>. Se usa siempre el menor de los dos.</app-note>
+
+  <h2 id="conexion">Antes de empezar, un saludo</h2>
+  <p>El material no lo menciona, pero lo verás en cualquier captura de tráfico. Antes de enviar datos, los dos extremos acuerdan desde qué número empezará a contar cada uno. Lo hacen con la <app-term t="Apertura de tres pasos">apertura de tres pasos</app-term>:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Paso</th><th>Quién envía</th><th>Mensaje</th><th>Qué dice</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Cliente</td><td><code>SYN</code></td><td>Quiero conectarme. Empiezo a contar desde este número.</td></tr>
+      <tr><td>2</td><td>Servidor</td><td><code>SYN-ACK</code></td><td>De acuerdo. Yo empiezo desde este otro.</td></tr>
+      <tr><td>3</td><td>Cliente</td><td><code>ACK</code></td><td>Entendido. Comencemos.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ese saludo cuesta una ida y vuelta completa. Es parte de la sobrecarga que UDP se ahorra.</p>
+
+  <h2 id="limite">Lo que TCP no puede hacer</h2>
+  <p>Si el enlace se corta, TCP insiste durante un tiempo y luego se rinde. El programa recibe un error, no datos incompletos que parezcan buenos. Tampoco protege el contenido: numerar y confirmar no es cifrar. De eso se ocupan otros protocolos, como TLS.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El número de secuencia permite ordenar y detectar lo que falta.</li>
+    <li>El acuse indica qué se espera a continuación.</li>
+    <li>La ventana crece si todo llega y se achica si hay pérdidas.</li>
+  </ul>
+</app-lesson>

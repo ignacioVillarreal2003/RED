@@ -1,0 +1,87 @@
+<app-lesson slug="configurar-router">
+  <p class="big">Shridhar descubre que su madre nunca cambió la contraseña del router. Funcionaba, así que nadie lo tocó. Es el descuido más común en las redes domésticas, y se corrige en diez minutos.</p>
+
+  <h2 id="conectar">Primero, llegar al router</h2>
+  <p>Un router no tiene pantalla. Se configura desde otro equipo, con un navegador o con la aplicación del fabricante. Lo más seguro es hacerlo por cable: si cambias algo del Wi-Fi y te equivocas, no pierdes la conexión.</p>
+  <ol>
+    <li>Conecta la computadora a un puerto <strong>LAN</strong>, no al de Internet.</li>
+    <li>Conecta el puerto de <strong>Internet</strong> al módem.</li>
+    <li>Comprueba que se enciendan las luces de enlace en la tarjeta de red (<app-term t="NIC">NIC</app-term>). Si están apagadas, el problema es físico: el cable, el conector o el puerto.</li>
+  </ol>
+  <p>Si el router trae el módem integrado, verifica que corresponda a tu servicio. Para televisión por cable debe tener una entrada coaxial. Para DSL, un conector de tipo telefónico, normalmente <app-term t="RJ-11">RJ-11</app-term>.</p>
+  <app-note kind="precision">No hay que confundir los conectores coaxiales. Los cable módem domésticos usan normalmente el <strong>conector F</strong>, que se enrosca. El BNC también es coaxial, pero se fija con un giro y es propio de otros equipos.</app-note>
+
+  <h2 id="dhcp">Cómo recibe su dirección un equipo</h2>
+  <p>Enchufas la computadora y, segundos después, tiene todo lo necesario para navegar. De eso se ocupa <app-term t="DHCP">DHCP</app-term>, un servicio que viene activado en casi todos los routers.</p>
+  <app-figure title="Cuatro mensajes para entrar en la red" hint="Avanza por el intercambio."><app-sequence alt="Asignación de dirección por DHCP" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <p>Sin DHCP, alguien tendría que escribir estos datos en cada equipo y cuidar que no se repitieran. Son cuatro, y cada uno responde una pregunta:</p>
+  <dl>
+    <dt>Dirección IP</dt><dd>¿Quién soy? Debe ser única dentro de la red.</dd>
+    <dt><app-term t="Máscara de subred">Máscara de subred</app-term></dt><dd>¿Quiénes son mis vecinos? Indica qué parte de la dirección es común a toda la red. Con <code>255.255.255.0</code>, son vecinos los que comparten los tres primeros números.</dd>
+    <dt><app-term t="Puerta de enlace predeterminada">Puerta de enlace</app-term></dt><dd>¿Por dónde salgo? Es la dirección del router.</dd>
+    <dt>Servidor <app-term t="DNS">DNS</app-term></dt><dd>¿A quién le pregunto los nombres? Sin él, habría que memorizar números.</dd>
+  </dl>
+  <p>En Windows puedes ver los tuyos con un comando:</p>
+  <app-code title="Datos de red de un equipo (salida ilustrativa)" lang="consola" [code]="ipconfig" />
+  <p>La puerta de enlace es también la dirección que se escribe en el navegador para configurar el router. Si la dirección IPv4 empieza con <code>169.254</code>, el equipo pidió una y nadie contestó: se asignó una provisional que no sirve para navegar.</p>
+
+  <h3 id="concesion">Una dirección prestada</h3>
+  <p>El router no regala las direcciones: las presta por un tiempo, llamado <strong>concesión</strong>, que suele ser de un día. A la mitad del plazo, el equipo pide renovar. Si se fue y no renovó, la dirección vuelve a estar disponible. Es lo que permite que un café atienda a miles de personas por mes con 200 direcciones.</p>
+  <p>A veces conviene que un equipo tenga siempre la misma, por ejemplo una impresora. En vez de escribirla en el equipo, es mejor usar una <strong>reserva</strong>: en el panel del router se asocia una dirección IP con la dirección MAC de la impresora. Sigue siendo automático y no hay riesgo de repetirla.</p>
+  <app-figure title="Una dirección y su máscara" hint="Selecciona cada parte."><app-anatomy label="Dirección IP y máscara" [parts]="ip" /></app-figure>
+
+  <h2 id="decidir">Antes de tocar nada, tres preguntas</h2>
+  <p>El objetivo es un equilibrio. Una red demasiado cerrada molesta a quienes la usan, y una demasiado abierta deja entrar a cualquiera.</p>
+  <h3>¿Cómo se va a llamar?</h3>
+  <p>El nombre lo ve cualquiera que pase por la calle. Si dice la marca y el modelo, facilita buscar sus fallas conocidas y su contraseña de fábrica. Tampoco conviene usar el apellido o el número de departamento. <code>CasaAzul</code> está bien. <code>MarcaX-AC1200</code>, no.</p>
+  <h3>¿Qué equipos se conectarán?</h3>
+  <p>Uno que solo admite 802.11g no podrá entrar en una red configurada solo para 802.11ac. Si tienes equipos antiguos, activa el <a routerLink="/estandares-wifi" fragment="modo">modo mixto</a>.</p>
+  <h3 id="invitados">¿Quién más la va a usar?</h3>
+  <p>Muchos routers ofrecen una <app-term t="Red de invitados">red de invitados</app-term>: otro nombre, con acceso a Internet pero no a tus equipos. Es útil para las visitas y también para los <a routerLink="/dispositivos-conectados" fragment="riesgos">aparatos conectados</a> en los que no confías del todo. A veces viene abierta. Es mejor ponerle una contraseña, diferente de la principal.</p>
+
+  <app-figure title="Dos redes, una sola salida" hint="Sigue a la visita y mira dónde se detiene.">
+    <app-net-map label="Red principal y red de invitados" [nodes]="gn" [links]="gl" [steps]="gs" [height]="340" [mobileHeight]="560" />
+  </app-figure>
+
+  <h2 id="configurar">Configúralo</h2>
+  <p>Este panel imita al de un router recién instalado. Empieza con todo mal. Modifica cada opción hasta resolver los cinco puntos.</p>
+  <app-figure title="Panel de administración" hint="La revisión de la derecha se actualiza mientras escribes."><lab-router-config /></app-figure>
+  <h3>Dos contraseñas que se confunden</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>De administración</th><th>Del Wi-Fi</th></tr></thead>
+    <tbody>
+      <tr><th>Qué abre</th><td>La configuración del router</td><td>La entrada a la red</td></tr>
+      <tr><th>Quién debe tenerla</th><td>Solo quien administra</td><td>Quienes viven en la casa</td></tr>
+      <tr><th>Si alguien la obtiene</th><td>Controla la red completa</td><td>Usa tu conexión y llega a tus equipos</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si son iguales, cada persona a la que le das el Wi-Fi puede también cambiar la configuración.</p>
+  <h3>Una buena frase de contraseña</h3>
+  <p>La longitud importa más que los símbolos raros. Quien captura la conexión inicial de una red WPA2 puede probar millones de claves por segundo en su propia computadora, sin que te enteres. Una clave de ocho caracteres previsibles cae rápido. Cuatro o cinco palabras al azar, sin relación entre sí, resisten muchísimo más y se dictan con facilidad.</p>
+
+  <app-figure title="Cuánto resiste una clave" hint="Compara ocho caracteres con cinco palabras." note="Calculado para un millón de intentos por segundo contra una clave elegida al azar. Un atacante con más equipos tardaría menos, y una clave previsible cae mucho antes."><lab-pass /></app-figure>
+  <p>El tiempo del simulador supone que la clave es <strong>realmente</strong> aleatoria. «Kishori2024!» tiene doce caracteres de cuatro tipos y cae en segundos, porque los atacantes no empiezan por «aaaa»: prueban nombres, años y sustituciones habituales. Elige las palabras con un dado o con un gestor de contraseñas, no de memoria.</p>
+  <h3>Por qué WPA2 y no WEP</h3>
+  <app-figure title="La historia de la seguridad Wi-Fi" hint="Selecciona cada método."><app-timeline [items]="sec" /></app-figure>
+
+  <h2 id="despues">Lo que conviene revisar después</h2>
+  <ul>
+    <li><strong>Actualizaciones.</strong> El router también tiene software con fallas que se corrigen. Si permite actualizarse solo, activa esa opción.</li>
+    <li><strong>WPS.</strong> El botón para conectar sin contraseña es cómodo, pero su variante con PIN tiene una debilidad conocida. Si no lo usas, desactívalo.</li>
+    <li><strong>Administración remota.</strong> Permite entrar al panel desde Internet. En una casa casi nunca hace falta y debería estar desactivada.</li>
+    <li><strong>Lista de equipos conectados.</strong> Mírala cada tanto. Si aparece algo que no reconoces, cambia la contraseña del Wi-Fi.</li>
+  </ul>
+  <p>Si olvidas la contraseña de administración, un botón pequeño, casi siempre hundido, devuelve el router a su estado de fábrica al mantenerlo presionado. Borra toda la configuración, así que habrá que empezar de nuevo.</p>
+
+  <h3 id="abrir-puertos">Abrir un puerto: cuándo y cómo</h3>
+  <p>Ya sabes que el router descarta lo que nadie pidió. Si quieres recibir conexiones, por ejemplo para alojar una partida, tienes que indicarle a quién entregarlas. Esa regla se llama <strong>reenvío de puertos</strong>: «lo que llegue al 25565, envíalo a 192.168.0.20».</p>
+  <p>Cada regla es un agujero intencional en la pared. Abre solo el puerto necesario, solo hacia un equipo actualizado, y bórrala cuando ya no haga falta. Nunca lo hagas para el panel del router ni para una cámara. Para llegar a tu casa desde afuera, una VPN es mucho más segura. Conviene saber también que <strong>UPnP</strong>, activado en muchos routers, permite que los programas abran puertos por su cuenta, sin preguntarte.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La computadora va a un puerto LAN y el módem, al de Internet.</li>
+    <li>DHCP entrega la dirección, la máscara, la puerta de enlace y el DNS.</li>
+    <li>Cambia siempre la contraseña de administración y usa WPA2 o WPA3 con una frase larga.</li>
+    <li>Las visitas y los aparatos poco confiables van a la red de invitados.</li>
+  </ul>
+</app-lesson>

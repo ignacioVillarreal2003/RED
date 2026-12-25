@@ -1,0 +1,41 @@
+<app-lesson slug="comando-ping">
+  <p class="big">Gritas en una montaña y escuchas tu voz de vuelta. Ya sabes dos cosas: que hay algo del otro lado y a qué distancia está. Ping hace lo mismo con un paquete.</p>
+
+  <h2 id="eco">Un eco</h2>
+  <p>El comando envía una <app-term t="Solicitud de eco">solicitud de eco</app-term>. Si el destino la recibe, contesta con una <app-term t="Respuesta de eco">respuesta de eco</app-term>. El tiempo que muestra es de <app-term t="Tiempo de ida y vuelta">ida y vuelta</app-term>.</p>
+  <p>Cuando escribes un nombre, hay un paso previo: preguntar la dirección a DNS. Por eso un ping a un nombre prueba dos cosas a la vez.</p>
+
+  <h2 id="probar">Arma tu ping</h2>
+  <app-figure title="El comando y su respuesta" hint="Cambia el destino y las opciones. Con «no fragmentar», sube el tamaño hasta el final." note="Los dos primeros destinos usan los datos del curso. Los tiempos son fijos y no cambian con el tamaño."><lab-pingopt /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Dato</th><th>Qué indica</th></tr></thead>
+    <tbody>
+      <tr><td><code>bytes</code></td><td>Cuántos datos llevaba el eco</td></tr>
+      <tr><td><code>tiempo</code></td><td>Cuánto tardó en ir y volver. Importa también que sea parejo</td></tr>
+      <tr><td><code>TTL</code></td><td>Cuánto le quedaba al paquete de respuesta. Suele salir en 64, 128 o 255</td></tr>
+      <tr><td><code>perdidos</code></td><td>Qué parte no volvió. En una red sana, casi siempre 0 %</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Pedí Cisco y contestó Akamai">En el ejemplo del curso responde <code>e2867.dsca.akamaiedge.net</code>. Es una <app-term t="Red de distribución de contenido">red de distribución de contenido</app-term>, que guarda copias de los sitios cerca de quienes los visitan. No es un error ni un engaño.</app-note>
+
+  <h2 id="opciones">Las opciones que se usan</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Opción</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td><code>-t</code></td><td>Repetir sin parar, mientras mueves un cable o esperas que algo vuelva. Se detiene con Ctrl + C</td></tr>
+      <tr><td><code>-n 20</code></td><td>Enviar más ecos. Cuatro no alcanzan para detectar pérdidas ocasionales</td></tr>
+      <tr><td><code>-l 1000</code></td><td>Enviar más datos en cada eco</td></tr>
+      <tr><td><code>-f</code></td><td>Impedir la <app-term t="Fragmentación">fragmentación</app-term>, para descubrir el tamaño máximo del camino</td></tr>
+      <tr><td><code>-w 5000</code></td><td>Esperar más tiempo cada respuesta, en milisegundos</td></tr>
+      <tr><td><code>-4</code>, <code>-6</code></td><td>Obligar a usar IPv4 o IPv6</td></tr>
+    </tbody>
+  </table></div>
+  <p>El resto de la lista del curso casi no se usa, y algunas opciones ya no tienen efecto. En Linux las letras cambian: la cantidad es <code>-c</code>, y sin ella el comando no se detiene solo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Ping envía una solicitud de eco y espera la respuesta.</li>
+    <li>Mide el tiempo de ida y vuelta y las pérdidas.</li>
+    <li>Con un nombre, también pone a prueba DNS.</li>
+  </ul>
+</app-lesson>

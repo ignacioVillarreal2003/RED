@@ -1,0 +1,86 @@
+<app-lesson slug="estandares-wifi">
+  <p class="big">Compras un teléfono en un país, viajas a otro y te conectas al Wi-Fi de un hotel. Ningún fabricante consultó a los demás. Todos leyeron el mismo documento.</p>
+
+  <h2 id="quien">Quién escribe las reglas y quién las comprueba</h2>
+  <p>Un estándar inalámbrico define qué frecuencias usar, a qué velocidades, cómo representar los bits y cómo turnarse para hablar. Dos organizaciones se reparten el trabajo:</p>
+  <dl>
+    <dt><app-term t="IEEE">IEEE</app-term></dt><dd>Escribe los estándares técnicos. Los de redes locales inalámbricas son la familia <app-term t="IEEE 802.11">802.11</app-term>.</dd>
+    <dt><app-term t="Wi-Fi Alliance">Wi-Fi Alliance</app-term></dt><dd>Prueba equipos de distintas marcas y certifica que funcionan juntos. De ahí viene el logotipo.</dd>
+  </dl>
+  <p>La separación tiene sentido. Un documento de miles de páginas se puede interpretar de más de una manera, y las pruebas descubren esas diferencias antes que el usuario.</p>
+
+  <app-figure title="De 2 megabits a varios gigabits" hint="Selecciona una versión."><app-timeline [items]="wifi" /></app-figure>
+
+  <h2 id="versiones">Las letras de 802.11</h2>
+  <p>Cada mejora importante se identifica con una letra. Como el orden no es evidente, desde hace unos años también se usan números.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Estándar</th><th>Nombre comercial</th><th>Bandas</th><th>Máximo teórico</th></tr></thead>
+    <tbody>
+      <tr><th>802.11b</th><td></td><td>2.4 GHz</td><td>11 Mbps</td></tr>
+      <tr><th>802.11a</th><td></td><td>5 GHz</td><td>54 Mbps</td></tr>
+      <tr><th>802.11g</th><td></td><td>2.4 GHz</td><td>54 Mbps</td></tr>
+      <tr><th>802.11n</th><td>Wi-Fi 4</td><td>2.4 y 5 GHz</td><td>600 Mbps</td></tr>
+      <tr><th>802.11ac</th><td>Wi-Fi 5</td><td>5 GHz</td><td>Unos 6.9 Gbps</td></tr>
+      <tr><th>802.11ax</th><td>Wi-Fi 6 y 6E</td><td>2.4, 5 y 6 GHz</td><td>Unos 9.6 Gbps</td></tr>
+    </tbody>
+  </table></div>
+  <p>Toma los máximos con cautela: suponen condiciones de laboratorio y varias antenas. Un teléfono en tu sala obtiene una parte de eso, como se explica en <a routerLink="/ancho-de-banda-y-rendimiento">Ancho de banda y rendimiento</a>.</p>
+  <app-note kind="precision">Muchos textos mencionan solo las bandas de 2.4 y 5 GHz. Desde Wi-Fi 6E se usa también la de <strong>6 GHz</strong>, y ya existe 802.11be, conocido como Wi-Fi 7.</app-note>
+
+  <h2 id="modo">Modo de red: a quién aceptar</h2>
+  <p>El router puede admitir un solo estándar o varios a la vez. A esto último se lo llama <app-term t="Modo mixto">modo mixto</app-term> o heredado.</p>
+  <app-figure title="Quién logra conectarse" hint="Cambia el modo de red del router."><lab-compat /></app-figure>
+  <p>El motivo de fondo es que el aire se comparte por <strong>tiempo</strong>. Enviar los mismos datos a 11 Mbps ocupa el canal unas cincuenta veces más que a 600 Mbps, y mientras tanto los demás esperan. Un solo equipo antiguo puede hacer más lenta la red de todos.</p>
+  <p>Una forma de resolverlo es dejar los equipos viejos en la banda de 2.4 GHz y los nuevos en la de 5 GHz. En la mayoría de las casas, el modo mixto es la opción más práctica.</p>
+
+  <app-figure title="El precio de un equipo lento" hint="Cambia la velocidad del equipo antiguo." note="Modelo sin tiempos de espera ni confirmaciones. Con ellos, los dos obtendrían menos."><lab-airtime /></app-figure>
+  <h2 id="turnos">Cómo se turnan sin un árbitro</h2>
+  <p>En un cable, un equipo puede notar que chocó con otro. Por radio, no: su propia transmisión tapa todo lo demás. Por eso el Wi-Fi no detecta los choques, sino que intenta <strong>evitarlos</strong>. El método se parece a una conversación educada en un grupo: escuchar, esperar un momento y hablar.</p>
+  <app-figure title="Pedir la palabra" hint="Avanza por el intercambio."><app-sequence alt="Acceso al medio en Wi-Fi" [actors]="aireA" [msgs]="aireM" /></app-figure>
+  <p>Todo ese protocolo consume tiempo. Es la razón principal por la que una conexión de «600 Mbps» entrega, en el mejor de los casos, poco más de la mitad en una descarga.</p>
+  <h3>Los trucos de las versiones nuevas</h3>
+  <dl>
+    <dt>MIMO</dt><dd>Varias antenas transmiten a la vez datos distintos por el mismo canal. Los rebotes en las paredes, que antes eran un problema, ayudan a separarlos.</dd>
+    <dt>Haz dirigido (<em>beamforming</em>)</dt><dd>El router coordina sus antenas para que las ondas se refuercen en la dirección de tu equipo.</dd>
+    <dt>OFDMA</dt><dd>Desde Wi-Fi 6, un mismo turno se reparte entre varios equipos. Es como un camión que entrega en varias casas en un solo viaje, en lugar de uno por paquete.</dd>
+  </dl>
+
+  <h2 id="canales">Canales: compartir el aire con los vecinos</h2>
+  <p>Cada banda se divide en canales. En 2.4 GHz, sus centros están separados por solo 5 MHz, pero una transmisión ocupa unos 20. El resultado es que cada canal pisa a varios de los que tiene al lado.</p>
+  <app-figure title="Busca un canal limpio" hint="Mueve tu red hasta que no se superponga con las vecinas." note="Los canales disponibles dependen del país. En algunos solo se usan del 1 al 11."><lab-channel /></app-figure>
+  <p>Por eso se recomiendan los canales <strong>1, 6 y 11</strong>, los tres que no se superponen entre sí. Dos redes en el mismo canal se detectan y se turnan. Dos redes en canales cercanos pero distintos solo perciben ruido.</p>
+  <p>La opción predeterminada es <strong>Auto</strong>, que deja la elección al router. Suele ser suficiente. En edificios con muchas redes, la verdadera solución es pasar a 5 GHz, donde hay muchos más canales.</p>
+
+  <h3>El ancho también se elige</h3>
+  <p>Se pueden unir canales contiguos para transmitir más. Duplicar el ancho duplica la capacidad, y también la superficie en la que puedes molestar o ser molestado.</p>
+  <app-figure title="Ancho de canal" note="El de 320 MHz existe solo en la banda de 6 GHz, con Wi-Fi 7."><app-bars [items]="anchos" /></app-figure>
+  <p>En 2.4 GHz conviene quedarse en 20 MHz: la banda útil tiene unos 80 en total, y un canal de 40 ocupa la mitad. En 5 GHz, 80 MHz es un buen punto medio. En un edificio muy poblado, un canal más angosto y limpio rinde más que uno ancho y lleno de interferencias.</p>
+
+  <h2 id="ssid">El SSID</h2>
+  <p>El <app-term t="SSID">SSID</app-term> es el nombre de la red. Admite hasta 32 caracteres y distingue mayúsculas de minúsculas, así que «CasaAzul» y «casaazul» son redes diferentes. Su función es que cada equipo se una a la red correcta cuando hay muchas en el mismo lugar.</p>
+  <p>Este es el proceso de conexión, desde que la red se anuncia hasta que se puede usar:</p>
+  <app-figure title="Unirse a una red Wi-Fi" hint="Avanza y observa en qué momento empieza el cifrado."><app-sequence alt="Asociación a un punto de acceso" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <app-note kind="precision">Suele decirse que el SSID viaja en el encabezado de todas las tramas. En realidad aparece en algunas de administración, como las balizas y las solicitudes. Las tramas de datos usan otro identificador, el <strong>BSSID</strong>, que suele ser la dirección física de la radio del punto de acceso.</app-note>
+  <h3>Ocultar el nombre no es proteger</h3>
+  <p>Desactivar la difusión quita el SSID de las balizas. Pero en el segundo mensaje del diagrama, la portátil tiene que decirlo en voz alta. Quien esté escuchando lo verá la primera vez que alguien se conecte.</p>
+  <p>Hay un efecto adicional poco conocido: un teléfono configurado para una red oculta puede preguntar por ella en cualquier lugar, incluso lejos de casa, y así revela el nombre de tu red. En resumen, no aporta seguridad real y complica las cosas a tus invitados. La protección verdadera es el cifrado más sólido que admitan tus equipos.</p>
+
+  <h2 id="ajustes">Los cuatro ajustes, en resumen</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Ajuste</th><th>Qué decide</th><th>Recomendación</th></tr></thead>
+    <tbody>
+      <tr><th>Modo de red</th><td>Qué estándares se admiten</td><td>Mixto, salvo que todos tus equipos sean recientes</td></tr>
+      <tr><th>SSID</th><td>El nombre</td><td>Uno que no revele marca, modelo ni datos personales</td></tr>
+      <tr><th>Canal</th><td>La porción de aire que ocupas</td><td>Auto. A mano: 1, 6 u 11 en 2.4 GHz</td></tr>
+      <tr><th>Difusión del SSID</th><td>Si el nombre se anuncia</td><td>Activada</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>IEEE escribe los estándares 802.11 y la Wi-Fi Alliance certifica los equipos.</li>
+    <li>El modo mixto da compatibilidad a cambio de algo de rendimiento.</li>
+    <li>En 2.4 GHz, los canales 1, 6 y 11 no se superponen.</li>
+    <li>El SSID identifica la red. Ocultarlo no la protege.</li>
+  </ul>
+</app-lesson>

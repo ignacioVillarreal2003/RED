@@ -1,0 +1,67 @@
+<app-lesson slug="estandares-de-comunicacion">
+  <p class="big">Kishori escribe un correo en la computadora del hospital y su hijo Shridhar lo lee en el teléfono. Dos aparatos, dos sistemas y dos fabricantes que nunca hablaron entre sí. Aun así, funciona.</p>
+
+  <h2 id="que-es">Qué es un estándar</h2>
+  <p>Un <app-term t="Estándar">estándar</app-term> es un conjunto de reglas que determina cómo se hace algo. En una red, asegura que todos los dispositivos implementen los mismos protocolos <strong>del mismo modo</strong>.</p>
+  <p>La diferencia con un protocolo es sutil, pero útil. El protocolo es la conversación; el estándar es el documento que la describe con tanto detalle que dos personas que no se conocen pueden programarla y obtener resultados compatibles.</p>
+  <p>Por eso Internet sigue funcionando mientras se le suman dispositivos que nadie había imaginado. Un reloj nuevo no necesita el permiso de cada servidor de correo. Le basta con respetar el estándar.</p>
+
+  <h2 id="correo">Un correo por dentro</h2>
+  <p>El mensaje de Kishori viaja como un texto con una estructura fija. Se puede leer sin ningún programa especial:</p>
+  <app-code title="Un correo electrónico, tal como se transmite" lang="http" [code]="mail" />
+  <p>Los nombres de los campos, los dos puntos, el formato de la fecha y la línea en blanco que separa el encabezado del texto están definidos en un documento público, la RFC 5322. El teléfono de Shridhar puede mostrar la fecha en español y en su hora local porque sabe exactamente cómo leer la original.</p>
+  <p>¿Qué pasaría sin ese acuerdo? Cada empresa tendría su propio correo y solo podrías escribirles a sus clientes. No es una idea absurda: así funcionan todavía muchas aplicaciones de mensajería.</p>
+
+  <h2 id="organizaciones">Quién escribe las reglas</h2>
+  <p>Ninguna organización se ocupa de todo. Cada una desarrolla, publica y mantiene los estándares de su especialidad. Al abrir una sola página intervienen muchas:</p>
+  <app-figure title="Quién está detrás de una página" hint="Selecciona cada pieza."><app-anatomy label="Piezas de una conexión" [parts]="org" [blocks]="true" /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Sigla</th><th>Nombre</th><th>Se ocupa de</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="IETF">IETF</app-term></th><td>Grupo de Trabajo de Ingeniería de Internet</td><td>Protocolos de Internet</td></tr>
+      <tr><th><app-term t="IEEE">IEEE</app-term></th><td>Instituto de Ingenieros Eléctricos y Electrónicos</td><td>Ethernet y Wi-Fi</td></tr>
+      <tr><th><app-term t="IANA">IANA</app-term></th><td>Autoridad de Números Asignados de Internet</td><td>Direcciones IP, puertos y otros números</td></tr>
+      <tr><th><app-term t="ICANN">ICANN</app-term></th><td>Corporación de Internet para la Asignación de Nombres y Números</td><td>Nombres de dominio</td></tr>
+      <tr><th><app-term t="ITU">ITU</app-term></th><td>Unión Internacional de Telecomunicaciones</td><td>Telecomunicaciones</td></tr>
+      <tr><th><app-term t="TIA">TIA</app-term></th><td>Asociación de la Industria de Telecomunicaciones</td><td>Cableado</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ya conocías a dos: la IEEE y su familia 802.11 aparecen en <a routerLink="/estandares-wifi">Estándares Wi-Fi</a>.</p>
+
+  <h2 id="rfc">De una idea a una RFC</h2>
+  <p>Un estándar de Internet es el final de un ciclo de discusión, resolución de problemas y pruebas. El resultado se publica en un documento numerado llamado <app-term t="RFC">RFC</app-term>, «solicitud de comentarios», que administra la IETF.</p>
+  <app-figure title="El camino de una propuesta" hint="Selecciona una etapa."><app-timeline label="Etapas de una RFC" [items]="rfc" /></app-figure>
+  <app-note kind="precision">Suele decirse que cada etapa queda registrada en una RFC. En realidad, los borradores no llevan número: se le asigna al publicar. Y no todas las RFC son estándares. También hay informes, recomendaciones y experimentos.</app-note>
+  <p>El nombre tiene su historia. La primera, de abril de 1969, la escribió Steve Crocker, un estudiante de posgrado. La llamó «solicitud de comentarios» para que nadie sintiera que imponía algo. Hoy hay más de nueve mil y conservan ese nombre modesto.</p>
+
+  <h3>Algunas para conocer</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Documento</th><th>Año</th><th>Qué describe</th></tr></thead>
+    <tbody>
+      <tr><th>RFC 791</th><td>1981</td><td>IPv4</td></tr>
+      <tr><th>RFC 2131</th><td>1997</td><td>DHCP</td></tr>
+      <tr><th>RFC 8200</th><td>2017</td><td>IPv6</td></tr>
+      <tr><th>RFC 9293</th><td>2022</td><td>TCP. Reemplaza a la RFC 793, de 1981</td></tr>
+      <tr><th>RFC 1149</th><td>1990</td><td>Cómo transmitir paquetes IP con palomas mensajeras. Es una broma del 1 de abril</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="abiertos">Abierto o propio</h2>
+  <p>Una empresa también puede crear un protocolo y no publicarlo. Avanza más rápido, porque no tiene que convencer a nadie, y puede ofrecer algo que los demás no tienen. El costo lo paga quien compra: solo funciona con equipos de esa marca.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Estándar abierto</th><th>Protocolo propio</th></tr></thead>
+    <tbody>
+      <tr><th>Quién puede usarlo</th><td>Cualquiera</td><td>Quien lo creó o quien tenga su permiso</td></tr>
+      <tr><th>Cambios</th><td>Lentos y discutidos</td><td>Rápidos</td></tr>
+      <tr><th>Al cambiar de marca</th><td>Lo demás sigue funcionando</td><td>Puede haber que reemplazar todo</td></tr>
+    </tbody>
+  </table></div>
+  <p>Vale la pena recordarlo al comprar una cámara, una cerradura o una lámpara conectada. Si usa estándares, seguirá sirviendo aunque cambies el resto.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un estándar permite que equipos de distintos fabricantes se entiendan sin conocerse.</li>
+    <li>Las RFC documentan los estándares de Internet y las administra la IETF.</li>
+    <li>IEEE, IANA, ICANN, ITU y TIA cubren otras partes de la red.</li>
+  </ul>
+</app-lesson>

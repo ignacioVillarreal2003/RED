@@ -1,0 +1,75 @@
+<app-lesson slug="componentes-red-domestica">
+  <p class="big">Kishori sabe que Internet sale de «esa caja» de la sala. Vamos a abrirla, al menos en un dibujo, y a ponerle nombre a cada parte.</p>
+
+  <h2 id="dos-redes">En tu casa hay dos redes</h2>
+  <p>Una es <strong>la tuya</strong>, que une tus equipos. La otra es <strong>la del proveedor</strong>, que llega desde la calle. Son mundos diferentes: usan otros cables, otras señales y otros protocolos. Y conviene que estén separadas, porque en la primera confías y en la segunda no.</p>
+  <p>Unirlas requiere dos trabajos distintos, que se confunden con frecuencia:</p>
+  <dl>
+    <dt>El <app-term t="Módem">módem</app-term> traduce</dt><dd>Convierte las señales del proveedor en otras que tus equipos entienden, y viceversa. Un cable módem tiene una entrada coaxial y una salida Ethernet.</dd>
+    <dt>El <app-term t="Router">router</app-term> dirige</dt><dd>Decide qué se queda en casa y qué sale. Es quien marca la frontera.</dd>
+  </dl>
+  <p>Una comparación: en una frontera entre países, el módem es el intérprete y el router es el control de pasaportes. A veces la misma persona hace los dos trabajos, y del mismo modo algunos equipos traen el módem integrado.</p>
+
+  <h2 id="caja">Lo que hay dentro de la caja</h2>
+  <p>Lo que llamamos «router» reúne por lo menos tres aparatos. En una empresa estarían separados. Aquí los dibujamos así para ver qué hace cada uno.</p>
+  <app-figure title="Un router doméstico por dentro" hint="El recorrido compara un envío dentro de la casa con otro que sale a Internet. AP significa punto de acceso.">
+    <app-net-map label="Partes de un router doméstico" [nodes]="nodes" [links]="links" [steps]="local" [zones]="zones" [height]="360" [mobileHeight]="700" />
+  </app-figure>
+  <p>El router solo interviene cuando el destino está en otra red. Enviar una foto de una habitación a otra no usa tu conexión a Internet, no gasta datos y puede ir mucho más rápido que tu plan contratado.</p>
+
+  <h3>Qué dicen las luces</h3>
+  <p>El panel frontal es la primera herramienta de diagnóstico y no requiere ninguna contraseña. Los colores cambian entre marcas, pero el sentido se repite:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Luz</th><th>Encendida fija</th><th>Parpadea</th><th>Apagada o roja</th></tr></thead>
+    <tbody>
+      <tr><th>Power</th><td>Funciona</td><td>Está arrancando</td><td>Sin energía</td></tr>
+      <tr><th>Internet o WAN</th><td>Hay conexión con el módem</td><td>Pasan datos</td><td>Revisa el cable o el proveedor</td></tr>
+      <tr><th>LAN 1 a 4</th><td>Hay un equipo conectado</td><td>Pasan datos</td><td>Cable suelto o equipo apagado</td></tr>
+      <tr><th>Wi-Fi</th><td>La radio está activa</td><td>Pasan datos</td><td>Wi-Fi desactivado</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="puertos">Dónde va cada cable</h2>
+  <p>Los routers domésticos se parecen mucho entre sí, sin importar la marca. Por detrás tienen varios puertos iguales, marcados como «Ethernet» o «LAN», y uno distinto, marcado como «Internet» o «WAN», casi siempre de otro color o separado.</p>
+  <app-figure title="Conecta el router" hint="Elige un cable y después un puerto."><lab-ports /></app-figure>
+  <p>Los puertos LAN son equivalentes entre sí: pertenecen al switch interno, y todo lo que conectes ahí queda en la misma red. El de Internet pertenece a <strong>otra red</strong>. No es un detalle de etiquetas, es la razón por la que el aparato se llama router.</p>
+  <h3>¿Y el Wi-Fi?</h3>
+  <p>Es, en la práctica, un puerto LAN invisible. Un teléfono conectado por Wi-Fi y una PC conectada por cable reciben direcciones de la misma red y pueden hablarse directamente. Por eso la contraseña del Wi-Fi es tan importante: quien la tiene está, a efectos prácticos, enchufado a tu switch.</p>
+  <p>Una red local inalámbrica también se llama <app-term t="WLAN">WLAN</app-term>.</p>
+
+  <h2 id="direcciones">Las direcciones de tu red</h2>
+  <p>Cada equipo de la casa recibe una dirección IP. Un caso típico:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Equipo</th><th>Dirección</th><th>Comentario</th></tr></thead>
+    <tbody>
+      <tr><th>Router, lado local</th><td><code>192.168.0.1</code></td><td>Es la «puerta de salida» que usan los demás.</td></tr>
+      <tr><th>PC por cable</th><td><code>192.168.0.10</code></td><td>Comparte el comienzo con el router: misma red.</td></tr>
+      <tr><th>Teléfono por Wi-Fi</th><td><code>192.168.0.11</code></td><td>También en la misma red.</td></tr>
+      <tr><th>Router, lado Internet</th><td>La asigna el ISP</td><td>Pertenece a otra red.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las direcciones que empiezan con <code>192.168</code> son privadas. Millones de casas usan las mismas y no hay conflicto, porque nunca salen a Internet: el router las reemplaza por la suya con <a routerLink="/conectividad-al-isp" fragment="en-casa">NAT</a>.</p>
+
+  <h3>Vecino o extraño</h3>
+  <p>Antes de enviar cualquier cosa, tu equipo hace una comparación: ¿la parte de red del destino es igual a la mía? La <strong>máscara</strong> indica cuántos números hay que comparar.</p>
+  <app-figure title="La decisión de cada mensaje" hint="Mueve los números del destino y cambia la máscara."><lab-subnet /></app-figure>
+  <p>Si es un vecino, tu equipo todavía necesita su dirección física. La consigue preguntando a todos: «¿quién tiene la 192.168.0.25?». El dueño contesta y la respuesta se guarda un rato. Ese protocolo se llama <strong>ARP</strong>.</p>
+  <h3 id="doble-router">Dos routers en fila</h3>
+  <p>Es un error muy común. Compras un router mejor y lo conectas al que instaló el proveedor. Ambos hacen NAT, y quedan dos redes, una dentro de la otra. Se puede navegar, pero la impresora de una no aparece en la otra, y algunos juegos y videollamadas fallan. La solución es dejar <strong>un solo router</strong> y configurar el otro como módem (modo puente) o como punto de acceso.</p>
+
+  <h2 id="dispositivos">Qué se conecta</h2>
+  <p>Computadoras, televisores, consolas, impresoras, escáneres, cámaras, teléfonos, controles de clima. Para decidir entre cable y Wi-Fi, una regla práctica: si el equipo <strong>no se mueve</strong> y <strong>necesita estabilidad</strong>, usa cable. Cada equipo que pasa al cable, además, libera aire para los que sí necesitan Wi-Fi.</p>
+  <h3>Dónde poner el router</h3>
+  <p>La señal se debilita con la distancia y con cada pared, sobre todo si es de hormigón. Conviene ubicarlo en un lugar central, elevado y despejado. Dentro de un mueble, detrás del televisor o junto al microondas funciona peor.</p>
+
+  <app-figure title="Encuentra el mejor lugar" hint="Mueve el router o selecciona un cuadro del plano. Compara las dos bandas." note="Modelo simplificado. El color más intenso indica mejor señal; el gris, señal débil; el rojo, casi nula."><lab-place /></app-figure>
+  <p>Aun en el mejor lugar, 5 GHz puede no llegar a todas partes. Antes de comprar un repetidor, prueba a mover el router: es gratis y suele resolver más. Un repetidor de una sola radio escucha y repite por el mismo canal, así que pierde cerca de la mitad de la velocidad. Un segundo punto de acceso conectado <strong>por cable</strong> no tiene ese problema.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El módem traduce la señal del proveedor. El router une las dos redes.</li>
+    <li>La caja doméstica combina router, switch y punto de acceso.</li>
+    <li>Los puertos LAN y el Wi-Fi forman una sola red local.</li>
+    <li>El tráfico entre equipos de la casa no pasa por Internet.</li>
+  </ul>
+</app-lesson>

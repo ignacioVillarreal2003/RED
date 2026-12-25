@@ -1,0 +1,75 @@
+<app-lesson slug="redes-entre-pares">
+  <p class="big">En una biblioteca, todos los libros están en un edificio. En un grupo de amigos, cada uno tiene algunos y se los prestan. Las dos formas funcionan. Lo que cambia es qué pasa cuando alguien falta.</p>
+
+  <h2 id="que-es">Todos piden y todos responden</h2>
+  <p>En el modelo de <a routerLink="/clientes-y-servidores">clientes y servidores</a>, unos equipos piden y otros responden. Como el rol depende del software, nada impide que una computadora tenga los dos programas. Cuando los equipos de una red funcionan así, se la llama <app-term t="P2P">red entre pares</app-term>, <em>peer-to-peer</em> o P2P.</p>
+  <p>La más simple tiene dos computadoras unidas por un cable o de forma inalámbrica. Para unir más hace falta un equipo que las interconecte, por ejemplo un <app-term t="Switch">switch</app-term>.</p>
+  <p>Un caso típico: tu computadora tiene conectada la impresora, y la de otra persona guarda las fotos de la familia. Tú le pides fotos y ella te pide que imprimas. Cada equipo es servidor de una cosa y cliente de la otra.</p>
+
+  <h2 id="fallas">Qué pasa cuando algo falla</h2>
+  <p>La diferencia entre los dos modelos se nota sobre todo en los días malos. Apaga equipos en ambos y compara.</p>
+  <app-figure title="Apaga equipos y observa" hint="Selecciona un equipo para apagarlo o encenderlo."><lab-resilience /></app-figure>
+  <p>Con un servidor central, los clientes son prescindibles y el servidor, no. A eso se lo llama <strong>punto único de falla</strong>. Entre pares no hay un equipo del que dependan todos, pero tampoco hay garantías: si la única copia de un archivo está en una portátil que alguien se llevó a su casa, ese archivo no está disponible.</p>
+
+  <h2 id="balance">Ventajas y límites</h2>
+  <p>Cada característica tiene su motivo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Característica</th><th>Por qué ocurre</th></tr></thead>
+    <tbody>
+      <tr><th>Fácil de configurar</th><td>No hay que instalar ni mantener un equipo especial.</td></tr>
+      <tr><th>Más barata</th><td>Puede no requerir servidores dedicados ni otros dispositivos de red.</td></tr>
+      <tr><th>Sin administración central</th><td>Las cuentas y los permisos viven en cada equipo. Si alguien deja la empresa, hay que revisarlos todos.</td></tr>
+      <tr><th>Menos segura</th><td>La protección depende del equipo peor cuidado del grupo.</td></tr>
+      <tr><th>No escala bien</th><td>El trabajo de administración crece con cada equipo que se suma.</td></tr>
+      <tr><th>Puede ser más lenta</th><td>Si alguien copia un archivo grande desde tu PC mientras trabajas, compites con esa persona por tu propia máquina.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Por eso las empresas con mucho tráfico usan <strong>servidores dedicados</strong>: máquinas que solo responden solicitudes, con administración centralizada y copias de respaldo.</p>
+
+  <h2 id="aplicaciones">Aplicaciones entre pares</h2>
+  <p>Conviene separar dos ideas. Una <strong>red</strong> P2P describe cómo se organizan los equipos de una red pequeña. Una <strong>aplicación</strong> P2P describe cómo se comunica un programa, aunque sus usuarios estén en países distintos.</p>
+  <p>En una aplicación P2P, cada equipo es cliente y servidor <strong>dentro de la misma comunicación</strong>. Para lograrlo, el programa necesita dos partes: una interfaz para la persona y un servicio en segundo plano que atiende a los demás. Un ejemplo clásico es la mensajería instantánea, donde los dos lados envían y reciben a la vez.</p>
+  <app-note kind="precision">Hoy la mayoría de los servicios de mensajería no son P2P puros: los mensajes pasan por servidores, que los guardan hasta que el destinatario se conecta. En cambio, muchas videollamadas entre dos personas sí envían el audio y el video directamente cuando la red lo permite.</app-note>
+
+  <app-figure title="Veinticinco años de pares" hint="Selecciona cada caso y observa qué parte seguía siendo central."><app-timeline [items]="p2p" /></app-figure>
+
+  <h2 id="hibrido">El problema de encontrarse</h2>
+  <p>Si no hay un centro, ¿cómo sabes quién tiene lo que buscas? Una solución es el <strong>sistema híbrido</strong>: el intercambio es directo, pero un <app-term t="Servidor de índice">servidor de índice</app-term> guarda la lista de quién tiene cada cosa.</p>
+  <app-figure title="Buscar en el índice, descargar de un par" hint="Fíjate en qué momento deja de participar el índice."><app-sequence alt="Intercambio P2P con servidor de índice" [actors]="actors" [msgs]="msgs" /></app-figure>
+  <p>El último paso muestra la propiedad más interesante de P2P. En un servicio central, más usuarios significan más carga para el mismo servidor. Entre pares, cada usuario nuevo consume, pero también aporta.</p>
+
+  <h2 id="atravesar">Dos pares detrás de sus routers</h2>
+  <p>Hay otra dificultad. En una casa, el router descarta lo que llega sin que nadie lo haya pedido, como explica la <a routerLink="/conectividad-al-isp" fragment="nat">página sobre el ISP</a>. Si los dos pares están en esa situación, cada uno espera que el otro empiece y ninguno puede entrar. La salida es ingeniosa: un servidor los presenta y los dos salen al mismo tiempo.</p>
+  <app-figure title="Abrir el camino desde adentro" hint="Avanza y fíjate en quién inicia cada mensaje."><app-sequence alt="Conexión directa entre dos pares detrás de routers" [actors]="holeA" [msgs]="holeM" /></app-figure>
+  <p>No siempre funciona. Algunas redes, sobre todo las de empresas y ciertos operadores móviles, lo impiden. En ese caso, los datos pasan por un servidor intermedio. Es lo que hace una videollamada cuando no logra la conexión directa.</p>
+
+  <h2 id="escala">Cuánto ayuda repartir el trabajo</h2>
+  <p>Supón que hay que entregar una actualización de 1 GB a 100 equipos y que cada uno puede enviar a 100 Mbps.</p>
+  <ul>
+    <li><strong>Desde un solo servidor</strong> hay que enviar 100 copias de 8000 megabits. Son 800 000 megabits a 100 Mbps: unos 8000 segundos, algo más de <strong>2 horas</strong>.</li>
+    <li><strong>Entre pares</strong>, quien ya tiene una copia ayuda a repartirla. Si en cada ronda se duplican los equipos que la tienen, con 7 rondas se superan los 100. Cada ronda dura 80 segundos: algo más de <strong>9 minutos</strong>.</li>
+  </ul>
+  <p>En la práctica se hace todavía mejor, porque el archivo se divide en partes y cada equipo empieza a compartir las que ya recibió. BitTorrent usa esta técnica para distribuir archivos muy grandes, como versiones de Linux, sin pagar una infraestructura enorme.</p>
+
+  <app-figure title="Una ronda a la vez" hint="Avanza ronda por ronda y compara." note="Cada equipo envía una copia completa por ronda."><lab-spread /></app-figure>
+  <h3>¿Y si alguien envía una parte falsa?</h3>
+  <p>Recibir trozos de desconocidos parece arriesgado. Se resuelve con una <strong>huella</strong>, o <em>hash</em>: un número calculado a partir del contenido que cambia por completo si se altera un solo bit. Quien publica el archivo entrega la lista de huellas. Tu programa calcula la de cada parte que recibe y, si no coincide, la descarta y se la pide a otro.</p>
+  <app-code title="La huella de dos textos casi iguales (abreviada)" lang="consola" [code]="hash" />
+  <p>Así no hace falta confiar en los demás pares, solo en quien publicó la lista. Es una idea que se usa en toda la informática: separar la confianza en el <strong>contenido</strong> de la confianza en quien lo transporta.</p>
+
+  <h2 id="cual">Cuál elegir</h2>
+  <ul>
+    <li><strong>Entre pares,</strong> si son pocos equipos, las tareas son simples y nadie se dedica a administrar la red.</li>
+    <li><strong>Con servidor,</strong> si hay información importante que respaldar, muchos usuarios o permisos que controlar.</li>
+    <li><strong>Híbrido,</strong> si hay que distribuir mucho contenido y, a la vez, encontrarlo con facilidad.</li>
+  </ul>
+  <p>La clínica de Kishori necesita un servidor: el historial de un paciente no puede depender de que una portátil esté encendida.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Entre pares, cada equipo es cliente y servidor.</li>
+    <li>No hay un punto único de falla, pero tampoco administración ni respaldo centralizados.</li>
+    <li>En un sistema híbrido, el índice dice dónde está el recurso y el intercambio es directo.</li>
+    <li>Repartir el trabajo permite que la capacidad crezca junto con los usuarios.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,41 @@
+<app-lesson slug="numeros-de-puerto">
+  <p class="big">La dirección IP lleva el mensaje hasta el edificio. Pero ahí trabajan muchos: la web, el correo, los archivos. Falta un dato para saber en qué puerta golpear.</p>
+
+  <h2 id="servidor">Un servidor, muchos servicios</h2>
+  <p>Un <app-term t="Puerto">puerto</app-term> es un número que identifica a un programa dentro de un equipo. No tiene nada que ver con los conectores donde se enchufan los cables, aunque compartan el nombre.</p>
+  <p>Cuando un servicio «escucha» en un puerto, tiene un <app-term t="Búfer">búfer</app-term> preparado para recibir lo que llegue con ese número.</p>
+  <app-figure title="¿Quién atiende?" hint="Envía solicitudes y apaga o enciende servicios." note="Los puertos 5305 y 5307 son los del video."><lab-listen /></app-figure>
+  <p>En la respuesta, los números se intercambian: el que era destino pasa a ser origen. El navegador ya sabe que los servidores web usan el 80, y por eso no tienes que escribirlo.</p>
+
+  <h2 id="categorias">Tres grupos</h2>
+  <p>Hay 65 535 puertos utilizables, tanto en TCP como en UDP. Se reparten en tres categorías:</p>
+  <app-figure title="Busca un puerto" hint="Escribe un número o elige uno de la tabla del curso."><lab-portnum /></app-figure>
+  <ul>
+    <li><strong><app-term t="Puerto conocido">Conocidos</app-term>.</strong> Los servicios más comunes. En muchos sistemas solo un administrador puede abrirlos.</li>
+    <li><strong><app-term t="Puerto registrado">Registrados</app-term>.</strong> Los piden las organizaciones para sus aplicaciones, como las de mensajería.</li>
+    <li><strong><app-term t="Puerto privado">Privados</app-term>.</strong> Nadie los reserva. Son los que toma tu equipo para sus propias solicitudes.</li>
+  </ul>
+  <app-note title="El origen no siempre es privado">El video usa 5305, que está en el rango de los registrados. Cada sistema elige su propio rango: Windows actual usa del 49152 en adelante y Linux, por lo general, del 32768 al 60999.</app-note>
+
+  <h2 id="tabla">Los que conviene reconocer</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Para</th><th>Puertos</th></tr></thead>
+    <tbody>
+      <tr><th>Navegar</th><td>80 HTTP, 443 HTTPS</td></tr>
+      <tr><th>Correo</th><td>25 SMTP, 110 POP3, 143 IMAP</td></tr>
+      <tr><th>Archivos</th><td>20 y 21 FTP, 69 TFTP</td></tr>
+      <tr><th>Administrar equipos</th><td>22 SSH, 23 Telnet, 161 SNMP</td></tr>
+      <tr><th>Que la red funcione</th><td>53 DNS, 67 y 68 DHCP</td></tr>
+    </tbody>
+  </table></div>
+  <p>Son una costumbre, no una obligación. Un servidor web puede escuchar en el 8080, pero entonces hay que indicarlo: <code>http://192.168.1.7:8080</code>. Este mismo sitio, en tu computadora, usa el 4200.</p>
+  <app-note kind="precision">El curso dice que dos servidores DNS siempre se comunican por TCP. Eso vale cuando uno copia una zona completa del otro. Las consultas comunes entre servidores suelen usar UDP, y pasan a TCP si la respuesta es demasiado grande.</app-note>
+  <p>La lista oficial la mantiene IANA, una función que depende de <app-term t="ICANN">ICANN</app-term>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El puerto de destino indica qué servicio se pide.</li>
+    <li>El puerto de origen indica a qué programa devolver la respuesta.</li>
+    <li>Conocidos hasta el 1023, registrados hasta el 49151 y privados hasta el 65535.</li>
+  </ul>
+</app-lesson>

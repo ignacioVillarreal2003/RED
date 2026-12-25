@@ -1,0 +1,58 @@
+<app-lesson slug="switches-ethernet">
+  <p class="big">En la estación de enfermería, decenas de cables terminan en una caja con luces que parpadean. Por cada destello pasó una trama, y la caja tuvo que decidir por cuál de sus puertos enviarla.</p>
+
+  <h2 id="capa-2">Un equipo de capa 2</h2>
+  <p>Un <app-term t="Switch">switch</app-term>, o conmutador, conecta los equipos de una red local. Se dice que trabaja en la <strong>capa 2</strong> del modelo OSI, la de enlace de datos, porque decide con la información del encabezado Ethernet: las direcciones MAC. Las direcciones IP no las mira.</p>
+  <p>Es el corazón de la <app-term t="Capa de acceso">capa de acceso</app-term>, la parte de la red donde se conectan las personas y sus dispositivos.</p>
+
+  <h2 id="decision">Una trama de H1 a H4</h2>
+  <p>El ejemplo del curso tiene cuatro equipos, con direcciones MAC abreviadas. El switch ya tiene completa su <app-term t="Tabla de direcciones MAC">tabla de direcciones MAC</app-term>:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Equipo</th><th>Dirección MAC</th><th>Puerto</th></tr></thead>
+    <tbody>
+      <tr><th>H1</th><td class="num">AAAA</td><td>Fa0/1</td></tr>
+      <tr><th>H2</th><td class="num">BBBB</td><td>Fa0/2</td></tr>
+      <tr><th>H3</th><td class="num">CCCC</td><td>Fa0/3</td></tr>
+      <tr><th>H4</th><td class="num">DDDD</td><td>Fa0/4</td></tr>
+    </tbody>
+  </table></div>
+  <app-figure title="Cinco pasos" hint="Selecciona cada momento."><app-timeline label="Recorrido de una trama" [items]="pasos" /></app-figure>
+  <p><strong>Fa0/1</strong> es el nombre de un puerto. «Fa» viene de <em>Fast Ethernet</em>, de 100 Mbps. En equipos más nuevos verás «Gi», de Gigabit. Los números indican la posición: módulo 0, puerto 1.</p>
+
+  <h2 id="hub">Por qué no alcanza con repetir</h2>
+  <p>Antes de los switches se usaban <app-term t="Hub">hubs</app-term>. Por fuera eran casi iguales, pero no leían nada: lo que entraba por un puerto salía por todos los demás. La diferencia se nota cuando hay más de una conversación.</p>
+  <app-figure title="Dos conversaciones a la vez" hint="Activa las dos y cambia de equipo." note="El switch de la figura ya tiene su tabla completa."><lab-hub /></app-figure>
+  <p>En un hub, todos comparten el mismo cable, aunque parezca que cada uno tiene el suyo. Dos señales a la vez producen una <app-term t="Colisión">colisión</app-term>. En un switch, cada puerto es un camino aparte.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Hub</th><th>Switch</th></tr></thead>
+    <tbody>
+      <tr><th>Qué lee</th><td>Nada</td><td>La MAC de destino y la de origen</td></tr>
+      <tr><th>Por dónde envía</th><td>Todos los puertos</td><td>El puerto del destino, si lo conoce</td></tr>
+      <tr><th>Varias conversaciones</th><td>Chocan</td><td>Ocurren a la vez</td></tr>
+      <tr><th>Enviar y recibir a la vez</th><td>No se puede</td><td>Sí</td></tr>
+      <tr><th>Privacidad</th><td>Cualquiera puede escuchar</td><td>Cada equipo ve lo suyo, en condiciones normales</td></tr>
+    </tbody>
+  </table></div>
+  <p>En un hub de 100 Mbps, todos los equipos se reparten esos 100. En un switch, cada puerto tiene los suyos. Un switch de 24 puertos puede mover en total muchas veces la velocidad de uno solo.</p>
+  <app-note kind="precision">Que un switch envíe cada trama a un solo puerto mejora la privacidad, pero no es una protección. Existen ataques que lo engañan para recibir tramas ajenas. Lo que protege los datos es el cifrado.</app-note>
+
+  <h2 id="vs-router">Switch y router no compiten</h2>
+  <p>El switch mueve tramas dentro de una red y mira direcciones MAC. El <app-term t="Router">router</app-term> mueve paquetes entre redes distintas y mira direcciones IP. Si H1 quisiera visitar una página web, enviaría la trama a la MAC del router. Para el switch, el router es un equipo más, conectado a uno de sus puertos.</p>
+  <p>Los dos conviven en la caja que hay en tu casa. Los puertos LAN de un router doméstico pertenecen a un switch interno, como se cuenta en <a routerLink="/componentes-red-domestica">Componentes de una red doméstica</a>.</p>
+
+  <h2 id="luces">Lo que dicen las luces</h2>
+  <ul>
+    <li><strong>Apagada:</strong> no hay enlace. Revisa el cable y que el equipo esté encendido.</li>
+    <li><strong>Fija:</strong> hay enlace, pero nadie transmite en este momento.</li>
+    <li><strong>Parpadea:</strong> están pasando tramas.</li>
+    <li><strong>Todas parpadean sin pausa y la red no responde:</strong> puede haber un cable que une dos puertos del mismo switch. Las tramas dan vueltas en círculo sin fin.</li>
+  </ul>
+  <p>El significado exacto y los colores dependen del modelo. Queda una pregunta importante: ¿quién llenó la tabla? Nadie. El switch la arma solo, y se explica en <a routerLink="/tablas-de-direcciones-mac">Tablas de direcciones MAC</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un switch trabaja en la capa 2 y decide según las direcciones MAC.</li>
+    <li>Busca la MAC de destino en su tabla y envía la trama por un solo puerto.</li>
+    <li>Un hub repite todo por todos los puertos y provoca colisiones.</li>
+  </ul>
+</app-lesson>

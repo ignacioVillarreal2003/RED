@@ -1,0 +1,36 @@
+<app-lesson slug="telnet-y-ssh">
+  <p class="big">Un servidor suele estar en un armario cerrado, a veces en otro país y sin pantalla. Nadie viaja para escribir un comando. Se conecta desde su escritorio y trabaja como si estuviera ahí.</p>
+
+  <h2 id="terminal">Un teclado muy largo</h2>
+  <p>Antes de las computadoras de escritorio, la gente usaba terminales: una pantalla y un teclado unidos por cable a un equipo central. Cuando aparecieron las redes, se quiso hacer lo mismo sin el cable. Así nació la <app-term t="Terminal virtual">terminal virtual</app-term>.</p>
+  <p>Lo que escribes viaja hasta el servidor, el comando se ejecuta allí y el resultado vuelve a tu pantalla. Tu computadora solo muestra texto. Lo que manejas es la <app-term t="CLI">línea de comandos</app-term> del otro equipo, con todo lo que eso permite: iniciar procesos, cambiar la configuración o apagarlo.</p>
+
+  <h2 id="escuchar">Lo que captura un intruso</h2>
+  <p><app-term t="Telnet">Telnet</app-term> es de los primeros años setenta, cuando pocos imaginaban que alguien quisiera espiar la red. Pide usuario y contraseña, pero los envía a la vista. <app-term t="SSH">SSH</app-term> cifra la sesión completa.</p>
+  <app-figure title="La misma sesión, dos protocolos" hint="Cambia el texto y el protocolo." note="Usuario y contraseña de la figura del curso. El cifrado es solo ilustrativo. Lo que escribes no sale de esta página."><lab-vty /></app-figure>
+
+  <h2 id="comparacion">Comparados</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Telnet</th><th>SSH</th></tr></thead>
+    <tbody>
+      <tr><th>Puerto TCP</th><td>23</td><td>22</td></tr>
+      <tr><th>Los datos viajan</th><td>Como <app-term t="Texto sin cifrar">texto sin cifrar</app-term></td><td>Cifrados</td></tr>
+      <tr><th>¿Comprueba quién es el servidor?</th><td>No</td><td>Sí, con una clave</td></tr>
+      <tr><th>Cómo te identificas</th><td>Con una contraseña</td><td>Con una contraseña o una clave</td></tr>
+      <tr><th>Cuándo usarlo</th><td>En prácticas aisladas</td><td>Siempre que se pueda</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">El video presenta SSH como «una versión más segura de Telnet». Cumplen la misma función, pero son protocolos distintos: un cliente de uno no puede hablar con un servidor del otro.</app-note>
+
+  <h2 id="usar">Cómo se usa</h2>
+  <p>El video usa el programa Tera Term. En Windows actual, macOS y Linux también puedes hacerlo desde la terminal:</p>
+  <app-code title="Primera conexión por SSH" lang="consola" [code]="code" />
+  <p>Esa pregunta aparece solo la primera vez. La huella identifica al servidor, y lo correcto es compararla con la que te dé quien lo administra. Si más adelante SSH avisa que <strong>cambió</strong>, no continúes sin averiguar por qué: el servidor pudo reinstalarse o alguien podría estar en el medio.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Los dos dan acceso remoto a una línea de comandos.</li>
+    <li>Telnet muestra todo, incluida la contraseña.</li>
+    <li>SSH cifra la sesión y verifica al servidor.</li>
+  </ul>
+</app-lesson>

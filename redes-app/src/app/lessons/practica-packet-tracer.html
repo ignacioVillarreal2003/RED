@@ -1,0 +1,72 @@
+<app-lesson slug="practica-packet-tracer">
+  <p class="big">Una amiga acaba de contratar televisión e Internet y te pide ayuda. Tienes los equipos, los cables y siete pasos por delante.</p>
+
+  <h2 id="que-es-pt">Qué es Packet Tracer</h2>
+  <p>Es un simulador de redes gratuito de Cisco. Permite armar una red en pantalla, configurarla como si fuera real y observar qué ocurre. Su gran ventaja es que equivocarse no cuesta nada: puedes borrar todo y empezar de nuevo.</p>
+  <p>Si es tu primera vez, Cisco ofrece un <a href="https://www.netacad.com/courses/getting-started-cisco-packet-tracer?courseLang=es-XL" target="_blank" rel="noopener">curso breve de iniciación</a> y la <a href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener">página de descarga</a>. Conviene usar una computadora, no un teléfono.</p>
+
+  <h2 id="mapa">El plano de la red</h2>
+  <p>Antes de conectar, conviene tener clara la meta. Observa que el <strong>divisor</strong> separa la señal en dos: una parte va al televisor y la otra, al módem.</p>
+  <app-figure title="La casa terminada" hint="Selecciona cada equipo para recordar su función.">
+    <app-net-map label="Topología de la práctica" [nodes]="nodes" [links]="links" [height]="400" [mobileHeight]="700" />
+  </app-figure>
+  <p>Cada pieza tiene su explicación: el coaxial y el cobre están en <a routerLink="/tecnologias-del-hogar" fragment="cables">Tecnologías de red en el hogar</a>, los puertos de <a routerLink="/componentes-red-domestica" fragment="puertos">Componentes de una red doméstica</a> y los ajustes de <a routerLink="/configurar-router">Configurar un router</a>.</p>
+
+  <h2 id="pasos">Los siete pasos</h2>
+  <p>Marca cada acción al completarla. El avance se guarda en este navegador, así que puedes seguir otro día.</p>
+  <lab-checklist class="wide" [steps]="steps" />
+  <app-note title="Las claves del ejercicio son públicas">Úsalas solo en el simulador. Para tu casa, crea las tuyas con los criterios de la <a routerLink="/configurar-router" fragment="configurar">página sobre configurar el router</a>.</app-note>
+  <p>El nombre <code>skillsforall.srv</code> pertenece a un servidor simulado dentro de la actividad. No existe en Internet.</p>
+
+  <h2 id="fallas">Buscar una falla con método</h2>
+  <p>Cuando algo no funciona, la tentación es cambiar cosas al azar. Es más rápido avanzar por capas, desde lo físico hacia el servicio. Cada pregunta descarta una parte de la red.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pregunta</th><th>Si la respuesta es no</th></tr></thead>
+    <tbody>
+      <tr><th>¿Hay enlace?</th><td>Revisa el cable y el puerto. En la portátil, el SSID y la clave.</td></tr>
+      <tr><th>¿Tiene dirección IP?</th><td>Comprueba que esté en DHCP y que el cable no esté en el puerto de Internet.</td></tr>
+      <tr><th>¿Responde el router?</th><td>Compara la dirección que escribiste con la puerta de enlace.</td></tr>
+      <tr><th>¿Responde el servidor?</th><td>Revisa la conexión entre el router y el módem, y la del módem con el divisor.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Otra técnica muy útil es <strong>comparar</strong>. Si un equipo funciona y otro no, la falla está en lo que no comparten. Si no funciona ninguno, está en lo que tienen en común.</p>
+  <p>En el simulador, además, ten paciencia. Después de cada cambio, los equipos necesitan un momento para ponerse de acuerdo, y el botón de avance rápido lo acorta.</p>
+
+  <h3>Practica el método</h3>
+  <p>El simulador esconde una falla. Intenta encontrarla con la menor cantidad de pruebas posible.</p>
+  <app-figure title="¿Por qué no abre la página?" hint="Haz pruebas, descarta causas y elige una. Después prueba con otra falla."><lab-fault /></app-figure>
+  <p>La prueba del router es especialmente útil porque divide el problema en dos: si responde, la falla está más allá; si no, está de tu lado. Partir el problema por la mitad en cada paso es la estrategia que usan los profesionales.</p>
+
+  <h2 id="comandos">Cuatro comandos para llevar</h2>
+  <p>Funcionan en Windows y también en la ventana <em>Command Prompt</em> de las PC de Packet Tracer, con pequeñas diferencias.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Comando</th><th>Pregunta que responde</th></tr></thead>
+    <tbody>
+      <tr><td><code>ipconfig /all</code></td><td>¿Qué dirección tengo, quién me la dio y cuál es mi DNS?</td></tr>
+      <tr><td><code>ping 192.168.0.1</code></td><td>¿Me oye ese equipo? ¿Cuánto tarda?</td></tr>
+      <tr><td><code>tracert 203.0.113.10</code></td><td>¿Hasta dónde llega el mensaje?</td></tr>
+      <tr><td><code>nslookup tienda.example</code></td><td>¿Se traducen los nombres?</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Qué hace un ping por dentro</h3>
+  <p>Parece instantáneo, pero la primera vez hay un paso previo. En Packet Tracer puedes verlo en el modo <strong>Simulation</strong>, que detiene el tiempo y muestra cada mensaje como un sobre.</p>
+  <app-figure title="El primer ping de una PC" hint="Avanza mensaje por mensaje."><app-sequence alt="ARP y ping entre dos equipos" [actors]="pingA" [msgs]="pingM" /></app-figure>
+  <p>Esto explica algo que desconcierta en las prácticas: el primer <code>ping</code> a veces falla y los tres siguientes funcionan. No hay ningún error. Se agotó el tiempo mientras los equipos averiguaban sus direcciones físicas.</p>
+
+  <h2 id="mas">Para seguir probando</h2>
+  <p>Puedes agregar una tableta o un teléfono, configurarlos y probar la conexión. Aquí van otros experimentos, de menor a mayor dificultad:</p>
+  <ol>
+    <li><strong>Mueve el cable de una PC al puerto de Internet.</strong> Predice qué dirección recibirá antes de comprobarlo.</li>
+    <li><strong>Cambia la frase del Wi-Fi solo en el router.</strong> ¿Qué equipos pierden la conexión, y cuáles no?</li>
+    <li><strong>Desactiva la difusión del SSID</strong> y vuelve a conectar la portátil a mano.</li>
+    <li><strong>Reduce el límite de DHCP a 2</strong> y conecta un tercer equipo. ¿Qué dirección obtiene?</li>
+  </ol>
+  <p>Intenta explicar cada resultado con tus palabras antes de deshacer el cambio. Si puedes hacerlo, ya comprendes la red y no solo los pasos.</p>
+
+  <h2 id="resumen">Lo que lograste</h2>
+  <ul>
+    <li>Conectaste una red completa, con cable y Wi-Fi.</li>
+    <li>Cambiaste las credenciales de fábrica y protegiste la red con WPA2.</li>
+    <li>Comprobaste el resultado y tienes un método para encontrar fallas.</li>
+  </ul>
+</app-lesson>

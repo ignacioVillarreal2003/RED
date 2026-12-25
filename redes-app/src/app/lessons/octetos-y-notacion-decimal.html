@@ -1,0 +1,39 @@
+<app-lesson slug="octetos-y-notacion-decimal">
+  <p class="big">Intenta dictarle esto a alguien por teléfono: 11010001101001011100100000000001. Es una dirección IPv4 tal como la usa una computadora. Por suerte, hay una forma mejor de escribirla.</p>
+
+  <h2 id="tres-formas">Una dirección, tres formas</h2>
+  <p>Una dirección IPv4 son <strong>32 bits</strong>. Para leerlos con más facilidad, se dividen en cuatro grupos de ocho, llamados <app-term t="Octeto">octetos</app-term>. Después, cada octeto se escribe como un número común. El resultado es la notación <app-term t="Decimal con puntos">decimal con puntos</app-term>.</p>
+  <app-figure title="Treinta y dos interruptores" hint="Cambia cualquier bit y observa las tres formas a la vez."><lab-dotted /></app-figure>
+  <p>Las tres dicen lo mismo. Los puntos y los números decimales son una cortesía para las personas: el equipo guarda y envía los 32 bits, sin puntos.</p>
+
+  <h2 id="limite">Por qué ningún número pasa de 255</h2>
+  <p>Un octeto tiene ocho bits. Con todos en cero vale 0. Con todos en uno vale 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = <strong>255</strong>. No hay forma de escribir un 256. Si en una película aparece la dirección 192.168.1.311, es de utilería, como los teléfonos que empiezan con 555.</p>
+  <app-figure title="¿Es una dirección válida?" hint="Escribe la que quieras o prueba un ejemplo."><lab-valid /></app-figure>
+  <p>Que una dirección esté bien escrita no significa que exista un equipo con ella. Tampoco que se pueda asignar: algunas tienen un uso reservado.</p>
+
+  <h2 id="convertir">De binario a decimal, paso a paso</h2>
+  <p>Por ahora no necesitas hacerlo a mano, pero es más sencillo de lo que parece. Cada posición vale el doble que la de su derecha. Suma las que tienen un 1:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Posición</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th><th>Suma</th></tr></thead>
+    <tbody class="num">
+      <tr><th>1.º octeto</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>209</td></tr>
+      <tr><th>2.º octeto</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>165</td></tr>
+      <tr><th>3.º octeto</th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>200</td></tr>
+      <tr><th>4.º octeto</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Para el camino inverso, pregunta de izquierda a derecha si cada valor cabe en lo que queda. Con 200: cabe 128 y quedan 72; cabe 64 y quedan 8; no caben 32 ni 16; cabe 8 y queda 0. Sale 11001000. Puedes practicar con un solo byte en <a routerLink="/datos-y-bits" fragment="contar">Datos y bits</a>.</p>
+
+  <h2 id="cuantas">¿Alcanzan para todos?</h2>
+  <p>Con 32 bits hay 2<sup>32</sup> combinaciones: <strong>4 294 967 296</strong>. Cuando se definió IPv4, en 1981, parecía infinito. Hoy no alcanza ni para una por persona, y muchos tenemos varios dispositivos.</p>
+  <p>Hubo dos respuestas. Una fue ahorrar: con las direcciones privadas y NAT, una casa entera usa una sola dirección pública. La otra fue crear <app-term t="IPv6">IPv6</app-term>, con direcciones de 128 bits.</p>
+  <app-code title="La misma idea en dos tamaños" [code]="'IPv4    203.0.113.10                  32 bits\nIPv6    2001:db8:5::80               128 bits'" />
+  <p>IPv6 abandona el decimal con puntos y usa hexadecimal, porque escribir dieciséis números decimales tampoco sería práctico.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una dirección IPv4 tiene 32 bits: cuatro octetos de ocho.</li>
+    <li>La notación decimal con puntos escribe cada octeto como un número de 0 a 255.</li>
+    <li>Los puntos son para las personas. Los equipos usan los bits.</li>
+  </ul>
+</app-lesson>

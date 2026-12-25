@@ -1,0 +1,44 @@
+<app-lesson slug="mensajes-dentro-y-entre-redes">
+  <p class="big">H1 envía dos mensajes. Uno va al escritorio de al lado y el otro, a otra red. Para la persona que los envía son iguales. Para la red, el segundo implica el doble de trabajo.</p>
+
+  <h2 id="recorrido">Sigue el paquete</h2>
+  <p>Todo lo que viste sobre máscaras, puertas de enlace y ARP se junta aquí. Cada envío empieza con la misma pregunta: «¿el destino está en mi red?».</p>
+  <app-figure title="Cuatro envíos de H1" hint="Elige un destino y avanza. Fíjate en qué direcciones cambian." note="Es la red de los videos del curso, con las MAC abreviadas. El cuarto destino es un agregado."><lab-trace /></app-figure>
+
+  <h2 id="comparacion">Los dos casos, lado a lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Misma red (H1 a H2)</th><th>Otra red (H1 a H3)</th></tr></thead>
+    <tbody>
+      <tr><th>IP de destino</th><td>La de H2</td><td>La de H3</td></tr>
+      <tr><th>MAC de destino al salir</th><td>La de H2</td><td>La del router</td></tr>
+      <tr><th>ARP pregunta por</th><td class="num">192.168.1.20</td><td class="num">192.168.1.1</td></tr>
+      <tr><th>Tramas en total</th><td>Una</td><td>Dos</td></tr>
+      <tr><th>Consultas a tablas</th><td>ARP de H1</td><td>ARP de H1, enrutamiento del router y ARP del router</td></tr>
+    </tbody>
+  </table></div>
+  <p>Observa la última fila. El router también es un equipo de la red, con su propia <app-term t="Tabla ARP">tabla ARP</app-term>. La de enrutamiento le dice por qué interfaz salir. La de ARP, a qué tarjeta entregar.</p>
+
+  <h2 id="difusion">Lo que nunca cruza</h2>
+  <p>Un paquete a 255.255.255.255 llega a todos los equipos de la red, incluido el router. Ahí se detiene. Si no fuera así, cada pedido de DHCP de tu casa recorrería Internet.</p>
+
+  <h2 id="configuracion">Una configuración para toda la red</h2>
+  <p>Todos los equipos de una red usan la misma puerta de enlace. En esta figura del curso, el router tiene la última dirección en lugar de la primera:</p>
+  <div class="tw"><table>
+    <thead><tr><th>PC</th><th>Dirección</th><th>Máscara</th><th>Puerta de enlace</th></tr></thead>
+    <tbody class="num">
+      <tr><th>H1</th><td>192.168.1.1</td><td>255.255.255.0</td><td>192.168.1.254</td></tr>
+      <tr><th>H2</th><td>192.168.1.2</td><td>255.255.255.0</td><td>192.168.1.254</td></tr>
+      <tr><th>H3</th><td>192.168.1.3</td><td>255.255.255.0</td><td>192.168.1.254</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">No te confundas entre las figuras: en los videos, 192.168.1.1 es el router, y en esta tabla es una PC. Las dos opciones son válidas. Lo importante es que todos usen la dirección que de verdad tiene el router.</app-note>
+  <p>Si la puerta de enlace falta o está mal escrita, la red local sigue funcionando y los mensajes a otras redes no salen. Puedes provocar ese error en <a routerLink="/puerta-de-enlace-predeterminada" fragment="decision">La puerta de enlace predeterminada</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Dentro de la red, la trama va directamente al destino.</li>
+    <li>Hacia otra red, la trama va al router y el paquete conserva la IP del destino.</li>
+    <li>El router usa su tabla de enrutamiento y también su tabla ARP.</li>
+    <li>Las difusiones no pasan de una red a otra.</li>
+  </ul>
+</app-lesson>

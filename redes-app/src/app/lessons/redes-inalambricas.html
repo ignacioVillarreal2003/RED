@@ -1,0 +1,71 @@
+<app-lesson slug="redes-inalambricas">
+  <p class="big">Kishori sale del hospital, contesta una llamada, sube al auto y busca un restaurante. En diez minutos, su teléfono usó cuatro redes diferentes sin que ella eligiera ninguna.</p>
+
+  <h2 id="varias-radios">Un aparato, muchas radios</h2>
+  <p>Un teléfono inteligente contiene varios transmisores y receptores. Cada uno trabaja con sus propias frecuencias y protocolos, y todos pueden funcionar a la vez. El recorrido siguiente reconstruye la tarde de Kishori. La tecnología de cada paso es una deducción razonable a partir de su historia.</p>
+  <app-figure title="Las redes de una tarde cualquiera" hint="Avanza por la historia o selecciona cada elemento.">
+    <app-net-map label="Redes que usa un teléfono" [nodes]="nodes" [links]="links" [steps]="steps" [height]="400" [mobileHeight]="540" />
+  </app-figure>
+  <p>Es natural preguntarse por qué no existe una sola tecnología para todo. La respuesta está en la energía. Transmitir lejos gasta mucha batería. Si unos auriculares usaran la potencia de la red celular, durarían minutos. Cada tecnología es un equilibrio distinto entre <strong>alcance, velocidad y consumo</strong>.</p>
+
+  <h2 id="alcance">Hasta dónde llega cada una</h2>
+  <app-figure title="Aleja los dispositivos" hint="Cada marca de la escala multiplica la distancia." note="Son valores típicos. Las paredes, la potencia y los obstáculos los cambian mucho."><lab-range /></app-figure>
+
+  <h2 id="celular">Red celular</h2>
+  <p>El territorio se divide en zonas llamadas <strong>celdas</strong>, cada una con su antena. De ahí viene el nombre «celular». Cuando te mueves, el teléfono pasa de una celda a la siguiente sin cortar la llamada.</p>
+  <p>Dividir el territorio tiene una ventaja enorme: la misma frecuencia puede usarse de nuevo en celdas alejadas. Con una única antena gigante, toda la ciudad tendría que repartirse los mismos canales.</p>
+  <p>La red transporta voz y, con el plan de datos, acceso a Internet. Las generaciones se nombran con una G. <app-term t="GSM">GSM</app-term> es de la segunda (2G), pensada para voz y mensajes de texto. La 4G y la 5G se diseñaron para datos.</p>
+
+  <app-figure title="De una torre a la siguiente" hint="Arrastra el control para mover el teléfono." note="Celdas con la misma letra comparten frecuencias. Están separadas para no molestarse."><lab-cells /></app-figure>
+  <p>Al cambio de torre se lo llama <strong>traspaso</strong> (<em>handover</em>). Lo coordina la red, que compara las mediciones que el teléfono envía continuamente. En las ciudades hay muchas celdas pequeñas porque la capacidad de cada una se reparte entre quienes la usan: más celdas significan menos personas en cada una. Por eso, en un estadio lleno puedes tener señal máxima y no poder enviar una foto.</p>
+  <h3>Cinco generaciones</h3>
+  <app-figure title="Qué agregó cada G" hint="Selecciona una generación." note="Fechas aproximadas de los primeros servicios comerciales."><app-timeline [items]="gens" /></app-figure>
+
+  <h2 id="wifi">Wi-Fi</h2>
+  <p><app-term t="Wi-Fi">Wi-Fi</app-term> conecta el teléfono con una red local a través de un punto de acceso. Suelen ser redes privadas, aunque muchos lugares ofrecen una <app-term t="Zona de cobertura">zona de cobertura</app-term> para el público.</p>
+  <p>Un matiz que evita confusiones: <strong>Wi-Fi no es Internet</strong>. Es el tramo entre tu equipo y el router. Si se corta el servicio del proveedor, el teléfono seguirá mostrando buena señal Wi-Fi y podrás imprimir, pero no navegar. Otra página trata su <a routerLink="/wifi-y-datos-moviles">uso y seguridad</a>.</p>
+
+  <h2 id="bt-nfc">Bluetooth y NFC</h2>
+  <p><app-term t="Bluetooth">Bluetooth</app-term> nació para eliminar cables cortos: auriculares, altavoces, teclados, relojes. Transmite voz y datos con poca potencia y admite varios dispositivos. Tiene su <a routerLink="/bluetooth">propia página</a>.</p>
+  <p><app-term t="NFC">NFC</app-term> funciona a unos pocos centímetros. No emite ondas que se propagan lejos, sino que usa un campo magnético entre dos bobinas muy próximas, un principio parecido al de las etiquetas <a routerLink="/dispositivos-conectados" fragment="afuera">RFID</a>. Gracias a eso, una tarjeta sin batería puede responder con la energía que recibe del lector.</p>
+  <app-note kind="precision">Podría parecer que al pagar se transfiere tu información financiera. En los sistemas de pago móvil habituales no se envía el número de la tarjeta, sino un identificador sustituto llamado <em>token</em>. Si alguien lo capturara, no le serviría para comprar en otro lugar.</app-note>
+
+  <h3>Un pago por dentro</h3>
+  <app-figure title="Del teléfono a la aprobación" hint="Avanza y fíjate en qué dato viaja." note="Esquema simplificado. Los pasos varían según el banco y el sistema."><app-sequence alt="Pago con NFC" [actors]="pagoA" [msgs]="pagoM" /></app-figure>
+  <p>Hay dos protecciones que se suman. El <strong>token</strong> reemplaza el número de tarjeta, y el <strong>código de un solo uso</strong> cambia en cada compra. Quien grabara toda la conversación no podría repetirla.</p>
+
+  <h2 id="gps">GPS: una red que solo se escucha</h2>
+  <p><app-term t="GPS">GPS</app-term> es distinto de las demás. El teléfono no le envía nada a los satélites. Cada satélite repite sin parar dos datos: dónde está y qué hora es. El teléfono compara la hora del mensaje con la hora en que lo recibió. Como la señal viaja a la velocidad de la luz, esa diferencia equivale a una distancia.</p>
+  <app-figure title="De distancias a una posición" hint="Aumenta la cantidad de satélites y observa cómo desaparece la duda." note="Dibujo en dos dimensiones y sin escala."><lab-gps /></app-figure>
+  <p>El resultado suele tener un error de pocos metros al aire libre. Entre edificios altos empeora, porque las señales rebotan y recorren más distancia de la que deberían. En interiores, muchas veces no llega, y el teléfono recurre a las redes Wi-Fi y las torres cercanas para estimar dónde está.</p>
+  <app-note kind="precision">Se citan precisiones de entre unos pocos metros y 10 metros: depende del equipo y del entorno. Y los satélites no están «estacionados», sino que orbitan la Tierra unas dos veces por día.</app-note>
+
+  <h3>Una carrera contra el reloj</h3>
+  <p>La luz recorre 300 metros en un microsegundo. Si el reloj del teléfono se equivoca en esa millonésima de segundo, la posición se equivoca en 300 metros. Los satélites llevan relojes atómicos, pero tu teléfono no. ¿Cómo se resuelve?</p>
+  <p class="formula">distancia = velocidad de la luz × tiempo de viaje</p>
+  <p>Con un satélite más. Hay cuatro incógnitas: las tres coordenadas y el error del reloj. Por eso hacen falta <strong>cuatro satélites</strong> para una posición completa. Como efecto secundario, el teléfono obtiene la hora con enorme exactitud. Bancos, redes eléctricas y antenas celulares usan GPS solo para eso.</p>
+  <app-note title="Einstein en tu bolsillo">Los relojes de los satélites avanzan unos 38 microsegundos por día más rápido que los de la Tierra, por efecto de la relatividad. Es poco, pero sin corregirlo el error crecería unos 10 kilómetros por día.</app-note>
+  <p>GPS es el sistema de Estados Unidos. Existen otros: Galileo (Europa), GLONASS (Rusia) y BeiDou (China). La mayoría de los teléfonos actuales los usa en conjunto. Más satélites a la vista significan mejor posición entre edificios.</p>
+  <h3>Para qué sirve el modo avión</h3>
+  <p>Apaga de golpe las radios que transmiten. Después puedes volver a encender solo Wi-Fi o Bluetooth. GPS muchas veces sigue funcionando, porque únicamente escucha. También es un buen diagnóstico: activarlo y desactivarlo obliga al teléfono a buscar las redes desde cero.</p>
+
+  <h2 id="comparar">Comparación</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tecnología</th><th>Alcance típico</th><th>Para qué</th><th>Lo que la limita</th></tr></thead>
+    <tbody>
+      <tr><th>NFC</th><td>Unos centímetros</td><td>Pagos, accesos</td><td>La distancia, a propósito</td></tr>
+      <tr><th>Bluetooth</th><td>Unos 10 metros</td><td>Accesorios</td><td>Velocidad baja</td></tr>
+      <tr><th>Wi-Fi</th><td>Decenas de metros</td><td>Red local e Internet</td><td>Paredes e interferencias</td></tr>
+      <tr><th>Celular</th><td>Kilómetros</td><td>Voz e Internet en movimiento</td><td>Cobertura y costo</td></tr>
+      <tr><th>GPS</th><td>Todo el planeta</td><td>Ubicación</td><td>Necesita ver el cielo</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un teléfono usa varias radios a la vez, cada una con un propósito.</li>
+    <li>Más alcance exige más energía. Por eso hay tecnologías distintas.</li>
+    <li>Wi-Fi es el tramo hasta el router, no Internet.</li>
+    <li>GPS solo recibe: calcula la posición, pero no transporta tus datos.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,57 @@
+<app-lesson slug="estructura-de-la-direccion">
+  <p class="big">Una empresa tiene tres departamentos y cada uno, su propia red. Alguien de Administración toma una computadora, la lleva a Ventas y la enchufa. El cable funciona, la luz del puerto se enciende, y aun así no puede hablar con nadie.</p>
+
+  <h2 id="dos-partes">Dos datos en un número</h2>
+  <p>Una dirección IP responde dos preguntas a la vez: en qué red está el equipo y cuál de los equipos de esa red es. Cada respuesta ocupa una parte de la dirección.</p>
+  <app-figure title="Una computadora de Ventas" hint="Selecciona cada parte."><app-anatomy label="Dirección IPv4" [parts]="parts" /></app-figure>
+  <p>Se parece a un hospital en el que las habitaciones se numeran por piso. La 312 y la 315 están en el tercero, aunque nunca las hayas visitado. La <app-term t="Parte de red">parte de red</app-term> es el piso, y la <app-term t="Parte de host">parte de host</app-term>, la puerta.</p>
+
+  <h2 id="dos-reglas">Dos reglas</h2>
+  <p>De ahí salen las dos reglas que debe cumplir cualquier red local:</p>
+  <ol>
+    <li><strong>La parte de red debe ser igual en todos los equipos.</strong> Si no, no se reconocen como vecinos.</li>
+    <li><strong>La parte de host debe ser única.</strong> Si no, dos equipos responden por la misma dirección.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Departamento</th><th>Parte de red</th><th>Una computadora</th></tr></thead>
+    <tbody>
+      <tr><th>Administración de redes</th><td class="num">192.168.1</td><td class="num">192.168.1.10</td></tr>
+      <tr><th>Contabilidad</th><td class="num">192.168.2</td><td class="num">192.168.2.10</td></tr>
+      <tr><th>Ventas</th><td class="num">192.168.3</td><td class="num">192.168.3.10</td></tr>
+    </tbody>
+  </table></div>
+  <p>El 10 aparece tres veces y no hay conflicto. Son tres direcciones distintas, porque pertenecen a redes distintas. También puede haber una habitación 12 en cada piso.</p>
+
+  <h2 id="mover">Mueve la computadora</h2>
+  <app-figure title="De un departamento a otro" hint="Lleva tu PC a otra red y corrige su dirección para que vuelva a comunicarse." note="Cada departamento ya tiene equipos en .10, .11 y .12."><lab-office /></app-figure>
+  <p>Enchufar el cable resuelve la parte física, pero la dirección sigue diciendo que el equipo está en el otro departamento. Es como mudarse y seguir dando el domicilio anterior.</p>
+
+  <h3>Entonces, ¿por qué tu teléfono funciona en todos lados?</h3>
+  <p>Pasas de tu casa al trabajo y de ahí a una cafetería sin cambiar nada. Lo hace por ti <app-term t="DHCP">DHCP</app-term>: al conectarse, el equipo pide una dirección y recibe una que corresponde a esa red. El problema del ejemplo aparece cuando la dirección se escribió a mano. En <a routerLink="/configurar-router" fragment="dhcp">Configurar un router</a> puedes ver ese intercambio.</p>
+
+  <h2 id="sintomas">Cómo se ve cada error</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Qué está mal</th><th>Qué notas</th><th>Qué revisar</th></tr></thead>
+    <tbody>
+      <tr><th>La parte de red</th><td>Hay enlace, pero no llega a nadie: ni a la impresora ni a Internet</td><td>Compara tu dirección con la de un equipo que funcione</td></tr>
+      <tr><th>La parte de host, repetida</th><td>Funciona de a ratos, o aparece un aviso de <app-term t="Conflicto de direcciones">conflicto de direcciones</app-term></td><td>Busca qué otro equipo tiene la misma</td></tr>
+      <tr><th>La puerta de enlace</th><td>Ves a tus vecinos, pero no hay Internet</td><td>Debe ser la dirección del router y estar en tu misma red</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="por-que-separar">¿Por qué no poner a todos juntos?</h2>
+  <p>La empresa podría tener una sola red. La divide por tres razones:</p>
+  <ul>
+    <li><strong>Orden:</strong> con ver la dirección se sabe de qué departamento es un equipo.</li>
+    <li><strong>Seguridad:</strong> para pasar de una red a otra hay que cruzar un router, y ahí se decide qué se permite.</li>
+    <li><strong>Menos ruido:</strong> los mensajes dirigidos «a todos» no salen de cada red.</li>
+  </ul>
+  <p>En el ejemplo, la parte de red son los tres primeros octetos, pero no siempre es así. Quien lo indica es la máscara, que se explica en <a routerLink="/redes-y-hosts">Redes y hosts</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Toda dirección IPv4 tiene una parte de red y una parte de host.</li>
+    <li>En una red local, la primera es igual para todos y la segunda es única.</li>
+    <li>Si llevas un equipo a otra red, su dirección debe cambiar.</li>
+  </ul>
+</app-lesson>

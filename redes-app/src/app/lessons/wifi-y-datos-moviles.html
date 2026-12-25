@@ -1,0 +1,80 @@
+<app-lesson slug="wifi-y-datos-moviles">
+  <p class="big">Sales de casa mirando un mapa y no pasa nada raro. Sin embargo, a mitad de la vereda tu teléfono abandonó una red y se mudó a otra. Veamos cómo lo decide.</p>
+
+  <h2 id="por-que-wifi">Por qué prefiere Wi-Fi</h2>
+  <p>Los teléfonos vienen programados para usar Wi-Fi siempre que puedan. Hay dos motivos: no consume el plan de datos y su radio gasta menos energía, porque el punto de acceso está mucho más cerca que una torre.</p>
+  <p>El uso de datos móviles se reserva para cuando no hay alternativa. Los límites y los cargos varían mucho entre operadores, así que conviene conocer los del propio plan.</p>
+
+  <app-figure title="Cuántos datos gasta una hora" note="Cálculos aproximados a 160 kbps, 2.5, 5 y 25 Mbps. Los mapas suelen consumir unos pocos megabytes."><app-bars [items]="gasto" [log]="true" /></app-figure>
+  <p>Con un plan de 10 GB, una película en HD puede consumir casi la mitad. Tres ajustes marcan la diferencia: descargar en casa la música y los mapas, limitar la calidad del video con datos móviles y permitir las actualizaciones solo por Wi-Fi.</p>
+
+  <h2 id="decision">La decisión, paso a paso</h2>
+  <app-figure title="Cambia las condiciones" hint="Marca o desmarca cada una y sigue el razonamiento del teléfono."><lab-decision /></app-figure>
+  <p>Hay un detalle fácil de pasar por alto: ver la red no alcanza. El teléfono también debe <strong>recibir una dirección IP</strong>. Es el motivo de una situación frustrante, en la que el Wi-Fi aparece conectado y, aun así, nada funciona. La entrega de esa dirección se explica en <a routerLink="/configurar-router" fragment="dhcp">Configurar un router doméstico</a>.</p>
+  <h3>El cambio de una red a otra</h3>
+  <p>Al pasar de una zona 4G a una 3G, el teléfono apaga una radio y enciende la otra. La conexión se mantiene, porque sigues dentro de la red del mismo operador. Entre Wi-Fi y datos móviles es distinto: son redes de empresas diferentes y cambia tu dirección. La mayoría de las aplicaciones se reconecta sola y no lo notas, pero una llamada por Internet puede cortarse un instante.</p>
+
+  <h2 id="conectarse">Conectarse a una red</h2>
+  <p>Con una red visible es sencillo: activas Wi-Fi, eliges la red de la lista y escribes la contraseña. El teléfono la recordará.</p>
+  <p>Si la red no aparece, puede que el router tenga desactivada la difusión del <app-term t="SSID">SSID</app-term>, es decir, que no anuncie su nombre. Entonces hay que escribir los datos a mano, y tienen que ser idénticos a los del router.</p>
+  <app-figure title="Conexión manual a una red oculta" hint="Corrige el formulario hasta que el router te acepte."><lab-join /></app-figure>
+  <p>¿Por qué tanta exactitud? Porque el router no compara contraseñas «parecidas». Los dos lados calculan una clave a partir del nombre y de la frase. Con una sola letra diferente, el resultado es completamente distinto y no pueden entenderse.</p>
+  <h3>Dónde está cada opción</h3>
+  <div class="row" role="group" aria-label="Sistema operativo"><button class="btn" type="button" [attr.aria-pressed]="so() === 'android'" (click)="so.set('android')">Android</button><button class="btn" type="button" [attr.aria-pressed]="so() === 'ios'" (click)="so.set('ios')">iOS</button></div>
+  <div class="tw"><table><tbody>
+    @if (so() === 'android') {
+      <tr><th>Agregar una red</th><td>Configuración &gt; Agregar red. Luego SSID, Seguridad, Contraseña y Guardar.</td></tr>
+      <tr><th>Datos móviles</th><td>Ajustes &gt; Más (en Conexiones inalámbricas y redes) &gt; Redes móviles &gt; Datos habilitados.</td></tr>
+    } @else {
+      <tr><th>Agregar una red</th><td>Configuración &gt; Wi-Fi &gt; Otro. Luego SSID, Seguridad, volver con «Otra red», Contraseña y Conectarse.</td></tr>
+      <tr><th>Datos móviles</th><td>Configuración &gt; Datos celulares.</td></tr>
+    }
+  </tbody></table></div>
+  <p>Los menús cambian con cada versión y cada fabricante. Si no coinciden, usa el buscador de los ajustes y escribe «Wi-Fi» o «datos».</p>
+
+  <h2 id="seguridad">Usar redes ajenas sin sorpresas</h2>
+  <p>En un cable, la señal va de un punto a otro. Por el aire llega a todos los que estén cerca. Lo único que separa tus datos de un curioso es el cifrado. Conviene tomar cuatro precauciones, y cada una cubre un riesgo diferente:</p>
+  <dl>
+    <dt>No enviar contraseñas en texto sin cifrar</dt><dd>En la práctica, comprueba que la dirección del sitio empiece con <code>https</code>. Así, la conversación con ese sitio va cifrada aunque la red sea abierta.</dd>
+    <dt>Usar una VPN para datos confidenciales</dt><dd>Agrega un túnel cifrado para todo el tráfico, no solo el del navegador.</dd>
+    <dt>Activar la seguridad en casa</dt><dd>Sin ella, cualquiera que esté al alcance puede entrar en tu red.</dd>
+    <dt>Usar WPA2 o superior</dt><dd><app-term t="WPA2">WPA2</app-term> y su sucesor, WPA3, son los métodos de cifrado adecuados. WEP, más antiguo, se puede romper en minutos.</dd>
+  </dl>
+  <app-figure title="Qué protege una VPN, y hasta dónde" hint="Sigue los datos y observa dónde termina el túnel.">
+    <app-net-map label="Recorrido de los datos con una VPN" [nodes]="nodes" [links]="links" [steps]="steps" [height]="300" [mobileHeight]="620" />
+  </app-figure>
+  <p>Una <app-term t="VPN">VPN</app-term> no te vuelve invisible ni elimina virus. Traslada la confianza: dejas de depender del dueño del café y pasas a depender de quien opera la VPN. Si es la de tu trabajo, tiene mucho sentido. Si es un servicio gratuito desconocido, piénsalo dos veces.</p>
+
+  <h3>Quién ve qué</h3>
+  <p>Cada protección cubre una parte distinta del recorrido. Activa y desactiva las tres y mira cómo cambia lo que ve cada intermediario.</p>
+  <app-figure title="Tres capas de cifrado" hint="Empieza sin ninguna y agrégalas de a una."><lab-sniff /></app-figure>
+  <p>Observa que la última fila no cambia nunca. El cifrado protege el camino, no el destino. Si el sitio es fraudulento, le entregarás tus datos perfectamente cifrados.</p>
+  <h3 id="dominio">Cómo reconocer un sitio falso</h3>
+  <p>El candado solo indica que la conversación es privada, no que el otro sea honesto. Lo que importa es el nombre, y se lee <strong>de derecha a izquierda</strong> desde la primera barra:</p>
+  <app-figure title="Una dirección tramposa" hint="Selecciona cada parte."><app-anatomy label="Dirección engañosa" [parts]="trampa" /></app-figure>
+
+  <h2 id="portal">El portal del hotel</h2>
+  <p>Te conectas al Wi-Fi de un hotel y, antes de navegar, aparece una página que pide el número de habitación. Se llama <strong>portal cautivo</strong>. No es magia: la red intercepta tu primera solicitud.</p>
+  <app-figure title="Qué ocurre antes de que veas la página" hint="Avanza por el intercambio."><app-sequence alt="Portal cautivo" [actors]="portalA" [msgs]="portalM" /></app-figure>
+  <p>Si la página no aparece, abre un sitio sin cifrar o desconecta la VPN un momento, porque el portal no puede intervenir en tráfico cifrado. Y recuerda que el portal <strong>no cifra nada</strong>: escribir un número de habitación no vuelve segura una red abierta.</p>
+
+  <h2 id="gemelo">La red con el nombre correcto</h2>
+  <p>Tu teléfono se conecta solo a las redes que ya conoce, y las reconoce principalmente por su nombre y su tipo de seguridad. Eso abre la puerta a un engaño llamado <strong>gemelo malvado</strong>: alguien crea una red abierta con el mismo nombre que la del aeropuerto, y los teléfonos que se conectaron a la original pueden unirse a la falsa.</p>
+  <p>Dos hábitos ayudan: olvidar las redes públicas después de usarlas y desactivar la conexión automática para ellas. Si el navegador advierte que el certificado de un sitio no es válido, no continúes.</p>
+
+  <h2 id="diagnostico">Si no funciona</h2>
+  <ol>
+    <li><strong>¿Aparece la red?</strong> Si no, acércate o revisa si es una red oculta.</li>
+    <li><strong>¿Rechaza la contraseña?</strong> Bórrala de las redes guardadas y escríbela de nuevo.</li>
+    <li><strong>¿Se conecta, pero no navega?</strong> Prueba con otro dispositivo. Si también falla, el problema está en el router o en el proveedor.</li>
+    <li><strong>¿Solo falla en tu teléfono?</strong> Desactiva y activa el Wi-Fi para que pida una dirección nueva.</li>
+  </ol>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El teléfono prefiere Wi-Fi porque ahorra datos y batería.</li>
+    <li>Para usar una red hay que verla, autenticarse y recibir una dirección IP.</li>
+    <li>El nombre, la seguridad y la contraseña deben coincidir exactamente.</li>
+    <li>En redes ajenas, lo que te protege es el cifrado: HTTPS y, si hace falta, una VPN.</li>
+  </ul>
+</app-lesson>

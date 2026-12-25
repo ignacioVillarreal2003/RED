@@ -1,0 +1,40 @@
+<app-lesson slug="correo-electronico">
+  <p class="big">Puedes enviar un correo a alguien que tiene la computadora apagada. Llega igual, porque nunca se lo entregas a esa persona: se lo dejas a un servidor que está siempre despierto.</p>
+
+  <h2 id="recorrido">El viaje de un mensaje</h2>
+  <p>Una dirección como <code>recipient@cisco.com</code> tiene dos partes. Después de la @ está el dominio, que indica a qué servidor debe llegar. Antes, el <app-term t="Buzón">buzón</app-term> dentro de ese servidor.</p>
+  <app-figure title="De un servidor a otro" hint="Prueba los tres destinatarios." note="El caso principal es el de la animación del curso. Los otros dos son un agregado."><lab-steps [nodes]="nodes" [cases]="cases" label="Destinatario" /></app-figure>
+
+  <h2 id="tres-protocolos">Uno envía, dos reciben</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Protocolo</th><th>Puerto TCP</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="SMTP">SMTP</app-term></th><td>25</td><td>Envía, del cliente a su servidor y entre servidores</td></tr>
+      <tr><th><app-term t="POP3">POP3</app-term></th><td>110</td><td>Descarga los mensajes al dispositivo</td></tr>
+      <tr><th><app-term t="IMAP">IMAP</app-term></th><td>143</td><td>Muestra los mensajes que están en el servidor</td></tr>
+    </tbody>
+  </table></div>
+  <p>Eso explica una falla que desconcierta: puedes recibir correo y no poder enviarlo, o al revés. Son protocolos distintos, con configuraciones separadas.</p>
+
+  <h2 id="pop-imap">¿Dónde queda el mensaje?</h2>
+  <p>POP3 viene de una época en la que cada persona usaba una sola computadora. IMAP supone que tienes varias.</p>
+  <app-figure title="Un buzón, dos dispositivos" hint="Abre el correo en los dos. Después cambia de protocolo y repite." note="POP3 en su comportamiento predeterminado. Muchos programas permiten dejar una copia en el servidor."><lab-popimap /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>POP3</th><th>IMAP</th></tr></thead>
+    <tbody>
+      <tr><th>Ventaja</th><td>Lees sin conexión y no ocupas lugar en el servidor</td><td>Ves lo mismo en todos tus dispositivos</td></tr>
+      <tr><th>Desventaja</th><td>Si pierdes el equipo, pierdes el correo</td><td>El buzón del servidor se puede llenar</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="web">¿Y si uso el navegador?</h2>
+  <p>Con Gmail o Outlook en la web no usas estos protocolos directamente. Tu equipo habla HTTPS con el sitio. Entre los servidores de cada empresa, el mensaje sigue viajando por SMTP.</p>
+  <app-note title="Los puertos que verás al configurar una cuenta">Los del curso son los originales y no cifran por sí solos. Hoy los programas suelen usar el 587 o el 465 para enviar, el 993 para IMAP y el 995 para POP3. El 25 queda para la comunicación entre servidores, y muchos proveedores lo bloquean en las casas para frenar el correo no deseado.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El correo va de servidor en servidor y espera en el buzón.</li>
+    <li>SMTP envía. POP3 e IMAP permiten leer.</li>
+    <li>POP3 se lleva los mensajes; IMAP los deja en el servidor.</li>
+  </ul>
+</app-lesson>

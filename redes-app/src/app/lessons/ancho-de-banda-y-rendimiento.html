@@ -1,0 +1,95 @@
+<app-lesson slug="ancho-de-banda-y-rendimiento">
+  <p class="big">«Tengo 300 megas y el juego igual va lento.» La frase parece contradictoria, pero no lo es. La palabra «velocidad» esconde dos cosas distintas: cuánto cabe y cuánto tarda.</p>
+
+  <h2 id="ancho">Ancho de banda: cuánto podría pasar</h2>
+  <p>El <app-term t="Ancho de banda">ancho de banda</app-term> es la capacidad de un medio para transportar datos. Se mide en bits por segundo e indica un máximo teórico, el de las mejores condiciones.</p>
+  <p>Piensa en una autopista. El ancho de banda es la cantidad de carriles. Más carriles permiten que pasen más autos por minuto, pero no hacen que cada auto vaya más rápido.</p>
+  <p>Ese máximo depende de tres cosas: el material del medio, la tecnología de los equipos en los extremos y las leyes de la física. Por eso la misma fibra enterrada hace veinte años puede transportar hoy mucho más: no cambió el vidrio, cambiaron los equipos.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Unidad</th><th>Equivale a</th><th>Para tener una idea</th></tr></thead>
+    <tbody>
+      <tr><th>bps</th><td>1 bit por segundo</td><td>La unidad básica</td></tr>
+      <tr><th>kbps</th><td>1000 bps</td><td>Una llamada de voz usa unas decenas</td></tr>
+      <tr><th>Mbps</th><td>1 000 000 bps</td><td>Un video en alta definición usa unos 5</td></tr>
+      <tr><th>Gbps</th><td>1 000 000 000 bps</td><td>Un puerto Ethernet moderno</td></tr>
+      <tr><th>Tbps</th><td>1 000 000 000 000 bps</td><td>Un cable submarino suma cientos</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">Muchos textos escriben «Kbps». En el Sistema Internacional el prefijo kilo va en minúscula: <strong>kbps</strong>. Verás las dos formas y significan lo mismo.</app-note>
+
+  <h3>Cuánto necesita cada actividad</h3>
+  <app-figure title="Consumo aproximado por uso" note="Son valores típicos. Dependen del servicio y de la calidad elegida."><app-bars [items]="usos" /></app-figure>
+  <p>La sorpresa suele ser lo poco que se necesita. Dos películas en 4K y varias videollamadas al mismo tiempo caben en 100 Mbps. Por encima de eso, casi todo lo que notarás son descargas más cortas. Si algo va mal con un plan de 300 Mbps, es probable que la causa no sea la capacidad.</p>
+
+  <h2 id="rendimiento">Rendimiento: cuánto pasa de verdad</h2>
+  <p>El <app-term t="Rendimiento">rendimiento</app-term>, <em>throughput</em> en inglés, es la cantidad de bits que realmente se transfiere en un período. Casi siempre es menor que el ancho de banda, por varias razones:</p>
+  <ul>
+    <li><strong>El enlace se comparte.</strong> Si en tu casa hay tres personas viendo videos, los carriles se reparten.</li>
+    <li><strong>No todo son datos tuyos.</strong> Cada mensaje lleva direcciones, controles de errores y confirmaciones. El rendimiento cuenta todos los bits, sean útiles para ti o no.</li>
+    <li><strong>El tipo de tráfico influye.</strong> Enviar mil archivos pequeños es menos eficiente que enviar uno grande del mismo tamaño total, porque cada archivo exige sus propios mensajes de inicio y de cierre.</li>
+    <li><strong>Los equipos intermedios agregan demora.</strong> Cada uno recibe, examina y reenvía.</li>
+  </ul>
+  <p>La medida que cuenta solo los datos útiles se llama <app-term t="Goodput"><em>goodput</em></app-term>. Las tres quedan ordenadas así:</p>
+  <p class="formula">ancho de banda ≥ rendimiento ≥ datos útiles</p>
+
+  <h2 id="cuello">El tramo más lento manda</h2>
+  <p>Un mensaje atraviesa muchos enlaces. El rendimiento total nunca puede superar al del más lento. A ese tramo se lo llama <app-term t="Cuello de botella">cuello de botella</app-term>.</p>
+  <app-figure title="Encuentra el cuello de botella" hint="El ancho de cada tramo representa su capacidad. Intenta mejorar el resultado cambiando un solo control."><lab-path /></app-figure>
+  <p>Esta idea evita gastos inútiles. Si tu Wi-Fi entrega 50 Mbps en el dormitorio, contratar 1 Gbps no se notará ahí. Antes de pagar más, conviene averiguar dónde está el límite: compara una prueba por Wi-Fi con otra por cable. Si por cable mejora mucho, el problema está en tu casa y no en el proveedor.</p>
+
+  <h2 id="latencia">Latencia: cuánto tarda en llegar</h2>
+  <p>La <app-term t="Latencia">latencia</app-term> es el tiempo que tardan los datos en ir de un punto a otro. Se mide en milisegundos, no en bits por segundo. En la autopista, es lo que demora un auto en recorrerla, haya dos carriles o diez.</p>
+  <h3>De dónde sale esa demora</h3>
+  <dl>
+    <dt>Distancia</dt><dd>La luz tarda unos 5 ms en recorrer 1000 km de fibra. Entre Madrid y Buenos Aires, a unos 10 000 km, la ida y vuelta no puede bajar de 100 ms, por buena que sea la red.</dd>
+    <dt>Transmisión</dt><dd>El tiempo que lleva poner todos los bits en el enlace.</dd>
+    <dt>Procesamiento</dt><dd>Cada router examina el destino antes de reenviar. Son microsegundos, pero se suman.</dd>
+    <dt>Colas</dt><dd>Si llegan más datos de los que caben, esperan su turno. Es la parte más variable y la culpable de que todo empeore cuando alguien sube un archivo grande.</dd>
+  </dl>
+  <p>Los satélites de comunicaciones más alejados están a unos 36 000 km de altura. Una pregunta y su respuesta recorren unas cuatro veces esa distancia, lo que da cerca de medio segundo aunque el ancho de banda sea excelente.</p>
+
+  <h3>Por qué todo empeora de golpe</h3>
+  <p>Uno esperaría que un enlace al 90 % de uso fuera un poco más lento que otro al 50 %. No es así. El tráfico no llega de forma pareja, sino en ráfagas. Cuanto menos espacio libre queda, menos margen hay para absorberlas, y la espera se dispara.</p>
+  <app-figure title="La curva de la congestión" hint="Aumenta el tráfico despacio y observa los últimos tramos." note="Resultado de un modelo clásico de colas con llegadas al azar. Sirve para ver la forma de la curva."><lab-queue /></app-figure>
+  <p>Es lo mismo que pasa en una autopista en hora pico: unos pocos autos más convierten un tránsito denso en un atasco. También explica por qué los administradores amplían un enlace <strong>antes</strong> de que se llene.</p>
+  <app-note title="Una prueba para hacer en casa">Mide la latencia con <code>ping</code> mientras no hay nadie usando la red. Repite mientras subes un video. Si pasa de 20 a 300 ms, tu router está acumulando demasiados paquetes en espera, un problema llamado <em>bufferbloat</em>. Algunos routers permiten corregirlo con una opción de calidad de servicio (QoS o SQM).</app-note>
+  <h3>Cuánto es mucho</h3>
+  <app-figure title="Tiempo de ida y vuelta" note="Valores orientativos."><app-bars [items]="demoras" [log]="true" /></app-figure>
+  <p>Por debajo de unos 100 ms, una respuesta parece inmediata. En una conversación, a partir de unos 300 ms de ida y vuelta las personas empiezan a pisarse al hablar.</p>
+
+  <h2 id="tiempo">Qué importa en cada caso</h2>
+  <p>Para saber cuánto tarda una descarga hay que sumar la espera inicial y el tiempo de transferencia. Recuerda que los archivos se miden en bytes y las velocidades en <a routerLink="/datos-y-bits" fragment="bit-byte">bits</a>:</p>
+  <p class="formula">tiempo ≈ latencia + (tamaño en bytes × 8) ÷ rendimiento</p>
+  <app-figure title="Espera o transferencia" hint="Cambia el archivo y observa qué parte del tiempo domina." note="Es una estimación. Una descarga real necesita varios intercambios antes de alcanzar su velocidad máxima."><lab-download /></app-figure>
+  <p>Con un mensaje, casi todo es latencia. Con una película, casi todo es transferencia. Por eso no hay una «velocidad» única que describa bien una conexión:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Actividad</th><th>Lo que más importa</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><th>Descargar un juego</th><td>Rendimiento</td><td>Son muchos gigabytes y nadie espera una respuesta inmediata.</td></tr>
+      <tr><th>Jugar en línea</th><td>Latencia</td><td>Cada acción es pequeña, pero debe llegar enseguida.</td></tr>
+      <tr><th>Ver una película</th><td>Rendimiento estable</td><td>El reproductor guarda unos segundos por adelantado y disimula las demoras.</td></tr>
+      <tr><th>Videollamada</th><td>Ambas</td><td>Hay que enviar imagen y, además, conversar sin pisarse.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="arranque">Por qué las descargas arrancan despacio</h2>
+  <p>Quien envía no conoce la capacidad del camino. Podría lanzar todo de golpe, pero si se excede, los paquetes se pierden. TCP lo averigua probando: envía unos pocos, espera la confirmación y, si llega, duplica la cantidad. Sigue así hasta que detecta una pérdida o una demora. Entonces reduce y vuelve a tantear.</p>
+  <app-figure title="Cantidad enviada en cada vuelta" note="Ejemplo con un inicio de 10 paquetes de unos 1500 bytes. Cada vuelta dura lo que tarda una ida y vuelta."><app-bars [items]="vueltas" /></app-figure>
+  <p>La consecuencia es que la latencia también frena las descargas pequeñas. Una página de 200 KB necesita unas cuatro vueltas. Con 20 ms por vuelta se carga en un parpadeo. Con 200 ms, tarda casi un segundo, aunque el plan sea de 1 Gbps.</p>
+
+  <h2 id="medir">Cómo se mide</h2>
+  <p>Los sitios de prueba, como <a href="https://www.speedtest.net" target="_blank" rel="noopener">speedtest.net</a>, descargan y suben datos durante unos segundos y calculan el promedio. En una casa, la descarga suele ser bastante mayor que la subida, porque la mayoría de las personas recibe más de lo que envía y los proveedores reparten la capacidad de esa forma.</p>
+  <app-note kind="precision">Estos sitios suelen llamar «ancho de banda» a sus resultados. Como son valores medidos, corresponden al <strong>rendimiento</strong>.</app-note>
+  <p>Para ver la latencia existe un comando presente en casi todos los sistemas. <code>ping</code> envía un mensaje pequeño y mide cuánto tarda la respuesta:</p>
+  <app-code title="Medir la latencia (salida ilustrativa)" lang="consola" [code]="ping" />
+  <p>Los tiempos son de ida y vuelta. Lo normal aquí son unos 24 ms. El valor de 61 muestra que un paquete encontró una cola en el camino. Esa variación se llama <strong>jitter</strong>, y es la que produce cortes en las llamadas de voz.</p>
+  <app-note title="Para que la prueba sirva">Conéctate por cable, cierra las demás descargas y repite la medición a distintas horas. Un solo resultado dice poco.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El ancho de banda es la capacidad teórica; el rendimiento, lo que se transfiere realmente.</li>
+    <li>La latencia es tiempo de espera. No mejora por tener más ancho de banda.</li>
+    <li>El enlace más lento limita toda la ruta.</li>
+    <li>Las descargas grandes piden rendimiento. La interacción pide baja latencia.</li>
+  </ul>
+</app-lesson>

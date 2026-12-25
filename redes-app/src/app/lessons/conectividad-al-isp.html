@@ -1,0 +1,85 @@
+<app-lesson slug="conectividad-al-isp">
+  <p class="big">Puedes armar la mejor red del mundo dentro de tu casa y seguir aislado. Para salir hace falta alguien que ya esté conectado con el resto y acepte llevarte: el proveedor de servicios de Internet.</p>
+
+  <h2 id="isp">Qué hace un ISP</h2>
+  <p>El <app-term t="ISP">ISP</app-term> es el eslabón entre tu red e Internet. Puede ser la empresa de televisión por cable, la telefónica, el operador de tu celular o una compañía que alquila capacidad en la infraestructura de otra.</p>
+  <p>Además del acceso, muchos venden servicios para quienes publican contenido: alojan sitios web, aplicaciones y archivos, ofrecen telefonía por Internet y permiten instalar servidores propios dentro de sus edificios, lo que se conoce como coubicación. La razón es sencilla: ahí la conexión es excelente y la electricidad está respaldada.</p>
+  <h3>¿Y quién conecta al ISP?</h3>
+  <p>Otros ISP. Están organizados de forma jerárquica. Los locales se conectan a los regionales, y estos a grandes operadores que cruzan continentes. La <app-term t="Red troncal">red troncal</app-term> es el conjunto de esos enlaces de altísima capacidad, casi todos de fibra óptica: enterrada entre ciudades y tendida en el fondo del mar entre continentes.</p>
+  <app-note kind="precision">Suele decirse que el tráfico toma el camino más corto. Es una simplificación. Entre proveedores también pesan los acuerdos comerciales, y a veces los datos dan un rodeo porque ese trayecto le cuesta menos a la empresa.</app-note>
+
+  <h3>Ver el camino</h3>
+  <p>Con un comando puedes descubrir qué equipos atraviesan tus datos. En Windows se llama <code>tracert</code>, y en Linux y macOS, <code>traceroute</code>:</p>
+  <app-code title="El camino hasta un sitio (salida ilustrativa)" lang="consola" [code]="tracert" />
+  <p>La primera línea es tu router. Las siguientes pertenecen a tu proveedor. El salto grande de tiempo, de 11 a 118 ms, delata el cruce de un océano. Los asteriscos no indican una falla: ese router reenvía los datos, pero prefiere no contestar preguntas.</p>
+  <p>El truco del comando es elegante. Cada paquete lleva un contador que baja en uno por cada router. Cuando llega a cero, el router lo descarta y avisa. Si envías uno con contador 1, contesta el primer router; con 2, el segundo, y así sucesivamente. El contador existe por otro motivo: evitar que un paquete dé vueltas para siempre si hay un error en las rutas.</p>
+
+  <h2 id="en-casa">La puerta de tu casa</h2>
+  <p>La forma más simple de conectarse es una computadora unida al módem. Funciona, pero <strong>no debería usarse</strong>: el equipo queda visible para cualquiera en Internet. Existen programas que recorren direcciones sin descanso en busca de equipos vulnerables, y encuentran uno nuevo en minutos.</p>
+  <p>La forma correcta agrega un router en el medio.</p>
+  <app-figure title="Conexión segura con un router integrado" hint="Selecciona cada equipo para ver qué aporta.">
+    <app-net-map label="Conexión doméstica al ISP" [nodes]="nodes" [links]="links" [height]="320" [mobileHeight]="560" />
+  </app-figure>
+  <h3 id="nat">Cómo protege el router</h3>
+  <p>El proveedor suele entregar una sola dirección pública. El router la usa hacia afuera y asigna direcciones privadas hacia adentro. Cuando tu portátil pide una página, el router anota quién la pidió, envía la solicitud con su propia dirección y entrega la respuesta a quien corresponde. Esta técnica se llama <strong>NAT</strong>, traducción de direcciones de red.</p>
+  <p>Tiene una consecuencia muy conveniente: si llega algo que nadie pidió, el router no tiene a quién entregárselo y lo descarta. Es una buena primera barrera, a la que se suma el firewall. No reemplaza a las actualizaciones ni al sentido común: si abres un archivo malicioso, la conexión sale desde adentro.</p>
+
+  <app-figure title="La libreta del router" hint="Abre varias conexiones, recibe respuestas y prueba qué pasa con lo que nadie pidió." note="Direcciones de ejemplo, reservadas para documentación."><lab-nat /></app-figure>
+  <h3 id="ipv6">Por qué hizo falta y qué viene después</h3>
+  <p>Una dirección IPv4 tiene 32 bits, lo que da unos 4300 millones de combinaciones. En los años ochenta parecía infinito. Hoy no alcanza ni para una por persona. NAT permitió seguir adelante, porque una casa entera usa una sola. Muchos operadores van más lejos y comparten una misma dirección entre varios clientes, técnica conocida como CGNAT. Si alguna vez no pudiste alojar un servidor de juego en casa, quizá fuera por eso.</p>
+  <p>La solución de fondo es <strong>IPv6</strong>, con direcciones de 128 bits. Hay tantas que cada equipo puede tener una propia. Las dos versiones conviven desde hace años y es probable que tu teléfono ya use ambas.</p>
+
+  <h2 id="cable">Cable</h2>
+  <p>Aprovecha la red de televisión por cable. Los datos viajan por el mismo <app-term t="Cable coaxial">cable coaxial</app-term> que los canales, pero en otras frecuencias. El cable módem separa ambas señales y entrega una conexión Ethernet.</p>
+  <p>Está siempre activa y ofrece un ancho de banda elevado. Su particularidad es que un tramo de la red se comparte entre varios hogares. Por eso la velocidad puede bajar por la noche, cuando todo el vecindario está conectado.</p>
+
+  <h2 id="dsl">DSL</h2>
+  <p><app-term t="DSL">DSL</app-term> utiliza la línea telefónica. La voz humana ocupa una parte muy pequeña de lo que ese cable puede transportar, así que el resto se aprovecha para datos.</p>
+  <app-figure title="Una línea, tres canales" note="El ancho no está a escala. La voz ocupa en realidad una franja mucho más pequeña.">
+    <div class="lab sc"><svg class="dsl" viewBox="0 0 640 170" role="img" aria-label="Línea telefónica dividida en voz, subida y descarga">
+      <rect class="a" x="10" y="40" width="90" height="70" rx="5" /><rect class="b" x="130" y="40" width="130" height="70" rx="5" /><rect class="c" x="275" y="40" width="355" height="70" rx="5" />
+      <text x="55" y="28" text-anchor="middle">Voz</text><text x="195" y="28" text-anchor="middle">Subida</text><text x="452" y="28" text-anchor="middle">Descarga</text>
+      <line x1="10" x2="630" y1="126" y2="126" /><text x="10" y="150">Frecuencias bajas</text><text x="630" y="150" text-anchor="end">Frecuencias altas</text>
+    </svg></div>
+  </app-figure>
+  <p>Como cada uso tiene su franja, puedes hablar por teléfono y navegar a la vez. La descarga recibe la parte más grande porque la mayoría de las personas recibe más datos de los que envía.</p>
+  <p>Su punto débil es la <strong>distancia hasta la oficina central</strong> de la compañía. El cable telefónico se diseñó para voz, y las frecuencias altas se debilitan con rapidez. A pocos cientos de metros funciona muy bien; a varios kilómetros, la velocidad cae mucho. También influye el estado de la línea.</p>
+
+  <h2 id="otras">Cuando no hay cable ni DSL</h2>
+  <h3>Fibra óptica hasta el edificio</h3>
+  <p>El vidrio llega directamente a la casa u oficina. Permite el mayor ancho de banda y sirve a la vez para Internet, teléfono y televisión. Empezó en las áreas metropolitanas; en muchos países ya es la opción habitual también fuera de ellas.</p>
+  <h3>Red celular</h3>
+  <p>Funciona donde haya cobertura y no necesita instalación, así que sirve para quien viaja o vive lejos de otras redes. El rendimiento depende del teléfono, de la torre y de cuántas personas la estén usando. El inconveniente habitual es el límite de datos.</p>
+  <app-note kind="precision">A veces se dice que se cobra el «ancho de banda» que excede el plan. Lo que se mide es el <strong>volumen</strong> de datos, por ejemplo 20 GB por mes. El ancho de banda es una capacidad por segundo.</app-note>
+  <h3>Satélite</h3>
+  <p>Una antena apunta al cielo y un módem satelital hace de traductor. Llega casi a cualquier lugar, siempre que haya una línea de visión despejada: árboles altos o edificios la bloquean. El equipo y la instalación pueden ser caros.</p>
+  <p>La <a routerLink="/ancho-de-banda-y-rendimiento" fragment="latencia">latencia</a> depende de la altura del satélite. Los geoestacionarios, a unos 36 000 km, agregan cerca de medio segundo. Las constelaciones de órbita baja, a unos cientos de kilómetros, la reducen a unas decenas de milisegundos.</p>
+  <h3>Acceso telefónico</h3>
+  <p>El módem <em>llama</em> por teléfono al ISP y transmite los datos como sonidos. Llegaba a 56 kbps, unas dos mil veces menos que una conexión de 100 Mbps. Descargar una foto de 4 MB llevaría unos diez minutos. Solo tiene sentido si no existe ninguna otra opción.</p>
+
+  <h2 id="velocidades">Las opciones en números</h2>
+  <app-figure title="Velocidad de descarga habitual" note="Órdenes de magnitud. Varían mucho según el país, el plan y la distancia."><app-bars [items]="acceso" [log]="true" /></app-figure>
+  <p>Un plan anunciado como «hasta 500 Mbps» promete un máximo, no un mínimo. Antes de contratar conviene hacer cuatro preguntas: cuál es la velocidad de <strong>subida</strong>, si hay límite de datos, qué latencia tiene y cuánto tardan en resolver una avería. Para quien trabaja desde casa, la última puede ser la más importante.</p>
+
+  <h2 id="elegir">Qué conviene en cada lugar</h2>
+  <app-figure title="Describe el lugar" hint="Marca lo que hay disponible y ajusta la distancia a la oficina central." note="El orden es orientativo. El precio y la calidad de cada proveedor también cuentan."><lab-isp /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Opción</th><th>Punto fuerte</th><th>Punto débil</th></tr></thead>
+    <tbody>
+      <tr><th>Fibra</th><td>Mayor capacidad y baja latencia</td><td>No llega a todas partes</td></tr>
+      <tr><th>Cable</th><td>Rápida y siempre activa</td><td>Se comparte con los vecinos</td></tr>
+      <tr><th>DSL</th><td>Usa la línea que ya existe</td><td>Empeora con la distancia</td></tr>
+      <tr><th>Celular</th><td>Movilidad</td><td>Límite de datos</td></tr>
+      <tr><th>Satélite</th><td>Cobertura casi total</td><td>Costo, obstáculos y latencia</td></tr>
+      <tr><th>Dial-up</th><td>Económica</td><td>Extremadamente lenta</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El ISP une tu red con Internet, y los ISP se conectan entre sí por la red troncal.</li>
+    <li>Siempre conviene un router entre el módem y los equipos.</li>
+    <li>Cable y DSL reutilizan redes creadas para televisión y teléfono.</li>
+    <li>La mejor opción depende del lugar, no solo de la tecnología.</li>
+  </ul>
+</app-lesson>

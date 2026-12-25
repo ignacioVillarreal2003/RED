@@ -1,0 +1,102 @@
+<app-lesson slug="datos-y-bits">
+  <p class="big">Cada vez que presionas «enviar», algo tuyo se convierte en números y sale de tu teléfono. Aquí se sigue ese proceso: primero qué datos son, después cómo se transforman en ceros y unos.</p>
+
+  <h2 id="datos-personales">Los datos que entregas, incluso sin saberlo</h2>
+  <p>En su forma más simple, los datos son información que alguien ingresa. Pero no toda la información sobre ti la escribiste tú. Hay tres orígenes:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>De dónde sale</th><th>¿Lo entregas a sabiendas?</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><th>Voluntarios</th><td>Tú los ofreces</td><td>Sí</td><td>La foto que publicas</td></tr>
+      <tr><th>Observados</th><td>Se registran mientras usas algo</td><td>No siempre</td><td>La ubicación que guarda tu teléfono</td></tr>
+      <tr><th>Deducidos</th><td>Se obtienen al analizar otros datos</td><td>No</td><td>Tus gustos, según lo que compras</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un caso concreto: una persona que vive en Florida usa su tarjeta en un cajero de Portland. Nunca le dijo al banco que viajaba, pero el banco ya lo sabe.</p>
+  <app-note kind="precision">Conviene separar dos pasos: la operación registrada es un dato <strong>observado</strong>, y «esta persona viajó» es el dato <strong>deducido</strong>.</app-note>
+  <p>Los datos deducidos son los más delicados, porque nadie te los pidió y es difícil saber que existen. Cuando se juntan enormes cantidades de registros, se habla de <app-term t="Datos masivos">datos masivos</app-term> o <em>big data</em>. Su valor está justamente en lo que se puede concluir al cruzarlos.</p>
+
+  <app-figure title="Lo que se deduce al juntar datos" hint="Marca y desmarca lo que se observa de una persona." note="Son inferencias posibles, no certezas. Ese es otro problema: también pueden ser erróneas."><lab-infer /></app-figure>
+  <p>Cada dato por separado parece inofensivo. El salto ocurre al cruzarlos. Por eso quitar el nombre de un registro no siempre lo vuelve anónimo: con la ubicación de cada noche alcanza, muchas veces, para saber de quién es. Una medida sencilla es revisar qué permisos tienen tus aplicaciones y quitar los que no necesitan, en especial la ubicación permanente.</p>
+
+  <h2 id="bit">El bit, la pieza más pequeña</h2>
+  <p>Las computadoras no guardan letras ni colores. Guardan <app-term t="Bit">bits</app-term>. Un bit, abreviatura de <em>binary digit</em> (dígito binario), solo puede valer 0 o 1.</p>
+  <h3>Por qué dos valores y no diez</h3>
+  <p>Contar con diez símbolos nos resulta natural porque tenemos diez dedos. Para una máquina es un problema. Supón que quieres guardar un dígito como un voltaje entre 0 y 9 voltios. Si el cable pierde un poco de energía y llega 6.5, ¿era un 6 o un 7?</p>
+  <p>Con dos valores, la pregunta es mucho más fácil: ¿está más cerca de «alto» o de «bajo»? Aunque la señal llegue deteriorada, casi siempre se reconoce. Además, cualquier fenómeno con dos estados claros puede guardar un bit:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Dónde</th><th>Qué representa 0 y 1</th></tr></thead>
+    <tbody>
+      <tr><th>Disco magnético</th><td>Dos direcciones de imantación</td></tr>
+      <tr><th>Cable de cobre</th><td>Dos niveles de voltaje</td></tr>
+      <tr><th>Fibra óptica</th><td>Dos intensidades de luz</td></tr>
+      <tr><th>Interruptor</th><td>Apagado y encendido</td></tr>
+    </tbody>
+  </table></div>
+  <p>Eso explica por qué el mismo archivo puede pasar de un disco a un cable y de ahí al aire sin cambiar: lo que cambia es el fenómeno físico, no los bits. La página <a routerLink="/senales-y-medios">Señales y medios</a> continúa desde ese punto.</p>
+
+  <h2 id="contar">Contar con ceros y unos</h2>
+  <p>En el sistema decimal, cada posición vale diez veces más que la de su derecha: unidades, decenas, centenas. En binario, cada posición vale <strong>el doble</strong>: 1, 2, 4, 8, 16 y así sucesivamente. Para leer un número binario, se suman los valores de las posiciones que tienen un 1.</p>
+  <app-figure title="Un byte en tus manos" hint="Cada botón es un bit. Actívalos y observa cómo cambia la suma."><lab-byte /></app-figure>
+  <p>Un grupo de ocho bits se llama <app-term t="Byte">byte</app-term>. Con un bit hay 2 combinaciones; con dos, 4; con tres, 8. Cada bit agregado duplica las posibilidades, así que un byte admite 256 valores, del 0 al 255.</p>
+  <app-note title="Prueba esto en el simulador">Forma la letra <code>A</code> y luego activa solo la posición 32. Obtendrás <code>a</code>. En ASCII, la diferencia entre mayúsculas y minúsculas es exactamente ese bit.</app-note>
+
+  <h2 id="hexadecimal">Hexadecimal: binario para humanos</h2>
+  <p>Leer <code>1100000010101000</code> sin equivocarse es difícil. Por eso, en redes se usa mucho el sistema <strong>hexadecimal</strong>, que tiene dieciséis símbolos: del 0 al 9 y de la A a la F. Cada símbolo representa exactamente cuatro bits, así que un byte siempre se escribe con dos.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Binario</th><th>Decimal</th><th>Hexadecimal</th></tr></thead>
+    <tbody>
+      <tr><td><code>0000 1010</code></td><td>10</td><td><code>0A</code></td></tr>
+      <tr><td><code>0100 0001</code></td><td>65, la letra A</td><td><code>41</code></td></tr>
+      <tr><td><code>1100 0000</code></td><td>192</td><td><code>C0</code></td></tr>
+      <tr><td><code>1111 1111</code></td><td>255</td><td><code>FF</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>Lo verás en la dirección física de una tarjeta de red, en las direcciones IPv6 y en los colores de una página web. Esta es la dirección física, o MAC, de un equipo:</p>
+  <app-figure title="Una dirección MAC por partes" hint="Son 48 bits: seis bytes de dos símbolos."><app-anatomy label="Dirección MAC" [parts]="mac" /></app-figure>
+
+  <h2 id="ascii">De números a letras</h2>
+  <p>Que <code>01000001</code> sea el número 65 es matemática. Que sea la letra A es un acuerdo. Uno de los más antiguos y difundidos es <app-term t="ASCII">ASCII</app-term>, una tabla que asigna un número a cada letra, dígito y signo.</p>
+  <app-figure title="Traductor de texto a bits" hint="Prueba con tu nombre. Después agrega una ñ, un acento o un emoji."><lab-text /></app-figure>
+  <p>¿Notaste que la <code>ñ</code> ocupa más? ASCII se diseñó en Estados Unidos en los años sesenta y no incluye acentos, ni eñes, ni otros alfabetos. Hoy se usa sobre todo <strong>UTF-8</strong>, que conserva los códigos de ASCII y emplea entre dos y cuatro bytes para el resto. Por eso un texto antiguo en ASCII se lee sin problemas en un sistema moderno.</p>
+  <app-note kind="precision">Suele decirse que ASCII usa ocho bits. El estándar original define siete, suficientes para 128 códigos. En la práctica se guardan en un byte con un cero delante, como se ve en todos los ejemplos.</app-note>
+  <p>Cuando ves «SeÃ±al» en lugar de «Señal», los bits llegaron bien. Lo que falló fue el acuerdo: quien escribió usó una tabla y quien leyó usó otra.</p>
+
+  <h2 id="todo-lo-demas">Fotos, música y video</h2>
+  <p>El mismo truco sirve para cualquier cosa que se pueda describir con números:</p>
+  <dl>
+    <dt>Una imagen</dt><dd>Se divide en puntos llamados píxeles. Cada uno guarda tres números (rojo, verde y azul), normalmente de un byte cada uno. Una foto de 4000 × 3000 píxeles ocuparía 36 MB. Por eso se comprime: un archivo JPEG descarta detalles que el ojo casi no percibe.</dd>
+    <dt>Un sonido</dt><dd>Se mide la presión del aire miles de veces por segundo. En un CD son 44 100 mediciones por segundo, de 16 bits, en dos canales. Eso da unos 1.4 millones de bits por cada segundo de música.</dd>
+    <dt>Un video</dt><dd>Es una sucesión de imágenes con sonido. Sin comprimir sería inmanejable, así que se guardan sobre todo las diferencias entre una imagen y la siguiente.</dd>
+  </dl>
+
+  <h3>Una imagen, bit por bit</h3>
+  <p>Empecemos por el caso más simple, blanco o negro. Alcanza un bit por píxel, y una fila de ocho píxeles entra justo en un byte.</p>
+  <app-figure title="Dibuja con ceros y unos" hint="Selecciona cuadros y observa el número de cada fila."><lab-pixel /></app-figure>
+  <p>Para el color hacen falta más bits. Con un byte para el rojo, otro para el verde y otro para el azul se obtienen 256 × 256 × 256 combinaciones: más de 16 millones.</p>
+  <app-figure title="Tres bytes, un color" hint="Mezcla las tres luces de un píxel."><lab-rgb /></app-figure>
+  <h3>Un sonido, medición por medición</h3>
+  <p>El sonido es continuo, y los números no. Hay que tomar dos decisiones: cada cuánto medir y con cuánto detalle anotar cada medida. Las dos cuestan bits.</p>
+  <app-figure title="De una onda a una escalera" hint="Empieza con pocos bits y sube cada control por separado."><lab-sound /></app-figure>
+  <h3>Comprimir: decir lo mismo con menos</h3>
+  <p>Hay dos familias. La compresión <strong>sin pérdida</strong> busca repeticiones: en lugar de «blanco, blanco, blanco, blanco» escribe «4 blancos». Al descomprimir se recupera todo, como en un archivo ZIP. La compresión <strong>con pérdida</strong> descarta lo que no vas a notar, y no hay vuelta atrás. JPEG y MP3 son de este tipo. Con un contrato o un programa no podrías usarla: cambiar un solo bit lo arruinaría.</p>
+
+  <h2 id="entrada-salida">El viaje de ida y vuelta</h2>
+  <p>Cuando presionas una tecla, el teclado traduce ese gesto a binario. El procesador (CPU) trabaja con esos bits y los guarda. Para que tú veas el resultado, la pantalla los convierte otra vez en algo visible. Los dispositivos de entrada y de salida son traductores en las dos fronteras; en el medio, todo es binario.</p>
+
+  <h2 id="bit-byte">Bit y byte: una confusión cara</h2>
+  <p>Las velocidades se miden en <strong>bits</strong> por segundo, con <code>b</code> minúscula. Los archivos se miden en <strong>bytes</strong>, con <code>B</code> mayúscula. Por eso una conexión de 100 Mbps no descarga 100 megabytes por segundo:</p>
+  <p class="formula">100 Mbps ÷ 8 = 12.5 MB por segundo</p>
+  <p>No es publicidad engañosa: son dos unidades distintas. El cálculo completo está en <a routerLink="/ancho-de-banda-y-rendimiento" fragment="tiempo">Ancho de banda y rendimiento</a>.</p>
+
+  <h3>Del byte al terabyte</h3>
+  <app-figure title="Cuánto ocupa cada cosa" note="Valores típicos y redondeados."><app-bars [items]="pesos" [log]="true" /></app-figure>
+  <app-note title="El disco que parece más chico">Compras un disco de 1 TB y Windows muestra unos 931 GB. No falta nada: el fabricante cuenta de a 1000 y Windows, de a 1024. Para evitar la confusión existen otros nombres, como <strong>GiB</strong> (gibibyte), que siempre significan 1024.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Los datos sobre ti pueden ser voluntarios, observados o deducidos.</li>
+    <li>Se usan dos valores porque son fáciles de distinguir aunque la señal se deteriore.</li>
+    <li>Ocho bits forman un byte, con 256 valores posibles.</li>
+    <li>Los códigos como ASCII y UTF-8 son acuerdos: las dos partes deben usar el mismo.</li>
+  </ul>
+</app-lesson>

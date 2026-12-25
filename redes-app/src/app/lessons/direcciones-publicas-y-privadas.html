@@ -1,0 +1,45 @@
+<app-lesson slug="direcciones-publicas-y-privadas">
+  <p class="big">Es probable que tu computadora y la de tu vecino tengan exactamente la misma dirección. Las dos navegan sin problemas. No es un error, sino uno de los trucos que mantienen a Internet en pie.</p>
+
+  <h2 id="dos-tipos">Puertas adentro y puertas afuera</h2>
+  <p>Una dirección <app-term t="Dirección pública">pública</app-term> funciona en todo Internet y no puede repetirse. Una <app-term t="Dirección privada">privada</app-term> solo vale dentro de una red. Es como el interno de un teléfono de oficina: el 204 existe en miles de empresas, y desde la calle no se puede marcar.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Pública</th><th>Privada</th></tr></thead>
+    <tbody>
+      <tr><th>Única</th><td>En el mundo</td><td>En su propia red</td></tr>
+      <tr><th>Quién la entrega</th><td>El proveedor</td><td>Tu router, o quien administra la red</td></tr>
+      <tr><th>Circula por Internet</th><td>Sí</td><td>No</td></tr>
+      <tr><th>Hay que pedirla</th><td>Sí</td><td>No, cualquiera puede usarla</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rangos">Los tres bloques privados</h2>
+  <p>Los define un documento llamado RFC 1918, y por eso a veces se los nombra así.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Bloque</th><th>Desde</th><th>Hasta</th><th>Direcciones</th></tr></thead>
+    <tbody class="num">
+      <tr><th>10.0.0.0/8</th><td>10.0.0.0</td><td>10.255.255.255</td><td>16 777 216</td></tr>
+      <tr><th>172.16.0.0/12</th><td>172.16.0.0</td><td>172.31.255.255</td><td>1 048 576</td></tr>
+      <tr><th>192.168.0.0/16</th><td>192.168.0.0</td><td>192.168.255.255</td><td>65 536</td></tr>
+    </tbody>
+  </table></div>
+  <p>El del medio confunde mucho. Con /12, el corte cae dentro del segundo octeto, así que 172.20.0.1 es privada y 172.32.0.1 es pública. Puedes ver el corte bit por bit en <a routerLink="/redes-y-hosts" fragment="mascara">Redes y hosts</a>.</p>
+
+  <h2 id="nat">Cómo salir con una dirección que no sale</h2>
+  <p>Un paquete con origen privado no puede circular por Internet. Hay dos posibilidades: descartarlo o traducirlo. La traducción se llama <app-term t="NAT">NAT</app-term> y la hace el router que une la <app-term t="Intranet">intranet</app-term> con el proveedor.</p>
+  <app-figure title="Antes y después del router" hint="Avanza paso a paso y mira qué dirección cambia. Después apaga NAT." note="Las redes son las de la figura del curso. Las direcciones públicas de los routers son de ejemplo."><lab-exit /></app-figure>
+  <p>¿Y si varios equipos salen al mismo tiempo con la misma dirección pública? El router los distingue por el número de puerto. Puedes ver esa libreta en funcionamiento en <a routerLink="/conectividad-al-isp" fragment="nat">Conectividad al ISP</a>.</p>
+  <app-note kind="precision">En la figura del curso, la traducción la hacen routers rotulados como ISP. En una casa u oficina, lo habitual es que la haga el router propio. Algunos proveedores agregan otra más de su lado, llamada <app-term t="CGNAT">CGNAT</app-term>.</app-note>
+
+  <h2 id="por-que">Un parche que duró treinta años</h2>
+  <p>Las direcciones privadas aparecieron a mediados de los noventa, cuando la Web hizo crecer Internet y se vio que las direcciones IPv4 se iban a agotar. La solución definitiva era <app-term t="IPv6">IPv6</app-term>. NAT era para ganar tiempo, y ganó tanto que ambas siguen conviviendo.</p>
+  <p>El ahorro tiene un costo. Desde afuera no se puede iniciar una conversación con un equipo que está detrás de NAT, porque su dirección no significa nada ahí. Por eso a veces hay que abrir un puerto en el router para alojar una partida o ver una cámara a distancia.</p>
+  <app-note title="Privada no quiere decir secreta">Una dirección privada no oculta tus datos ni te vuelve anónimo. Solo indica que no sirve fuera de tu red. Los sitios que visitas ven la pública.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las direcciones públicas son únicas en el mundo. Las privadas se repiten en muchas redes.</li>
+    <li>Los bloques privados son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.</li>
+    <li>NAT cambia la dirección privada por una pública al salir y deshace el cambio al volver.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,52 @@
+<app-lesson slug="clases-y-asignacion">
+  <p class="big">En los años ochenta, una universidad con 300 computadoras podía recibir más de 65 000 direcciones. Nadie lo veía como un derroche: había miles de millones y apenas unos cientos de redes.</p>
+
+  <h2 id="clases">Tres talles para todo el mundo</h2>
+  <p>En 1981, las direcciones se entregaban por <app-term t="Direccionamiento con clase">clases</app-term>. El primer octeto decía a cuál pertenecía cada una, y con eso quedaba fijo el corte entre red y host.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Clase</th><th>Primer octeto</th><th>Prefijo</th><th>Redes</th><th>Hosts en cada una</th></tr></thead>
+    <tbody>
+      <tr><th>A</th><td class="num">0 a 127</td><td class="num">/8</td><td class="num">128</td><td class="num">16 777 214</td></tr>
+      <tr><th>B</th><td class="num">128 a 191</td><td class="num">/16</td><td class="num">16 384</td><td class="num">65 534</td></tr>
+      <tr><th>C</th><td class="num">192 a 223</td><td class="num">/24</td><td class="num">2 097 152</td><td class="num">254</td></tr>
+      <tr><th>D</th><td class="num">224 a 239</td><td colspan="3">Multidifusión</td></tr>
+      <tr><th>E</th><td class="num">240 a 255</td><td colspan="3">Experimental</td></tr>
+    </tbody>
+  </table></div>
+  <p>Tenía una ventaja: no hacía falta máscara. Con ver el primer número ya se sabía dónde cortar.</p>
+
+  <h2 id="desperdicio">El problema de los talles</h2>
+  <p>Imagina una tienda que vende ropa solo en talles para bebés, adultos y gigantes. La clase C quedaba chica, la B enorme, y no había nada en el medio.</p>
+  <app-figure title="¿Cuántas direcciones necesitas?" hint="Mueve la cantidad de equipos. Prueba con 254 y con 300." note="Sin clases se muestra el prefijo más ajustado. En la práctica se deja margen para crecer."><lab-class /></app-figure>
+  <p>El otro problema era el reparto. La mitad de todas las direcciones estaba en la clase A, para poco más de cien organizaciones:</p>
+  <app-figure title="Reparto de las direcciones IPv4"><app-bars [items]="share" /></app-figure>
+  <app-note kind="precision">Suele leerse que la clase A era el 50 % de las <em>redes</em>. Es el 50 % de las <em>direcciones</em>. En cantidad de redes ocurre lo contrario: solo 128, y dos de ellas, la 0 y la 127, estaban reservadas.</app-note>
+
+  <h2 id="sin-clase">A medida</h2>
+  <p>A mediados de los noventa se abandonaron las clases. Con el <app-term t="Direccionamiento sin clase">direccionamiento sin clase</app-term>, o CIDR, el corte puede ir en cualquier bit. Quien pide direcciones recibe las que puede justificar, y la máscara siempre se indica.</p>
+  <p>¿Por qué conocer entonces las clases? Porque el vocabulario quedó. Todavía se dice «una clase C» para hablar de una red /24, aunque sea incorrecto, y algunos equipos completan solos la máscara antigua cuando escribes una dirección.</p>
+
+  <h2 id="quien">Quién las reparte</h2>
+  <p>Como las direcciones públicas no pueden repetirse, alguien tiene que llevar la cuenta. Funciona en cadena:</p>
+  <app-figure title="De todo el mundo a tu casa" hint="Selecciona cada eslabón."><app-timeline label="Asignación de direcciones" [items]="chain" /></app-figure>
+  <p>Los cinco registros regionales, o <app-term t="RIR">RIR</app-term>, son estos:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Registro</th><th>Región</th></tr></thead>
+    <tbody>
+      <tr><th>LACNIC</th><td>América Latina y algunas islas del Caribe</td></tr>
+      <tr><th>ARIN</th><td>América del Norte</td></tr>
+      <tr><th>RIPE NCC</th><td>Europa, Medio Oriente y Asia Central</td></tr>
+      <tr><th>APNIC</th><td>Asia y el Pacífico</td></tr>
+      <tr><th>AfriNIC</th><td>África</td></tr>
+    </tbody>
+  </table></div>
+  <p>La <app-term t="IANA">IANA</app-term> entregó sus últimos bloques grandes de IPv4 en 2011. Desde entonces, conseguir direcciones nuevas significa esperar a que se devuelvan otras o comprárselas a quien las tenga. IPv6 se reparte por la misma cadena y no tiene ese problema.</p>
+  <app-note title="Las direcciones cuentan de dónde son">Los registros son públicos. Con una consulta <code>whois</code> se puede saber a qué organización se asignó una dirección. No revela quién la usa: para eso, el proveedor tendría que revisar sus propios registros.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las clases A, B y C usaban prefijos fijos: /8, /16 y /24.</li>
+    <li>Desperdiciaban direcciones, y se reemplazaron por el direccionamiento sin clase.</li>
+    <li>La IANA entrega bloques a cinco registros regionales, ellos a los proveedores y ellos a sus clientes.</li>
+  </ul>
+</app-lesson>
