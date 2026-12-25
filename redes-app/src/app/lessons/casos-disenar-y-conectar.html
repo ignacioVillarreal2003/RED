@@ -1,0 +1,63 @@
+<app-lesson slug="casos-disenar-y-conectar">
+  <p class="big">Un diseño se defiende con preguntas, no con marcas: cuántos son, qué hacen, qué pasa si falla y cuánto cuesta que falle.</p>
+
+  <h2 id="oficina">Caso 1: un estudio de arquitectura</h2>
+  <p>Ocho personas trabajan con planos de varios cientos de megabytes. Hay una impresora grande, clientes que piden Wi-Fi y planes de sumar cuatro puestos el próximo año.</p>
+  <h3>De la necesidad al equipo</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Necesidad</th><th>Decisión</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><th>Planos pesados</th><td>Cable de 1 Gbps en cada puesto</td><td>Abrir 400 MB tarda unos 3 s, contra 16 s con 200 Mbps reales de Wi-Fi</td></tr>
+      <tr><th>Todos usan los mismos archivos</th><td>Un servidor de archivos</td><td>Una sola versión de cada plano y una sola copia de seguridad que cuidar</td></tr>
+      <tr><th>Crecimiento</th><td>Switch de 24 puertos</td><td>Hoy se usan 12: 8 puestos, servidor, impresora y 2 puntos de acceso</td></tr>
+      <tr><th>Visitas</th><td>Red de invitados</td><td>Navegan sin ver el servidor</td></tr>
+    </tbody>
+  </table></div>
+  <app-figure title="El diseño terminado" hint="Selecciona cada equipo para ver por qué está ahí.">
+    <app-net-map label="Red de una oficina pequeña" [nodes]="nodes" [links]="links" [height]="470" [mobileHeight]="640" />
+  </app-figure>
+  <h3>¿Y si falla algo?</h3>
+  <p>El router y el switch son puntos únicos de falla. ¿Hay que duplicarlos? En una oficina de ocho, una solución proporcionada es tener un switch de repuesto en el armario y compartir los datos de un teléfono mientras llega un router nuevo. El servidor de archivos es distinto: un switch se compra otra vez, y los planos no. Ahí el dinero va a las copias.</p>
+
+  <h2 id="clinica">Caso 2: la clínica rural</h2>
+  <p>Una clínica a 25 km de la ciudad necesita consultar historias clínicas y hacer teleconsultas por video. El pueblo tiene línea telefónica antigua y buena señal celular. No hay fibra ni cable.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Opción</th><th>A favor</th><th>En contra</th><th>¿Sirve?</th></tr></thead>
+    <tbody>
+      <tr><th>DSL</th><td>Estable y barato</td><td>La central está lejos, y la velocidad cae con la distancia</td><td>Solo texto</td></tr>
+      <tr><th>Celular</th><td>Se instala en un día y su demora es baja</td><td>Límite de datos, y se satura a ciertas horas</td><td>Sí, como principal</td></tr>
+      <tr><th>Satélite geoestacionario</th><td>Llega a cualquier lugar</td><td>Casi medio segundo de ida y vuelta: conversar se vuelve incómodo</td><td>Solo como reserva</td></tr>
+      <tr><th>Satélite de órbita baja</th><td>Buena velocidad y poca demora</td><td>Equipo más caro, y necesita cielo despejado de obstáculos</td><td>Sí</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Decisión.</strong> Celular con antena exterior como conexión principal y satélite de órbita baja como segunda, en un router que cambia de una a otra. Las dos fallan por motivos distintos: un corte en la torre no afecta al satélite.</p>
+  <p>Si cada una estuviera disponible el 98 % del tiempo, las dos juntas llegarían a 1 − 0.02 × 0.02 = 99.96 %. De siete días sin servicio al año se pasaría a menos de cuatro horas.</p>
+
+  <h2 id="caido">Caso 3: «se cayó el sistema»</h2>
+  <p>Son las nueve y nadie puede abrir la aplicación de ventas. Antes de tocar nada, ubica el problema con preguntas:</p>
+  <ol>
+    <li><strong>¿Le pasa a uno o a todos?</strong> A todos. Se descarta la computadora de quien avisó.</li>
+    <li><strong>¿Funciona alguna otra cosa?</strong> Navegan y reciben correo. Se descartan el switch, el router y el proveedor.</li>
+    <li><strong>¿El servidor está encendido y responde?</strong> Contesta un ping. Se descartan su cable y su dirección.</li>
+    <li><strong>¿Está funcionando el programa?</strong> No. Se detuvo durante la noche, después de una actualización.</li>
+  </ol>
+  <p>«Servidor» nombra dos cosas: la máquina y el programa que atiende. La máquina estaba perfecta. Por eso un ping exitoso no prueba que un servicio funcione.</p>
+  <p><strong>Qué cambiar después.</strong> Que el programa arranque solo con la máquina, que alguien reciba un aviso si se detiene, y que las actualizaciones se hagan con una persona mirando.</p>
+
+  <h2 id="compartir">Caso 4: ¿compartir entre pares o poner un servidor?</h2>
+  <p>Tres personas comparten carpetas entre sus computadoras y funciona bien. El mes que viene serán nueve. ¿Cuándo deja de convenir?</p>
+  <ul>
+    <li>Hoy, si Eva apaga su portátil, sus carpetas desaparecen para los demás.</li>
+    <li>Cada persona nueva obliga a crear usuarios y permisos en todas las máquinas. Con 3 equipos son hasta 6 permisos cruzados; con 9, hasta 72.</li>
+    <li>Nadie sabe en qué equipo está la última versión, ni quién hace copias.</li>
+  </ul>
+  <p>La cuenta de permisos es n × (n − 1), y crece mucho más rápido que el equipo. El cambio a un servidor suele justificarse por la administración antes que por la velocidad.</p>
+
+  <h2 id="resumen">Lo que se repite en los cuatro</h2>
+  <ul>
+    <li>Primero la necesidad, después el equipo.</li>
+    <li>La redundancia se paga donde la falla sale más cara que el repuesto.</li>
+    <li>Dos caminos sirven si no comparten la causa de la falla.</li>
+    <li>Para diagnosticar, pregunta qué sí funciona. Cada respuesta descarta una parte de la red.</li>
+  </ul>
+</app-lesson>

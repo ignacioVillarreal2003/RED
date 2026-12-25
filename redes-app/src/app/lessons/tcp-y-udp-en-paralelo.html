@@ -1,0 +1,22 @@
+<app-lesson slug="tcp-y-udp-en-paralelo">
+  <p class="big">La diferencia entre TCP y UDP se entiende cuando algo se pierde. Mientras todo va bien, son casi iguales.</p>
+
+  <h2 id="escena">La misma carga por dos carriles</h2>
+  <app-figure title="La misma carga por dos carriles" hint="Los bloques altos ya están en la aplicación. Los medianos llegaron, pero esperan."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cuál conviene</h2>
+  <p>La pregunta útil es qué vale un dato que llega tarde. Medio segundo tarde, un trozo de una factura sigue sirviendo. Un trozo de voz, no. Por eso las llamadas y los juegos usan UDP y toleran huecos.</p>
+  <p>Hay un punto intermedio: QUIC, la base de HTTP/3, usa UDP y repite lo perdido, pero separa los archivos para que un hueco en uno no detenga a los demás.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">TCP suele notar una pérdida antes, gracias a las confirmaciones repetidas, y no solo por el tiempo. El control permite ver los dos extremos.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>TCP entrega todo y en orden, aunque tenga que parar.</li>
+    <li>UDP entrega lo que llega, cuando llega.</li>
+    <li>La elección depende de cuánto vale un dato atrasado.</li>
+  </ul>
+</app-lesson>

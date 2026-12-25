@@ -1,0 +1,59 @@
+<app-lesson slug="casos-conexiones-y-puertos">
+  <p class="big">«No conecta» no es un diagnóstico. Un no inmediato y un silencio de veinte segundos cuentan historias opuestas.</p>
+
+  <h2 id="tres">Caso 1: tres respuestas de un mismo servidor</h2>
+  <p>Con <code>nc</code>, en Linux o macOS, se prueba si un puerto acepta conexiones. En Windows, el equivalente es <code>Test-NetConnection 10.0.0.5 -Port 443</code>.</p>
+  <app-code title="Tres puertos, tres resultados" [code]="tests" lang="consola" />
+  <div class="tw"><table>
+    <thead><tr><th>Resultado</th><th>Qué contestó la red</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><th>Conecta</th><td>SYN-ACK</td><td>Hay un programa escuchando y nada lo bloquea</td></tr>
+      <tr><th>Rechazada, al instante</th><td>RST</td><td>Llegaste a la máquina y en ese puerto no hay nadie. El programa está detenido, o usa otro puerto</td></tr>
+      <tr><th>Tiempo agotado</th><td>Nada</td><td>Algo descarta los paquetes: casi siempre un firewall, o la máquina no está</td></tr>
+    </tbody>
+  </table></div>
+  <p>El rechazo es una <strong>buena noticia</strong> para quien administra la red: el camino funciona en los dos sentidos. Hay que hablar con quien administra el servidor. Con el silencio es al revés.</p>
+
+  <h2 id="ocupado">Caso 2: «el puerto ya está en uso»</h2>
+  <p>Un programador inicia su servidor y recibe ese mensaje. Dos programas no pueden escuchar en el mismo puerto y dirección. Hay que averiguar quién llegó antes:</p>
+  <app-code title="Del puerto al programa" [code]="who" lang="consola" />
+  <p>La opción <code>-o</code> agrega el número de proceso, y <code>tasklist</code> lo convierte en un nombre. Era una versión anterior de su propio servidor, que siguió corriendo en segundo plano. En Linux, un solo comando da las dos cosas: <code>sudo ss -tlnp</code>.</p>
+
+  <h2 id="numeros">Caso 3: seguir los números</h2>
+  <p>El servidor envía una página en tres segmentos y uno se pierde.</p>
+  <app-code title="Captura simplificada" [code]="seq" />
+  <ul>
+    <li><strong>Línea 2.</strong> El ACK 201 confirma los 200 bytes del pedido: del 1 al 200.</li>
+    <li><strong>Línea 5.</strong> El cliente recibió del 1 al 1460 y espera el 1461.</li>
+    <li><strong>Línea 6.</strong> Llegó el tercer segmento, pero falta el segundo. Repite el mismo ACK: «sigo esperando el 1461».</li>
+    <li><strong>Línea 8.</strong> Con el reenvío se completa el hueco, y confirma <strong>todo de una vez</strong>: 2921 + 1460 = 4381. El tercero no se reenvió, porque estaba guardado.</li>
+  </ul>
+  <p>El programa nunca se entera. Recibe los 4380 bytes en orden, con una pequeña demora.</p>
+  <app-note kind="precision">Con tan pocos segmentos no llegan a juntarse tres ACK repetidos, así que en la realidad el reenvío habría esperado a que venciera el tiempo, o a los avisos selectivos (SACK) que usan los sistemas actuales.</app-note>
+
+  <h2 id="escucha">Caso 4: funciona en el servidor y desde afuera no</h2>
+  <p>Una base de datos responde si se la prueba en la propia máquina. Desde la red, la conexión es rechazada.</p>
+  <app-code title="Quién escucha y dónde" [code]="listen" lang="consola" />
+  <p>La diferencia está en la dirección local. <code>0.0.0.0:80</code> escucha en todas las interfaces. <code>127.0.0.1:5432</code> solo atiende a programas de la misma máquina. No es un problema de red ni de firewall: es la configuración de la base de datos.</p>
+  <p>Y es una buena configuración. Una base de datos rara vez debe estar a la vista de toda la red. Si otro servidor la necesita, se la hace escuchar en una dirección interna y se agrega una regla que solo lo admita a él.</p>
+
+  <h2 id="elegir">Caso 5: ¿TCP o UDP?</h2>
+  <p>Un equipo diseña una aplicación con cuatro tipos de datos:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Dato</th><th>Elección</th><th>Razón</th></tr></thead>
+    <tbody>
+      <tr><th>Mensajes de texto</th><td>TCP</td><td>Falta una palabra y cambia el sentido</td></tr>
+      <tr><th>Voz en vivo</th><td>UDP</td><td>Un trozo que llega tarde ya no sirve</td></tr>
+      <tr><th>Posición de un jugador, 30 veces por segundo</th><td>UDP</td><td>La siguiente reemplaza a la perdida</td></tr>
+      <tr><th>Compra dentro del juego</th><td>TCP</td><td>No puede perderse ni repetirse sin control</td></tr>
+    </tbody>
+  </table></div>
+  <p>La pregunta que decide es siempre la misma: si un dato se pierde, <strong>¿sirve recibirlo más tarde?</strong></p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Rechazo: la red anda, el servicio no. Silencio: algo descarta en el camino.</li>
+    <li>De un puerto se llega al proceso, y del proceso, al programa.</li>
+    <li>Mira siempre en qué dirección escucha un servicio.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,66 @@
+<app-lesson slug="categorias-y-presupuestos">
+  <p class="big">Dos cables idénticos por fuera pueden diferir diez veces en velocidad. La diferencia está impresa en la funda, y en cuánto se cuidó cada metro.</p>
+
+  <h2 id="categorias">Qué promete una categoría</h2>
+  <p>La categoría garantiza hasta qué frecuencia el cable mantiene limpia la señal. A más frecuencia, más datos.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Categoría</th><th>Frecuencia</th><th>Velocidad y distancia</th><th>Uso típico</th></tr></thead>
+    <tbody>
+      <tr><th>5e</th><td class="num">100 MHz</td><td>1 Gbps a 100 m. Suele admitir 2.5</td><td>Casas y oficinas existentes</td></tr>
+      <tr><th>6</th><td class="num">250 MHz</td><td>1 Gbps a 100 m, 10 Gbps hasta unos 55 m</td><td>Instalaciones nuevas</td></tr>
+      <tr><th>6A</th><td class="num">500 MHz</td><td>10 Gbps a 100 m</td><td>Puntos de acceso modernos, servidores</td></tr>
+      <tr><th>8</th><td class="num">2000 MHz</td><td>25 o 40 Gbps, solo hasta 30 m</td><td>Dentro de un centro de datos</td></tr>
+    </tbody>
+  </table></div>
+  <p>El conjunto vale lo que su peor componente. Un cable 6A con conectores 5e es, en la práctica, una instalación 5e.</p>
+  <app-note kind="precision">Los 100 metros incluyen todo: hasta 90 de cable fijo en la pared y 10 repartidos entre los dos cables de conexión. Medir solo el tramo de la pared es un error frecuente.</app-note>
+
+  <h2 id="negociacion">Cómo se ponen de acuerdo dos puertos</h2>
+  <p>Al enchufar un cable, los dos extremos anuncian qué velocidades admiten y eligen la más alta en común. Es la <strong>autonegociación</strong>. Gigabit necesita los cuatro pares; 100 Mbps, solo dos. De ahí sale un síntoma muy útil:</p>
+  <p class="formula">un par cortado → el enlace funciona, pero a 100 Mbps</p>
+  <p>No hay error ni aviso. Solo una red diez veces más lenta de lo esperado.</p>
+  <h3>Directo o cruzado</h3>
+  <p>Antes, para unir dos equipos iguales, como dos switches, hacía falta un cable <strong>cruzado</strong>: T568A en una punta y T568B en la otra, para que la salida de uno llegara a la entrada del otro. Los puertos actuales lo detectan y se adaptan solos, con una función llamada Auto-MDIX. Todavía aparece en exámenes, en Packet Tracer y en equipos antiguos.</p>
+
+  <h2 id="poe">Datos y corriente por el mismo cable</h2>
+  <p><strong>PoE</strong> alimenta un equipo por el cable de red. Una cámara en el techo o un teléfono de escritorio ya no necesitan un enchufe cerca. Potencia que llega al equipo según el estándar:</p>
+  <app-figure title="Potencia disponible en el dispositivo" note="El switch entrega algo más, por ejemplo 15.4 W en 802.3af. La diferencia se pierde como calor en el cable."><app-bars [items]="poe" /></app-figure>
+  <p>El switch pregunta antes de entregar corriente, así que enchufar una laptop no la daña. Lo que sí hay que calcular es el <strong>presupuesto total</strong>. Un switch de 24 puertos con 190 W no puede alimentar 24 cámaras de 12 W: necesitarían 288.</p>
+
+  <h2 id="luz">El presupuesto de luz</h2>
+  <p>En fibra se hace una cuenta parecida, con luz. El emisor pone cierta potencia, el receptor necesita un mínimo, y la diferencia es lo que se puede perder en el camino.</p>
+  <p class="formula">emisor −3 dBm, receptor −20 dBm → presupuesto de 17 dB</p>
+  <p>Ahora se suman las pérdidas de un enlace monomodo de 10 km:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Elemento</th><th>Cálculo</th><th>Pérdida</th></tr></thead>
+    <tbody>
+      <tr><th>Fibra a 1310 nm</th><td class="num">10 km × 0.35 dB</td><td class="num">3.5 dB</td></tr>
+      <tr><th>Conectores</th><td class="num">2 × 0.5 dB</td><td class="num">1.0 dB</td></tr>
+      <tr><th>Empalmes</th><td class="num">2 × 0.1 dB</td><td class="num">0.2 dB</td></tr>
+      <tr><th>Margen por envejecimiento</th><td></td><td class="num">3.0 dB</td></tr>
+      <tr><th>Total</th><td></td><td class="num">7.7 dB</td></tr>
+    </tbody>
+  </table></div>
+  <p>7.7 es menor que 17: el enlace funciona, y sobran 9.3 dB. Un conector sucio puede quitar varios de golpe. Por eso la primera reparación en fibra es limpiar.</p>
+  <app-note title="También puede sobrar luz">Un emisor de larga distancia en un cable de dos metros puede saturar al receptor. Se coloca un atenuador, que hace a propósito lo que en otros casos se evita.</app-note>
+
+  <h2 id="modos">Cuál fibra para qué distancia</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Fibra</th><th>10 Gbps hasta</th><th>Dónde</th></tr></thead>
+    <tbody>
+      <tr><th>Multimodo OM3</th><td class="num">300 m</td><td>Dentro de un edificio</td></tr>
+      <tr><th>Multimodo OM4</th><td class="num">400 m</td><td>Centros de datos</td></tr>
+      <tr><th>Monomodo OS2</th><td class="num">10 km o más</td><td>Entre edificios y ciudades</td></tr>
+    </tbody>
+  </table></div>
+  <p>La multimodo se queda corta porque la luz viaja por varios caminos y cada pulso se ensancha. No falta potencia: los pulsos se mezclan entre sí.</p>
+  <p>Los switches no traen el emisor soldado. Tienen ranuras para módulos <strong>SFP</strong>, que se eligen según la fibra y la distancia. Los dos extremos deben usar el mismo tipo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La categoría indica frecuencia, y de ella dependen la velocidad y la distancia.</li>
+    <li>Un par dañado baja el enlace a 100 Mbps sin avisar.</li>
+    <li>En PoE se controla la potencia de cada puerto y la total del switch.</li>
+    <li>En fibra, las pérdidas sumadas deben ser menores que el presupuesto, con margen.</li>
+  </ul>
+</app-lesson>

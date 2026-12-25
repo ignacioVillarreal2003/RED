@@ -1,0 +1,21 @@
+<app-lesson slug="esperar-y-repetir">
+  <p class="big">Un protocolo es un acuerdo sobre qué hacer cuando algo sale mal. Con tres reglas, confirmar, esperar y repetir, se construye una entrega confiable sobre un medio que no lo es.</p>
+
+  <h2 id="escena">Mensajes y confirmaciones en el tiempo</h2>
+  <app-figure title="Mensajes y confirmaciones en el tiempo" hint="Las líneas que bajan son mensajes; las que suben, confirmaciones. Una cruz es una pérdida."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué se numeran los mensajes</h2>
+  <p>Si se pierde la confirmación, el emisor repite algo que ya había llegado. Sin un número, el receptor lo tomaría como nuevo: una transferencia de dinero podría hacerse dos veces. El número le permite reconocer el duplicado, descartarlo y confirmar otra vez.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">TCP agrega mucho más: mide la ida y vuelta para calcular la espera y ajusta la ventana según la congestión. Está en el módulo 15.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Confirmar permite saber qué llegó.</li>
+    <li>La espera debe ser algo mayor que la ida y vuelta.</li>
+    <li>Enviar varios sin confirmar aprovecha el enlace.</li>
+  </ul>
+</app-lesson>

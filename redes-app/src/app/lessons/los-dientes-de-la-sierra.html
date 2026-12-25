@@ -1,0 +1,21 @@
+<app-lesson slug="los-dientes-de-la-sierra">
+  <p class="big">Nadie le dice a TCP qué velocidad tiene el camino. Sube de a poco, y cuando pierde un paquete baja a la mitad. Repetido miles de veces, ese gesto mantiene en pie a Internet.</p>
+
+  <h2 id="escena">Cuánto se atreve a enviar</h2>
+  <app-figure title="Cuánto se atreve a enviar" hint="Cada punto es una ida y vuelta. Cambia quién comparte el enlace."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué termina repartido</h2>
+  <p>Al subir, las dos suman lo mismo. Al bajar, la que tiene más pierde más, porque pierde la mitad de lo suyo. En cada diente la diferencia se achica. Es un acuerdo que surge de la regla, sin que nadie lo administre.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Las dos conexiones tienen la misma ida y vuelta y pierden a la vez. En la práctica gana algo más la que está más cerca. CUBIC, el método habitual hoy, sube con una curva distinta; BBR mide el camino en lugar de esperar pérdidas.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>TCP sube de a poco y baja a la mitad.</li>
+    <li>Una pérdida se interpreta como congestión.</li>
+    <li>El reparto parejo surge de la regla.</li>
+  </ul>
+</app-lesson>

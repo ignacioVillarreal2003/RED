@@ -1,0 +1,22 @@
+<app-lesson slug="una-direccion-que-se-arma-sola">
+  <p class="big">En IPv6 un equipo puede construir su propia dirección. Escucha el prefijo de la red, agrega un número suyo y comprueba que nadie lo use.</p>
+
+  <h2 id="escena">Autoconfiguración paso a paso</h2>
+  <app-figure title="Autoconfiguración paso a paso" hint="Avanza y mira cómo se completan las dos direcciones de abajo."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Qué queda para DHCP</h2>
+  <p>Este mecanismo se llama SLAAC. No registra quién tiene cada dirección, y a una empresa eso puede no alcanzarle. Para esos casos existe DHCPv6. El propio anuncio del router indica cuál de los dos usar.</p>
+  <p>Al principio los 64 bits finales se calculaban a partir de la MAC. Eso permitía reconocer a un mismo teléfono en cualquier red, y se abandonó.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">La comprobación de duplicados se hace también con la dirección global. Se muestra breve para no repetir la animación.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El router anuncia el prefijo; el equipo pone el resto.</li>
+    <li>Antes de usar una dirección se comprueba que esté libre.</li>
+    <li>Los bits propios suelen ser aleatorios.</li>
+  </ul>
+</app-lesson>

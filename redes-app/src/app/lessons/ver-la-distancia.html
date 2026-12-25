@@ -1,0 +1,22 @@
+<app-lesson slug="ver-la-distancia">
+  <p class="big">Un mensaje a otro continente no llega al instante. Aunque todo funcione perfecto, la luz tiene que recorrer el camino, y ese recorrido se puede medir.</p>
+
+  <h2 id="escena">Ida y vuelta entre dos ciudades</h2>
+  <app-figure title="Ida y vuelta entre dos ciudades" hint="Arrastra para girar el globo. Elige las ciudades y el camino."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué importa</h2>
+  <p>El dato «preguntas por segundo» muestra la consecuencia. Un programa que espera cada respuesta antes de pedir lo siguiente queda limitado por la distancia, aunque tenga una conexión enorme. Por eso los protocolos envían varias cosas a la vez y los sitios grandes guardan copias cerca de cada ciudad.</p>
+  <p>Las otras partes de la espera están en <a routerLink="/de-que-esta-hecha-la-demora">De qué está hecha la demora</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los tiempos son mínimos teóricos: 200 000 km/s en la fibra, 300 000 km/s en el vacío y un cable un 40 % más largo que la línea recta. Una medición real suma los equipos del camino. El trazado de los cables es esquemático.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La luz en la fibra recorre unos 200 km por milisegundo.</li>
+    <li>Más megas no acortan la distancia.</li>
+    <li>Un satélite a 36 000 km agrega casi medio segundo por ida y vuelta.</li>
+  </ul>
+</app-lesson>

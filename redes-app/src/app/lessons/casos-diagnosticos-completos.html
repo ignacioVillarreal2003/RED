@@ -1,0 +1,67 @@
+<app-lesson slug="casos-diagnosticos-completos">
+  <p class="big">Cuatro reportes tal como llegan: cortos, imprecisos y con prisa. En cada uno, intenta anticipar la próxima prueba antes de leerla.</p>
+
+  <h2 id="uno">Caso 1: «No tengo Internet»</h2>
+  <p><strong>Datos.</strong> Le pasa a una persona, con todas las páginas. Su chat sigue recibiendo mensajes.</p>
+  <p>El último dato es valioso: si el chat funciona, hay Internet. Entonces, ¿qué necesitan las páginas nuevas y no una conexión ya abierta? Un nombre traducido. Se comprueba:</p>
+  <app-code title="Pruebas de cerca a lejos" [code]="c1" lang="consola" />
+  <div class="tw"><table>
+    <thead><tr><th>Prueba</th><th>Resultado</th><th>Descarta</th></tr></thead>
+    <tbody>
+      <tr><th>Router</th><td>Contesta</td><td>Equipo, cable y switch</td></tr>
+      <tr><th>IP de Internet</th><td>Contesta</td><td>Router y proveedor</td></tr>
+      <tr><th>Nombre</th><td>No se encuentra</td><td>—</td></tr>
+      <tr><th>El mismo nombre, con otro DNS</th><td>Funciona</td><td>El sitio y el dominio</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Causa.</strong> El DNS configurado en ese equipo no responde. Alguien lo había escrito a mano meses atrás, y ese servidor dejó de existir. <strong>Solución:</strong> volver a obtenerlo por DHCP. La última prueba es la que convierte una sospecha en una certeza.</p>
+
+  <h2 id="dos">Caso 2: «Va y viene»</h2>
+  <p><strong>Datos.</strong> Una computadora de recepción, conectada por cable. Unos minutos bien y otros mal, desde el martes. El martes movieron los muebles.</p>
+  <p>Como la falla es intermitente, una prueba suelta puede salir bien y engañar. Se deja un ping continuo al router, que es el primer tramo:</p>
+  <app-code title="Ping continuo a la puerta de enlace" [code]="c2" lang="consola" />
+  <p>Se pierde el 33 % <strong>dentro de la oficina</strong>. No tiene sentido mirar más lejos. Al mover el cable con la mano, el ping se corta. Una pata del escritorio lo estaba aplastando.</p>
+  <p><strong>Solución.</strong> Cable nuevo, por otro recorrido. <strong>Comprobación:</strong> 500 pings sin una sola pérdida, y no «parece que anda».</p>
+
+  <h2 id="tres">Caso 3: «El sistema está lento»</h2>
+  <p><strong>Datos.</strong> Les pasa a todos, entre las 11 y las 12, y solo con el sistema de gestión.</p>
+  <p>Que tenga horario sugiere que algo se ejecuta a esa hora. Que afecte a un solo sistema descarta la red en general. Se mide a las 9 y a las 11:30:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Medición</th><th>9:00</th><th>11:30</th></tr></thead>
+    <tbody>
+      <tr><th>Ping al servidor</th><td class="num">2 ms</td><td class="num">2 ms</td></tr>
+      <tr><th>Pérdida</th><td class="num">0 %</td><td class="num">0 %</td></tr>
+      <tr><th>Conexión al puerto 443</th><td class="num">3 ms</td><td class="num">3 ms</td></tr>
+      <tr><th>Respuesta de la página</th><td class="num">180 ms</td><td class="num">9400 ms</td></tr>
+    </tbody>
+  </table></div>
+  <p>La red se comporta igual a las dos horas. Todo el tiempo extra está en el servidor. Su administrador encuentra un informe pesado, programado para las 11, que ocupa la base de datos. Lo pasa a la noche.</p>
+  <p>El valor del trabajo aquí fue <strong>demostrar que no era la red</strong>, con números. Sin la medición de las 9 habría sido la opinión de uno contra la de otro.</p>
+
+  <h2 id="cuatro">Caso 4: «No llegamos a la sucursal nueva»</h2>
+  <p><strong>Datos.</strong> Nadie en la central, 10.10.0.0/16, llega a la sucursal nueva, 10.30.0.0/16. A la sucursal anterior, 10.20.0.0/16, llegan bien. La nueva se inauguró hoy.</p>
+  <app-code title="Hasta dónde llega" [code]="c4" lang="consola" />
+  <p>Hay una diferencia importante entre un asterisco y este mensaje. El asterisco es silencio. Aquí un router <strong>contesta</strong>, con nombre y apellido: 10.0.0.2 dice que no conoce la red de destino.</p>
+  <p>Se revisa su tabla y falta la ruta a 10.30.0.0/16. Se agrega. Los paquetes empiezan a llegar, pero el ping sigue sin respuesta. Falta la otra mitad: el router de la sucursal tampoco tenía la ruta de vuelta hacia 10.10.0.0/16.</p>
+  <p>Dos errores a la vez son más comunes de lo que parece en algo recién instalado. Si un cambio correcto no resuelve todo, <strong>no lo deshagas</strong> sin pensar: vuelve a medir. Quizá el síntoma sea el mismo y la causa, otra.</p>
+
+  <h2 id="plantilla">Una plantilla para tus propios casos</h2>
+  <div class="tw"><table>
+    <tbody>
+      <tr><th>Síntoma</th><td>Mensaje exacto, quién, desde cuándo</td></tr>
+      <tr><th>Qué sí funciona</th><td>Cada cosa que anda descarta una parte</td></tr>
+      <tr><th>Qué cambió</th><td>Equipos, muebles, configuración, energía</td></tr>
+      <tr><th>Pruebas</th><td>Comando, resultado y qué descarta</td></tr>
+      <tr><th>Causa y solución</th><td>Una frase para cada una</td></tr>
+      <tr><th>Comprobación</th><td>Con números, y confirmada por quien avisó</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Lo que funciona informa tanto como lo que falla.</li>
+    <li>Una falla intermitente se mide durante un rato; una con horario, dos veces.</li>
+    <li>Un router que contesta «inaccesible» te dice dónde mirar. El silencio, no.</li>
+    <li>Demostrar que no es la red también es resolver.</li>
+  </ul>
+</app-lesson>

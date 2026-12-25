@@ -1,0 +1,23 @@
+<app-lesson slug="el-eco-que-encuentra-la-falla">
+  <p class="big">Los comprobadores profesionales dicen «abierto a 37 metros» sin ver el cable. Usan el mismo principio que un radar.</p>
+
+  <h2 id="escena">Un pulso y su eco</h2>
+  <app-figure title="Un pulso y su eco" hint="Envía un pulso. Lleva el cursor hasta el centro del eco y lee la distancia."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">La cuenta</h2>
+  <p class="formula">distancia = tiempo × velocidad ÷ 2</p>
+  <p>En un cable de cobre la señal viaja a unos 200 metros por microsegundo, dos tercios de la velocidad de la luz. Si el eco tarda 600 ns, recorrió 120 metros: la falla está a 60. Cada cable tiene su velocidad exacta, y hay que indicársela al instrumento.</p>
+  <p>Hay eco siempre que cambia la impedancia, es decir, el modo en que el cable «ve» lo que sigue. Un conector flojo o una curva muy cerrada también devuelven un poco.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">El instrumento para cobre se llama TDR. Para fibra existe el OTDR, que envía pulsos de luz. El pulso del dibujo es más ancho que uno real.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El tiempo del eco da la distancia.</li>
+    <li>El signo del eco distingue un corte de un corto.</li>
+    <li>Sin cambio de impedancia no hay eco.</li>
+  </ul>
+</app-lesson>

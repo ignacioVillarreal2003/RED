@@ -1,0 +1,55 @@
+<app-lesson slug="casos-puertas-y-traducciones">
+  <p class="big">Una red que funciona hacia adentro y no hacia afuera casi siempre tiene el problema en el mismo equipo. Aquí se lo configura, se lo interroga y se lo repara.</p>
+
+  <h2 id="pat">Caso 1: dar salida a toda una oficina</h2>
+  <p>Hay una sola dirección pública, 203.0.113.5, y treinta equipos en 192.168.1.0/24.</p>
+  <app-code title="PAT en un router Cisco" [code]="cfg" lang="consola" />
+  <p>Se lee como cuatro decisiones:</p>
+  <ol>
+    <li><strong>Qué lado es cuál.</strong>&ngsp;<code>ip nat inside</code> y <code>ip nat outside</code>.</li>
+    <li><strong>A quién se traduce.</strong> La lista 1 permite 192.168.1.0/24. El 0.0.0.255 es una máscara invertida, o <em>wildcard</em>: los ceros exigen coincidencia y los 255 admiten cualquier valor.</li>
+    <li><strong>Con qué dirección.</strong> La de la interfaz de salida. <code>overload</code> es la palabra que activa PAT; sin ella, un solo equipo saldría por vez.</li>
+    <li><strong>Hacia dónde.</strong> La ruta predeterminada al proveedor.</li>
+  </ol>
+  <p>Con las tres primeras y sin la cuarta, el router traduce de forma perfecta paquetes que después no sabe a dónde enviar.</p>
+
+  <h2 id="tabla">Caso 2: leer la tabla</h2>
+  <app-code title="Traducciones activas" [code]="tab" lang="consola" />
+  <ul>
+    <li><strong>Líneas 1 y 2.</strong> Dos equipos usan el mismo puerto de origen, 51844, hacia el mismo servidor. Para distinguirlos, el router le asignó al segundo el 1024. Es PAT en acción.</li>
+    <li><strong>Línea 3.</strong> Una consulta DNS, por UDP. Desaparecerá en poco tiempo.</li>
+    <li><strong>Línea 4.</strong> No tiene datos del lado de afuera. Es una regla fija: un reenvío del puerto 443 hacia 192.168.1.50, que espera visitas.</li>
+  </ul>
+  <p>Si el servidor 198.51.100.7 avisara que recibió un ataque desde 203.0.113.5, puerto 1024, la tabla permitiría saber que fue 192.168.1.22. Por eso los proveedores guardan registros con la hora exacta y el puerto: la dirección sola no alcanza.</p>
+
+  <h2 id="local">Caso 3: funciona adentro y no afuera</h2>
+  <p>Una computadora nueva imprime y abre el servidor de archivos. No navega. El resto de la oficina, sí.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Dato</th><th>Equipo que falla</th><th>Equipo que funciona</th></tr></thead>
+    <tbody class="num">
+      <tr><th>Dirección</th><td>192.168.1.77</td><td>192.168.1.22</td></tr>
+      <tr><th>Máscara</th><td>255.255.255.0</td><td>255.255.255.0</td></tr>
+      <tr><th>Puerta de enlace</th><td>192.168.1.254</td><td>192.168.1.1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Comparar con un equipo que funciona es una de las técnicas más rápidas que existen. La puerta de enlace pertenece a la red, así que el sistema la aceptó sin protestar, pero ahí no hay ningún router. Dentro de la red no se nota, porque la puerta no se usa.</p>
+
+  <h2 id="publicar">Caso 4: publicar una cámara y no poder entrar</h2>
+  <p>Raúl quiere ver la cámara de su casa desde el trabajo. Configuró el reenvío del puerto 8443 hacia 192.168.1.60, y no conecta. Revisa en orden:</p>
+  <ol>
+    <li><strong>¿La cámara responde desde adentro?</strong> Sí.</li>
+    <li><strong>¿La prueba se hace desde afuera de verdad?</strong> La primera la hizo con el teléfono en el Wi-Fi de su casa. La repite con datos móviles, y tampoco conecta.</li>
+    <li><strong>¿La dirección de la cámara cambió?</strong> No: tiene una reserva de DHCP.</li>
+    <li><strong>¿El router tiene una dirección pública?</strong> En su página de estado figura 100.72.14.9. Un sitio de los que muestran «tu IP» dice 203.0.113.9.</li>
+  </ol>
+  <p>Ahí está. 100.72.14.9 pertenece a 100.64.0.0/10, el bloque de <app-term t="CGNAT">CGNAT</app-term>. El proveedor traduce por segunda vez, y las conexiones que llegan mueren en su equipo, donde Raúl no puede configurar nada.</p>
+  <p>Opciones: pedir una dirección pública al proveedor, usar IPv6 si ambos extremos lo tienen, o conectarse a través de un servicio intermediario o una VPN con un servidor externo. La última además evita algo peor: dejar una cámara a la vista de toda Internet.</p>
+  <app-note title="Antes de abrir un puerto">Los puertos abiertos se encuentran en minutos: hay programas que recorren Internet sin parar. Si puedes elegir, entra por una VPN y no publiques el aparato.</app-note>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>NAT necesita cuatro cosas: lados, lista, dirección y ruta.</li>
+    <li>Un equipo que solo llega a sus vecinos tiene mal la puerta de enlace, o no tiene.</li>
+    <li>Compara la dirección WAN del router con la que ve Internet. Si no coinciden, hay otra traducción en el medio.</li>
+  </ul>
+</app-lesson>

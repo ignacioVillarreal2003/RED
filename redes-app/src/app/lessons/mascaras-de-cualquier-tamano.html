@@ -1,0 +1,78 @@
+<app-lesson slug="mascaras-de-cualquier-tamano">
+  <p class="big">Con /24 alcanza con mirar los puntos. Con /20 el corte cae en medio de un octeto, y el ojo ya no ayuda. Hace falta un método, y es corto.</p>
+
+  <h2 id="valores">Los nueve números de una máscara</h2>
+  <p>Una máscara es una fila de unos seguida de una fila de ceros, sin mezclarse. Por eso cada octeto solo puede valer uno de nueve números:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Unos en el octeto</th><th>Binario</th><th>Valor</th><th>Salto (256 − valor)</th></tr></thead>
+    <tbody class="num">
+      <tr><th>0</th><td>00000000</td><td>0</td><td>256</td></tr>
+      <tr><th>1</th><td>10000000</td><td>128</td><td>128</td></tr>
+      <tr><th>2</th><td>11000000</td><td>192</td><td>64</td></tr>
+      <tr><th>3</th><td>11100000</td><td>224</td><td>32</td></tr>
+      <tr><th>4</th><td>11110000</td><td>240</td><td>16</td></tr>
+      <tr><th>5</th><td>11111000</td><td>248</td><td>8</td></tr>
+      <tr><th>6</th><td>11111100</td><td>252</td><td>4</td></tr>
+      <tr><th>7</th><td>11111110</td><td>254</td><td>2</td></tr>
+      <tr><th>8</th><td>11111111</td><td>255</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una máscara como 255.255.0.255 o 255.255.255.100 no existe: tendría unos después de un cero.</p>
+
+  <h2 id="metodo">Tres pasos para cualquier dirección</h2>
+  <p>¿A qué red pertenece 172.16.85.200/20?</p>
+  <ol>
+    <li><strong>Ubica el octeto del corte.</strong> 20 = 8 + 8 + 4. El corte está en el tercero, con 4 unos.</li>
+    <li><strong>Busca el salto.</strong> Cuatro unos valen 240, y 256 − 240 = 16. En el tercer octeto, las redes van de 16 en 16: 0, 16, 32, 48, 64, 80, 96…</li>
+    <li><strong>Elige el múltiplo que no se pasa.</strong> 85 está entre 80 y 96. La red es <strong>172.16.80.0/20</strong>.</li>
+  </ol>
+  <p>El resto sale de ahí:</p>
+  <div class="tw"><table>
+    <tbody>
+      <tr><th>Red siguiente</th><td class="num">172.16.96.0</td><td>80 + 16</td></tr>
+      <tr><th>Difusión</th><td class="num">172.16.95.255</td><td>Una menos que la red siguiente</td></tr>
+      <tr><th>Primer equipo</th><td class="num">172.16.80.1</td><td>Red más uno</td></tr>
+      <tr><th>Último equipo</th><td class="num">172.16.95.254</td><td>Difusión menos uno</td></tr>
+      <tr><th>Equipos</th><td class="num">4094</td><td>2^12 − 2</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision">En esta red, 172.16.81.0 y 172.16.90.255 son direcciones de equipo perfectamente válidas. Terminar en 0 o en 255 solo es especial si <strong>todos</strong> los bits de host valen cero o uno.</app-note>
+
+  <h2 id="and">Por qué funciona</h2>
+  <p>El equipo no razona con saltos. Compara bit por bit la dirección y la máscara, con la operación AND: el resultado es 1 solo si los dos bits valen 1.</p>
+  <app-code title="La misma cuenta, como la hace una computadora" [code]="and" />
+  <p>Donde la máscara tiene unos, la dirección se copia. Donde tiene ceros, se borra. El método del salto llega al mismo lugar sin escribir ceros y unos.</p>
+
+  <h2 id="alreves">Al revés: ¿qué prefijo necesito?</h2>
+  <p>Para 50 equipos se busca la potencia de dos que alcance, contando las dos direcciones reservadas:</p>
+  <p class="formula">50 + 2 = 52 → 2^6 = 64 ≥ 52 → 6 bits de host → 32 − 6 = /26</p>
+  <div class="tw"><table>
+    <thead><tr><th>Prefijo</th><th>Máscara</th><th>Equipos</th></tr></thead>
+    <tbody class="num">
+      <tr><th>/22</th><td>255.255.252.0</td><td>1022</td></tr>
+      <tr><th>/23</th><td>255.255.254.0</td><td>510</td></tr>
+      <tr><th>/24</th><td>255.255.255.0</td><td>254</td></tr>
+      <tr><th>/25</th><td>255.255.255.128</td><td>126</td></tr>
+      <tr><th>/26</th><td>255.255.255.192</td><td>62</td></tr>
+      <tr><th>/27</th><td>255.255.255.224</td><td>30</td></tr>
+      <tr><th>/28</th><td>255.255.255.240</td><td>14</td></tr>
+      <tr><th>/29</th><td>255.255.255.248</td><td>6</td></tr>
+      <tr><th>/30</th><td>255.255.255.252</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cada paso hacia abajo divide por dos. Si recuerdas que /24 son 256 direcciones, reconstruyes la tabla completa.</p>
+
+  <h2 id="paquete">Dónde viajan las direcciones</h2>
+  <p>El encabezado de un paquete IPv4 tiene 20 bytes. Estos son los campos que más vas a encontrar:</p>
+  <app-figure title="Campos principales del encabezado IPv4" hint="Selecciona cada uno."><app-anatomy label="Encabezado IPv4" [parts]="header" [blocks]="true" /></app-figure>
+  <p>Falta algo, y es a propósito: <strong>la máscara no viaja en el paquete</strong>. Es un dato local, que cada equipo usa para decidir. Por eso dos equipos con máscaras distintas pueden comunicarse en un sentido y fallar en el otro.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Salto = 256 − valor de la máscara en el octeto del corte.</li>
+    <li>La red es el múltiplo del salto que no supera al valor de la dirección.</li>
+    <li>La difusión es una menos que la red siguiente.</li>
+    <li>Para elegir un prefijo, busca la potencia de dos que cubra los equipos más dos.</li>
+    <li>La máscara es una configuración local y nunca se transmite en el paquete.</li>
+  </ul>
+</app-lesson>

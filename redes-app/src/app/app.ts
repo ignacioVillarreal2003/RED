@@ -25,6 +25,8 @@ import { Search } from './ui/search';
         <p class="mt">{{ m.title }}</p>
         <ol>
           @for (l of m.lessons; track l.slug) {
+            @if (l.kind && !m.lessons[$index - 1]?.kind) { <li class="sep">Ampliar y practicar</li> }
+            @if (l.kind === 'visual' && m.lessons[$index - 1]?.kind !== 'visual') { <li class="sep">Ver y experimentar</li> }
             <li><a [routerLink]="'/' + l.slug" routerLinkActive="on" ariaCurrentWhenActive="page">{{ l.title }}</a></li>
           }
         </ol>
@@ -53,6 +55,7 @@ import { Search } from './ui/search';
     li::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
     li a{display:block;padding:.42rem .5rem;border-radius:6px;color:var(--ink-2);text-decoration:none}li a:hover{color:var(--ink);background:var(--soft)}
     li a.on{color:var(--acc);font-weight:650;background:var(--tint)}
+    li.sep{padding:1.1rem 0 .4rem .5rem;font-size:.9rem;font-weight:650;color:var(--ink-2)}li.sep::before{content:none}
     main{min-width:0;outline:none}.home main{overflow-x:clip}
     .veil{display:none}
     @media(max-width:1000px){

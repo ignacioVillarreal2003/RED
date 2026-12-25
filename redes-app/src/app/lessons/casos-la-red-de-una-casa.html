@@ -1,0 +1,68 @@
+<app-lesson slug="casos-la-red-de-una-casa">
+  <p class="big">Las casas no vienen con administrador de red. Estos cuatro casos son los que más se repiten, resueltos como lo haría uno.</p>
+
+  <h2 id="plan">Caso 1: una casa de dos plantas, desde cero</h2>
+  <p>Viven cuatro personas. Una trabaja desde casa, hay un televisor grande abajo y tres dormitorios arriba. Entre las plantas hay una losa de hormigón, y la fibra entra por el living.</p>
+  <h3>Decisiones</h3>
+  <ol>
+    <li><strong>Lo fijo, por cable.</strong> Televisor y PC de trabajo. Son los que más consumen y dejan el aire libre para el resto.</li>
+    <li><strong>Un punto de acceso arriba.</strong> La losa quita unos 20 dB en 5 GHz. Más potencia abajo no la vence, y un cable sí.</li>
+    <li><strong>Un solo nombre de red</strong> para las dos plantas, en canales distintos: 1 abajo y 6 arriba en 2.4 GHz.</li>
+    <li><strong>Un solo servidor DHCP</strong>, el del router. El punto de acceso solo hace de puente.</li>
+  </ol>
+  <app-figure title="La red terminada" hint="Selecciona cada equipo para ver cómo quedó."><app-net-map label="Red de una casa de dos plantas" [nodes]="nodes" [links]="links" [height]="420" [mobileHeight]="600" /></app-figure>
+  <h3>Ajustes en el router</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Ajuste</th><th>Valor</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><th>Red</th><td class="num">192.168.10.0/24</td><td>Evita chocar con la 192.168.0 o la 192.168.1, que usan casi todos los routers y muchas VPN</td></tr>
+      <tr><th>Direcciones fijas</th><td class="num">.2 a .99</td><td>Para punto de acceso, impresora y equipos con reserva</td></tr>
+      <tr><th>DHCP</th><td class="num">.100 a .199</td><td>Cien direcciones para lo demás</td></tr>
+      <tr><th>Seguridad</th><td>WPA2/WPA3, frase larga</td><td>Admite equipos viejos sin debilitar la clave</td></tr>
+      <tr><th>Invitados</th><td>Activada y aislada</td><td>Para visitas y aparatos</td></tr>
+      <tr><th>Administración remota, WPS</th><td>Apagados</td><td>Nadie los necesita aquí</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="dormitorio">Caso 2: el dormitorio del fondo</h2>
+  <p>Hay un router moderno y 500 Mbps contratados. En el dormitorio, el video se detiene. Antes de comprar nada, tres mediciones con el teléfono:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lugar</th><th>Señal (5 GHz)</th><th>Velocidad</th></tr></thead>
+    <tbody>
+      <tr><th>Junto al router</th><td class="num">−42 dBm</td><td class="num">480 Mbps</td></tr>
+      <tr><th>Pasillo</th><td class="num">−63 dBm</td><td class="num">210 Mbps</td></tr>
+      <tr><th>Dormitorio</th><td class="num">−81 dBm</td><td class="num">6 Mbps</td></tr>
+    </tbody>
+  </table></div>
+  <p>El proveedor cumple: junto al router llega casi todo. El problema está en el último tramo. Las opciones, de menor a mayor gasto:</p>
+  <ol>
+    <li>Usar 2.4 GHz en ese cuarto. Menos velocidad, pero suficiente para un video.</li>
+    <li>Mover el router hacia el centro de la casa.</li>
+    <li>Poner un repetidor en el <strong>pasillo</strong>, donde recibe −63 dBm. Daría cerca de 100 Mbps.</li>
+    <li>Llevar un cable hasta un punto de acceso.</li>
+  </ol>
+
+  <h2 id="doble">Caso 3: el segundo router que rompe todo</h2>
+  <p>Marta compró un router y lo enchufó al del proveedor para mejorar el Wi-Fi. Navega bien, pero su consola avisa «NAT estricto» y desde la laptop no ve la impresora, que sigue conectada al router viejo.</p>
+  <app-code title="Desde la laptop" [code]="ipconfig" lang="consola" />
+  <p>La clave está en el recorrido: los dos primeros saltos tienen direcciones privadas. Hay <strong>dos routers y dos redes</strong>, una dentro de la otra, y cada una traduce direcciones por su cuenta. La impresora quedó en la 192.168.1.0 y la laptop, en la 192.168.0.0.</p>
+  <p><strong>Solución.</strong> Que solo uno haga de router. Lo más simple es poner el nuevo en <em>modo punto de acceso</em>: deja de repartir direcciones y de traducir, y todo vuelve a ser una sola red. La alternativa es pedir al proveedor que ponga su equipo en modo puente.</p>
+  <app-note kind="precision">Si el router nuevo no tiene ese modo, se consigue lo mismo a mano: apagar su DHCP, darle una dirección libre de la red principal y conectar el cable a uno de sus puertos LAN, no al de Internet. Olvidar el primer paso deja dos servidores DHCP en la misma red, y las fallas aparecen de a ratos.</app-note>
+
+  <h2 id="lampara">Caso 4: la lámpara que no se conecta</h2>
+  <p>Una lámpara inteligente no encuentra la red. El teléfono funciona perfecto. Casi todos estos aparatos solo tienen radio de 2.4 GHz, y suelen fallar por una de estas causas:</p>
+  <ul>
+    <li>El router tiene apagada la banda de 2.4 GHz.</li>
+    <li>La red acepta solo WPA3, y el aparato admite hasta WPA2.</li>
+    <li>El modo de red excluye los estándares antiguos, como 802.11n.</li>
+    <li>El teléfono está en 5 GHz y la aplicación exige que use la misma banda durante la instalación.</li>
+  </ul>
+  <p>Una red de invitados configurada con 2.4 GHz y WPA2 resuelve las cuatro sin debilitar la red principal.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Mide en varios lugares antes de comprar.</li>
+    <li>En una casa, un solo equipo reparte direcciones y un solo equipo traduce.</li>
+    <li>Las excepciones, como un aparato viejo, van en una red aparte.</li>
+  </ul>
+</app-lesson>

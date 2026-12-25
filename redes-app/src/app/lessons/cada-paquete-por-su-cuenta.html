@@ -1,0 +1,22 @@
+<app-lesson slug="cada-paquete-por-su-cuenta">
+  <p class="big">IP promete una sola cosa: hacer el intento. No reserva un camino, no ordena y no avisa. Esa pobreza es lo que le permite funcionar sobre cualquier red.</p>
+
+  <h2 id="escena">Tres caminos hacia el mismo destino</h2>
+  <app-figure title="Tres caminos hacia el mismo destino" hint="Apaga caminos mientras los paquetes viajan. Compara el orden de llegada."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Una decisión de diseño</h2>
+  <p>Las redes telefónicas reservaban un camino para cada llamada. Si un equipo intermedio fallaba, la llamada se cortaba. IP hace lo contrario: la red no recuerda nada y los extremos se ocupan de lo que falte. Si un router desaparece, el siguiente paquete toma otra ruta.</p>
+  <p>Quien necesita orden y garantías las agrega encima, con TCP.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Repartir paquete por paquete es posible pero raro. En Internet el desorden aparece sobre todo cuando cambia una ruta. Las rutas reales tardan en adaptarse; aquí el cambio es inmediato.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada paquete IP se envía por separado.</li>
+    <li>El orden no está garantizado, la entrega tampoco.</li>
+    <li>La red es simple y los extremos hacen el resto.</li>
+  </ul>
+</app-lesson>

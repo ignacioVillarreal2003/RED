@@ -1,0 +1,52 @@
+<app-lesson slug="casos-servicios-que-fallan">
+  <p class="big">Un mensaje de error es una respuesta. Alguien lo escribió para decir algo, y casi siempre dice más de lo que parece.</p>
+
+  <h2 id="e502">Caso 1: un 502 en la tienda</h2>
+  <p>La tienda en línea muestra «502 Bad Gateway». El dueño reinicia su router, su computadora y su teléfono. Nada cambia.</p>
+  <app-figure title="Lo que hay detrás de una página" hint="Selecciona cada equipo para ver su estado."><app-net-map label="Cliente, proxy, aplicación y base de datos" [nodes]="nodes" [links]="links" [height]="230" /></app-figure>
+  <p>Un 502 lo emite un servidor intermedio cuando el que está detrás no contesta bien. Si puede escribir ese mensaje, entonces funcionan la red, DNS, el certificado y el proxy. Se comprueba:</p>
+  <app-code title="Desde afuera y desde adentro" [code]="c502" lang="consola" />
+  <p>En el puerto 8080 no escucha nadie: la aplicación se detuvo. Reiniciarla devuelve el servicio. Mirar por qué se quedó sin memoria evita que vuelva a pasar.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Código</th><th>Quién habla</th><th>Qué dice</th></tr></thead>
+    <tbody>
+      <tr><th class="num">500</th><td>La aplicación</td><td>«Me equivoqué por dentro»</td></tr>
+      <tr><th class="num">502</th><td>El proxy</td><td>«El de atrás no contesta, o contesta mal»</td></tr>
+      <tr><th class="num">503</th><td>Cualquiera de los dos</td><td>«Estoy, pero ahora no puedo»</td></tr>
+      <tr><th class="num">504</th><td>El proxy</td><td>«El de atrás tarda demasiado»</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="certificado">Caso 2: la intranet «peligrosa»</h2>
+  <p>El lunes, todos los navegadores avisan que la intranet no es segura. Nadie cambió nada, y ese es justamente el problema.</p>
+  <app-code title="El certificado, visto por dentro" [code]="cert" lang="consola" />
+  <p>Venció. Los certificados actuales duran pocos meses para limitar el daño si alguien roba la clave. Renovarlos a mano garantiza un olvido: conviene automatizarlo, y tener un aviso independiente unas semanas antes.</p>
+  <p>La salida fácil es decirles a todos que acepten el riesgo y continúen. Tiene un costo oculto: les enseña a ignorar la única advertencia que verían el día de un ataque real.</p>
+  <app-note title="Otra causa del mismo aviso">Si el reloj del equipo está atrasado o adelantado, un certificado válido parece vencido, o todavía no vigente. Si le pasa a una sola computadora con todos los sitios, mira la fecha.</app-note>
+
+  <h2 id="cambio">Caso 3: el cambio de DNS que no llega</h2>
+  <p>La tienda se mudó a otro servidor. El registro se cambió ayer. Algunos clientes ven el sitio nuevo y otros, el viejo.</p>
+  <app-code title="La misma pregunta a dos servidores" [code]="dns" lang="consola" />
+  <p>El autoritativo ya tiene la dirección nueva. El del proveedor conserva la vieja, y le quedan 71 043 segundos, casi 20 horas. El TTL anterior era de 86 400, un día completo.</p>
+  <p>No hay forma de apurar a los servidores ajenos. Lo que se puede hacer es mantener el servidor viejo encendido mientras tanto. Y la próxima vez, seguir este orden:</p>
+  <ol>
+    <li>Dos días antes, bajar el TTL a 300 segundos.</li>
+    <li>Esperar a que venza el TTL anterior.</li>
+    <li>Hacer el cambio. En cinco minutos lo ven todos.</li>
+    <li>Cuando todo esté estable, volver a subirlo.</li>
+  </ol>
+
+  <h2 id="spam">Caso 4: los recordatorios que nadie recibe</h2>
+  <p>Una clínica contrata un servicio que envía recordatorios de turnos. Los pacientes dicen que no les llegan. Uno los encuentra en spam y reenvía el encabezado:</p>
+  <app-code title="Encabezado del correo recibido" [code]="mail" />
+  <p>El mensaje dice venir de clinica.example, pero salió de 192.0.2.77, el servidor del servicio contratado. La clínica nunca lo agregó a su registro SPF, y el mensaje tampoco está firmado. Para quien recibe es idéntico a una falsificación, y la propia política DMARC de la clínica pide apartarlo.</p>
+  <p><strong>Solución.</strong> Agregar el servicio al registro SPF y publicar en DNS la clave DKIM que entrega el proveedor. Todos los sistemas hicieron lo correcto. Faltaba avisarles.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Lee quién escribe el error. Todo lo que hay entre esa máquina y tú funciona.</li>
+    <li>Lo que vence sin aviso va a vencer un lunes.</li>
+    <li>Pregunta al autoritativo antes de culpar a DNS.</li>
+    <li>En el correo, la explicación está en los encabezados.</li>
+  </ul>
+</app-lesson>

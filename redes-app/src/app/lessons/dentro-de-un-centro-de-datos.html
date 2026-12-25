@@ -1,0 +1,22 @@
+<app-lesson slug="dentro-de-un-centro-de-datos">
+  <p class="big">Cuando un sitio funciona de madrugada, durante un corte de luz, no es suerte. Alguien puso dos de cada cosa y pensó qué pasa cuando falta una.</p>
+
+  <h2 id="escena">Una sala para romper</h2>
+  <app-figure title="Una sala para romper" hint="Apaga de a una cosa. Toca una pieza para saber qué hace. Un segundo equivale a diez."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Qué es un punto único de falla</h2>
+  <p>Es una pieza que, si falla, detiene todo. El diseño busca eliminarlas de a una: dos entradas de fibra, dos switches centrales, dos cables por servidor. La clave es que las copias no compartan nada. Dos fibras en la misma zanja se cortan con la misma pala.</p>
+  <p>En <a routerLink="/como-se-sostiene-internet">Cómo se sostiene Internet</a> está la misma idea a escala mundial.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los tiempos están acelerados y las cantidades son de ejemplo. Una sala real tiene más sensores, más circuitos y personal de guardia.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las baterías cubren el hueco; el generador sostiene.</li>
+    <li>Toda la electricidad termina en calor.</li>
+    <li>Duplicar sirve si las copias no comparten el mismo riesgo.</li>
+  </ul>
+</app-lesson>

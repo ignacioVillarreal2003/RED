@@ -1,9 +1,9 @@
 // Genera datos derivados. Solo LEE los Markdown de ../redes-cisco; nunca los escribe.
 //  - src/app/data/glossary.ts   a partir de referencias/glosario*.md (si la carpeta existe)
-//  - public/search-index.json   a partir de las plantillas de las lecciones
+//  - public/search-index.json   a partir de las plantillas de las lecciones y los enunciados de los ejercicios
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const refs = join(root, '..', 'redes-cisco', 'referencias');
@@ -34,5 +34,12 @@ const index = readdirSync(dir).filter(f => f.endsWith('.html')).flatMap(f => {
   return [...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 |$)/g)]
     .map(([, id, h, body]) => ({ s: f.replace('.html', ''), id, h: text(h), t: text(body) }));
 });
+// Ejercicios: se indexan los enunciados, nunca las respuestas.
+const sets = join(root, 'src/app/exercises');
+const LEVELS = { basico: 'básico', intermedio: 'intermedio', avanzado: 'avanzado' };
+for (const f of readdirSync(sets).filter(f => /^modulo-\d+\.ts$/.test(f)).sort()) {
+  const { SET } = await import(pathToFileURL(join(sets, f)).href), s = `ejercicios-modulo-${Number(f.slice(7, 9))}`;
+  for (const [id, name] of Object.entries(LEVELS)) index.push({ s, id, h: `Ejercicios, nivel ${name}`, t: SET[id].map(x => x.q.replace(/`/g, '')).join(' ') });
+}
 writeFileSync(join(root, 'public/search-index.json'), JSON.stringify(index));
 console.log(`búsqueda: ${index.length} secciones`);

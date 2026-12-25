@@ -1,0 +1,48 @@
+<app-lesson slug="casos-leer-tablas-arp">
+  <p class="big">La tabla ARP es corta y casi nadie la mira. En tres de estos cuatro casos, el problema estaba escrito ahí.</p>
+
+  <h2 id="viaje">Caso 1: un ping con todas sus direcciones</h2>
+  <p>A quiere hacer ping a B, que está en otra red. Todas las tablas están vacías.</p>
+  <app-figure title="Dos consultas ARP para un solo ping" hint="Avanza paso a paso."><app-net-map label="Dos redes unidas por un router" [nodes]="nodes" [links]="links" [steps]="steps" [height]="230" /></app-figure>
+  <p>Estas son las direcciones del mismo paquete en cada tramo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tramo</th><th>MAC origen</th><th>MAC destino</th><th>IP origen</th><th>IP destino</th></tr></thead>
+    <tbody>
+      <tr><th>A → R1</th><td>A</td><td>R1, interfaz 10.1.1.1</td><td class="num">10.1.1.10</td><td class="num">10.2.2.20</td></tr>
+      <tr><th>R1 → B</th><td>R1, interfaz 10.2.2.1</td><td>B</td><td class="num">10.1.1.10</td><td class="num">10.2.2.20</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las IP no cambian y las MAC, sí. Los switches no aparecen: reenvían sin poner su nombre. Y A nunca supo la MAC de B, ni la necesita.</p>
+
+  <h2 id="duplicada">Caso 2: el servidor que a veces es otro</h2>
+  <p>El servidor 192.168.1.40 contesta el ping, pero las conexiones se cortan. Desde un equipo con Linux:</p>
+  <app-code title="Dos pruebas a la misma dirección" [code]="dup" lang="consola" />
+  <p>La primera pista está en el TTL. Alterna entre 128, típico de Windows, y 64, típico de Linux. <strong>Un mismo equipo no cambia de sistema operativo entre un ping y otro.</strong> La segunda prueba lo confirma: dos MAC contestan por la misma IP.</p>
+  <p>Los tres primeros bytes de una MAC identifican al fabricante. <code>b8:27:eb</code> corresponde a Raspberry Pi. Alguien puso una con dirección fija sin consultar el plan. Se la cambia a DHCP con una reserva, y el servidor deja de tener un doble.</p>
+
+  <h2 id="envenenada">Caso 3: dos direcciones, una misma MAC</h2>
+  <p>El antivirus de una portátil avisa de una «posible suplantación en la red». Se mira la tabla:</p>
+  <app-code title="Tabla ARP de la portátil" [code]="poison" lang="consola" />
+  <p>192.168.1.1, que es el router, y 192.168.1.35 tienen <strong>la misma MAC</strong>. El equipo .35 dice ser el router. Comprueba con la MAC verdadera, que figura en la etiqueta del aparato: <code>00-1b-0c-9e-41-07</code>. No coincide.</p>
+  <h3>Qué hacer</h3>
+  <ol>
+    <li>Desconectarse de esa red y no iniciar sesión en nada mientras tanto.</li>
+    <li>Ubicar al equipo .35 por su MAC, siguiendo los switches.</li>
+    <li>Cambiar las contraseñas que se hayan escrito en páginas sin HTTPS.</li>
+    <li>Activar la inspección de ARP para que no se repita.</li>
+  </ol>
+  <app-note kind="precision">Dos IP con la misma MAC no siempre son un ataque. Un servidor puede tener varias direcciones en una tarjeta, y un router con proxy ARP contesta por otros. Lo sospechoso es que una de las dos sea la puerta de enlace y su MAC haya cambiado.</app-note>
+
+  <h2 id="silencio">Caso 4: nadie contesta por el router</h2>
+  <p>Un equipo no tiene salida. Su configuración es correcta. La captura muestra solo esto:</p>
+  <app-code title="Tres preguntas y ninguna respuesta" [code]="cap" />
+  <p>No hay ni un paquete IP: sin la MAC del router no hay dónde ponerlo. El problema está en la capa 2, y eso limita las causas. El router está apagado, su interfaz está caída o hay algo en el medio que separa a los dos, como un puerto en la VLAN equivocada.</p>
+  <p>Un compañero en el mismo switch sí ve al router. Entonces el router funciona, y la sospecha pasa al puerto del equipo. Estaba en la VLAN 1 y debía estar en la 10.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Una IP con dos MAC es un conflicto. Dos IP con una MAC merecen una mirada.</li>
+    <li>Si ARP no recibe respuesta, no sigas buscando en capas superiores.</li>
+    <li>El fabricante de una MAC es una pista gratuita.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,22 @@
+<app-lesson slug="la-forma-de-una-antena">
+  <p class="big">La señal del router no sale en todas direcciones por igual. Tiene forma, y conocerla explica muchos rincones sin Wi-Fi.</p>
+
+  <h2 id="escena">La energía alrededor de la antena</h2>
+  <app-figure title="La energía alrededor de la antena" hint="Cambia la antena y mira los tres teléfonos. Arrastra para verla desde arriba."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Qué son los dBi</h2>
+  <p>La ganancia compara una antena con la ideal, que reparte igual en todas direcciones. Cada 3 dBi significan el doble de potencia en la mejor dirección, y la mitad o menos en otras.</p>
+  <p>Por eso conviene poner el router en alto y en el centro, con las varillas verticales si la casa tiene un solo piso. Si tiene dos, inclinar una de ellas llena parte del hueco.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Las distancias son de ejemplo y no hay rebotes. En una casa, las paredes devuelven parte de la señal y rellenan los huecos. El tamaño de la figura indica energía relativa, no hasta dónde llega el Wi-Fi.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una varilla vertical irradia hacia los costados.</li>
+    <li>La ganancia concentra, no agrega.</li>
+    <li>La orientación importa tanto como el lugar.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,67 @@
+<app-lesson slug="metodo-de-diagnostico">
+  <p class="big">Dos personas con los mismos comandos tardan, una, cinco minutos y la otra, toda la tarde. La primera no sabe más: pregunta mejor.</p>
+
+  <h2 id="pasos">Seis pasos que no cambian</h2>
+  <ol>
+    <li><strong>Definir.</strong> «No anda Internet» no se puede investigar. «Desde las 9, tres equipos de contabilidad no abren el sistema de facturación» sí.</li>
+    <li><strong>Reunir datos.</strong> Mensaje exacto, desde cuándo, a quién más le pasa y qué cambió.</li>
+    <li><strong>Suponer.</strong> Con esos datos, elegir la causa más probable, no la más interesante.</li>
+    <li><strong>Probar.</strong> Una prueba que pueda dar que <strong>no</strong>. Si cualquier resultado confirma tu idea, no prueba nada.</li>
+    <li><strong>Corregir y comprobar.</strong> Un solo cambio por vez. Que lo confirme quien avisó.</li>
+    <li><strong>Anotar.</strong> Síntoma, causa y solución, para la próxima.</li>
+  </ol>
+  <app-note title="La pregunta más rentable">«¿Qué cambió?» resuelve más casos que cualquier comando. Si te contestan «nada», pregunta de otra manera: ¿hubo un corte de luz, una actualización, una mudanza de escritorio, un equipo nuevo?</app-note>
+
+  <h2 id="orden">Por dónde empezar</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Estrategia</th><th>Cómo es</th><th>Conviene cuando</th></tr></thead>
+    <tbody>
+      <tr><th>De abajo hacia arriba</th><td>Cable, enlace, dirección, ruta, servicio</td><td>No funciona nada, o se acaba de instalar</td></tr>
+      <tr><th>De arriba hacia abajo</th><td>Primero la aplicación</td><td>Falla una sola cosa y lo demás anda</td></tr>
+      <tr><th>Dividir por la mitad</th><td>Una prueba en el medio descarta la mitad del camino</td><td>El recorrido es largo y no hay pistas</td></tr>
+      <tr><th>Comparar</th><td>Un equipo que anda contra uno que no</td><td>Hay dos equipos parecidos</td></tr>
+      <tr><th>Reemplazar</th><td>Cambiar una pieza por otra que se sabe buena</td><td>Cables, adaptadores y todo lo que se cambia fácil</td></tr>
+    </tbody>
+  </table></div>
+  <app-figure title="Dividir por la mitad" hint="Tres pruebas para seis equipos."><app-net-map label="Camino desde un equipo hasta un servidor" [nodes]="nodes" [links]="links" [steps]="steps" [height]="230" /></app-figure>
+  <p>Con <code>ping</code> al router no se avanza un paso: se avanzan tres. Un diagnóstico rápido no es el que hace muchas pruebas, sino el que descarta mucho con cada una.</p>
+
+  <h2 id="alcance">El alcance ya es una pista</h2>
+  <div class="tw"><table>
+    <thead><tr><th>¿A quién le pasa?</th><th>Mira primero</th></tr></thead>
+    <tbody>
+      <tr><th>Un usuario, una aplicación</th><td>La aplicación o la cuenta</td></tr>
+      <tr><th>Un usuario, todo</th><td>Su equipo, su cable, su puerto</td></tr>
+      <tr><th>Varios, en la misma zona</th><td>El switch o el punto de acceso que comparten</td></tr>
+      <tr><th>Todos, un servicio</th><td>El servidor de ese servicio</td></tr>
+      <tr><th>Todos, todo</th><td>El router, la energía o el proveedor</td></tr>
+    </tbody>
+  </table></div>
+  <p>La causa suele estar en lo que <strong>tienen en común</strong> los afectados y no tienen los demás.</p>
+
+  <h2 id="tiempo">Medir durante un rato</h2>
+  <p>Un <code>tracert</code> es una foto. Las fallas que van y vienen necesitan una película. En Linux y macOS está <code>mtr</code>; en Windows, <code>pathping</code>, que tarda unos minutos. Los dos repiten la prueba y calculan pérdidas por salto:</p>
+  <app-code title="Cien mediciones por salto" [code]="mtr" lang="consola" />
+  <p>El tercer salto pierde el 60 %. ¿Es el culpable? <strong>No.</strong> Los saltos 4 y 5 no pierden nada, y todos sus paquetes pasaron por el 3. Ese router reenvía bien, y solo contesta con poca prioridad los mensajes dirigidos a él.</p>
+  <p>La regla: una pérdida importa si <strong>continúa hasta el final</strong>. Si aparece en un salto y desaparece en el siguiente, es una falsa alarma. Es el error más común al reclamarle a un proveedor.</p>
+
+  <h2 id="normal">Saber cómo es lo normal</h2>
+  <p>«40 ms al servidor» no dice nada si no sabes cuánto había ayer. Un día en que todo funcione, guarda una <strong>línea de base</strong>: latencia al router y a dos sitios de Internet, velocidad por cable, cantidad de equipos y uso del enlace en la hora pico. Son diez minutos, y el día de la falla valen horas.</p>
+
+  <h2 id="reportar">Un reporte que se pueda usar</h2>
+  <p>Compara estos dos mensajes al proveedor:</p>
+  <ul>
+    <li>«Internet anda mal otra vez, solucionen».</li>
+    <li>«Desde las 14:10 hay pérdida del 20 % hacia cualquier destino. Mi router contesta sin pérdidas; empieza en 198.51.100.1, su primer equipo, y sigue hasta el final. Probé por cable, con dos computadoras. Adjunto dos mediciones de cien paquetes».</li>
+  </ul>
+  <p>El segundo saltea las primeras cinco preguntas de cualquier mesa de ayuda.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Define el problema con alcance, momento y mensaje exacto.</li>
+    <li>Elige la prueba que más descarte.</li>
+    <li>Cambia una sola cosa por vez y deshaz lo que no sirvió.</li>
+    <li>Una pérdida en un salto intermedio solo cuenta si llega hasta el final.</li>
+    <li>Sin una línea de base no se sabe qué es lento.</li>
+  </ul>
+</app-lesson>

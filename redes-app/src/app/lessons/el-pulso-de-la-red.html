@@ -1,0 +1,23 @@
+<app-lesson slug="el-pulso-de-la-red">
+  <p class="big">Un promedio esconde casi todo. La forma de los tiempos, si son parejos, si saltan o si faltan, dice qué está pasando.</p>
+
+  <h2 id="escena">Dos pings al mismo tiempo</h2>
+  <app-figure title="Dos pings al mismo tiempo" hint="Cambia la situación y compara las dos gráficas. Después intenta el caso misterioso."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Hacerlo en tu equipo</h2>
+  <p>Abre dos ventanas y deja correr un ping en cada una, a tu router y a una dirección pública:</p>
+  <p class="formula">ping -t 192.168.1.1 &ngsp;·&ngsp; ping -t 8.8.8.8</p>
+  <p>En Windows, <code>-t</code> repite hasta que pulses Ctrl + C. En Linux y macOS, ping ya continúa solo. Déjalos unos minutos mientras usas la red como siempre.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los tiempos son generados, con valores típicos. Algunos routers contestan ping con baja prioridad, y un salto aislado al router no siempre es un problema.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Compara siempre el router con Internet.</li>
+    <li>El mínimo habla de distancia; la variación, de colas o de aire.</li>
+    <li>Las pérdidas en el primer tramo son un problema de tu casa.</li>
+  </ul>
+</app-lesson>

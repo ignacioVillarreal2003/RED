@@ -1,0 +1,53 @@
+<app-lesson slug="casos-elegir-y-probar-cables">
+  <p class="big">El cableado es lo único de una red que queda dentro de la pared. Los equipos se cambian cada cinco años; los cables, cada veinte.</p>
+
+  <h2 id="oficina">Caso 1: cablear una oficina nueva</h2>
+  <p>Hay 20 puestos, 4 cámaras y 3 puntos de acceso modernos, que superan 1 Gbps. El recorrido más largo mide 78 metros. ¿Qué se compra?</p>
+  <div class="tw"><table>
+    <thead><tr><th>Decisión</th><th>Elección</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><th>Cable a los puestos</th><td>Cat 6, dos por puesto</td><td>La mano de obra cuesta más que el cable, y el segundo evita volver a romper</td></tr>
+      <tr><th>Cable a los puntos de acceso</th><td>Cat 6A</td><td>Permite 10 Gbps a 78 m. Con Cat 6 no estaría garantizado</td></tr>
+      <tr><th>Alimentación</th><td>Switch con PoE+</td><td>Cámaras y puntos de acceso quedan en el techo, sin enchufes</td></tr>
+    </tbody>
+  </table></div>
+  <h3>¿Alcanza la potencia?</h3>
+  <p class="formula">4 cámaras × 10 W + 3 puntos de acceso × 22 W = 106 W</p>
+  <p>Un switch con 190 W de presupuesto alcanza y deja lugar para crecer. Uno de 124 W alcanzaría hoy, pero no para sumar otro punto de acceso: 106 + 22 = 128.</p>
+
+  <h2 id="edificios">Caso 2: unir dos edificios</h2>
+  <p>El depósito está a 240 metros de la oficina. Alguien propone un cable Cat 6 «bueno» con un switch a mitad de camino.</p>
+  <ul>
+    <li>240 m superan los 100 del cobre. El switch intermedio tendría que estar a la intemperie, con energía y protección: un nuevo punto de falla.</li>
+    <li>Los dos edificios pueden tener referencias eléctricas distintas. Un cable de cobre los une, y un rayo cercano puede quemar equipos en ambos.</li>
+  </ul>
+  <p><strong>Decisión.</strong> Fibra monomodo, con un módulo SFP en cada extremo. La multimodo OM3 también llegaría a 240 m con 10 Gbps, pero deja poco margen, y hoy la diferencia de precio es pequeña. El vidrio no conduce electricidad, así que el segundo problema desaparece.</p>
+  <p>Conviene instalar un cable de 12 hilos aunque se usen 2. Los demás quedan de reserva.</p>
+
+  <h2 id="probador">Caso 3: leer un probador</h2>
+  <p>Un probador básico envía una señal por cada hilo y muestra adónde llega. Estos son tres cables recién armados:</p>
+  <app-code title="Mapa de cableado" [code]="wiremap" />
+  <div class="tw"><table>
+    <thead><tr><th>Cable</th><th>Diagnóstico</th><th>Qué pasa al usarlo</th></tr></thead>
+    <tbody>
+      <tr><th>A</th><td>Correcto</td><td>Funciona</td></tr>
+      <tr><th>B</th><td>Los hilos 3 y 6 están invertidos: un mismo par con la polaridad al revés</td><td>Puede no enlazar. Muchos equipos modernos lo corrigen, pero no hay que confiar en eso</td></tr>
+      <tr><th>C</th><td>El hilo 4 está cortado o no hace contacto</td><td>Enlaza a 100 Mbps, porque esa velocidad solo usa 1, 2, 3 y 6</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Lo que un probador básico no ve">Si alguien respeta el orden de los números y no el de los pares, por ejemplo usa 3 y 4 como si fueran uno, el mapa sale perfecto. Cada hilo llega a su lugar, pero ya no va trenzado con su compañero, y la <app-term t="Diafonía">diafonía</app-term> arruina la señal. Se llama <em>par dividido</em> y solo lo detecta un certificador.</app-note>
+
+  <h2 id="lenta">Caso 4: una sola computadora lenta</h2>
+  <p>La diseñadora tarda diez veces más que sus compañeros en abrir archivos del servidor. Usan el mismo switch. Se mira su puerto:</p>
+  <app-code title="Estado del puerto en un switch Cisco" [code]="iface" lang="consola" />
+  <p>El puerto admite 1000 y el enlace quedó en <code>a-100</code>. La «a» indica que lo negociaron solos. Alguno de los extremos no pudo con más, o el cable no lo permite. Se cambia el cable de conexión, que es lo más barato y lo que más se pisa, y el estado pasa a <code>a-1000</code>.</p>
+  <p>El viejo tenía un hilo quebrado dentro de la ficha. Es el cable C del caso anterior, encontrado sin probador.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Elige por distancia, velocidad y entorno, y deja margen para crecer.</li>
+    <li>Entre edificios, fibra.</li>
+    <li>Un enlace a 100 Mbps donde debería haber 1000 apunta al cable.</li>
+    <li>Prueba primero lo barato y lo que se mueve: los cables de conexión.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,21 @@
+<app-lesson slug="la-aduana-de-la-red">
+  <p class="big">Tu dirección privada no existe en Internet. En la salida, el router pone la suya y toma nota. Sin esa nota, ninguna respuesta podría volver.</p>
+
+  <h2 id="escena">De la red privada a Internet</h2>
+  <app-figure title="De la red privada a Internet" hint="La etiqueta de cada paquete muestra la dirección que lleva en ese momento."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Lo que se rompe al traducir</h2>
+  <p>La traducción supone que las conversaciones empiezan desde adentro. Un servidor en casa, un juego que recibe jugadores o una llamada directa necesitan ayuda: abrir un puerto a mano, UPnP o un servidor intermedio. En IPv6 cada equipo tiene su dirección pública y la traducción no hace falta, pero sí un firewall.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Muchos routers conservan el puerto original si está libre. Aquí siempre se cambia, para que se note.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Al salir cambia el origen; al volver, el destino.</li>
+    <li>El puerto indica a qué equipo entregar.</li>
+    <li>Sin fila en la tabla no hay entrega.</li>
+  </ul>
+</app-lesson>

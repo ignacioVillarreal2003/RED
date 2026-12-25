@@ -1,0 +1,80 @@
+<app-lesson slug="dns-http-y-correo-a-fondo">
+  <p class="big">Los servicios que más se usan son también los que más cambiaron por dentro. Lo que se ve en la pantalla es igual que hace veinte años; lo que viaja, no.</p>
+
+  <h2 id="dns">Quién contesta de verdad</h2>
+  <p>Una consulta DNS que nadie tiene guardada recorre una jerarquía. Tu equipo no la ve, porque la hace el <app-term t="Servidor recursivo">servidor recursivo</app-term>:</p>
+  <app-figure title="Una consulta sin nada en caché" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="Consulta DNS recursiva por la jerarquía" /></app-figure>
+  <p>Cada respuesta trae un <strong>TTL</strong>, los segundos durante los que se puede reutilizar. No es el mismo TTL de los paquetes: aquel cuenta saltos y este, tiempo. Un valor alto ahorra consultas; uno bajo permite cambiar rápido.</p>
+  <h3>Registros que conviene conocer</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Contesta</th></tr></thead>
+    <tbody>
+      <tr><th>A / AAAA</th><td>La dirección IPv4 / IPv6 de un nombre</td></tr>
+      <tr><th>CNAME</th><td>«Ese nombre es un apodo de este otro»</td></tr>
+      <tr><th>MX</th><td>Qué servidores reciben el correo del dominio, y en qué orden</td></tr>
+      <tr><th>NS</th><td>Qué servidores son autoritativos</td></tr>
+      <tr><th>TXT</th><td>Texto libre. Se usa para demostrar que un dominio es tuyo y para proteger el correo</td></tr>
+      <tr><th>PTR</th><td>El camino inverso: qué nombre tiene una dirección</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="http">Pedir con precisión</h2>
+  <p>Cada pedido HTTP lleva un método, que dice qué se quiere hacer:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Método</th><th>Para</th><th>¿Se puede repetir sin efectos nuevos?</th></tr></thead>
+    <tbody>
+      <tr><th>GET</th><td>Leer</td><td>Sí</td></tr>
+      <tr><th>POST</th><td>Enviar o crear</td><td>No: dos envíos pueden ser dos compras</td></tr>
+      <tr><th>PUT</th><td>Reemplazar</td><td>Sí: el resultado final es el mismo</td></tr>
+      <tr><th>DELETE</th><td>Borrar</td><td>Sí</td></tr>
+    </tbody>
+  </table></div>
+  <p>La última columna explica el aviso «¿reenviar el formulario?» de los navegadores. La primera cifra de la respuesta ya dice de quién es el problema:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Código</th><th>Significado</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><th class="num">2xx</th><td>Salió bien</td><td>200 correcto, 201 creado</td></tr>
+      <tr><th class="num">3xx</th><td>Está en otro lado</td><td>301 se mudó para siempre, 304 usa tu copia</td></tr>
+      <tr><th class="num">4xx</th><td>Error en el pedido</td><td>401 identifícate, 403 no tienes permiso, 404 no existe, 429 pides demasiado</td></tr>
+      <tr><th class="num">5xx</th><td>Error en el servidor</td><td>500 falla interna, 502 y 504 falla de un servidor intermedio, 503 saturado o en mantenimiento</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="versiones">Tres versiones conviviendo</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>HTTP/1.1</th><th>HTTP/2</th><th>HTTP/3</th></tr></thead>
+    <tbody>
+      <tr><th>Transporte</th><td>TCP</td><td>TCP</td><td>QUIC, sobre UDP</td></tr>
+      <tr><th>Pedidos por conexión</th><td>Uno por vez</td><td>Muchos a la vez</td><td>Muchos a la vez</td></tr>
+      <tr><th>Si se pierde un paquete</th><td>Espera ese pedido</td><td>Esperan todos</td><td>Espera solo el afectado</td></tr>
+      <tr><th>Formato</th><td>Texto legible</td><td>Binario</td><td>Binario</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los métodos y los códigos son los mismos en las tres. Cambió el transporte, no el idioma. Es el beneficio de trabajar por capas que viste en <a routerLink="/protocolos-en-accion">Protocolos en acción</a>.</p>
+
+  <h2 id="tls">Qué comprueba el candado</h2>
+  <p>Al abrir una página con HTTPS, antes del primer dato, ocurren dos cosas distintas:</p>
+  <ol>
+    <li><strong>Identidad.</strong> El servidor presenta un certificado. El navegador comprueba que lo firmó una autoridad reconocida, que no venció y que el nombre coincide con el que escribiste.</li>
+    <li><strong>Secreto.</strong> Los dos acuerdan una clave que nadie más conoce, aunque haya escuchado toda la conversación.</li>
+  </ol>
+  <app-note kind="precision">El candado garantiza que hablas con <strong>ese</strong> nombre y que nadie escucha. No garantiza que el sitio sea honesto. Una página falsa en banco-segur0.example puede tener un certificado perfectamente válido para ese nombre.</app-note>
+
+  <h2 id="correo">Cómo se prueba que un correo no es falso</h2>
+  <p>SMTP nació sin comprobar al remitente: cualquiera puede escribir «De: tu banco». Hoy se agregan tres controles, que se publican en DNS con registros TXT:</p>
+  <dl>
+    <dt>SPF</dt><dd>La lista de servidores autorizados a enviar correo del dominio.</dd>
+    <dt>DKIM</dt><dd>Una firma digital en cada mensaje. Si alguien cambió el contenido, no coincide.</dd>
+    <dt>DMARC</dt><dd>Qué hacer si los otros dos fallan: nada, apartarlo como spam o rechazarlo.</dd>
+  </dl>
+  <p>Un correo legítimo sin estos registros tiene muchas posibilidades de terminar en spam. Por eso el problema de «mis correos no llegan» suele resolverse en DNS y no en el servidor de correo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El recursivo hace el recorrido y el autoritativo tiene la respuesta original.</li>
+    <li>El TTL de DNS indica cuánto tarda en notarse un cambio.</li>
+    <li>4xx es un problema del pedido y 5xx, del servidor.</li>
+    <li>HTTP/3 cambia TCP por QUIC, y conserva métodos y códigos.</li>
+    <li>El candado prueba el nombre, no la honestidad. SPF, DKIM y DMARC prueban el origen de un correo.</li>
+  </ul>
+</app-lesson>

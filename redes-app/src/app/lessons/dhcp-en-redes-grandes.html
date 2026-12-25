@@ -1,0 +1,69 @@
+<app-lesson slug="dhcp-en-redes-grandes">
+  <p class="big">En una casa, DHCP se enciende y se olvida. En una empresa, si se detiene a las ocho de la mañana, a las ocho y cinco nadie puede trabajar.</p>
+
+  <h2 id="relay">Un servidor para muchas redes</h2>
+  <p>El primer mensaje de un cliente es una difusión, y los routers no las dejan pasar. ¿Hace falta un servidor en cada subred? No: alcanza con que el router ayude. Se llama <app-term t="Agente de retransmisión DHCP">agente de retransmisión</app-term>, o <em>relay</em>.</p>
+  <app-figure title="Pedir una dirección a otra red" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="DHCP a través de un agente de retransmisión" /></app-figure>
+  <p>La clave es la dirección que anota el router. Sin ella, el servidor no sabría de qué red viene el pedido ni qué pool usar. En Cisco es una sola línea en la interfaz del cliente: <code>ip helper-address 10.4.1.5</code>.</p>
+
+  <h2 id="tiempos">La vida de un arrendamiento</h2>
+  <p>Un equipo no espera a que su <app-term t="Arrendamiento">arrendamiento</app-term> venza. Empieza a renovarlo mucho antes, en dos etapas. Con un plazo de 8 días:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Momento</th><th>Nombre</th><th>Qué hace el equipo</th></tr></thead>
+    <tbody>
+      <tr><th>50 %, día 4</th><td>T1</td><td>Le pide a <strong>su</strong> servidor que renueve</td></tr>
+      <tr><th>87.5 %, día 7</th><td>T2</td><td>Si no contestó, le pregunta a <strong>cualquier</strong> servidor</td></tr>
+      <tr><th>100 %, día 8</th><td>Vencimiento</td><td>Deja de usar la dirección y empieza de cero</td></tr>
+    </tbody>
+  </table></div>
+  <p>Esto dice algo valioso: si el servidor se apaga, los equipos que ya tienen dirección siguen trabajando. Con 8 días de plazo hay al menos 4 para repararlo. Los que se conectan por primera vez, en cambio, fallan enseguida.</p>
+
+  <h2 id="plazo">Elegir el plazo</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Red</th><th>Plazo razonable</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><th>Oficina con puestos fijos</th><td>8 días</td><td>Los equipos no cambian, y se resiste una caída larga</td></tr>
+      <tr><th>Wi-Fi de empleados</th><td>1 día</td><td>Van y vienen, pero son conocidos</td></tr>
+      <tr><th>Cafetería o aeropuerto</th><td>30 a 60 minutos</td><td>Cada visitante deja una dirección ocupada al irse</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un plazo corto recicla direcciones y genera más tráfico. Uno largo resiste mejor las caídas y las retiene. Además, los cambios tardan: si modificas el DNS que reparte DHCP, cada equipo se entera recién cuando renueva.</p>
+
+  <h2 id="opciones">Qué más viaja en la oferta</h2>
+  <p>Los datos van en opciones numeradas. Estas aparecen en cualquier configuración o captura:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Opción</th><th>Dato</th></tr></thead>
+    <tbody>
+      <tr><th class="num">1</th><td>Máscara de subred</td></tr>
+      <tr><th class="num">3</th><td>Puerta de enlace</td></tr>
+      <tr><th class="num">6</th><td>Servidores DNS</td></tr>
+      <tr><th class="num">15</th><td>Nombre de dominio</td></tr>
+      <tr><th class="num">51</th><td>Duración del arrendamiento</td></tr>
+      <tr><th class="num">150</th><td>Servidor de configuración, para teléfonos IP de Cisco</td></tr>
+    </tbody>
+  </table></div>
+  <p>La última explica una pequeña magia: un teléfono nuevo se enchufa y a los dos minutos tiene su número. DHCP le dijo dónde buscar su configuración.</p>
+
+  <h2 id="respaldo">Que no dependa de uno solo</h2>
+  <p>Dos servidores con el mismo rango, sin coordinarse, entregarían la misma dirección a dos equipos. Hay dos soluciones:</p>
+  <ul>
+    <li><strong>Rangos separados.</strong> Uno reparte el 80 % y el otro, el 20 % restante. Es simple, pero en una caída larga el segundo puede quedarse corto.</li>
+    <li><strong>Conmutación por error.</strong> Los dos comparten la lista de arrendamientos y cualquiera puede atender. Es lo que ofrecen los servidores actuales.</li>
+  </ul>
+
+  <h2 id="intruso">El servidor que nadie autorizó</h2>
+  <p>El cliente acepta normalmente la <strong>primera</strong> oferta que recibe. Si alguien conecta un router doméstico en su escritorio, puede contestar antes que el servidor oficial y repartir una puerta de enlace equivocada. Casi siempre es un descuido. Hecho a propósito, permite desviar el tráfico de toda una sala.</p>
+  <p>La defensa está en el switch. Con la <app-term t="Inspección de DHCP">inspección de DHCP</app-term>, solo el puerto marcado como confiable puede enviar ofertas. Las que llegan por otro se descartan.</p>
+  <app-note title="Una lista que sirve para más">Mientras inspecciona, el switch anota qué dirección recibió cada equipo y en qué puerto está. Esa tabla se usa después contra la suplantación de ARP, como verás en <a routerLink="/arp-mas-alla-de-la-pregunta" fragment="envenenar">ARP más allá de la pregunta</a>.</app-note>
+
+  <h2 id="v6">¿Y en IPv6?</h2>
+  <p>Un equipo puede formar su dirección solo, con SLAAC, y entonces DHCPv6 es opcional. Se usa de dos maneras: <strong>sin estado</strong>, solo para informar datos como el DNS, o <strong>con estado</strong>, para asignar direcciones y llevar un registro. En ningún caso entrega la puerta de enlace. En IPv6, ese dato siempre llega en el anuncio del router.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un agente de retransmisión permite atender muchas subredes con un servidor central.</li>
+    <li>La renovación empieza al 50 % del plazo. Al 87.5 % se acepta a cualquier servidor.</li>
+    <li>Plazos cortos para quienes están de paso y largos para los puestos fijos.</li>
+    <li>La inspección de DHCP bloquea las ofertas que llegan por puertos no confiables.</li>
+  </ul>
+</app-lesson>

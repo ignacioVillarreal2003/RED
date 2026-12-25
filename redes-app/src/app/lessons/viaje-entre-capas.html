@@ -1,0 +1,22 @@
+<app-lesson slug="viaje-entre-capas">
+  <p class="big">Las capas no son una clasificación para memorizar. Son lugares por los que el mensaje pasa de verdad, y no todos los equipos los tienen todos.</p>
+
+  <h2 id="escena">Dos pilas y el camino entre ellas</h2>
+  <app-figure title="Dos pilas y el camino entre ellas" hint="Avanza paso a paso o pulsa Reproducir. Gira la escena para ver las envolturas."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Lo que se gana al separar</h2>
+  <p>Cada capa habla con su igual del otro lado y usa a la de abajo sin saber cómo trabaja. Por eso puedes pasar de cable a Wi-Fi y el navegador no se entera, o cambiar HTTP por otro protocolo sin tocar un solo switch.</p>
+  <p>La comparación con el modelo de siete capas está en <a routerLink="/modelos-tcp-ip-y-osi">Los modelos TCP/IP y OSI</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Un router doméstico sí mira los puertos, porque traduce direcciones. Aquí se muestra un router que solo reenvía.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Al bajar se agrega una envoltura; al subir se quita.</li>
+    <li>La trama cambia en cada tramo.</li>
+    <li>El paquete IP conserva su origen y su destino.</li>
+  </ul>
+</app-lesson>

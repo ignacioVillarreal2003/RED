@@ -1,0 +1,65 @@
+<app-lesson slug="una-red-domestica-robusta">
+  <p class="big">Que funcione el primer día es fácil. Lo difícil es que siga funcionando con treinta aparatos, dos personas en videollamada y una cámara que nadie actualizó.</p>
+
+  <h2 id="cubrir">Cubrir toda la casa</h2>
+  <p>Cuando la señal no llega, hay tres maneras de extenderla. Se parecen por fuera y rinden muy distinto:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Solución</th><th>Cómo se une al router</th><th>Costo oculto</th></tr></thead>
+    <tbody>
+      <tr><th>Punto de acceso por cable</th><td>Cable de red</td><td>Hay que pasar el cable. Es la que mejor rinde</td></tr>
+      <tr><th>Sistema en malla</th><td>Por radio, muchas veces en una banda reservada</td><td>El precio. Admite cable entre nodos, y mejora mucho con él</td></tr>
+      <tr><th>Repetidor</th><td>Por la misma radio que usan los equipos</td><td>Cada dato viaja dos veces por el aire: pierde cerca de la mitad de la velocidad</td></tr>
+    </tbody>
+  </table></div>
+  <p>El error clásico es poner el repetidor en el cuarto donde no hay señal. Ahí recibe mal y repite mal. Su lugar está a mitad de camino, donde todavía recibe unos −65 dBm.</p>
+
+  <h2 id="ancho">Canales más anchos, vecinos más cerca</h2>
+  <p>Un canal es una franja de frecuencias, y su ancho se puede elegir. Duplicarlo casi duplica la velocidad, pero ocupa el lugar de otros canales.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Ancho</th><th>En 2.4 GHz</th><th>En 5 GHz</th></tr></thead>
+    <tbody>
+      <tr><th class="num">20 MHz</th><td>Lo recomendable: caben 3 canales sin pisarse</td><td>Para edificios muy cargados</td></tr>
+      <tr><th class="num">40 MHz</th><td>Ocupa casi toda la banda: molesta y sufre</td><td>Buen equilibrio</td></tr>
+      <tr><th class="num">80 MHz</th><td>No existe</td><td>Lo habitual en una casa</td></tr>
+      <tr><th class="num">160 MHz</th><td>No existe</td><td>Solo con pocos vecinos y equipos que lo admitan</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="separar">Separar lo que no es de confianza</h2>
+  <p>Una lámpara, un enchufe y una cámara son computadoras pequeñas, muchas veces sin actualizaciones. No hace falta desconfiar de cada una: alcanza con que no compartan red con tus documentos.</p>
+  <app-figure title="Tres redes en un solo router" hint="Selecciona cada equipo." note="El dibujo muestra una conexión por aparato. Cada recuadro es una red Wi-Fi con su propio nombre.">
+    <app-net-map label="Red principal, de aparatos y de invitados" [nodes]="nodes" [links]="links" [zones]="zones" [height]="460" [mobileHeight]="600" />
+  </app-figure>
+  <p>Si tu router solo ofrece una red principal y otra de invitados, pon los aparatos en la de invitados. Prueba antes que el teléfono pueda controlarlos: algunos exigen estar en la misma red durante la instalación.</p>
+
+  <h2 id="wpa">Qué cambia de WPA2 a WPA3</h2>
+  <p>Con <app-term t="WPA2">WPA2</app-term>, quien graba el momento en que te conectas se lleva material para probar contraseñas en su casa, millones por segundo y sin que nadie lo note. Una clave corta cae en minutos.</p>
+  <p>WPA3 cambia ese saludo por uno llamado SAE. Cada intento exige hablar con el router, así que probar millones deja de ser posible. Además, descubrir la contraseña después no permite descifrar lo que se grabó antes.</p>
+  <p>Si hay equipos viejos, el modo mixto WPA2/WPA3 deja entrar a todos. En ese caso la contraseña larga sigue siendo la defensa principal: cuatro o cinco palabras al azar resisten mejor que ocho símbolos difíciles de recordar.</p>
+
+  <h2 id="comodidades">Dos comodidades que abren puertas</h2>
+  <dl>
+    <dt>WPS con PIN</dt><dd>El código tiene ocho cifras, pero el router comprueba las dos mitades por separado y la última cifra es de control. En lugar de cien millones de combinaciones quedan unas 11 000. Conviene apagarlo.</dd>
+    <dt>UPnP</dt><dd>Permite que cualquier programa de la red abra un puerto hacia adentro sin preguntar. Lo usan las consolas, y también lo aprovecha el software malicioso. Si nada lo necesita, apágalo.</dd>
+  </dl>
+
+  <h2 id="prioridad">Prioridad para lo que no puede esperar</h2>
+  <p><app-term t="QoS">QoS</app-term> no crea velocidad: decide quién pasa primero cuando no alcanza para todos. Una regla simple cubre casi todos los casos: llamadas y juegos primero, navegación después y copias de seguridad al final.</p>
+  <app-note kind="precision">Solo puedes ordenar la cola que está en tu router. Para que se forme ahí y no en el módem, se configura un límite algo menor que la velocidad real, por ejemplo el 90 %. Perder ese 10 % compra una latencia estable.</app-note>
+
+  <h2 id="mantener">Mantenerla viva</h2>
+  <ul>
+    <li><strong>Actualizaciones.</strong> Activa las automáticas. Un router sin soporte del fabricante se cambia, aunque funcione.</li>
+    <li><strong>Copia de la configuración.</strong> Se guarda en un archivo, y evita rehacer todo después de un reinicio de fábrica.</li>
+    <li><strong>Inventario.</strong> Una vez por mes, mira la lista de equipos conectados. Si no reconoces uno, cambia la contraseña.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un punto de acceso con cable rinde más que cualquier repetidor.</li>
+    <li>Un canal más ancho es más rápido y más vulnerable a los vecinos.</li>
+    <li>Los aparatos y las visitas van en redes separadas.</li>
+    <li>WPA3 impide probar contraseñas fuera de línea.</li>
+    <li>QoS ordena la espera, no la elimina.</li>
+  </ul>
+</app-lesson>

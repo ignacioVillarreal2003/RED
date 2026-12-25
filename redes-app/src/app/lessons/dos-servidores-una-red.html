@@ -1,0 +1,21 @@
+<app-lesson slug="dos-servidores-una-red">
+  <p class="big">DHCP se basa en la confianza: el cliente pregunta a gritos y le cree a quien contesta. Un segundo servidor, malicioso o conectado por error, alcanza para desviar una red.</p>
+
+  <h2 id="escena">Una carrera entre dos ofertas</h2>
+  <app-figure title="Una carrera entre dos ofertas" hint="Cambia las demoras y mira qué puerta de enlace recibe el cliente."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">El caso más común no es un ataque</h2>
+  <p>Casi siempre es alguien que llevó un router de su casa y lo conectó por un puerto LAN. Ese equipo empieza a repartir direcciones y media oficina queda sin Internet. Para detectarlo, mira con <code>ipconfig /all</code> qué servidor DHCP figura en un equipo afectado y compáralo con uno sano.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los tiempos de la animación están muy ampliados. El filtro se llama DHCP snooping y está en los switches administrables.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El cliente suele aceptar la primera oferta.</li>
+    <li>Quien asigna la puerta de enlace controla el camino.</li>
+    <li>El switch puede aceptar ofertas de un solo puerto.</li>
+  </ul>
+</app-lesson>

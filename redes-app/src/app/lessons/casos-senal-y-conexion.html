@@ -1,0 +1,62 @@
+<app-lesson slug="casos-senal-y-conexion">
+  <p class="big">Una red inalámbrica no se ve, pero deja números. Estos cuatro casos se resuelven leyéndolos.</p>
+
+  <h2 id="lenta">Caso 1: buena señal, poca velocidad</h2>
+  <p>Diego tiene un plan de 300 Mbps y mide 40. Está a tres metros del router. En Windows, este comando muestra su conexión:</p>
+  <app-code title="Datos de la conexión Wi-Fi (resumido)" [code]="netsh" lang="consola" />
+  <div class="tw"><table>
+    <thead><tr><th>Línea</th><th>Qué dice</th></tr></thead>
+    <tbody>
+      <tr><th>Señal 86%</th><td>Muy buena. El problema no es la distancia.</td></tr>
+      <tr><th>Canal 6</th><td>Los canales 1 a 14 son de 2.4 GHz. Diego no está usando la banda rápida.</td></tr>
+      <tr><th>Recepción 72.2</th><td>Es el máximo teórico de este enlace. En la práctica se consigue cerca de la mitad: los 40 que mide.</td></tr>
+      <tr><th>802.11n</th><td>El equipo se conectó con un estándar de 2009.</td></tr>
+    </tbody>
+  </table></div>
+  <p>El enlace está rindiendo bien para lo que es. <strong>Solución:</strong> conectarse a la banda de 5 GHz. En su laptop con Linux, después del cambio:</p>
+  <app-code title="La misma red, en 5 GHz" [code]="linux" lang="consola" />
+  <p>La frecuencia 5180 MHz confirma la banda. La señal bajó un poco, a −58 dBm, y la velocidad del enlace se multiplicó por doce.</p>
+
+  <h2 id="audio">Caso 2: el auricular se corta en la cocina</h2>
+  <p>Lucía escucha música con auriculares Bluetooth. En el living anda perfecto. En la cocina se corta, y solo a veces.</p>
+  <p>Que falle «a veces» es una pista: algo se enciende y se apaga. Anota cuándo ocurre y descubre que coincide con el microondas, que trabaja en la misma zona de 2.4 GHz y siempre pierde un poco de energía.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Prueba</th><th>Resultado</th><th>Qué descarta</th></tr></thead>
+    <tbody>
+      <tr><th>Teléfono en el bolsillo, en la cocina</th><td>Se corta menos</td><td>Una falla del auricular</td></tr>
+      <tr><th>Microondas apagado</th><td>No se corta</td><td>La distancia como única causa</td></tr>
+      <tr><th>Wi-Fi del teléfono en 5 GHz</th><td>Mejora un poco más</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>Acercar el teléfono sube la señal, apagar el microondas baja el ruido y mover el Wi-Fi libera la banda. Las tres mejoran la relación señal-ruido por caminos distintos.</p>
+
+  <h2 id="hotel">Caso 3: dos redes con el mismo nombre</h2>
+  <p>En un hotel, el teléfono muestra «Hotel_Plaza» con candado y «Hotel_Plaza» sin candado. Hay que enviar un documento de trabajo.</p>
+  <p>Cualquiera puede crear una red con el nombre que quiera. El candado tampoco lo prueba todo: si la contraseña está escrita en el mostrador, quien ataca también la tiene. Lo razonable es:</p>
+  <ol>
+    <li>Preguntar en recepción cuál es la red, y si tiene contraseña.</li>
+    <li>Preferir los datos móviles para lo importante. El documento pesa 2 MB.</li>
+    <li>Si solo hay Wi-Fi, usar la <app-term t="VPN">VPN</app-term> de la empresa y comprobar que las páginas usen HTTPS sin avisos.</li>
+    <li>Al irse, borrar la red guardada, para que el teléfono no se conecte solo a otra que se llame igual.</li>
+  </ol>
+  <app-note kind="precision">HTTPS ya protege el contenido aunque la red sea hostil. La VPN agrega que el dueño de la red tampoco vea qué sitios visitas. A cambio, eso pasa a verlo quien administra la VPN.</app-note>
+
+  <h2 id="datos">Caso 4: compartir el teléfono sin quedarse sin datos</h2>
+  <p>Durante un corte, Sara trabaja con el <app-term t="Anclaje de red">anclaje</app-term> de su teléfono. Le quedan 6 GB y tiene tres videollamadas de una hora.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Uso</th><th>Consumo aproximado</th></tr></thead>
+    <tbody>
+      <tr><th>Videollamada con video a 2 Mbps</th><td>2 × 3600 ÷ 8 = 900 MB por hora</td></tr>
+      <tr><th>Solo audio, a 100 kbps</th><td>45 MB por hora</td></tr>
+      <tr><th>Una actualización del sistema</th><td>Puede pasar de 1 GB sin avisar</td></tr>
+    </tbody>
+  </table></div>
+  <p>Contando lo que recibe y lo que envía, tres horas con video suman unos 5.4 GB. Entra, pero cualquier descarga automática lo arruina. En Windows conviene marcar la red como <strong>conexión de uso medido</strong>, que detiene las actualizaciones grandes, y apagar la cámara cuando no hace falta.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Mira primero la banda y la velocidad del enlace, y después las rayitas.</li>
+    <li>Una falla que aparece y desaparece se investiga anotando qué más ocurre en ese momento.</li>
+    <li>El nombre de una red no prueba quién la creó.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,22 @@
+<app-lesson slug="la-ciudad-de-256-direcciones">
+  <p class="big">Dividir en subredes parece una cuenta en binario. También se puede ver: cada bit que se agrega al prefijo corta todos los barrios por la mitad.</p>
+
+  <h2 id="escena">Las direcciones de 192.168.1.0/24</h2>
+  <app-figure title="Las direcciones de 192.168.1.0/24" hint="Mueve el prefijo. Los bloques oscuros son la red y la difusión de cada subred."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué los bloques nunca se cruzan</h2>
+  <p>El prefijo fija los primeros bits. Dos direcciones están en el mismo barrio si esos bits coinciden, y por eso los límites caen siempre en potencias de dos. No existe una subred de 50 direcciones ni una que empiece en 10 y tenga 64.</p>
+  <p>La cuadrícula recorre las direcciones en zigzag, para que cada subred forme un rectángulo compacto.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">La dirección de red y la de difusión no se asignan a equipos. En los enlaces /31, que no están en la figura, se hace una excepción y se usan las dos.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un bit más de prefijo: el doble de subredes, de la mitad de tamaño.</li>
+    <li>Cada bloque empieza en un múltiplo de su tamaño.</li>
+    <li>Dos direcciones por subred no son para equipos.</li>
+  </ul>
+</app-lesson>

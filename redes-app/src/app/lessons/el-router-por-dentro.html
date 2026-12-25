@@ -1,0 +1,21 @@
+<app-lesson slug="el-router-por-dentro">
+  <p class="big">Esa caja con antenas son cuatro equipos en uno: un router, un switch, un punto de acceso y una computadora pequeña que los coordina.</p>
+
+  <h2 id="escena">Un router desarmado</h2>
+  <app-figure title="Un router desarmado" hint="Separa las piezas, gira la escena y toca un chip. Después elige un recorrido."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Qué limita a un router barato</h2>
+  <p>Casi nunca son los puertos. Es el procesador, que tiene que revisar y reescribir cada paquete que sale a Internet. Al activar controles parentales, VPN o análisis de tráfico, ese trabajo aumenta y la velocidad baja. Muchos modelos agregan un circuito especial que acelera la traducción de direcciones y descansa al procesador.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">La distribución es representativa. En muchos equipos el procesador, el switch y la radio están dentro de un mismo chip.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un router doméstico reúne varios equipos en una caja.</li>
+    <li>El tráfico interno por cable no toca al procesador.</li>
+    <li>Reiniciar vacía la RAM, no la configuración.</li>
+  </ul>
+</app-lesson>

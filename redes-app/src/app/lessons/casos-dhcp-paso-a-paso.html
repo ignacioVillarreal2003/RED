@@ -1,0 +1,49 @@
+<app-lesson slug="casos-dhcp-paso-a-paso">
+  <p class="big">Cuando DHCP funciona, nadie sabe que existe. Cuando falla, el síntoma siempre es otro: «no hay Internet».</p>
+
+  <h2 id="cisco">Caso 1: configurarlo en un router Cisco</h2>
+  <p>La red de la oficina es 192.168.40.0/24. El router es la .1, el DNS es la .5, y las primeras 20 direcciones se reservan para equipos fijos.</p>
+  <app-code title="Configuración del servicio" [code]="cfg" lang="consola" />
+  <div class="tw"><table>
+    <thead><tr><th>Línea</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><th><code>excluded-address</code></th><td>Aparta un rango que nunca se entregará. Va <strong>antes</strong> del pool: si se escribe después, algún equipo puede haber recibido ya la .5</td></tr>
+      <tr><th><code>network</code></th><td>Define la red y, con ella, la interfaz por la que atiende</td></tr>
+      <tr><th><code>default-router</code></th><td>La puerta de enlace que recibirán los clientes</td></tr>
+      <tr><th><code>lease 8</code></th><td>Ocho días</td></tr>
+    </tbody>
+  </table></div>
+  <app-code title="Comprobación" [code]="bind" lang="consola" />
+  <p>La primera dirección entregada es la .21, como corresponde. El <code>01</code> delante de cada MAC no es parte de ella: indica que la red es Ethernet. Quedan 254 − 20 − 2 = 232 direcciones disponibles.</p>
+
+  <h2 id="cafe">Caso 2: la cafetería que se queda sin direcciones</h2>
+  <p>Todos los días, cerca del mediodía, los clientes nuevos no consiguen conectarse. Los que ya estaban navegan bien. El local abre a las 9, llegan unas 60 personas por hora y cada una se queda 45 minutos.</p>
+  <p>El router tiene 200 direcciones y un plazo de 24 horas. Nadie devuelve su dirección al irse, así que cada visitante la retiene todo el día:</p>
+  <p class="formula">200 direcciones ÷ 60 por hora = 3 h 20 min → se agotan a las 12:20</p>
+  <p>En ese momento hay 45 personas en el local y 200 direcciones ocupadas. Ampliar el rango solo cambiaría la hora del problema. <strong>Lo que hay que cambiar es el plazo.</strong></p>
+  <p>Con una hora, un cliente que se queda 45 minutos renueva a los 30 y su dirección se libera a la hora y media de haber llegado. En régimen, hay 60 × 1.5 = 90 direcciones ocupadas. Sobra más de la mitad.</p>
+
+  <h2 id="apipa">Caso 3: un 169.254 en la sala de reuniones</h2>
+  <p>Una portátil funciona en cualquier lugar, menos en la sala de reuniones. Allí obtiene 169.254.88.12.</p>
+  <p>Esa dirección dice una sola cosa: preguntó y nadie contestó. El camino se recorre desde el equipo hacia el servidor:</p>
+  <ol>
+    <li><strong>¿Hay enlace?</strong> La luz está encendida. Sin enlace, Windows diría «medios desconectados» y ni siquiera probaría.</li>
+    <li><strong>¿Le pasa a otro equipo en la misma toma?</strong> Sí. No es la portátil.</li>
+    <li><strong>¿Funciona DHCP en el resto de la oficina?</strong> Sí. No es el servidor.</li>
+    <li><strong>¿Qué tiene de distinto esa toma?</strong> El puerto del switch está en la VLAN 50, creada hace un mes. El router tiene una interfaz en esa VLAN, pero le falta la línea del agente de retransmisión.</li>
+  </ol>
+  <p>La difusión del cliente llegaba al router y moría allí. Con <code>ip helper-address</code> en esa interfaz, y un pool para esa red en el servidor, quedó resuelto.</p>
+
+  <h2 id="intruso">Caso 4: media oficina sin acceso al servidor</h2>
+  <p>Desde el lunes, algunos equipos navegan pero no ven el servidor de archivos. Otros funcionan bien. Al reiniciar, a veces cambian de grupo. Se mira uno de los que fallan:</p>
+  <app-code title="Un equipo con problemas" [code]="rogue" lang="consola" />
+  <p>Está en otra red, y la respuesta le llegó de 192.168.0.1, que no es el servidor oficial. Alguien conectó un router doméstico para tener Wi-Fi en su escritorio, y enchufó el cable en un puerto LAN. Desde entonces hay dos servidores DHCP compitiendo. Que el resultado cambie al reiniciar es la firma de esta falla: gana quien contesta primero.</p>
+  <p>Para encontrarlo se busca su MAC con <code>arp -a</code> y se la sigue por los switches, como en <a routerLink="/casos-en-la-consola-del-switch" fragment="buscar">En la consola del switch</a>. Para que no se repita, se activa la inspección de DHCP.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>169.254 significa «nadie contestó», no «la tarjeta está rota».</li>
+    <li>La línea «Servidor DHCP» de <code>ipconfig /all</code> dice quién repartió la configuración. Compárala con la que esperas.</li>
+    <li>Si solo fallan los equipos nuevos, piensa en direcciones agotadas.</li>
+  </ul>
+</app-lesson>

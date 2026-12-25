@@ -1,0 +1,21 @@
+<app-lesson slug="encuentra-la-falla">
+  <p class="big">Diagnosticar es descartar. Cada prueba parte el camino en dos y dice de qué lado está el problema.</p>
+
+  <h2 id="escena">Un caso por resolver</h2>
+  <app-figure title="Un caso por resolver" hint="Haz las pruebas que quieras y después elige la pieza que falla."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">El orden que ahorra tiempo</h2>
+  <p>Empezar por el medio descarta la mitad de los sospechosos de una vez. Empezar por abajo, desde el cable, es más lento pero más seguro cuando no sabes nada. En <a routerLink="/metodo-de-diagnostico">Un método de diagnóstico</a> están los dos, con el modo de anotar cada paso.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Hay una sola falla por vez. En la vida real pueden ser dos, y algunos equipos no contestan ping aunque funcionen.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Si la IP responde y el nombre no, es DNS.</li>
+    <li>La falla está entre lo último que contesta y lo primero que calla.</li>
+    <li>Ping no distingue todas las causas: también hay que mirar.</li>
+  </ul>
+</app-lesson>

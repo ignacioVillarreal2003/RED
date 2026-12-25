@@ -1,0 +1,22 @@
+<app-lesson slug="el-cafe-sin-direcciones">
+  <p class="big">El salón está medio vacío y el Wi-Fi rechaza a los que llegan. Las direcciones existen, pero están guardadas para personas que ya se fueron.</p>
+
+  <h2 id="escena">Un día de préstamos</h2>
+  <app-figure title="Un día de préstamos" hint="Un segundo son veinte minutos. Espera a que se llene y después cambia el plazo."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cómo elegir el plazo</h2>
+  <p>Depende de cuánto se quedan los equipos. En una oficina con las mismas computadoras todos los días, un día o más está bien. En un café, un aeropuerto o una red de invitados, una hora. Un plazo muy corto aumenta las renovaciones, y si el servidor se cae, los clientes pierden su dirección antes.</p>
+  <p>Una cuenta rápida: direcciones necesarias ≈ clientes por hora × (horas de estadía + horas que sobran del plazo).</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Las llegadas y las estadías son al azar, y no hay horario de cierre. Los clientes no avisan al irse, que es lo habitual. Cada equipo renueva al cumplirse la mitad del plazo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una dirección sigue ocupada hasta que vence su plazo.</li>
+    <li>Mucha rotación pide plazos cortos.</li>
+    <li>Primero mira si faltan direcciones o sobra plazo.</li>
+  </ul>
+</app-lesson>

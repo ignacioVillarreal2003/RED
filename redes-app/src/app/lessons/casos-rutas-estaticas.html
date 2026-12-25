@@ -1,0 +1,50 @@
+<app-lesson slug="casos-rutas-estaticas">
+  <p class="big">Un router recién encendido solo conoce las redes que toca. Todo lo demás hay que contárselo, en los dos sentidos.</p>
+
+  <h2 id="oficinas">Caso 1: unir dos oficinas</h2>
+  <p>Dos routers se conectan con un enlace propio. Las direcciones ya están puestas y las interfaces, activas.</p>
+  <app-figure title="Dos oficinas y un enlace" hint="Selecciona cada equipo para ver sus direcciones."><app-net-map label="Dos redes unidas por dos routers" [nodes]="nodes" [links]="links" [height]="230" /></app-figure>
+  <p>Cada router ve su red local y el enlace. R1 no sabe que existe 192.168.2.0, y R2 no sabe que existe 192.168.1.0. Falta una ruta en cada uno:</p>
+  <app-code title="Una ruta de ida y otra de vuelta" [code]="cfg" lang="consola" />
+  <p>Se lee: «para llegar a esta red, con esta máscara, entrégalo a este vecino». El último dato es el <app-term t="Siguiente salto">siguiente salto</app-term>, y siempre es una dirección que el router alcanza directamente.</p>
+  <app-code title="La tabla de R1" [code]="tab" lang="consola" />
+  <p>Las líneas con C son redes conectadas; las L, sus propias direcciones; la S, la que acabamos de escribir. En <code>[1/0]</code>, el 1 es la distancia administrativa de una estática.</p>
+
+  <h2 id="vuelta">Caso 2: la ruta que falta es la otra</h2>
+  <p>En otra instalación igual, PC A no llega al servidor B. El administrador entra a R1 y prueba:</p>
+  <app-code title="Dos pings al mismo destino" [code]="miss" lang="consola" />
+  <p>Desde R1 funciona. Con origen en 192.168.1.1, no. ¿Qué cambió? <strong>A dónde tiene que volver la respuesta.</strong></p>
+  <ul>
+    <li>En el primero, el origen es 10.0.12.1. R2 está conectado a esa red y sabe contestar.</li>
+    <li>En el segundo, la respuesta va a 192.168.1.0/24. R2 no la conoce y la descarta.</li>
+  </ul>
+  <p>Falta la ruta en R2. La ida estaba perfecta. Cuando alguien dice «el router llega, pero los equipos no», la ruta de vuelta es la primera sospechosa.</p>
+  <app-note title="Un ping con origen">En un router, prueba siempre con <code>source</code> y la interfaz de los usuarios. Sin eso, compruebas que llega el router, no la gente.</app-note>
+
+  <h2 id="palo">Caso 3: comunicar dos VLAN con un solo cable</h2>
+  <p>Hay un switch con las VLAN 10 y 20, y un router con una sola interfaz libre. Un puerto troncal lleva las dos VLAN, y el router divide su interfaz en <strong>subinterfaces</strong>. El montaje se conoce como <em>router-on-a-stick</em>.</p>
+  <app-code title="Una interfaz física, dos lógicas" [code]="stick" lang="consola" />
+  <p><code>encapsulation dot1Q 10</code> le indica a la subinterfaz qué etiqueta le corresponde. Cada una es la puerta de enlace de su VLAN. No hace falta escribir rutas: las dos redes están conectadas, y el router ya las conoce.</p>
+  <p>Un paquete de la VLAN 10 a la 20 sube por el cable con una etiqueta y baja por el mismo cable con la otra. Ese recorrido doble es su límite: todo el tráfico entre VLAN comparte un enlace. Con mucho volumen conviene un <app-term t="Switch de capa 3">switch de capa 3</app-term>, que enruta por dentro.</p>
+  <h3>Si no funciona</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th></tr></thead>
+    <tbody>
+      <tr><th>Ninguna VLAN llega a su puerta de enlace</th><td>El puerto del switch no es troncal, o la interfaz física sigue apagada</td></tr>
+      <tr><th>Funciona una y la otra no</th><td>El número de VLAN no coincide, o no está permitida en el enlace troncal</td></tr>
+      <tr><th>Cada equipo llega a su puerta y no a la otra red</th><td>La puerta de enlace del equipo de destino está mal</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumir">Caso 4: menos rutas, mismo resultado</h2>
+  <p>La oficina 2 crece y ahora tiene 192.168.4.0, .5.0, .6.0 y .7.0, todas /24. En R1 se podrían escribir cuatro rutas. Comparten los primeros 22 bits, así que alcanza con una:</p>
+  <p class="formula">ip route 192.168.4.0 255.255.252.0 10.0.12.2</p>
+  <p>Y si la oficina 2 es, además, la única salida de R1 al resto del mundo, ni siquiera esa hace falta. Una <app-term t="Ruta predeterminada">ruta predeterminada</app-term> hacia R2 cubre todo. Una red con una sola salida se llama <em>stub</em>, y es el lugar ideal para rutas estáticas.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Cada ruta de ida necesita su ruta de vuelta.</li>
+    <li>El siguiente salto debe estar en una red conectada.</li>
+    <li>Prueba desde donde están los usuarios, no desde el router.</li>
+  </ul>
+</app-lesson>

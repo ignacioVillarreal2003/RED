@@ -1,0 +1,63 @@
+<app-lesson slug="arp-mas-alla-de-la-pregunta">
+  <p class="big">ARP nació en 1982, para redes pequeñas donde todos se conocían. No comprueba nada, no firma nada y le cree al último que habla. Sigue siendo la base de casi todas las redes locales.</p>
+
+  <h2 id="cola">Lo que espera mientras tanto</h2>
+  <p>Cuando falta una MAC, el paquete no se envía: queda en una pequeña cola hasta que llegue la respuesta. Por eso es común ver esto al hacer ping a un equipo por primera vez:</p>
+  <p class="formula">.!!!! → el primero se perdió, los otros cuatro llegaron</p>
+  <p>Es la salida de un router Cisco. El punto no indica una falla: el router descartó el primer paquete mientras averiguaba la MAC. Si repites el ping enseguida, salen los cinco. Las computadoras suelen guardar ese paquete, y entonces solo se nota que el primero tarda un poco más.</p>
+
+  <h2 id="edad">Cuánto dura un recuerdo</h2>
+  <p>Cada entrada de la <app-term t="Tabla ARP">tabla ARP</app-term> caduca, y el tiempo cambia mucho según el equipo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Equipo</th><th>Duración aproximada</th></tr></thead>
+    <tbody>
+      <tr><th>Windows y Linux</th><td>Entre 15 y 45 segundos. Después la entrada queda «en duda» y se confirma al volver a usarla</td></tr>
+      <tr><th>Router Cisco</th><td>4 horas</td></tr>
+      <tr><th>Tabla MAC de un switch</th><td>5 minutos. Es otra tabla, con otro fin</td></tr>
+    </tbody>
+  </table></div>
+  <p>La diferencia provoca un problema clásico. Cambias un servidor roto por otro con la <strong>misma IP</strong>. Las computadoras lo encuentran en segundos y los usuarios de otras redes no, porque el router recuerda la MAC del anterior durante horas. Se resuelve con <code>clear ip arp</code>, o con lo que sigue.</p>
+
+  <h2 id="gratuito">Avisos que nadie pidió</h2>
+  <p>Un <app-term t="ARP gratuito">ARP gratuito</app-term> es un equipo que anuncia su propia dirección a toda la red. Parece inútil y sirve para tres cosas:</p>
+  <ul>
+    <li><strong>Actualizar</strong> las tablas de los demás cuando cambia la tarjeta o se reemplaza el equipo.</li>
+    <li><strong>Tomar el relevo.</strong> Cuando un router de respaldo pasa a ser el activo, avisa que la dirección virtual ahora está con él.</li>
+    <li><strong>Mover máquinas virtuales</strong> de un servidor físico a otro sin que se corten sus conexiones.</li>
+  </ul>
+  <p>Un pariente cercano es la <strong>sonda</strong>. Antes de usar una dirección, el equipo pregunta por ella. Si alguien contesta, está ocupada. Así detecta Windows un <app-term t="Conflicto de direcciones">conflicto de direcciones</app-term>.</p>
+
+  <h2 id="proxy">El router que contesta por otros</h2>
+  <p>Con <strong>proxy ARP</strong>, un router responde preguntas sobre equipos que están en otra red, dando su propia MAC. Quien pregunta cree que el destino es su vecino, le entrega el paquete al router y todo funciona.</p>
+  <p>Suena cómodo y tiene una trampa: <strong>esconde máscaras mal configuradas</strong>. Un equipo con máscara equivocada anda bien durante años, hasta que alguien cambia el router por otro que no contesta por los demás. Muchos administradores lo desactivan para que los errores se vean pronto.</p>
+
+  <h2 id="envenenar">Mentir es muy fácil</h2>
+  <p>Como nadie verifica las respuestas, cualquiera en la red local puede ponerse en el medio de una conversación:</p>
+  <app-figure title="Suplantación de ARP" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="Un atacante se interpone entre un equipo y el router" /></app-figure>
+  <p>Hay dos defensas que se complementan:</p>
+  <dl>
+    <dt>En la red</dt><dd>La <app-term t="Inspección dinámica de ARP">inspección dinámica de ARP</app-term> hace que el switch compare cada respuesta con la lista de direcciones que entregó DHCP. Si alguien dice tener una IP que no recibió, la trama se descarta.</dd>
+    <dt>En los datos</dt><dd>Con HTTPS o SSH, quien está en el medio ve pasar información cifrada. No puede leerla ni cambiarla sin que se note.</dd>
+  </dl>
+  <app-note kind="precision">El ataque solo funciona dentro de la misma red local, porque ARP no cruza routers. Es otra razón para que las visitas estén en una red separada.</app-note>
+
+  <h2 id="ndp">La versión de IPv6</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>ARP</th><th>NDP</th></tr></thead>
+    <tbody>
+      <tr><th>Para</th><td>IPv4</td><td>IPv6</td></tr>
+      <tr><th>Pregunta por</th><td>Difusión: interrumpe a todos</td><td>Multidifusión: casi siempre, solo al indicado</td></tr>
+      <tr><th>Viaja en</th><td>Una trama propia, tipo 0x0806</td><td>ICMPv6, dentro de un paquete IPv6</td></tr>
+      <tr><th>También sirve para</th><td>Detectar duplicados</td><td>Detectar duplicados, encontrar routers y obtener el prefijo</td></tr>
+      <tr><th>¿Se puede suplantar?</th><td>Sí</td><td>También. Se mitiga en el switch, igual que en IPv4</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Que se pierda el primer ping suele ser ARP trabajando.</li>
+    <li>Un router Cisco recuerda una MAC durante 4 horas. Un equipo reemplazado puede quedar «invisible» desde otras redes.</li>
+    <li>El ARP gratuito anuncia cambios sin que nadie pregunte.</li>
+    <li>Las respuestas no se verifican: protegen la inspección en el switch y el cifrado.</li>
+  </ul>
+</app-lesson>

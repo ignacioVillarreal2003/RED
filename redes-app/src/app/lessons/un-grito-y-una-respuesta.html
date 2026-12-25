@@ -1,0 +1,22 @@
+<app-lesson slug="un-grito-y-una-respuesta">
+  <p class="big">Para enviar una trama hace falta una MAC, y el equipo solo conoce una IP. ARP lo resuelve preguntando en voz alta.</p>
+
+  <h2 id="escena">ARP en una red de seis equipos</h2>
+  <app-figure title="ARP en una red de seis equipos" hint="Elige con quién quiere hablar PC 1 y avanza por los pasos."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Dos tablas que se confunden</h2>
+  <p>El switch y PC 1 aprenden cosas distintas. PC 1 anota qué MAC corresponde a cada IP: es su tabla ARP. El switch anota en qué puerto está cada MAC, sin saber nada de direcciones IP.</p>
+  <p>Para ver la tuya, escribe <code>arp -a</code>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Las MAC se abrevian a dos letras. Una MAC real tiene 12 dígitos hexadecimales. En IPv6 esta tarea la hace otro protocolo, con preguntas dirigidas a un grupo pequeño.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La pregunta ARP va a todos.</li>
+    <li>La respuesta va solo a quien preguntó.</li>
+    <li>Para destinos externos se busca la MAC del router.</li>
+  </ul>
+</app-lesson>

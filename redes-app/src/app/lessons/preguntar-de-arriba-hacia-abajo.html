@@ -1,0 +1,21 @@
+<app-lesson slug="preguntar-de-arriba-hacia-abajo">
+  <p class="big">Ningún servidor conoce todos los nombres de Internet. Cada uno conoce al que sabe un poco más, y así se llega a la respuesta.</p>
+
+  <h2 id="escena">El camino de una consulta DNS</h2>
+  <app-figure title="El camino de una consulta DNS" hint="Avanza o pulsa Reproducir. La etiqueta muestra lo que dice cada mensaje."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué un cambio tarda en verse</h2>
+  <p>Cada respuesta trae un plazo, el TTL. Mientras no venza, el recursivo repite la copia que tiene. Si cambias la dirección de tu sitio con un plazo de un día, algunos usuarios verán la anterior durante un día. Por eso se baja el plazo antes de una mudanza.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Un recursivo en uso casi nunca pregunta a la raíz, porque ya recuerda quién atiende .com. Detrás de cada servidor del dibujo hay muchas copias en todo el mundo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>DNS es un árbol: raíz, dominio superior, dominio.</li>
+    <li>El recursivo pregunta; los demás indican.</li>
+    <li>La memoria y su plazo explican la rapidez y las demoras.</li>
+  </ul>
+</app-lesson>

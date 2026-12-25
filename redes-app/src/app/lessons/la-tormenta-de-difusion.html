@@ -1,0 +1,22 @@
+<app-lesson slug="la-tormenta-de-difusion">
+  <p class="big">Alguien ve un cable suelto y lo conecta en la primera boca libre. Un minuto después no funciona nada. Es una de las fallas más desconcertantes, y se entiende mejor si la ves crecer.</p>
+
+  <h2 id="escena">Switches en círculo</h2>
+  <app-figure title="Switches en círculo" hint="Pulsa «Enviar una difusión» y espera. Luego activa el árbol de expansión."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué no se detiene sola</h2>
+  <p>Un paquete IP lleva un contador que baja en cada router, y al llegar a cero se descarta. La trama Ethernet no tiene nada parecido. Además, el switch ve llegar la misma MAC por varios puertos y su tabla cambia sin parar.</p>
+  <p>El árbol de expansión permite tener cables de respaldo sin círculos: los switches acuerdan cuáles quedan en espera.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">La simulación se detiene en 600 copias. En una red real el límite es la capacidad del cable: cientos de miles por segundo. El árbol mostrado elige el camino de menos saltos hasta el switch 1.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un círculo entre switches hace circular las difusiones sin fin.</li>
+    <li>Con más de dos caminos, las copias se multiplican.</li>
+    <li>STP deja enlaces en espera y los activa si otro falla.</li>
+  </ul>
+</app-lesson>

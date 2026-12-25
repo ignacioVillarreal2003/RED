@@ -1,0 +1,22 @@
+<app-lesson slug="la-cascada-de-una-pagina">
+  <p class="big">La herramienta de red del navegador muestra barras escalonadas. Aprender a leerlas dice por qué una página es lenta y qué conviene cambiar.</p>
+
+  <h2 id="escena">Archivo por archivo</h2>
+  <app-figure title="Archivo por archivo" hint="Cada fila es un archivo. El tiempo corre hacia la derecha, en milisegundos."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Qué muestra cada color</h2>
+  <p>Conectar incluye el saludo de TCP y el de TLS: dos idas y vueltas. HTTP/3 los une en una. Esperar es el tiempo desde el pedido hasta que empieza a llegar la respuesta. Descargar depende del tamaño y de la velocidad.</p>
+  <p>Para verlo en un sitio de verdad, pulsa F12 y abre la pestaña Red.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">No se incluye el tiempo de DNS, el trabajo del servidor ni el arranque gradual de TCP. Se supone que todo viene del mismo servidor y que no hay pérdidas; con pérdidas, HTTP/3 aumenta su ventaja.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una página es una suma de muchos pedidos.</li>
+    <li>Con archivos chicos importa la distancia.</li>
+    <li>HTTP/2 y HTTP/3 ahorran esperas, no datos.</li>
+  </ul>
+</app-lesson>

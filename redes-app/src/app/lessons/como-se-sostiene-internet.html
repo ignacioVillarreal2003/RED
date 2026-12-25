@@ -1,0 +1,63 @@
+<app-lesson slug="como-se-sostiene-internet">
+  <p class="big">Tu proveedor no tiene un cable hasta cada servidor del mundo. Tiene acuerdos. Internet funciona porque redes que compiten entre sí decidieron conectarse igual.</p>
+
+  <h2 id="acuerdos">Pagar o intercambiar</h2>
+  <p>Cuando dos redes se unen, el acuerdo suele ser de uno de estos tipos:</p>
+  <dl>
+    <dt>Tránsito</dt><dd>Una red le paga a otra más grande para que lleve su tráfico a cualquier destino. Es lo que hace tu <app-term t="ISP">ISP</app-term> con un operador mayor, igual que tú con él.</dd>
+    <dt>Intercambio, o <em>peering</em></dt><dd>Dos redes de tamaño parecido se conectan para pasarse el tráfico de sus propios clientes, muchas veces sin cobrarse.</dd>
+  </dl>
+  <p>Para no tender un cable entre cada par, muchas redes se encuentran en un <strong>punto de intercambio</strong> o IXP: un edificio con switches donde cada una llega con una sola conexión.</p>
+  <app-figure title="Una ciudad conectada" hint="Selecciona cada red para ver qué papel cumple.">
+    <app-net-map label="Dos proveedores, un punto de intercambio y dos operadores globales" [nodes]="nodes" [links]="links" [height]="460" [mobileHeight]="680" />
+  </app-figure>
+  <p>Sin el IXP, un mensaje de Ana a Beto, que viven en la misma ciudad, podría viajar a otro país y volver. Con él se queda cerca: menos demora y menos tránsito que pagar.</p>
+  <app-note kind="precision">Los operadores más grandes se conocen como <em>Tier 1</em>. No son «los dueños de Internet»: son las redes que alcanzan todos los destinos sin comprar tránsito a nadie. Hay varias, y ninguna controla a las demás.</app-note>
+
+  <h2 id="capas">Una empresa también se organiza por niveles</h2>
+  <p>Con diez equipos alcanza un switch. Con mil hace falta un orden, y el más usado separa tres funciones:</p>
+  <app-figure title="Acceso, distribución y núcleo" hint="Selecciona cada equipo.">
+    <app-net-map label="Red de empresa en tres niveles" [nodes]="corp" [links]="corpLinks" [height]="420" [mobileHeight]="620" />
+  </app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Nivel</th><th>Función</th><th>Si falla un equipo</th></tr></thead>
+    <tbody>
+      <tr><th>Acceso</th><td>Conectar a los usuarios</td><td>Afecta a un piso o una sala</td></tr>
+      <tr><th>Distribución</th><td>Reunir accesos, enrutar y filtrar</td><td>El otro equipo del par toma su lugar</td></tr>
+      <tr><th>Núcleo</th><td>Mover mucho tráfico, muy rápido</td><td>El otro equipo del par toma su lugar</td></tr>
+    </tbody>
+  </table></div>
+  <p>La ventaja no es solo el orden. Al crecer se repite un bloque conocido, y una falla queda contenida en su nivel. En redes medianas es habitual unir núcleo y distribución en un mismo par de equipos.</p>
+
+  <h2 id="punto">El punto único de falla</h2>
+  <p>Es la pieza que, si se rompe, deja a todos sin servicio. Para encontrarla, mira el diagrama y tacha un elemento por vez: ¿quién se queda aislado?</p>
+  <p>Los que más se olvidan no aparecen en el dibujo: dos proveedores cuyos cables entran por el mismo caño, dos servidores en el mismo enchufe o una sola persona que conoce la contraseña.</p>
+
+  <h2 id="nueves">Cuánto vale un nueve</h2>
+  <p>La <strong>disponibilidad</strong> es la parte del tiempo en que un servicio funciona. Se expresa en porcentaje, y cada nueve reduce diez veces la interrupción permitida:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Disponibilidad</th><th>Sin servicio por año</th></tr></thead>
+    <tbody>
+      <tr><th class="num">99 %</th><td>3 días y 15 horas</td></tr>
+      <tr><th class="num">99.9 %</th><td>8 horas y 46 minutos</td></tr>
+      <tr><th class="num">99.99 %</th><td>53 minutos</td></tr>
+      <tr><th class="num">99.999 %</th><td>5 minutos</td></tr>
+    </tbody>
+  </table></div>
+  <h3>En fila o en paralelo</h3>
+  <p>Si el servicio necesita que funcionen <strong>todas</strong> las piezas, las disponibilidades se multiplican. Un router y un módem de 99 % cada uno dan 0.99 × 0.99 = 98 %. La cadena es peor que cualquiera de sus eslabones.</p>
+  <p>Si basta con que funcione <strong>una</strong>, se multiplican las fallas. Dos conexiones de 99 % fallan a la vez 0.01 × 0.01 = 0.0001 del tiempo, y juntas llegan a 99.99 %.</p>
+  <app-note kind="precision">Ese segundo cálculo supone que las fallas son independientes. Si las dos conexiones comparten el poste, la misma tormenta corta ambas y la cuenta deja de valer.</app-note>
+
+  <h2 id="roles">Dónde encajan clientes, servidores y pares</h2>
+  <p>La redundancia explica también por qué los servicios grandes no viven en una máquina. Un <strong>balanceador</strong> recibe los pedidos y los reparte entre varios servidores iguales. Si uno deja de contestar, lo saca de la lista. Para el cliente sigue habiendo un solo nombre y una sola dirección.</p>
+  <p>Una red entre pares consigue algo parecido por otro camino: como cualquiera puede responder, ninguno es imprescindible. Lo que gana en resistencia lo pierde en control.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las redes se unen por tránsito, que se paga, o por intercambio entre iguales.</li>
+    <li>Un IXP mantiene cerca el tráfico local.</li>
+    <li>Acceso, distribución y núcleo separan funciones y contienen las fallas.</li>
+    <li>Las piezas en fila restan disponibilidad. Las que están en paralelo suman, si fallan por motivos distintos.</li>
+  </ul>
+</app-lesson>

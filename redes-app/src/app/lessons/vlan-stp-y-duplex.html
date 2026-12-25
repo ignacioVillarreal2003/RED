@@ -1,0 +1,46 @@
+<app-lesson slug="vlan-stp-y-duplex">
+  <p class="big">Un switch recién sacado de la caja conecta a todos con todos. En una empresa se le pide lo contrario: que separe, que resista un cable de más y que avise cuando algo anda mal.</p>
+
+  <h2 id="vlan">Un switch que se comporta como varios</h2>
+  <p>Una <app-term t="VLAN">VLAN</app-term> divide un switch por software. Cada puerto pertenece a una, y las tramas no pasan de una a otra, ni siquiera las difusiones. El efecto es el de tener varios switches separados, sin comprarlos.</p>
+  <app-figure title="Dos VLAN en dos pisos" hint="Sigue una difusión, o selecciona cada equipo.">
+    <app-net-map label="Dos switches con VLAN 10 y 20 unidos por un enlace troncal" [nodes]="nodes" [links]="links" [steps]="steps" [zones]="zones" [height]="380" [mobileHeight]="640" />
+  </app-figure>
+  <p>Hay dos tipos de puerto. El de <strong>acceso</strong> lleva a un equipo final y pertenece a una sola VLAN. El <strong>troncal</strong> une switches y transporta varias. Para no mezclarlas, el switch agrega a cada trama una etiqueta definida en el estándar 802.1Q:</p>
+  <app-figure title="Una trama con etiqueta" hint="Selecciona cada parte. Los números son bytes."><app-anatomy label="Trama 802.1Q" [parts]="tag" [blocks]="true" /></app-figure>
+  <p>Cada VLAN es un dominio de difusión, así que le corresponde su propia subred. Para que Ventas hable con Caja hace falta un router, igual que entre dos redes físicas. Se verá en <a routerLink="/casos-rutas-estaticas">Rutas estáticas</a>.</p>
+  <app-note title="La VLAN nativa">En un enlace troncal, una VLAN viaja sin etiqueta: es la nativa, que de fábrica es la 1. Si los dos extremos no coinciden en cuál es, el tráfico de una VLAN aparece en otra. Conviene elegir una que nadie use e igualarla en ambos lados.</app-note>
+
+  <h2 id="stp">El cable de más que tumba la red</h2>
+  <p>Dos caminos entre switches dan respaldo, y también crean un círculo. Una trama Ethernet no tiene TTL: nada la detiene si empieza a dar vueltas. Una sola difusión puede multiplicarse hasta ocupar toda la red.</p>
+  <p><strong>STP</strong> (<em>Spanning Tree Protocol</em>) resuelve el problema. Los switches intercambian mensajes, eligen uno como <strong>raíz</strong> y dejan un solo camino hacia él. Los demás enlaces quedan bloqueados, listos para usarse.</p>
+  <app-figure title="Un triángulo sin círculos" hint="Selecciona cada switch.">
+    <app-net-map label="Tres switches con un enlace bloqueado" [nodes]="tri" [links]="triLinks" [height]="340" [mobileHeight]="480" />
+  </app-figure>
+  <p>Si se corta el enlace entre A y C, el puerto bloqueado se activa y la red sigue. La versión original tardaba entre 30 y 50 segundos. La actual, <strong>RSTP</strong>, suele resolverlo en menos de uno.</p>
+  <p>Gana la raíz quien tenga la prioridad más baja y, si empatan, la dirección MAC más baja. Como todos salen de fábrica con 32768, sin configuración el elegido suele ser el switch más antiguo, justo el peor candidato. Por eso se fija a mano.</p>
+
+  <h2 id="duplex">Hablar y escuchar a la vez</h2>
+  <p>En <strong>half-duplex</strong> se habla por turnos, como en un walkie-talkie. En <strong>full-duplex</strong> se transmite y se recibe a la vez, como en un teléfono. Con un hub solo era posible lo primero, y por eso había <app-term t="Colisión">colisiones</app-term>. Con un switch, cada puerto es un dominio de colisión propio y el enlace es full-duplex.</p>
+  <p>El problema aparece cuando los extremos no coinciden. Si uno queda fijo en 100 Mbps full y el otro negocia, este último no recibe información y, por norma, elige <strong>half</strong>. El enlace enciende, un ping funciona y cualquier descarga es un desastre:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lado</th><th>Qué hace</th><th>Qué contador sube</th></tr></thead>
+    <tbody>
+      <tr><th>Full</th><td>Transmite cuando quiere y corta al otro</td><td>Errores de CRC: recibe tramas incompletas</td></tr>
+      <tr><th>Half</th><td>Interpreta la transmisión ajena como un choque</td><td>Colisiones tardías</td></tr>
+    </tbody>
+  </table></div>
+  <p>La regla es sencilla: los dos extremos en automático, o los dos fijos con los mismos valores. Nunca uno de cada.</p>
+
+  <h2 id="seguridad">Un switch también se puede engañar</h2>
+  <p>La tabla de direcciones MAC tiene un tamaño limitado. Un programa puede enviar miles de tramas con orígenes inventados hasta llenarla. Desde entonces el switch no reconoce los destinos y los inunda por todos los puertos: el atacante ve tráfico ajeno.</p>
+  <p><strong>Port security</strong> limita cuántas direcciones acepta un puerto. En el escritorio de una persona alcanza con una o dos. Si aparece otra, el puerto la ignora o se apaga y deja constancia.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una VLAN es un dominio de difusión creado por software. Le corresponde una subred.</li>
+    <li>Puerto de acceso: una VLAN. Puerto troncal: varias, con etiqueta 802.1Q.</li>
+    <li>STP bloquea enlaces redundantes para que no haya círculos, y los activa si hace falta.</li>
+    <li>Un enlace que enciende y anda pésimo puede tener dúplex distinto en cada extremo.</li>
+  </ul>
+</app-lesson>

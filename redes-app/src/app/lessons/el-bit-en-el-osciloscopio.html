@@ -1,0 +1,22 @@
+<app-lesson slug="el-bit-en-el-osciloscopio">
+  <p class="big">Un cable no transporta unos y ceros: transporta un voltaje que cambia. El receptor mira ese voltaje en un instante preciso y decide. Esta es la misma imagen que usan los ingenieros para saber si un enlace es confiable.</p>
+
+  <h2 id="escena">La señal y su diagrama de ojo</h2>
+  <app-figure title="La señal y su diagrama de ojo" hint="Mueve los tres controles. El centro del ojo es el momento en que se lee cada bit."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cómo se lee un diagrama de ojo</h2>
+  <p>Se superponen cientos de bits, uno encima de otro. Si la señal es buena, todos los trazos pasan lejos del centro y queda un hueco con forma de ojo. La altura del hueco dice cuánto ruido se tolera. El ancho dice cuánto puede equivocarse el reloj del receptor.</p>
+  <p>Cuando el hueco desaparece, un 1 y un 0 pueden tener el mismo voltaje en el instante de leer. Ningún receptor puede distinguirlos.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">El modelo usa dos niveles y un cable que se comporta como un filtro sencillo. Ethernet de 1 Gbps usa cinco niveles por par y corrige errores, pero el principio es el mismo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El ancho de banda del medio limita la rapidez con que puede cambiar la señal.</li>
+    <li>El ruido no molesta hasta que cruza el punto de decisión.</li>
+    <li>Un ojo abierto significa lectura segura.</li>
+  </ul>
+</app-lesson>

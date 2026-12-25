@@ -1,0 +1,69 @@
+<app-lesson slug="tcp-por-dentro">
+  <p class="big">Nadie le dice a TCP cuánta capacidad hay en el camino. La descubre igual que se busca la llave de luz en un cuarto oscuro: tanteando.</p>
+
+  <h2 id="marcas">Seis marcas en el encabezado</h2>
+  <p>Un segmento puede llevar una o más señales de un bit. Con reconocerlas ya se puede leer una captura:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Marca</th><th>Qué dice</th></tr></thead>
+    <tbody>
+      <tr><th>SYN</th><td>«Quiero empezar. Mi primer número es este»</td></tr>
+      <tr><th>ACK</th><td>«Recibí todo hasta este número». La llevan casi todos los segmentos</td></tr>
+      <tr><th>PSH</th><td>«Entrégalo ya al programa, sin esperar a juntar más»</td></tr>
+      <tr><th>FIN</th><td>«Terminé de enviar»</td></tr>
+      <tr><th>RST</th><td>«Corta ahora: esta conexión no es válida»</td></tr>
+      <tr><th>URG</th><td>«Hay datos urgentes». Casi no se usa</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Qué número confirma un ACK</h3>
+  <p>El ACK lleva el número del <strong>próximo byte que se espera</strong>. Si llega un segmento con secuencia 1001 y 500 bytes, contiene del 1001 al 1500, y se contesta ACK 1501.</p>
+  <p class="formula">ACK = secuencia + bytes de datos</p>
+  <p>SYN y FIN cuentan como un byte, aunque no lleven datos. Por eso, después del saludo, los números empiezan en 1.</p>
+
+  <h2 id="cerrar">Cerrar lleva cuatro mensajes</h2>
+  <p>Una conexión tiene dos sentidos, y cada uno se cierra por separado:</p>
+  <app-figure title="El cierre de una conexión" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="Cierre de una conexión TCP" /></app-figure>
+  <p>Muchas veces el servidor junta su confirmación y su cierre en un solo segmento, y entonces se ven tres. <strong>RST</strong> es otra cosa: corta sin despedirse. Aparece cuando alguien llama a un puerto donde no hay nadie, o cuando un programa se cierra de golpe.</p>
+
+  <h2 id="estados">Los estados que verás en netstat</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Estado</th><th>Significado</th><th>¿Preocupa?</th></tr></thead>
+    <tbody>
+      <tr><th>LISTENING</th><td>Un programa espera conexiones</td><td>Solo si no reconoces el programa</td></tr>
+      <tr><th>SYN_SENT</th><td>Saludó y nadie contestó</td><td>Si se queda así, algo descarta los paquetes</td></tr>
+      <tr><th>ESTABLISHED</th><td>Conexión abierta</td><td>No</td></tr>
+      <tr><th>TIME_WAIT</th><td>Cerrada, en espera de rezagados. Dura uno o dos minutos</td><td>No, aunque haya cientos</td></tr>
+      <tr><th>CLOSE_WAIT</th><td>El otro cerró y <strong>nuestro</strong> programa no</td><td>Sí, si se acumulan: el programa tiene un error</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ventanas">Dos límites distintos</h2>
+  <p>La cantidad de datos sin confirmar está limitada por dos cosas que es fácil confundir:</p>
+  <dl>
+    <dt>Control de flujo</dt><dd>Protege al <strong>receptor</strong>. Él anuncia cuánto lugar le queda en su <app-term t="Búfer">búfer</app-term>. Si llega a cero, el emisor se detiene.</dd>
+    <dt>Control de congestión</dt><dd>Protege a la <strong>red</strong>. Nadie anuncia nada: el emisor deduce el límite por lo que se pierde.</dd>
+  </dl>
+  <p>Siempre manda el menor de los dos.</p>
+
+  <h2 id="congestion">Acelerar de a poco, frenar de golpe</h2>
+  <p>Una conexión nueva empieza con unos 10 segmentos y duplica en cada ida y vuelta. Se llama <strong>arranque lento</strong>, aunque crece muy rápido. Cuando se pierde algo, baja a la mitad y desde ahí avanza de a uno:</p>
+  <app-figure title="Segmentos en tránsito" note="Comportamiento clásico, simplificado. Los sistemas actuales usan variantes como CUBIC o BBR, que se recuperan antes, con la misma idea de fondo."><app-bars [items]="cwnd" /></app-figure>
+  <p>Este comportamiento explica tres cosas cotidianas. Las descargas tardan unos segundos en llegar a su velocidad. Un servidor lejano arranca más lento, porque cada vuelta dura más. Y un 1 % de pérdida, que parece poco, arruina una conexión: TCP lee cada pérdida como una orden de frenar.</p>
+  <h3>Dos maneras de notar una pérdida</h3>
+  <ul>
+    <li><strong>Tres ACK repetidos.</strong> El receptor insiste con el mismo número: le falta un trozo, pero lo que sigue está llegando. Se reenvía enseguida.</li>
+    <li><strong>Vence el tiempo.</strong> No llega nada. Es más grave, y TCP vuelve a empezar casi desde cero. Cada nuevo intento espera el doble que el anterior.</li>
+  </ul>
+
+  <h2 id="quic">Por qué se inventó QUIC</h2>
+  <p>TCP entrega los bytes en orden, siempre. Si una página baja veinte imágenes por la misma conexión y se pierde un trozo de la primera, las otras diecinueve esperan aunque hayan llegado. Además, el saludo de TCP y el de TLS cuestan dos idas y vueltas antes del primer dato.</p>
+  <p><app-term t="QUIC">QUIC</app-term> funciona sobre UDP y se ocupa él mismo de confirmar y reenviar. Cada imagen es un flujo independiente, el cifrado viene incluido y todo empieza en una sola vuelta. Otra ventaja: la conexión tiene un identificador propio, y sobrevive cuando el teléfono pasa de Wi-Fi a datos móviles.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un ACK indica el próximo byte esperado.</li>
+    <li>FIN cierra con cortesía y RST corta de inmediato.</li>
+    <li>El control de flujo cuida al receptor; el de congestión, a la red.</li>
+    <li>TCP crece hasta que pierde algo, y entonces baja a la mitad.</li>
+    <li>CLOSE_WAIT acumulado señala un error del programa, no de la red.</li>
+  </ul>
+</app-lesson>

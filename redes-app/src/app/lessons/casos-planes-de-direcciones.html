@@ -1,0 +1,72 @@
+<app-lesson slug="casos-planes-de-direcciones">
+  <p class="big">Un plan de direcciones se hace una vez y se sufre, o se disfruta, durante años. Estos tres muestran el razonamiento completo.</p>
+
+  <h2 id="iguales">Caso 1: seis departamentos parecidos</h2>
+  <p>Un instituto tiene la red 192.168.8.0/24 y seis departamentos con un máximo de 25 equipos cada uno.</p>
+  <h3>Razonamiento</h3>
+  <ol>
+    <li>Subredes: hacen falta 6. Con 2 bits hay 4, y con 3 hay 8. Se prestan <strong>3 bits</strong>.</li>
+    <li>El nuevo prefijo es 24 + 3 = <strong>/27</strong>, con máscara 255.255.255.224.</li>
+    <li>Quedan 5 bits de host: 2^5 − 2 = 30. Alcanza para 25.</li>
+    <li>El salto es 256 − 224 = <strong>32</strong>.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Departamento</th><th>Red</th><th>Equipos</th><th>Difusión</th></tr></thead>
+    <tbody class="num">
+      <tr><th>1</th><td>192.168.8.0/27</td><td>.1 a .30</td><td>.31</td></tr>
+      <tr><th>2</th><td>192.168.8.32/27</td><td>.33 a .62</td><td>.63</td></tr>
+      <tr><th>3</th><td>192.168.8.64/27</td><td>.65 a .94</td><td>.95</td></tr>
+      <tr><th>4</th><td>192.168.8.96/27</td><td>.97 a .126</td><td>.127</td></tr>
+      <tr><th>5</th><td>192.168.8.128/27</td><td>.129 a .158</td><td>.159</td></tr>
+      <tr><th>6</th><td>192.168.8.160/27</td><td>.161 a .190</td><td>.191</td></tr>
+      <tr><th>Libres</th><td>.192/27 y .224/27</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>Uno de los 30 lugares es para el router, así que quedan 29 para equipos. Con 25 en uso, el margen es de 4: poco. Conviene avisarlo antes de instalar.</p>
+
+  <h2 id="empresa">Caso 2: una empresa con necesidades muy distintas</h2>
+  <p>El bloque es 10.20.0.0/22, con 1024 direcciones. Hay que ubicar: planta con 400 equipos, oficina con 200, laboratorio con 60, administración con 20 y dos enlaces entre routers.</p>
+  <p>Se ordena de mayor a menor, y cada bloque empieza donde terminó el anterior:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Uso</th><th>Necesita</th><th>Prefijo</th><th>Red</th><th>Termina en</th></tr></thead>
+    <tbody class="num">
+      <tr><th>Planta</th><td>400</td><td>/23 (510)</td><td>10.20.0.0</td><td>10.20.1.255</td></tr>
+      <tr><th>Oficina</th><td>200</td><td>/24 (254)</td><td>10.20.2.0</td><td>10.20.2.255</td></tr>
+      <tr><th>Laboratorio</th><td>60</td><td>/26 (62)</td><td>10.20.3.0</td><td>10.20.3.63</td></tr>
+      <tr><th>Administración</th><td>20</td><td>/27 (30)</td><td>10.20.3.64</td><td>10.20.3.95</td></tr>
+      <tr><th>Enlace 1</th><td>2</td><td>/30 (2)</td><td>10.20.3.96</td><td>10.20.3.99</td></tr>
+      <tr><th>Enlace 2</th><td>2</td><td>/30 (2)</td><td>10.20.3.100</td><td>10.20.3.103</td></tr>
+    </tbody>
+  </table></div>
+  <p>Queda libre de 10.20.3.104 a 10.20.3.255: 152 direcciones.</p>
+  <h3>Una crítica al propio plan</h3>
+  <p>El laboratorio tiene 60 equipos en 62 lugares. Al sumar el router queda uno solo libre. Es un plan correcto en el papel y malo en la práctica. Como sobra espacio, es mejor darle una /25: 10.20.3.0/25 para el laboratorio, y lo demás a partir de la .128. Toda la empresa sigue entrando en el bloque.</p>
+  <p>Una ventaja más: hacia afuera, toda la empresa se anuncia con una sola ruta, 10.20.0.0/22.</p>
+
+  <h2 id="solapado">Caso 3: el plan que se pisa</h2>
+  <p>Dos técnicos asignaron redes sin hablar entre sí. Desde entonces, algunos equipos no se alcanzan, y depende de quién pregunte.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Sede</th><th>Red</th><th>De</th><th>A</th></tr></thead>
+    <tbody class="num">
+      <tr><th>Norte</th><td>172.16.4.0/22</td><td>172.16.4.0</td><td>172.16.7.255</td></tr>
+      <tr><th>Sur</th><td>172.16.6.0/24</td><td>172.16.6.0</td><td>172.16.6.255</td></tr>
+      <tr><th>Este</th><td>172.16.8.0/24</td><td>172.16.8.0</td><td>172.16.8.255</td></tr>
+    </tbody>
+  </table></div>
+  <p>A simple vista son números distintos. Al escribir el inicio y el fin, se ve: <strong>Sur está completa dentro de Norte</strong>. Este no se superpone con nadie.</p>
+  <p>¿Qué pasa con un paquete para 172.16.6.20? Los routers eligen el prefijo más largo, /24, y lo envían a Sur. Si ese equipo está en Norte, nunca lo recibe. Y un equipo de Norte que busca a uno de Sur cree que es su vecino, pregunta con ARP y nadie contesta.</p>
+  <p><strong>Solución.</strong> Mover la más pequeña a un bloque libre. 172.16.9.0/24 está disponible y Sur tiene menos equipos que cambiar.</p>
+  <app-note title="Cómo detectarlo siempre">Dos redes se superponen si el inicio de una cae entre el inicio y el fin de la otra. Los bloques nunca se cruzan a medias: o están separados, o uno contiene al otro.</app-note>
+
+  <h2 id="aviso">Caso 4: cuánto cuesta una difusión</h2>
+  <p>Una red plana de 1000 equipos funciona, pero lenta. Cada equipo envía unas 6 difusiones por minuto entre ARP, descubrimiento y otros servicios.</p>
+  <p class="formula">1000 × 6 = 6000 por minuto = 100 por segundo, que recibe cada equipo</p>
+  <p>Con cinco subredes de 200, cada equipo recibe 20 por segundo. Se redujo a la quinta parte sin tocar un cable del puesto. Para una computadora 100 por segundo son poca cosa, pero en Wi-Fi las difusiones se transmiten a la velocidad más baja y ocupan aire de todos.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Escribe siempre el inicio y el fin de cada bloque.</li>
+    <li>Cuenta al router como un equipo más.</li>
+    <li>Ajustar demasiado es tan malo como desperdiciar.</li>
+  </ul>
+</app-lesson>

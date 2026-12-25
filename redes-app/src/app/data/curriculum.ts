@@ -1,4 +1,6 @@
 import type { IconName } from '../ui/icons';
+import { PRACTICE } from './practice';
+import { VISUAL } from './visual';
 
 /** Índice del sitio: única fuente para rutas, navegación y orden. */
 export interface Lesson {
@@ -6,7 +8,9 @@ export interface Lesson {
   title: string;
   lead: string;
   /** Markdown que sirvió de referencia, relativo a redes-cisco/. */
-  source: string;
+  source?: string;
+  /** Capítulos agregados a la teoría: ampliación, ejercicios o repaso. */
+  kind?: 'mas' | 'ejercicios' | 'repaso' | 'visual';
 }
 export interface Module {
   n: number;
@@ -19,7 +23,7 @@ export interface Module {
 }
 export interface LessonRef extends Lesson { module: Module; path: string }
 
-export const MODULES: Module[] = [
+const THEORY: Module[] = [
   {
     n: 1, title: 'Comunicación en un mundo conectado', icon: 'cloud',
     summary: 'Qué es Internet, qué se conecta a ella y cómo un mensaje se convierte en bits y señales.',
@@ -217,6 +221,9 @@ export const MODULES: Module[] = [
     ],
   },
 ];
+
+/** La teoría de cada módulo, seguida de sus capítulos de ampliación y práctica. */
+export const MODULES: Module[] = THEORY.map(m => ({ ...m, lessons: [...m.lessons, ...PRACTICE[m.n], ...VISUAL[m.n]] }));
 
 export const LESSONS: LessonRef[] = MODULES.flatMap(m =>
   m.lessons.map(l => ({ ...l, module: m, path: `/${l.slug}` })));

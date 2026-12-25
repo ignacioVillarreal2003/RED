@@ -1,0 +1,21 @@
+<app-lesson slug="el-rumor-que-cuenta-hasta-16">
+  <p class="big">Los primeros protocolos de enrutamiento funcionaban como un rumor: cada uno repetía lo que oía de su vecino. Las buenas noticias viajaban rápido. Las malas, no.</p>
+
+  <h2 id="escena">Un rumor entre tres routers</h2>
+  <app-figure title="Un rumor entre tres routers" hint="Corta la red de la derecha y espera. Después repite con el horizonte dividido."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué 16</h2>
+  <p>RIP necesita un número que signifique «inalcanzable». Un valor bajo hace que la cuenta termine antes, pero también limita el tamaño de la red: ningún destino puede estar a más de 15 saltos. Es una de las razones por las que las redes grandes usan OSPF, que comparte el mapa y no el rumor.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">RIP agrega avisos inmediatos cuando algo cambia, y eso acorta la espera. El horizonte dividido no elimina todos los casos: en redes con círculos, el problema puede reaparecer.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada router confía en lo que dicen sus vecinos.</li>
+    <li>Sin precauciones, dos pueden engañarse entre sí.</li>
+    <li>En RIP, 16 significa inalcanzable.</li>
+  </ul>
+</app-lesson>

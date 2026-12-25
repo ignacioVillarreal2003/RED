@@ -1,0 +1,63 @@
+<app-lesson slug="casos-leer-una-captura">
+  <p class="big">Una captura parece ruido hasta que se sabe qué buscar. Con las capas en la cabeza, se lee como una conversación.</p>
+
+  <h2 id="visita">Caso 1: una visita que salió bien</h2>
+  <p>Alguien abrió <code>http://tienda.example/catalogo</code>. El analizador anotó esto:</p>
+  <app-code title="Captura completa" [code]="cap" />
+  <div class="tw"><table>
+    <thead><tr><th>Líneas</th><th>Qué ocurre</th><th>Quién trabaja</th></tr></thead>
+    <tbody>
+      <tr><th>1 y 2</th><td>El equipo pregunta la dirección del nombre. Contesta el router de casa, que hace de intermediario</td><td>DNS</td></tr>
+      <tr><th>3 a 5</th><td>Los dos extremos se saludan y acuerdan sus números iniciales</td><td>TCP</td></tr>
+      <tr><th>6 y 7</th><td>Se pide la página y llega</td><td>HTTP</td></tr>
+      <tr><th>8 y 9</th><td>El cliente avisa que terminó y el servidor lo confirma. Falta que el servidor cierre su lado</td><td>TCP</td></tr>
+    </tbody>
+  </table></div>
+  <p>El orden no es casual. Sin nombre traducido no hay a quién saludar, y sin saludo no hay a quién pedirle.</p>
+  <h3>Los tiempos también hablan</h3>
+  <ul>
+    <li>De la 3 a la 4 pasan <strong>30 ms</strong>. Es la ida y vuelta hasta el servidor, porque contestar un SYN casi no lleva trabajo.</li>
+    <li>De la 6 a la 7 pasan <strong>240 ms</strong>. Descontando los 30 del viaje, el servidor necesitó unos 210 ms para preparar la página.</li>
+  </ul>
+  <p>Conclusión: si el dueño de la tienda quiere que cargue más rápido, tiene que mirar el servidor. La red solo explica una pequeña parte.</p>
+
+  <h2 id="silencio">Caso 2: el saludo sin respuesta</h2>
+  <p>Al día siguiente la página no abre, y la captura es mucho más corta:</p>
+  <app-code title="La misma visita, un día después" [code]="bad" />
+  <p>DNS funcionó: hay red local, salida y traducción. Después, el equipo saluda tres veces y nadie contesta. Observa los intervalos: 1 segundo, después 2. Cada espera se duplica, para no insistirle a una red que quizá esté congestionada.</p>
+  <p>El silencio dice que el SYN o su respuesta se perdió: servidor apagado, camino cortado o un firewall que descarta sin avisar. Si el servidor estuviera encendido y el programa web detenido, habría contestado enseguida con un rechazo. Son dos fallas distintas, y las verás en detalle en <a routerLink="/casos-conexiones-y-puertos">Conexiones y puertos</a>.</p>
+
+  <h2 id="capas">Caso 3: usar las capas para preguntar</h2>
+  <p>Una usuaria llama: «no puedo entrar al sistema». Con el modelo a mano, cada pregunta sube un escalón y descarta lo que hay debajo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Pregunta o prueba</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><th>Acceso a la red</th><td>¿Está encendida la luz del cable?</td><td>Sí</td></tr>
+      <tr><th>Internet</th><td>¿Tiene dirección IP y contesta la puerta de enlace?</td><td>Sí, en 1 ms</td></tr>
+      <tr><th>Internet</th><td>¿Contesta el servidor?</td><td>Sí, en 4 ms</td></tr>
+      <tr><th>Transporte</th><td>¿Acepta conexiones en el puerto 443?</td><td>Sí</td></tr>
+      <tr><th>Aplicación</th><td>¿Qué dice la pantalla?</td><td>«Usuario bloqueado»</td></tr>
+    </tbody>
+  </table></div>
+  <p>La red nunca tuvo un problema. Empezar por la última pregunta habría ahorrado las otras cuatro. Esa es la otra lección: antes de probar nada, pide el <strong>mensaje exacto</strong>.</p>
+
+  <h2 id="tamano">Caso 4: los archivos grandes no pasan</h2>
+  <p>Por la VPN de la empresa se abren páginas y se reciben correos cortos, pero copiar un archivo se queda en 0 %. Se prueba con paquetes de distinto tamaño, marcados para que nadie los fragmente:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Comando en Windows</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><th><code>ping -f -l 1472 10.8.0.1</code></th><td>Se agota el tiempo</td></tr>
+      <tr><th><code>ping -f -l 1400 10.8.0.1</code></th><td>Se agota el tiempo</td></tr>
+      <tr><th><code>ping -f -l 1372 10.8.0.1</code></th><td>Responde</td></tr>
+    </tbody>
+  </table></div>
+  <p>A esos bytes se suman 8 de ICMP y 20 de IP: 1372 + 28 = 1400. El túnel admite paquetes de hasta 1400 bytes, y los de 1500 se pierden sin aviso. Se corrige bajando la MTU de la interfaz de la VPN a 1400.</p>
+  <app-note title="Cómo reconocerlo">«Lo pequeño anda y lo grande no» casi siempre apunta a la MTU.</app-note>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Busca primero hasta dónde llegó la conversación. El problema está en el paso siguiente.</li>
+    <li>La demora entre SYN y SYN-ACK mide la red. La que hay entre pedido y respuesta suma el trabajo del servidor.</li>
+    <li>Silencio y rechazo son respuestas distintas.</li>
+  </ul>
+</app-lesson>

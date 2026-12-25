@@ -1,0 +1,22 @@
+<app-lesson slug="la-matriz-de-un-switch">
+  <p class="big">Un switch no pasa las tramas de a una. Su interior es una cuadrícula en la que muchas pueden cruzar a la vez, siempre que no vayan a la misma salida.</p>
+
+  <h2 id="escena">Cuatro puertos por dentro</h2>
+  <app-figure title="Cuatro puertos por dentro" hint="El color indica por dónde entró cada trama. Las colas están adelante."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">De dónde vienen las pérdidas en una LAN</h2>
+  <p>En una red cableada sana casi nunca se pierden tramas por errores. Se pierden aquí, en la cola de una salida muy pedida: el puerto del servidor o el que sube al router. Por eso esos enlaces suelen ser más rápidos que los de los usuarios.</p>
+  <p>El contador se llama <em>output drops</em> y se ve con <code>show interfaces</code>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los switches actuales suelen usar una memoria compartida en lugar de una cuadrícula física. El comportamiento visible, cruces simultáneos y colas de salida, es el mismo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un switch atiende varias conversaciones a la vez.</li>
+    <li>El choque ocurre cuando dos tramas van a la misma salida.</li>
+    <li>Una cola absorbe ráfagas, no un exceso constante.</li>
+  </ul>
+</app-lesson>

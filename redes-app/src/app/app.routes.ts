@@ -1,6 +1,7 @@
 import { Type } from '@angular/core';
 import { Routes } from '@angular/router';
-import { LESSONS, MODULES } from './data/curriculum';
+import { LESSONS, LessonRef, MODULES } from './data/curriculum';
+import { EXERCISES } from './exercises';
 
 /** Cada página se descarga solo cuando se visita. */
 const LOADERS: Record<string, () => Promise<Type<unknown>>> = {
@@ -81,13 +82,91 @@ const LOADERS: Record<string, () => Promise<Type<unknown>>> = {
   'comando-ipconfig': () => import('./lessons/comando-ipconfig').then(m => m.Page),
   'comando-ping': () => import('./lessons/comando-ping').then(m => m.Page),
   'interpretar-los-resultados': () => import('./lessons/interpretar-los-resultados').then(m => m.Page),
+  // Capítulos de ampliación y casos.
+  'de-que-esta-hecha-la-demora': () => import('./lessons/de-que-esta-hecha-la-demora').then(m => m.Page),
+  'casos-velocidad-y-datos': () => import('./lessons/casos-velocidad-y-datos').then(m => m.Page),
+  'como-se-sostiene-internet': () => import('./lessons/como-se-sostiene-internet').then(m => m.Page),
+  'casos-disenar-y-conectar': () => import('./lessons/casos-disenar-y-conectar').then(m => m.Page),
+  'la-radio-por-dentro': () => import('./lessons/la-radio-por-dentro').then(m => m.Page),
+  'casos-senal-y-conexion': () => import('./lessons/casos-senal-y-conexion').then(m => m.Page),
+  'una-red-domestica-robusta': () => import('./lessons/una-red-domestica-robusta').then(m => m.Page),
+  'casos-la-red-de-una-casa': () => import('./lessons/casos-la-red-de-una-casa').then(m => m.Page),
+  'protocolos-en-accion': () => import('./lessons/protocolos-en-accion').then(m => m.Page),
+  'casos-leer-una-captura': () => import('./lessons/casos-leer-una-captura').then(m => m.Page),
+  'categorias-y-presupuestos': () => import('./lessons/categorias-y-presupuestos').then(m => m.Page),
+  'casos-elegir-y-probar-cables': () => import('./lessons/casos-elegir-y-probar-cables').then(m => m.Page),
+  'vlan-stp-y-duplex': () => import('./lessons/vlan-stp-y-duplex').then(m => m.Page),
+  'casos-en-la-consola-del-switch': () => import('./lessons/casos-en-la-consola-del-switch').then(m => m.Page),
+  'mascaras-de-cualquier-tamano': () => import('./lessons/mascaras-de-cualquier-tamano').then(m => m.Page),
+  'casos-configurar-direcciones': () => import('./lessons/casos-configurar-direcciones').then(m => m.Page),
+  'subredes-a-medida-vlsm': () => import('./lessons/subredes-a-medida-vlsm').then(m => m.Page),
+  'casos-planes-de-direcciones': () => import('./lessons/casos-planes-de-direcciones').then(m => m.Page),
+  'tipos-de-direcciones-ipv6': () => import('./lessons/tipos-de-direcciones-ipv6').then(m => m.Page),
+  'casos-ipv6-en-la-practica': () => import('./lessons/casos-ipv6-en-la-practica').then(m => m.Page),
+  'dhcp-en-redes-grandes': () => import('./lessons/dhcp-en-redes-grandes').then(m => m.Page),
+  'casos-dhcp-paso-a-paso': () => import('./lessons/casos-dhcp-paso-a-paso').then(m => m.Page),
+  'nat-a-fondo': () => import('./lessons/nat-a-fondo').then(m => m.Page),
+  'casos-puertas-y-traducciones': () => import('./lessons/casos-puertas-y-traducciones').then(m => m.Page),
+  'arp-mas-alla-de-la-pregunta': () => import('./lessons/arp-mas-alla-de-la-pregunta').then(m => m.Page),
+  'casos-leer-tablas-arp': () => import('./lessons/casos-leer-tablas-arp').then(m => m.Page),
+  'como-piensa-un-router': () => import('./lessons/como-piensa-un-router').then(m => m.Page),
+  'casos-rutas-estaticas': () => import('./lessons/casos-rutas-estaticas').then(m => m.Page),
+  'tcp-por-dentro': () => import('./lessons/tcp-por-dentro').then(m => m.Page),
+  'casos-conexiones-y-puertos': () => import('./lessons/casos-conexiones-y-puertos').then(m => m.Page),
+  'dns-http-y-correo-a-fondo': () => import('./lessons/dns-http-y-correo-a-fondo').then(m => m.Page),
+  'casos-servicios-que-fallan': () => import('./lessons/casos-servicios-que-fallan').then(m => m.Page),
+  'metodo-de-diagnostico': () => import('./lessons/metodo-de-diagnostico').then(m => m.Page),
+  'casos-diagnosticos-completos': () => import('./lessons/casos-diagnosticos-completos').then(m => m.Page),
+  'ver-la-distancia': () => import('./lessons/ver-la-distancia').then(m => m.Page),
+  'el-bit-en-el-osciloscopio': () => import('./lessons/el-bit-en-el-osciloscopio').then(m => m.Page),
+  'dentro-de-un-centro-de-datos': () => import('./lessons/dentro-de-un-centro-de-datos').then(m => m.Page),
+  'la-hora-pico-del-barrio': () => import('./lessons/la-hora-pico-del-barrio').then(m => m.Page),
+  'la-forma-de-una-antena': () => import('./lessons/la-forma-de-una-antena').then(m => m.Page),
+  'turnos-en-el-aire': () => import('./lessons/turnos-en-el-aire').then(m => m.Page),
+  'el-router-por-dentro': () => import('./lessons/el-router-por-dentro').then(m => m.Page),
+  'todos-conectados-a-la-vez': () => import('./lessons/todos-conectados-a-la-vez').then(m => m.Page),
+  'viaje-entre-capas': () => import('./lessons/viaje-entre-capas').then(m => m.Page),
+  'esperar-y-repetir': () => import('./lessons/esperar-y-repetir').then(m => m.Page),
+  'cables-en-tres-dimensiones': () => import('./lessons/cables-en-tres-dimensiones').then(m => m.Page),
+  'el-eco-que-encuentra-la-falla': () => import('./lessons/el-eco-que-encuentra-la-falla').then(m => m.Page),
+  'la-matriz-de-un-switch': () => import('./lessons/la-matriz-de-un-switch').then(m => m.Page),
+  'la-tormenta-de-difusion': () => import('./lessons/la-tormenta-de-difusion').then(m => m.Page),
+  'cada-paquete-por-su-cuenta': () => import('./lessons/cada-paquete-por-su-cuenta').then(m => m.Page),
+  'cuando-el-paquete-no-cabe': () => import('./lessons/cuando-el-paquete-no-cabe').then(m => m.Page),
+  'la-ciudad-de-256-direcciones': () => import('./lessons/la-ciudad-de-256-direcciones').then(m => m.Page),
+  'el-rompecabezas-de-las-subredes': () => import('./lessons/el-rompecabezas-de-las-subredes').then(m => m.Page),
+  'bajar-por-ipv6': () => import('./lessons/bajar-por-ipv6').then(m => m.Page),
+  'una-direccion-que-se-arma-sola': () => import('./lessons/una-direccion-que-se-arma-sola').then(m => m.Page),
+  'dos-servidores-una-red': () => import('./lessons/dos-servidores-una-red').then(m => m.Page),
+  'el-cafe-sin-direcciones': () => import('./lessons/el-cafe-sin-direcciones').then(m => m.Page),
+  'la-aduana-de-la-red': () => import('./lessons/la-aduana-de-la-red').then(m => m.Page),
+  'la-puerta-que-se-cierra-sola': () => import('./lessons/la-puerta-que-se-cierra-sola').then(m => m.Page),
+  'un-grito-y-una-respuesta': () => import('./lessons/un-grito-y-una-respuesta').then(m => m.Page),
+  'el-que-se-mete-en-el-medio': () => import('./lessons/el-que-se-mete-en-el-medio').then(m => m.Page),
+  'el-relieve-de-las-rutas': () => import('./lessons/el-relieve-de-las-rutas').then(m => m.Page),
+  'el-rumor-que-cuenta-hasta-16': () => import('./lessons/el-rumor-que-cuenta-hasta-16').then(m => m.Page),
+  'tcp-y-udp-en-paralelo': () => import('./lessons/tcp-y-udp-en-paralelo').then(m => m.Page),
+  'los-dientes-de-la-sierra': () => import('./lessons/los-dientes-de-la-sierra').then(m => m.Page),
+  'preguntar-de-arriba-hacia-abajo': () => import('./lessons/preguntar-de-arriba-hacia-abajo').then(m => m.Page),
+  'la-cascada-de-una-pagina': () => import('./lessons/la-cascada-de-una-pagina').then(m => m.Page),
+  'encuentra-la-falla': () => import('./lessons/encuentra-la-falla').then(m => m.Page),
+  'el-pulso-de-la-red': () => import('./lessons/el-pulso-de-la-red').then(m => m.Page),
 };
 const SITE = 'Redes, desde el bit';
+
+/** Ejercicios y repasos comparten página; la ruta le entrega el módulo y sus preguntas. */
+const practice = (l: LessonRef) => ({
+  path: l.slug,
+  title: `${l.title}: ${l.module.title} · ${SITE}`,
+  data: { n: l.module.n },
+  resolve: { set: EXERCISES[l.module.n] },
+  loadComponent: (): Promise<Type<unknown>> => (l.kind === 'repaso' ? import('./pages/review').then(m => m.ReviewPage) : import('./pages/exercises').then(m => m.ExercisesPage)),
+});
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', title: SITE, loadComponent: () => import('./pages/home').then(m => m.Home) },
   { path: 'glosario', title: `Glosario · ${SITE}`, loadComponent: () => import('./pages/glossary').then(m => m.GlossaryPage) },
-  ...LESSONS.map(l => ({ path: l.slug, title: `${l.title} · ${SITE}`, loadComponent: LOADERS[l.slug] })),
+  ...LESSONS.map(l => (l.kind === 'ejercicios' || l.kind === 'repaso' ? practice(l) : { path: l.slug, title: `${l.title} · ${SITE}`, loadComponent: LOADERS[l.slug] })),
   // Direcciones anteriores.
   ...LESSONS.map(l => ({ path: `modulo-${l.module.n}/${l.slug}`, redirectTo: l.path })),
   ...MODULES.map(m => ({ path: `modulo-${m.n}`, redirectTo: `/${m.lessons[0].slug}` })),

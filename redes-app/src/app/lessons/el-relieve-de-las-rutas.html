@@ -1,0 +1,22 @@
+<app-lesson slug="el-relieve-de-las-rutas">
+  <p class="big">Encontrar el mejor camino suena a un problema de mapas. Hay una forma más simple de verlo: si cada router conoce su altura y la de sus vecinos, alcanza con ir siempre hacia abajo.</p>
+
+  <h2 id="escena">Siete routers en relieve</h2>
+  <app-figure title="Siete routers en relieve" hint="Cambia los costos y el destino. Los enlaces elegidos están resaltados."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cómo lo calculan los routers</h2>
+  <p>Con OSPF, cada router cuenta a todos quiénes son sus vecinos y cuánto cuesta cada enlace. Todos arman el mismo mapa y cada uno calcula sus caminos con el algoritmo de Dijkstra. Como parten del mismo mapa, las decisiones coinciden y no hay círculos.</p>
+  <p>El costo suele depender de la velocidad: un enlace rápido cuesta menos.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los costos son de ejemplo. El relieve no aparece en ningún comando: es una forma de representar los costos que OSPF calcula.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El mejor camino es el de menor costo total.</li>
+    <li>Cada router decide solo el próximo salto.</li>
+    <li>Un cambio obliga a recalcular.</li>
+  </ul>
+</app-lesson>

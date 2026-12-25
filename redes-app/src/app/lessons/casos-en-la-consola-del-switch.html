@@ -1,0 +1,60 @@
+<app-lesson slug="casos-en-la-consola-del-switch">
+  <p class="big">Un switch sabe dónde está cada equipo, qué cables fallan y quién habla con quién. Solo hay que saber preguntarle.</p>
+
+  <h2 id="buscar">Caso 1: encontrar un equipo por su MAC</h2>
+  <p>El sistema de seguridad avisa que el equipo <code>3c:84:6a:10:22:f1</code> envía correo sospechoso. Hay que encontrarlo entre cuatro pisos. Cisco escribe la misma dirección en tres grupos: <code>3c84.6a10.22f1</code>.</p>
+  <app-code title="En el switch central" [code]="mac1" lang="consola" />
+  <p>Aparece en el puerto Gi0/24, pero ese puerto no lleva a un equipo. El segundo comando muestra que del otro lado hay un switch: Piso2. La dirección se aprendió <strong>a través</strong> de él, así que se repite la pregunta ahí.</p>
+  <app-code title="En el switch del segundo piso" [code]="mac2" lang="consola" />
+  <p>Fa0/13 ya es un puerto de usuario. Con el plano de cableado se llega a un escritorio. El método siempre es el mismo: seguir la dirección de switch en switch hasta un puerto que no lleve a otro.</p>
+
+  <h2 id="errores">Caso 2: el enlace que enciende y no rinde</h2>
+  <p>El servidor de respaldo copia a 2 Mbps. La luz está verde y el ping contesta en 1 ms. Los contadores del puerto cuentan otra historia:</p>
+  <app-code title="Contadores del puerto" [code]="err" lang="consola" />
+  <p>Hay dos pistas. La primera es <code>Half-duplex</code>: en un enlace con un switch debería ser full. La segunda son 1711 <strong>colisiones tardías</strong>, que en una red sana son cero.</p>
+  <p>Alguien había fijado la tarjeta del servidor en «100 Mbps full». El switch, que negociaba, no obtuvo respuesta y eligió half. <strong>Solución:</strong> volver a dejar la tarjeta en automático. Después se ponen a cero los contadores con <code>clear counters</code> y se comprueba que no suban.</p>
+  <app-note title="Leer contadores">Un número grande no siempre es un problema actual. Puede haberse acumulado hace un año. Lo que importa es si <strong>sigue subiendo</strong>.</app-note>
+  <div class="tw"><table>
+    <thead><tr><th>Contador</th><th>Causa habitual</th></tr></thead>
+    <tbody>
+      <tr><th>CRC</th><td>Cable dañado, interferencia o dúplex distinto en cada extremo</td></tr>
+      <tr><th>Late collision</th><td>Dúplex distinto en cada extremo</td></tr>
+      <tr><th>Giants</th><td>Tramas más grandes que la MTU configurada</td></tr>
+      <tr><th>Output drops</th><td>Congestión: sale menos de lo que llega</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="vlan">Caso 3: separar ventas y caja</h2>
+  <p>Las cajas registradoras no deben compartir red con las computadoras de ventas. Hay un solo switch de 16 puertos y dos con velocidad gigabit. Se asignan los puertos 1 a 8 a Ventas y los 9 a 12 a Caja. El enlace hacia el router lleva las dos.</p>
+  <app-code title="Configuración" [code]="vlan" lang="consola" />
+  <p>Qué hace cada parte:</p>
+  <ul>
+    <li><code>vlan 10</code> crea la VLAN, y <code>name</code> le pone un nombre para las personas.</li>
+    <li><code>interface range</code> aplica lo mismo a varios puertos a la vez.</li>
+    <li><code>switchport access vlan 10</code> asigna esos puertos.</li>
+    <li><code>trunk allowed</code> deja pasar solo las VLAN necesarias.</li>
+  </ul>
+  <app-code title="Comprobación" [code]="brief" lang="consola" />
+  <p>Gi0/1 no aparece en la lista. No es un error: los puertos troncales no pertenecen a una sola VLAN y se consultan con <code>show interfaces trunk</code>. Los puertos 13 a 16 y Gi0/2 siguen en la VLAN 1. Como nadie los usa, lo prudente es apagarlos.</p>
+  <p>La prueba final tiene dos partes. Dos equipos de Ventas se responden el ping, y uno de Ventas no llega a uno de Caja. Comprobar que algo <strong>no</strong> funciona también es parte de la prueba.</p>
+
+  <h2 id="hexa">Caso 4: una trama a mano</h2>
+  <p>Una captura muestra solo los primeros bytes de una trama:</p>
+  <app-code title="Bytes en hexadecimal" [code]="hex" />
+  <div class="tw"><table>
+    <thead><tr><th>Bytes</th><th>Campo</th><th>Lectura</th></tr></thead>
+    <tbody>
+      <tr><th class="num">ff ff ff ff ff ff</th><td>Destino</td><td>Difusión: es para todos</td></tr>
+      <tr><th class="num">3c 84 6a 10 22 f1</th><td>Origen</td><td>El equipo del primer caso</td></tr>
+      <tr><th class="num">08 06</th><td>Tipo</td><td>ARP. Si fuera <code>08 00</code>, sería IPv4, y <code>86 dd</code>, IPv6</td></tr>
+    </tbody>
+  </table></div>
+  <p>Con 14 bytes ya se sabe quién habla, a quién y de qué. Una difusión de tipo ARP es, casi siempre, alguien que pregunta por una dirección IP.</p>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>La tabla MAC indica por qué puerto se llega, no necesariamente dónde está enchufado.</li>
+    <li>La luz de enlace prueba que hay conexión. Los contadores dicen si es buena.</li>
+    <li>Después de separar, comprueba lo que funciona y lo que ya no debe funcionar.</li>
+  </ul>
+</app-lesson>

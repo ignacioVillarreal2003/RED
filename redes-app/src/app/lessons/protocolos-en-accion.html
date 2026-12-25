@@ -1,0 +1,59 @@
+<app-lesson slug="protocolos-en-accion">
+  <p class="big">Un protocolo no es solo un formato. También dice qué recordar, cuánto esperar y qué hacer cuando la respuesta no llega.</p>
+
+  <h2 id="piezas">Tres piezas de todo protocolo</h2>
+  <p>Cuando leas sobre uno nuevo, busca siempre lo mismo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pieza</th><th>Pregunta</th><th>En una llamada telefónica</th><th>En TCP</th></tr></thead>
+    <tbody>
+      <tr><th>Sintaxis</th><td>¿Qué forma tiene el mensaje?</td><td>Palabras en un idioma</td><td>Un encabezado con campos en orden fijo</td></tr>
+      <tr><th>Semántica</th><td>¿Qué significa?</td><td>«¿Hola?» quiere decir «te escucho»</td><td>ACK 5001 es «recibí hasta el 5000»</td></tr>
+      <tr><th>Tiempo</th><td>¿Cuándo se habla y cuánto se espera?</td><td>Si nadie contesta, cuelgas</td><td>Si no llega la confirmación, retransmite</td></tr>
+    </tbody>
+  </table></div>
+  <p>Muchas fallas son de la tercera clase. Los dos equipos se entienden, pero uno se cansa de esperar antes de que el otro conteste.</p>
+
+  <h2 id="estado">Recordar o no recordar</h2>
+  <p>Un protocolo <strong>con estado</strong> guarda información entre un mensaje y el siguiente. TCP recuerda qué bytes confirmó cada lado. Uno <strong>sin estado</strong> trata cada mensaje como si fuera el primero: DNS contesta y se olvida.</p>
+  <p>Recordar permite ofrecer más garantías, y cuesta memoria. Olvidar es más barato y resiste mejor: si el servidor se reinicia, no se pierde nada. HTTP es un caso curioso. No guarda estado y viaja sobre TCP, que sí lo hace. Por eso las páginas usan cookies: es el navegador quien le recuerda al servidor quién eres.</p>
+
+  <h2 id="direcciones">Una dirección para cada capa</h2>
+  <p>El mismo mensaje lleva tres identificaciones a la vez, porque cada capa responde otra pregunta:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Dirección</th><th>Pregunta</th><th>¿Cambia en el camino?</th></tr></thead>
+    <tbody>
+      <tr><th>Transporte</th><td>Puerto</td><td>¿Qué programa?</td><td>No, salvo que haya NAT</td></tr>
+      <tr><th>Internet</th><td>Dirección IP</td><td>¿Qué equipo, en cualquier lugar?</td><td>No, salvo que haya NAT</td></tr>
+      <tr><th>Acceso a la red</th><td>Dirección MAC</td><td>¿Qué tarjeta, en este tramo?</td><td>Sí, en cada router</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los módulos que siguen recorren esta tabla de abajo hacia arriba. Si te pierdes, vuelve a ella.</p>
+
+  <h2 id="costo">Cuánto cable ocupan 1460 bytes</h2>
+  <app-figure title="Una trama completa en el cable" hint="Selecciona cada parte. Los números son bytes."><app-anatomy label="Partes de una trama" [parts]="frame" [blocks]="true" /></app-figure>
+  <p class="formula">1460 ÷ (1460 + 20 + 20 + 14 + 4 + 8 + 12) = 1460 ÷ 1538 ≈ 95 %</p>
+  <p>Por eso un enlace de 1000 Mbps no entrega más de unos 949 Mbps de datos. No falla nada: el resto son los sobres. Con mensajes cortos es peor. Enviar un solo byte con TCP ocupa 84 bytes de cable, porque Ethernet rellena las tramas hasta un mínimo.</p>
+
+  <h2 id="mtu">Cuando un paquete no cabe</h2>
+  <p>La <app-term t="MTU">MTU</app-term> de Ethernet es de 1500 bytes, pero un túnel o una VPN agregan su propio sobre y dejan menos lugar. Si a un router le llega un paquete IPv4 más grande que la MTU de la salida, puede ocurrir una de dos cosas:</p>
+  <ul>
+    <li>Lo <strong>fragmenta</strong>. Un paquete de 4000 bytes se divide en tres: 1480, 1480 y 1020 bytes de datos, cada uno con su encabezado de 20. El destino los une.</li>
+    <li>Si el paquete lleva la marca <strong>«no fragmentar»</strong>, lo descarta y avisa con un mensaje ICMP: «demasiado grande, el máximo es 1400».</li>
+  </ul>
+  <p>Los sistemas actuales prefieren lo segundo. Envían con la marca puesta y ajustan el tamaño según los avisos. En IPv6 los routers directamente no fragmentan.</p>
+  <app-note title="Una falla muy desconcertante">Si un firewall bloquea esos avisos, quien envía nunca se entera. Los mensajes pequeños pasan y los grandes desaparecen: la página empieza a cargar y se queda en blanco, o la VPN conecta y los archivos no se copian.</app-note>
+
+  <h2 id="captura">Ver las capas con tus ojos</h2>
+  <p>Un analizador como Wireshark muestra cada trama abierta en capas. Así aparece un pedido web, resumido:</p>
+  <app-code title="Una trama, de afuera hacia adentro" [code]="layers" />
+  <p>Se lee de arriba hacia abajo, en el orden en que se abren los sobres. Con la tabla anterior ya puedes contestar quién envía, a quién, a qué programa y qué pide. La MAC de destino no es la del servidor: es la del router, porque el servidor está en otra red.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Todo protocolo define forma, significado y tiempos.</li>
+    <li>Con estado hay más garantías; sin estado, más simplicidad.</li>
+    <li>Puerto, IP y MAC conviven en el mismo mensaje y responden preguntas distintas.</li>
+    <li>Los encabezados se llevan alrededor del 5 % en paquetes grandes y mucho más en los pequeños.</li>
+    <li>Lo que no cabe en la MTU se fragmenta o se descarta con aviso.</li>
+  </ul>
+</app-lesson>

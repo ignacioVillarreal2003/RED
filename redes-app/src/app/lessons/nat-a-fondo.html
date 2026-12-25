@@ -1,0 +1,63 @@
+<app-lesson slug="nat-a-fondo">
+  <p class="big">Todo lo que entra y sale pasa por un solo equipo, que además reescribe las direcciones. Conviene saber qué recuerda, cuándo se olvida y qué ocurre si se apaga.</p>
+
+  <h2 id="nombres">Cuatro nombres para no confundirse</h2>
+  <p>La documentación de Cisco usa dos preguntas. ¿El equipo está <strong>adentro o afuera</strong> (<em>inside</em>, <em>outside</em>)? ¿La dirección se ve desde <strong>adentro o desde afuera</strong> (<em>local</em>, <em>global</em>)?</p>
+  <app-figure title="La misma conversación, con sus nombres" hint="Selecciona cada equipo.">
+    <app-net-map label="Una computadora, un router con NAT y un servidor" [nodes]="nodes" [links]="links" [height]="230" />
+  </app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Nombre</th><th>En el ejemplo</th><th>En pocas palabras</th></tr></thead>
+    <tbody>
+      <tr><th>Inside local</th><td class="num">192.168.1.10</td><td>Mi equipo, como lo conozco yo</td></tr>
+      <tr><th>Inside global</th><td class="num">203.0.113.5</td><td>Mi equipo, como lo ve Internet</td></tr>
+      <tr><th>Outside global</th><td class="num">198.51.100.7</td><td>El otro, como lo ve Internet</td></tr>
+      <tr><th>Outside local</th><td class="num">198.51.100.7</td><td>El otro, como lo veo yo</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="memoria">Una memoria con fecha de vencimiento</h2>
+  <p>El router no guarda las traducciones para siempre. Cada una se borra si pasa un tiempo sin uso:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tráfico</th><th>Se borra después de</th></tr></thead>
+    <tbody>
+      <tr><th>TCP abierto</th><td>Horas. En Cisco, 24 por defecto</td></tr>
+      <tr><th>TCP cerrado</th><td>Alrededor de un minuto</td></tr>
+      <tr><th>UDP</th><td>Entre 30 segundos y 5 minutos, según el equipo</td></tr>
+    </tbody>
+  </table></div>
+  <p>TCP avisa cuando termina y UDP no, así que con UDP el router solo puede adivinar. Por eso las aplicaciones de voz envían un paquete pequeño cada pocos segundos aunque nadie hable: mantienen viva la traducción. Una sesión de SSH que se corta después de un rato sin tocar el teclado suele tener la misma causa.</p>
+
+  <h2 id="limite">¿Cuántos caben detrás de una dirección?</h2>
+  <p>Con <app-term t="PAT">PAT</app-term>, el router distingue conversaciones por el puerto, y hay unos 64 000 por protocolo. Una página moderna abre decenas de conexiones, así que en la práctica una dirección alcanza para cientos o unos pocos miles de usuarios activos.</p>
+  <p>El límite que aparece primero en una casa es otro: la memoria del router. Un modelo económico puede guardar unos miles de traducciones. Un programa de descargas entre pares abre cientos, y la navegación de todos se vuelve errática.</p>
+
+  <h2 id="encontrarse">Dos equipos escondidos que quieren hablar</h2>
+  <p>En una videollamada, los dos participantes suelen estar detrás de NAT. Ninguno puede recibir una conexión que no pidió. ¿Cómo se encuentran?</p>
+  <ol>
+    <li>Cada uno pregunta a un servidor público, llamado <strong>STUN</strong>: «¿con qué dirección y puerto me ves?».</li>
+    <li>Intercambian esos datos a través del servicio de llamadas.</li>
+    <li>Los dos envían a la vez. Para cada router, lo que llega parece la respuesta a algo que salió, y lo deja pasar.</li>
+  </ol>
+  <p>La técnica se llama <em>hole punching</em>. Si alguno de los NAT es demasiado estricto, la llamada pasa por un servidor intermediario, llamado <strong>TURN</strong>: funciona, con más demora y más costo.</p>
+
+  <h2 id="vuelta">La vuelta en U</h2>
+  <p>Publicas un servidor de tu casa con un <app-term t="Reenvío de puertos">reenvío de puertos</app-term>. Desde la calle funciona. Desde tu propio Wi-Fi, con el mismo nombre, no abre. El paquete sale hacia la dirección pública, que es la del propio router, y muchos no saben devolverlo hacia adentro. A esa capacidad se la llama <em>hairpin NAT</em> o <em>NAT loopback</em>. Si tu router no la tiene, la alternativa es que el DNS interno conteste con la dirección privada.</p>
+
+  <h2 id="fhrp">Que la puerta no sea un punto débil</h2>
+  <p>Cada equipo conoce una sola puerta de enlace. Si ese router se apaga, no buscará otro aunque lo tenga al lado. La solución es que dos routers compartan una <strong>dirección virtual</strong>:</p>
+  <app-figure title="Dos routers, una puerta" hint="Selecciona cada equipo.">
+    <app-net-map label="Dos routers que comparten una dirección virtual" [nodes]="gw" [links]="gwLinks" [height]="340" [mobileHeight]="560" />
+  </app-figure>
+  <p>Estos protocolos se conocen como FHRP. <strong>HSRP</strong> es de Cisco y <strong>VRRP</strong> es un estándar abierto. El cambio tarda pocos segundos, y los equipos no se enteran: la dirección y la MAC virtual siguen siendo las mismas.</p>
+
+  <app-note kind="precision">NAT no es un firewall. Que nadie pueda entrar sin que lo pidan es un efecto secundario de la tabla, no una decisión de seguridad. No revisa lo que sale, no distingue programas y se perfora con un simple reenvío. El firewall es otra función, aunque esté en la misma caja.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Inside y outside dicen dónde está el equipo; local y global, desde dónde se mira.</li>
+    <li>Las traducciones vencen, y las de UDP, muy pronto.</li>
+    <li>STUN y TURN permiten que dos equipos detrás de NAT se comuniquen.</li>
+    <li>HSRP y VRRP dan respaldo a la puerta de enlace con una dirección virtual.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,69 @@
+<app-lesson slug="subredes-a-medida-vlsm">
+  <p class="big">Dividir una red en partes iguales es fácil y casi nunca es lo que hace falta. Nadie tiene cuatro áreas con la misma cantidad de equipos.</p>
+
+  <h2 id="iguales">Primero, partes iguales</h2>
+  <p>Cada bit que pasa de host a red duplica la cantidad de subredes y reduce a la mitad su tamaño. Partiendo de una /24:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Bits prestados</th><th>Prefijo</th><th>Subredes</th><th>Equipos en cada una</th></tr></thead>
+    <tbody class="num">
+      <tr><th>1</th><td>/25</td><td>2</td><td>126</td></tr>
+      <tr><th>2</th><td>/26</td><td>4</td><td>62</td></tr>
+      <tr><th>3</th><td>/27</td><td>8</td><td>30</td></tr>
+      <tr><th>4</th><td>/28</td><td>16</td><td>14</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si necesitas 5 subredes, prestas 3 bits: 2 dan solo 4. Sobran tres subredes, que quedan de reserva.</p>
+
+  <h2 id="problema">El problema de las partes iguales</h2>
+  <p>Hay una red, 192.168.50.0/24, y cuatro necesidades: Ventas con 100 equipos, Diseño con 50, Caja con 25 y un enlace entre dos routers, que usa 2 direcciones. Son 177. En una /24 caben 254.</p>
+  <p>Con partes iguales no hay salida. Cuatro subredes son /26, y en 62 lugares no entran los 100 de Ventas. Si se agrandan, no alcanzan para todos. El total cabe, pero la forma no.</p>
+
+  <h2 id="vlsm">Prefijos distintos en la misma red</h2>
+  <p><strong>VLSM</strong>, máscara de subred de longitud variable, permite que cada subred tenga su propio prefijo. El método tiene una sola regla de oro: <strong>de mayor a menor</strong>.</p>
+  <ol>
+    <li>Ordena las necesidades de mayor a menor.</li>
+    <li>Para cada una, busca el prefijo más ajustado.</li>
+    <li>Colócala justo donde terminó la anterior.</li>
+  </ol>
+  <app-figure title="192.168.50.0/24 a medida" hint="Selecciona cada bloque."><app-anatomy label="Reparto de la red" [parts]="blocks" [blocks]="true" /></app-figure>
+  <p>¿Por qué de mayor a menor? Porque un bloque solo puede empezar en un múltiplo de su tamaño. Una /25 empieza en .0 o en .128, y en ningún otro lugar. Si pones primero el enlace en la .0, arruinas una mitad completa.</p>
+  <app-note kind="precision">Que un bloque quepa no alcanza: tiene que estar <strong>alineado</strong>. 192.168.50.32/26 no es una subred. Una /26 empieza en 0, 64, 128 o 192, y la dirección .32 está dentro de la primera.</app-note>
+
+  <h2 id="enlaces">Enlaces de dos: /30 y /31</h2>
+  <p>Entre dos routers solo hay dos direcciones en uso. Una /30 ofrece justo dos, y gasta cuatro. En esos enlaces también se admite la <strong>/31</strong>: como no hay nadie más, no hacen falta ni dirección de red ni de difusión, y las dos sirven. Es una excepción a la regla de restar dos, definida en la RFC 3021.</p>
+  <p>Una <strong>/32</strong> es una sola dirección. Se usa para nombrar a un equipo exacto en una regla o en una ruta.</p>
+
+  <h2 id="resumir">El camino inverso: resumir</h2>
+  <p>Si varias subredes contiguas están detrás del mismo router, los demás no necesitan cuatro rutas. Buscan los bits que todas comparten:</p>
+  <app-code title="Cuatro redes /24 y sus bits en común" [code]="sum" />
+  <p>Las cuatro coinciden en los primeros 22 bits, así que se anuncian como <strong>10.1.0.0/22</strong>. Es lo que hace un proveedor con las redes de sus clientes, y la razón por la que Internet entra en la memoria de un router.</p>
+  <p>Funciona si el grupo es potencia de dos, es contiguo y está alineado. 10.1.1.0 a 10.1.4.0 también son cuatro redes seguidas, pero no se resumen en una sola.</p>
+
+  <h2 id="reservas">Más bloques que conviene reconocer</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Bloque</th><th>Para qué está reservado</th></tr></thead>
+    <tbody>
+      <tr><th class="num">100.64.0.0/10</th><td>Proveedores que comparten una dirección pública entre clientes (<app-term t="CGNAT">CGNAT</app-term>)</td></tr>
+      <tr><th class="num">192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24</th><td>Ejemplos en libros y manuales. Los usa este curso</td></tr>
+      <tr><th class="num">198.18.0.0/15</th><td>Pruebas de rendimiento entre equipos</td></tr>
+      <tr><th class="num">0.0.0.0/8</th><td>«Este equipo», antes de tener dirección</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="buenplan">Qué hace bueno a un plan</h2>
+  <ul>
+    <li><strong>Deja espacio.</strong> Calcula con el crecimiento, no con lo de hoy.</li>
+    <li><strong>Se puede leer.</strong> Si la VLAN 30 usa 10.4.30.0/24, cualquiera entiende la dirección.</li>
+    <li><strong>Se puede resumir.</strong> Un bloque por sede, y adentro, sus subredes.</li>
+    <li><strong>Está escrito.</strong> Una planilla con red, uso, puerta de enlace y responsable evita la mayoría de las superposiciones.</li>
+  </ul>
+  <p>El primer punto y VLSM parecen contradecirse. Con direcciones privadas hay lugar de sobra, y suele preferirse /24 para todo porque es más fácil de leer. El ajuste fino importa cuando el espacio es escaso, como con direcciones públicas.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada bit prestado duplica las subredes y divide su tamaño por dos.</li>
+    <li>VLSM asigna a cada subred el prefijo que necesita, de mayor a menor.</li>
+    <li>Un bloque siempre empieza en un múltiplo de su tamaño.</li>
+    <li>Las redes contiguas y alineadas se resumen en una sola ruta.</li>
+  </ul>
+</app-lesson>

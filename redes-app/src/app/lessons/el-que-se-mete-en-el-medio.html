@@ -1,0 +1,22 @@
+<app-lesson slug="el-que-se-mete-en-el-medio">
+  <p class="big">Nadie comprueba las respuestas ARP. En una red compartida, eso permite que un equipo se haga pasar por otro. Conocer el mecanismo es la forma de reconocerlo y defenderse.</p>
+
+  <h2 id="escena">El desvío y las defensas</h2>
+  <app-figure title="El desvío y las defensas" hint="Mira las dos tablas de arriba. Activa las defensas de a una."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cómo notarlo</h2>
+  <p>En <code>arp -a</code>, dos direcciones IP con la misma MAC son una señal, sobre todo si una es la del router. Hay excepciones legítimas, así que conviene comparar con la etiqueta del equipo.</p>
+  <p>En una red pública, la mejor defensa es usar solo sitios con HTTPS, no aceptar advertencias de certificados y, si hace falta, una VPN.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Hacer esto en una red ajena es un delito en la mayoría de los países. La simulación explica el efecto y no muestra herramientas.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>ARP no verifica quién responde.</li>
+    <li>El cifrado protege el contenido aunque haya desvío.</li>
+    <li>El switch puede comparar los avisos con los datos de DHCP.</li>
+  </ul>
+</app-lesson>

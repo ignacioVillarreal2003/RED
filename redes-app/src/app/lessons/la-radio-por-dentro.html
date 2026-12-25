@@ -1,0 +1,62 @@
+<app-lesson slug="la-radio-por-dentro">
+  <p class="big">Cuatro rayitas y, aun así, el video se corta. Las rayitas dicen cuánto se oye al router. No dicen cuánto ruido hay ni cuántos quieren hablar a la vez.</p>
+
+  <h2 id="decibelios">Medir la señal: dBm</h2>
+  <p>La potencia que recibe un teléfono es minúscula, y varía miles de veces entre un lugar y otro. Por eso se usa una escala comprimida, el <strong>dBm</strong>. En Wi-Fi los valores son negativos: cuanto más cerca de cero, mejor.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Señal</th><th>Qué permite</th></tr></thead>
+    <tbody>
+      <tr><th class="num">−50 dBm</th><td>Excelente: estás cerca del router</td></tr>
+      <tr><th class="num">−60 dBm</th><td>Muy buena para cualquier uso</td></tr>
+      <tr><th class="num">−67 dBm</th><td>Límite recomendado para video y llamadas</td></tr>
+      <tr><th class="num">−75 dBm</th><td>Páginas y mensajes, con esperas</td></tr>
+      <tr><th class="num">−85 dBm</th><td>Se conecta, pero casi no sirve</td></tr>
+    </tbody>
+  </table></div>
+  <p>Dos reglas permiten hacer cuentas sin calculadora:</p>
+  <ul>
+    <li><strong>3 dB menos</strong> es la mitad de la potencia.</li>
+    <li><strong>10 dB menos</strong> es la décima parte.</li>
+  </ul>
+  <p>De −50 a −70 dBm hay 20 dB: llega cien veces menos potencia. Y aun así funciona. Las radios son muy sensibles.</p>
+
+  <h2 id="ruido">Lo que importa es la diferencia con el ruido</h2>
+  <p>En un café lleno no alcanza con que tu amigo hable fuerte: tiene que hablar más fuerte que los demás. La <strong>relación señal-ruido</strong>, o SNR, es esa diferencia.</p>
+  <p class="formula">señal −65 dBm, ruido −90 dBm → SNR = 25 dB</p>
+  <p>Con 25 dB o más, el Wi-Fi usa sus velocidades altas. Cerca de 10 dB baja al mínimo. Por eso dos lugares con las mismas rayitas pueden rendir muy distinto: uno tiene ruido de fondo y el otro no.</p>
+
+  <h2 id="obstaculos">Frecuencia, alcance y paredes</h2>
+  <p>Una onda de 2.4 GHz mide unos 12.5 cm y una de 5 GHz, unos 6. A igual distancia, la más corta llega con menos fuerza y atraviesa peor los materiales. Valores orientativos de lo que se pierde en cada obstáculo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Obstáculo</th><th>2.4 GHz</th><th>5 GHz</th></tr></thead>
+    <tbody>
+      <tr><th>Panel de yeso</th><td class="num">3 dB</td><td class="num">4 dB</td></tr>
+      <tr><th>Pared de ladrillo</th><td class="num">6 dB</td><td class="num">10 dB</td></tr>
+      <tr><th>Losa de hormigón</th><td class="num">12 dB</td><td class="num">20 dB o más</td></tr>
+      <tr><th>Metal o espejo</th><td>Refleja casi todo</td><td>Refleja casi todo</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una losa de hormigón quita más señal que duplicar la distancia, que cuesta unos 6 dB al aire libre. De ahí el consejo de poner el router en un lugar central y sin una losa de por medio.</p>
+
+  <h2 id="turnos">Turnarse sin verse</h2>
+  <p>En un canal Wi-Fi solo puede transmitir un equipo por vez, y nadie reparte los turnos. Se usa un método llamado <strong>CSMA/CA</strong>: escuchar antes de hablar y esperar un tiempo al azar.</p>
+  <app-figure title="Dos equipos, un canal" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="La laptop y el teléfono se turnan para transmitir" /></app-figure>
+  <p>Escuchar, esperar y confirmar cuesta tiempo. Por eso el rendimiento real suele rondar la mitad de la velocidad que muestra el equipo. Y como todos comparten el turno, un aparato lejano y lento retrasa a los demás: tarda más en decir lo mismo.</p>
+  <app-note title="El nodo oculto">Dos equipos en puntas opuestas de la casa pueden oír al router y no oírse entre sí. Los dos creen que el canal está libre, transmiten a la vez y chocan en el router. Es una causa típica de lentitud con buena señal.</app-note>
+
+  <h2 id="moverse">Cambiar de antena sin cortar</h2>
+  <p>En una red celular, la red mide tu señal y ordena el paso de una torre a otra. Es el <em>handover</em>, y por eso una llamada sobrevive a un viaje en auto.</p>
+  <p>En Wi-Fi es al revés: decide el dispositivo, y muchos se aferran al primer punto de acceso aunque haya otro más cerca. El cambio, o <em>roaming</em>, exige que todos los puntos usen el mismo <app-term t="SSID">SSID</app-term> y la misma contraseña. Se nota menos cuando los equipos admiten 802.11k, v y r, que son estándares para acelerar ese paso.</p>
+  <p>En el mundo celular, «roaming» significa otra cosa: usar la red de otra compañía cuando la tuya no llega, por ejemplo en el extranjero.</p>
+
+  <h2 id="saltos">Bluetooth esquiva</h2>
+  <p>Bluetooth comparte la banda de 2.4 GHz con el Wi-Fi, y su estrategia es no quedarse quieto. Divide la banda en 79 canales angostos, o 40 en la versión de bajo consumo, y salta entre ellos hasta 1600 veces por segundo. Si un canal está ocupado, lo anota y deja de usarlo. Un choque estropea una fracción de milisegundo de audio, que se repite antes de que lo notes.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La señal se mide en dBm. Cerca de −50 es excelente y por debajo de −75, pobre.</li>
+    <li>Lo decisivo es la diferencia entre señal y ruido.</li>
+    <li>Más frecuencia permite más velocidad y tiene menos alcance.</li>
+    <li>El canal se comparte por turnos, y quien está lejos ocupa más tiempo.</li>
+  </ul>
+</app-lesson>

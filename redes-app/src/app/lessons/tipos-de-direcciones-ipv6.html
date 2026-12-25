@@ -1,0 +1,57 @@
+<app-lesson slug="tipos-de-direcciones-ipv6">
+  <p class="big">Tu computadora probablemente tiene cuatro direcciones IPv6 en la misma tarjeta. No es un error: cada una sirve para algo, y la primera cifra ya dice para qué.</p>
+
+  <h2 id="tipos">Las primeras cifras lo dicen todo</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Empieza con</th><th>Tipo</th><th>Hasta dónde llega</th><th>Parecido en IPv4</th></tr></thead>
+    <tbody>
+      <tr><th class="num">2 o 3</th><td>Global</td><td>Toda Internet</td><td>Dirección pública</td></tr>
+      <tr><th class="num">fe80</th><td>Enlace local</td><td>Solo la red local. No cruza ningún router</td><td>169.254, pero siempre presente</td></tr>
+      <tr><th class="num">fc o fd</th><td>Local única</td><td>Dentro de la organización</td><td>Dirección privada</td></tr>
+      <tr><th class="num">ff</th><td>Multidifusión</td><td>Un grupo</td><td>224 a 239</td></tr>
+      <tr><th class="num">::1</th><td>Bucle local</td><td>El propio equipo</td><td>127.0.0.1</td></tr>
+      <tr><th class="num">2001:db8</th><td>Documentación</td><td>Ninguna parte: es para ejemplos</td><td>192.0.2.0/24</td></tr>
+    </tbody>
+  </table></div>
+  <p>Falta un tipo: la difusión. <strong>En IPv6 no existe.</strong> Su lugar lo ocupan grupos de multidifusión, como <code>ff02::1</code>, que son todos los equipos del enlace, y <code>ff02::2</code>, que son solo los routers.</p>
+
+  <h2 id="partes">Tres partes, cortes cómodos</h2>
+  <app-figure title="Una dirección global" hint="Selecciona cada parte."><app-anatomy label="Partes de una dirección global IPv6" [parts]="gua" [blocks]="true" /></app-figure>
+  <p>Una red local usa <strong>/64</strong>, siempre. No importa si tiene dos equipos o dos mil. Parece un desperdicio y es una decisión: con 64 bits para el equipo, nadie vuelve a calcular si caben, y cada uno puede formar su dirección sin chocar.</p>
+  <p>Al dividir, se trabaja sobre el hexteto de subred. Es contar en hexadecimal: 2001:db8:a:<strong>1</strong>::/64, 2001:db8:a:<strong>2</strong>::/64, y así.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Bloque recibido</th><th>Redes /64 que contiene</th><th>Quién lo recibe</th></tr></thead>
+    <tbody>
+      <tr><th class="num">/48</th><td class="num">65 536</td><td>Una organización</td></tr>
+      <tr><th class="num">/56</th><td class="num">256</td><td>Una casa o un comercio</td></tr>
+      <tr><th class="num">/64</th><td class="num">1</td><td>Una sola red: no se puede dividir más</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="slaac">Configurarse sin que nadie reparta</h2>
+  <p>Con <strong>SLAAC</strong>, configuración automática sin estado, el router anuncia el prefijo y cada equipo completa el resto:</p>
+  <app-figure title="Un equipo se configura solo" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="Configuración automática con SLAAC" /></app-figure>
+  <p>«Sin estado» quiere decir que nadie lleva una lista de quién tiene qué dirección. Si una empresa necesita esa lista, usa DHCPv6. El anuncio del router le indica a cada equipo cuál de los dos métodos seguir.</p>
+
+  <h2 id="eui">De la MAC al identificador</h2>
+  <p>Una manera de formar los 64 bits del equipo es EUI-64, que estira los 48 de la MAC:</p>
+  <app-code title="EUI-64, paso a paso" [code]="eui" />
+  <p>Tiene un problema de privacidad. El identificador sería el mismo en tu casa, en el café y en el trabajo, y permitiría seguirte. Por eso los sistemas actuales usan uno aleatorio, y agregan <strong>direcciones temporales</strong> que cambian cada tanto. El <code>ff:fe</code> en el medio delata a EUI-64: lo verás sobre todo en routers y servidores.</p>
+
+  <h2 id="ndp">Adiós, ARP</h2>
+  <p>Para averiguar la MAC de un vecino, IPv6 usa <strong>NDP</strong>, la detección de vecinos, con mensajes ICMPv6. Pregunta por multidifusión a un grupo que depende de los últimos 24 bits de la dirección buscada. En la práctica, solo se entera el equipo indicado.</p>
+  <p>NDP también encuentra routers y detecta direcciones duplicadas. De ahí una consecuencia para quien configura firewalls: <strong>bloquear todo ICMPv6 rompe IPv6</strong>. En IPv4 se podía vivir sin ICMP; aquí no.</p>
+
+  <h2 id="gateway">Una puerta de enlace que empieza con fe80</h2>
+  <p>Sorprende la primera vez: la puerta de enlace que muestra <code>ipconfig</code> suele ser <code>fe80::1</code> o parecida. Es correcto. El router está en tu misma red, y para entregarle una trama alcanza con su dirección de enlace local. Los routers también la usan entre ellos.</p>
+  <app-note kind="precision">Que un equipo tenga una dirección global no significa que cualquiera pueda entrar. Ya no hay NAT que lo esconda, pero el firewall del router sigue ahí, y de fábrica debería rechazar las conexiones que nadie pidió.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>2 o 3 es global, fe80 es de enlace local, fd es interna y ff es un grupo.</li>
+    <li>Una red local usa /64. Un /48 contiene 65 536 redes.</li>
+    <li>Con SLAAC, el router da el prefijo y el equipo pone el resto.</li>
+    <li>NDP reemplaza a ARP y depende de ICMPv6.</li>
+    <li>En IPv6 no hay difusión.</li>
+  </ul>
+</app-lesson>

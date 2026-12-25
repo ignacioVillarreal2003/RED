@@ -1,0 +1,21 @@
+<app-lesson slug="bajar-por-ipv6">
+  <p class="big">Se suele decir que IPv6 tiene muchísimas direcciones. La cifra no ayuda a entender nada. Bajar peldaño por peldaño, sí.</p>
+
+  <h2 id="escena">Una dirección como una escalera</h2>
+  <app-figure title="Una dirección como una escalera" hint="Mueve el control. Cada peldaño es un dígito hexadecimal, es decir, cuatro bits."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué se corta cada cuatro bits</h2>
+  <p>Un dígito hexadecimal son cuatro bits. Si los prefijos terminan en múltiplos de cuatro, como /32, /48, /56 o /64, el límite coincide con un dígito y se lee a simple vista. En IPv4 un /26 obliga a hacer cuentas.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los tamaños indicados son los habituales, no obligatorios. La dirección usa 2001:db8::/32, el bloque reservado para ejemplos.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada dígito divide el espacio en 16.</li>
+    <li>Un /64 es una red.</li>
+    <li>La mitad de la dirección identifica al equipo.</li>
+  </ul>
+</app-lesson>

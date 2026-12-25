@@ -1,0 +1,49 @@
+<app-lesson slug="casos-velocidad-y-datos">
+  <p class="big">«Internet anda lento» puede significar cuatro cosas distintas. Con una cuenta corta se averigua cuál es.</p>
+
+  <h2 id="descarga">Caso 1: la descarga que tarda el triple</h2>
+  <p>Mariana contrató 300 Mbps y descarga un juego de 50 GB por Wi-Fi. Calculó que tardaría unos veinte minutos. Lleva una hora.</p>
+  <h3>La cuenta esperada</h3>
+  <p class="formula">50 GB = 50 000 MB × 8 = 400 000 Mb<br>400 000 Mb ÷ 300 Mbps = 1333 s ≈ 22 minutos</p>
+  <p>Su cálculo es correcto. Ahora, al revés: si tardó una hora, ¿a qué velocidad bajó?</p>
+  <p class="formula">400 000 Mb ÷ 3600 s ≈ 111 Mbps</p>
+  <h3>Dónde se pierde el resto</h3>
+  <p>Falta un dato, y se consigue con una prueba: conectar la computadora al router con un cable y medir otra vez.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Resultado por cable</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><th>Cerca de 300 Mbps</th><td>El <app-term t="Cuello de botella">cuello de botella</app-term> es el Wi-Fi: acercarse al router, usar 5 GHz o dejar el cable</td></tr>
+      <tr><th>También unos 110 Mbps</th><td>El límite está en el proveedor, en el servidor del juego o en un equipo viejo</td></tr>
+      <tr><th>Clavado cerca de 95 Mbps</th><td>Un cable dañado o un puerto de 100 Mbps</td></tr>
+    </tbody>
+  </table></div>
+  <p>El tercer resultado es muy revelador. Un valor que se queda justo debajo de 100 casi nunca es casualidad.</p>
+
+  <h2 id="juego">Caso 2: 500 megas y el juego va a saltos</h2>
+  <p>Leo juega en línea con una conexión de 500 Mbps. Por la tarde, cuando su hermana sube videos, el juego se vuelve imposible. Un juego en línea usa menos de 1 Mbps, así que la capacidad no puede ser el problema. Mide la latencia dos veces:</p>
+  <app-code title="Con la red en reposo" [code]="idle" lang="consola" />
+  <app-code title="Durante la subida" [code]="busy" lang="consola" />
+  <p>La distancia al servidor no cambió: los primeros 18 ms siguen ahí. Los otros 250 son <strong>cola</strong>. La subida del plan es mucho menor que la bajada, los videos la llenan y los paquetes del juego esperan detrás.</p>
+  <p><strong>Solución.</strong> Limitar la velocidad de subida en el programa de su hermana, o activar en el router la función que reparte la cola con justicia. Suele llamarse QoS o SQM. Contratar 1000 Mbps no ayudaría si la subida queda igual.</p>
+
+  <h2 id="copia">Caso 3: la copia de seguridad que no termina</h2>
+  <p>Una fotógrafa quiere copiar 20 GB a la nube cada noche. Su plan dice «200 Mbps».</p>
+  <p>El número grande de la publicidad es la bajada. En la letra chica figura la subida: 10 Mbps.</p>
+  <p class="formula">20 GB × 8 = 160 000 Mb<br>160 000 Mb ÷ 10 Mbps = 16 000 s ≈ 4 h 27 min</p>
+  <p>Cabe en una noche, pero sin margen: con 40 GB ya no termina antes de la mañana. Tiene tres salidas, de la más barata a la más cara: copiar solo lo que cambió, dejar una copia completa en un disco local, o pasar a fibra simétrica. Con 200 Mbps de subida, los mismos 20 GB tardarían unos 13 minutos.</p>
+
+  <h2 id="llamada">Caso 4: la voz robótica</h2>
+  <p>En una videollamada, la voz se entrecorta. La velocidad es buena y el promedio de latencia, también. Cinco mediciones seguidas dan 20, 22, 21, 95 y 20 ms.</p>
+  <p>El promedio es de 35.6 ms, un valor excelente. Pero mira cuánto cambia cada medición respecto de la anterior:</p>
+  <p class="formula">2 + 1 + 74 + 75 = 152 → 152 ÷ 4 = 38 ms de jitter</p>
+  <p>Para una llamada se busca que esa variación no pase de unos 30 ms. El promedio escondía el problema: un paquete que llega 75 ms tarde ya no sirve, porque su momento de sonar pasó.</p>
+  <app-note title="La moraleja">Un promedio resume, y al resumir oculta. Mira siempre también el valor máximo.</app-note>
+
+  <h2 id="resumen">Cómo encarar el próximo caso</h2>
+  <ol>
+    <li>Pasa todo a la misma unidad. Los archivos van en bytes y los enlaces, en bits.</li>
+    <li>Calcula cuánto debería tardar y compáralo con lo que tarda.</li>
+    <li>Distingue el tipo de problema: ¿falta capacidad, sobra espera o hay variación?</li>
+    <li>Cambia una sola cosa, como cable por Wi-Fi, y mide otra vez.</li>
+  </ol>
+</app-lesson>

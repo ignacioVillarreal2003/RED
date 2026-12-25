@@ -1,0 +1,53 @@
+<app-lesson slug="casos-ipv6-en-la-practica">
+  <p class="big">IPv6 asusta por el largo de sus direcciones. Al trabajar con él ocurre lo contrario: casi todo se decide mirando las primeras cifras.</p>
+
+  <h2 id="leer">Caso 1: ¿cuántas direcciones tiene este equipo?</h2>
+  <app-code title="ipconfig en una red con las dos versiones" [code]="ip" />
+  <div class="tw"><table>
+    <thead><tr><th>Dirección</th><th>Tipo</th><th>Para qué la usa</th></tr></thead>
+    <tbody>
+      <tr><th class="num">2001:db8:a:20:91c4…</th><td>Global, estable</td><td>Que otros lo encuentren</td></tr>
+      <tr><th class="num">2001:db8:a:20:4df1…</th><td>Global, temporal</td><td>Navegar, sin que lo reconozcan por la dirección</td></tr>
+      <tr><th class="num">fe80::91c4…%12</th><td>Enlace local</td><td>Hablar con el router y con los vecinos</td></tr>
+      <tr><th class="num">192.168.20.34</th><td>IPv4 privada</td><td>Llegar a lo que todavía no tiene IPv6</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las dos globales comparten los primeros cuatro hextetos, 2001:db8:a:20. Es la red, y confirma que el prefijo llegó bien. No aparece <code>ff:fe</code> en ninguna: los identificadores son aleatorios.</p>
+  <p>Este equipo tiene <app-term t="Doble pila">doble pila</app-term>. Si un sitio ofrece las dos versiones, el navegador prueba ambas casi a la vez y se queda con la que responda antes, con una pequeña ventaja para IPv6. Por eso una falla en una versión muchas veces pasa inadvertida, o se nota solo como una pausa breve.</p>
+
+  <h2 id="plan">Caso 2: repartir un /48</h2>
+  <p>Una universidad recibe 2001:db8:a::/48. Tiene 3 edificios, hasta 10 pisos en cada uno y varias redes por piso. Hay 16 bits para las subredes, es decir, cuatro dígitos hexadecimales. En lugar de numerar en orden, cada dígito puede <strong>significar</strong> algo:</p>
+  <p class="formula">2001:db8:a:EPUU::/64 → E edificio, P piso, UU uso</p>
+  <div class="tw"><table>
+    <thead><tr><th>Red</th><th>Se lee</th></tr></thead>
+    <tbody>
+      <tr><th class="num">2001:db8:a:1310::/64</th><td>Edificio 1, piso 3, uso 10: docentes</td></tr>
+      <tr><th class="num">2001:db8:a:1320::/64</th><td>Edificio 1, piso 3, uso 20: estudiantes</td></tr>
+      <tr><th class="num">2001:db8:a:2a10::/64</th><td>Edificio 2, piso 10 (la A), docentes</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cada edificio se resume con su primer dígito: todo el edificio 1 es <code>2001:db8:a:1000::/52</code>. Una sola ruta para cada uno y una sola regla de firewall. En IPv4 este lujo sería impensable; aquí sobra lugar.</p>
+
+  <h2 id="router">Caso 3: activar IPv6 en un router</h2>
+  <app-code title="Configuración en Cisco" [code]="cfg" lang="consola" />
+  <ul>
+    <li><code>ipv6 unicast-routing</code> es la línea que se olvida. Sin ella, el router tiene direcciones IPv6 pero no reenvía ni anuncia el prefijo.</li>
+    <li>La dirección de enlace local se fija en <code>fe80::1</code> para que sea fácil de recordar. Puede repetirse en cada interfaz, porque cada una es otro enlace.</li>
+    <li>No hay máscara. El prefijo va con la dirección.</li>
+  </ul>
+  <p>En cuanto la interfaz se activa, los equipos de esa red reciben el anuncio y se configuran solos. No hizo falta DHCP.</p>
+
+  <h2 id="falla">Caso 4: navega, pero algunos sitios tardan</h2>
+  <p>Después de un cambio, ciertas páginas demoran unos segundos en arrancar y luego van bien. Con las dos versiones activas, la sospecha es que IPv6 está a medias. Se prueba de cerca a lejos:</p>
+  <app-code title="Tres pings y una tabla" [code]="pings" lang="consola" />
+  <p>El equipo está bien y llega al router. La falla está más allá: el router anuncia un prefijo, pero no tiene ruta IPv6 hacia el proveedor. Los equipos creen que tienen salida, lo intentan y, al no obtener respuesta, pasan a IPv4. Esa espera es la demora.</p>
+  <p><strong>Solución.</strong> Revisar la ruta predeterminada <code>::/0</code> en el router. Desactivar IPv6 en cada equipo escondería el síntoma y dejaría el problema.</p>
+  <app-note title="El %12">Todas las tarjetas usan direcciones fe80, así que hay que decir por cuál salir. El número después del <code>%</code> es la interfaz de <strong>tu</strong> equipo. En Linux se escribe el nombre: <code>fe80::1%eth0</code>.</app-note>
+
+  <h2 id="resumen">Lo que se repite</h2>
+  <ul>
+    <li>Mira primero el tipo de dirección y después compara los primeros cuatro hextetos.</li>
+    <li>Aprovecha los dígitos de subred para que la dirección se pueda leer.</li>
+    <li>Con doble pila, prueba cada versión por separado: <code>ping -4</code> y <code>ping -6</code>.</li>
+  </ul>
+</app-lesson>
