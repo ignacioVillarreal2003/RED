@@ -1,0 +1,45 @@
+<app-lesson slug="casos-ipv6-llega-a-la-sede">
+  <p class="big">Halimah activó IPv6 en la empresa. La primera semana trajo cuatro consultas. En ninguna había un cable cortado. Lee la salida y busca la causa antes de seguir.</p>
+
+  <h2 id="mudo">Caso 1: un router que no se presenta</h2>
+  <p>En la red de servidores se conectó un equipo de prueba en automático. Solo tiene una dirección fe80. El ping a <code>fe80::1</code> funciona, así que R1 está ahí.</p>
+  <app-code title="La interfaz de R1 en esa red" lang="consola" [code]="mudo" />
+  <p><strong>La pista.</strong> La interfaz está activa y las direcciones son correctas. En la lista de grupos hay algo que falta: <code>FF02::2</code>, el de todos los routers.</p>
+  <p><strong>Diagnóstico.</strong> R1 tiene IPv6 y no lo enruta. Nadie ejecutó <code>ipv6 unicast-routing</code>. Para la red es un equipo más: contesta al ping, y no anuncia el prefijo ni reenvía.</p>
+  <p><strong>Solución.</strong> Una sola orden en configuración global. A los pocos segundos el equipo de prueba tiene su dirección 2001:db8:50:100.</p>
+
+  <h2 id="telefonos">Caso 2: las portátiles navegan y los teléfonos no</h2>
+  <p>Halimah prueba una red solo con IPv6. Las portátiles con Windows funcionan. Los teléfonos Android muestran una dirección global correcta, se conectan al Wi-Fi y no abren ninguna página.</p>
+  <app-code title="Cómo se anuncia la red" lang="consola" [code]="dns" />
+  <p><strong>La pista.</strong> Si hay dirección y hay salida, queda el DNS. El indicador O manda a pedirlo por DHCPv6. Windows lo hace. Android no usa DHCPv6 para eso.</p>
+  <p><strong>Diagnóstico.</strong> Los teléfonos no tienen servidor DNS. Un ping a una dirección numérica, desde una aplicación de red, lo confirma: responde.</p>
+  <p><strong>Solución.</strong> Incluir el DNS en el propio anuncio, que todos los sistemas actuales entienden:</p>
+  <app-code title="El DNS viaja con el anuncio" lang="consola" [code]="arreglo" />
+  <p>El servidor DHCPv6 puede quedarse. Los dos entregan el mismo dato y no se molestan.</p>
+
+  <h2 id="intruso">Caso 3: la segunda puerta</h2>
+  <p>Desde el almuerzo, a Musa y a otras personas de la oficina algunos sitios les tardan medio minuto en abrir. A ratos todo va bien.</p>
+  <app-code title="La portátil de Musa" lang="consola" [code]="intruso" />
+  <p><strong>La pista.</strong> Hay dos puertas de enlace y una dirección que empieza con <code>fd</code>. Halimah nunca usó direcciones locales únicas.</p>
+  <p><strong>Diagnóstico.</strong> Otro router se está anunciando en la red. Los equipos lo creyeron, porque un anuncio no necesita contraseña. Cuando un paquete sale por esa puerta, se pierde.</p>
+  <p><strong>Cómo encontrarlo.</strong> La segunda puerta tiene <code>ff:fe</code> en el medio: es EUI-64. Se deshace la cuenta. <code>a6b1:c1ff:fe20:9d04</code> sin el fffe y con el séptimo bit invertido da la MAC <code>a4:b1:c1:20:9d:04</code>. Con <code>show mac address-table</code> en el switch se llega al puerto, y al router doméstico que alguien enchufó para tener más tomas de red.</p>
+  <p><strong>Solución.</strong> Retirarlo, y activar RA Guard en los puertos de los usuarios para que no vuelva a ocurrir.</p>
+
+  <h2 id="mudanza">Caso 4: el prefijo viejo no se va</h2>
+  <p>La empresa cambió de proveedor. El prefijo era 2001:db8:40::/48 y ahora es 2001:db8:50::/48. Halimah cambió la dirección de R1 y dio de baja el servicio anterior. Los equipos nuevos funcionan. Los que estaban encendidos fallan a veces.</p>
+  <app-code title="El equipo de Ana" lang="consola" [code]="dos" />
+  <p><strong>La pista.</strong> Las dos direcciones dicen <code>Preferred</code>. A la vieja le quedan casi siete días.</p>
+  <p><strong>Diagnóstico.</strong> Al borrar la dirección, R1 dejó de anunciar el prefijo viejo. Dejar de nombrarlo no es lo mismo que retirarlo: los equipos esperan a que venza el plazo que ya tenían. Mientras tanto, algunas conexiones salen con un origen que nadie sabe devolver.</p>
+  <p><strong>Solución.</strong> Volver a anunciarlo, con un plazo preferido de cero. Los números son la validez y la preferencia, en segundos:</p>
+  <app-code title="Seguir anunciándolo para despedirlo" lang="consola" [code]="retiro" />
+  <p>Con el próximo anuncio la dirección vieja pasa a obsoleta y nadie abre conexiones con ella. Cuando R1 deje de anunciarla, desaparece en dos horas.</p>
+  <app-note title="La lección">La mudanza se hace al revés. Primero conviven los dos prefijos, después el viejo se anuncia con preferencia cero, y recién al final se da de baja el servicio.</app-note>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>La dirección fe80 prueba que el cable funciona. No dice nada sobre el router.</li>
+    <li>Cuenta las puertas de enlace. Si hay más de las que instalaste, alguien más se anuncia.</li>
+    <li>Separa las preguntas: ¿tiene dirección?, ¿tiene salida?, ¿tiene DNS? En IPv6 cada dato puede venir de un lugar distinto.</li>
+    <li>Lo que un router anunció sigue vigente aunque deje de decirlo.</li>
+  </ul>
+</app-lesson>

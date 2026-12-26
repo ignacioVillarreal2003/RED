@@ -70,6 +70,34 @@ const PAGES: Record<number, Omit<Lesson, 'kind'>[]> = {
     { slug: 'encuentra-la-falla', title: 'Encuentra la falla', lead: 'Algo se rompió entre tu equipo y el sitio. Tienes seis pruebas y cinco sospechosos.' },
     { slug: 'el-pulso-de-la-red', title: 'El pulso de la red', lead: 'Cuatro pings no alcanzan para conocer una conexión. Mira noventa seguidos y aprende a reconocer cada problema por su forma.' },
   ],
+  201: [
+    { slug: 'la-carrera-de-los-bits', title: 'La carrera de los bits', lead: 'Dos enlaces envían lo mismo, y uno termina antes. Pero ningún bit fue más rápido que otro.' },
+    { slug: 'el-par-que-se-turna', title: 'El par que se turna', lead: 'Dos hilos al lado de un cable eléctrico. Trénzalos y mira cómo desaparece el ruido que los dos recibieron.' },
+  ],
+  202: [
+    { slug: 'el-choque-en-el-cable', title: 'El choque en el cable', lead: 'Dos señales salen de las puntas de un cable y se encuentran. Mira si la noticia vuelve antes de que sea tarde.' },
+    { slug: 'el-anillo-y-su-turno', title: 'El anillo y su turno', lead: 'Las mismas estaciones, con token o compitiendo. Sube la carga y mira dónde se acumulan las tramas.' },
+  ],
+  203: [
+    { slug: 'el-arbol-de-los-prefijos', title: 'El árbol de los prefijos', lead: 'Cada bit del destino es una esquina. Baja por el árbol y mira cómo gana la ruta más específica.' },
+    { slug: 'el-corte-y-el-desvio', title: 'El corte y el desvío', lead: 'Dos caminos, un enlace que falla y un contador de paquetes perdidos. Compara rutas estáticas con OSPF.' },
+  ],
+  204: [
+    { slug: 'el-timbre-justo', title: 'El timbre justo', lead: 'Cuarenta equipos y una pregunta. Compara a cuántos interrumpe ARP y a cuántos el nodo solicitado de IPv6.' },
+    { slug: 'una-direccion-muchos-lugares', title: 'Una dirección, muchos lugares', lead: 'Tres servidores con la misma dirección. Apaga uno y mira cómo la red encuentra al siguiente.' },
+  ],
+  205: [
+    { slug: 'el-paquete-que-espera', title: 'El paquete que espera', lead: 'Una MAC que falta detiene un paquete. Sigue la pregunta, la respuesta y la salida, dentro y fuera de la red.' },
+    { slug: 'cuando-el-router-se-apaga', title: 'Cuando el router se apaga', lead: 'Dos routers y ningún aviso. Apaga uno y mide cuánto tarda PC1 en descubrirlo y cambiar.' },
+  ],
+  206: [
+    { slug: 'cruzar-varios-switches', title: 'Cruzar varios switches', lead: 'La misma trama, tres métodos de reenvío y hasta cinco switches. Mira dónde se acumula la espera.' },
+    { slug: 'del-boton-al-primer-comando', title: 'Del botón al primer comando', lead: 'El arranque de un router en tres dimensiones. Corta la luz y mira qué se pierde.' },
+  ],
+  207: [
+    { slug: 'buscar-por-mitades', title: 'Buscar por mitades', lead: 'Dieciséis tramos y una falla escondida. Tres maneras de buscarla, al mismo tiempo.' },
+    { slug: 'la-respuesta-tambien-viaja', title: 'La respuesta también viaja', lead: 'Un ping usa dos caminos. Corta uno, mira qué ve cada extremo y descubre por qué se confunden.' },
+  ],
 };
 
 export const VISUAL: Record<number, Lesson[]> = Object.fromEntries(Object.entries(PAGES).map(([n, l]) => [n, l.map(p => ({ ...p, kind: 'visual' as const }))]));

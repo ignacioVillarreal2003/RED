@@ -1,5 +1,6 @@
 import type { IconName } from '../ui/icons';
 import { PRACTICE } from './practice';
+import { THEORY_2 } from './course-2';
 import { VISUAL } from './visual';
 
 /** Índice del sitio: única fuente para rutas, navegación y orden. */
@@ -12,7 +13,19 @@ export interface Lesson {
   /** Capítulos agregados a la teoría: ampliación, ejercicios o repaso. */
   kind?: 'mas' | 'ejercicios' | 'repaso' | 'visual';
 }
+/** Un curso reúne módulos. `n` también es la centena de sus módulos a partir del segundo. */
+export interface Course {
+  n: number;
+  slug: string;
+  title: string;
+  summary: string;
+  /** Texto completo de su página. */
+  about: string;
+  icon: IconName;
+}
+
 export interface Module {
+  /** Identificador. En el primer curso coincide con su lugar; en los demás es curso × 100 + lugar (201 es el módulo 1 del curso 2). */
   n: number;
   title: string;
   /** Texto e icono de su tarjeta en la portada. */
@@ -21,6 +34,19 @@ export interface Module {
   dir: string;
   lessons: Lesson[];
 }
+export const COURSES: Course[] = [
+  {
+    n: 1, slug: 'conceptos-basicos-de-redes', title: 'Conceptos básicos de redes', icon: 'cloud',
+    summary: 'Qué viaja por una red, por dónde, quién lo mueve y cómo se arma, se configura y se prueba una red pequeña.',
+    about: 'Los conceptos básicos de las redes de computadoras y cómo funcionan. Empieza con un bit que viaja por un cable y termina con las herramientas para encontrar una falla.',
+  },
+  {
+    n: 2, slug: 'direccionamiento-y-solucion-de-problemas', title: 'Direccionamiento de red y solución de problemas básicos', icon: 'diagnose',
+    summary: 'Las capas física, de enlace de datos y de red a fondo, el cálculo de direcciones IP y un método para resolver problemas.',
+    about: 'Los conceptos clave del direccionamiento IP y la resolución de problemas básicos. Muestra cómo las capas física, de enlace de datos y de red trabajan juntas para unir dos extremos, y cómo mantener una red en funcionamiento. Forma parte del trayecto profesional Network Technician.',
+  },
+];
+
 export interface LessonRef extends Lesson { module: Module; path: string }
 
 const THEORY: Module[] = [
@@ -223,10 +249,15 @@ const THEORY: Module[] = [
 ];
 
 /** La teoría de cada módulo, seguida de sus capítulos de ampliación y práctica. */
-export const MODULES: Module[] = THEORY.map(m => ({ ...m, lessons: [...m.lessons, ...PRACTICE[m.n], ...VISUAL[m.n]] }));
+export const MODULES: Module[] = [...THEORY, ...THEORY_2].map(m => ({ ...m, lessons: [...m.lessons, ...PRACTICE[m.n], ...VISUAL[m.n]] }));
 
 export const LESSONS: LessonRef[] = MODULES.flatMap(m =>
   m.lessons.map(l => ({ ...l, module: m, path: `/${l.slug}` })));
+
+export const courseOf = (n: number): Course => COURSES[n < 100 ? 0 : Math.floor(n / 100) - 1];
+/** Lugar del módulo dentro de su curso. */
+export const place = (n: number) => n % 100;
+export const modulesOf = (course: number) => MODULES.filter(m => courseOf(m.n).n === course);
 
 export const findLesson = (slug: string): LessonRef => {
   const found = LESSONS.find(l => l.slug === slug);

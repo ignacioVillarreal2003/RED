@@ -1,6 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { findLesson } from '../data/curriculum';
+import { courseOf, findLesson } from '../data/curriculum';
 import { PairLine } from './pair-line';
 
 /** Marco común de una página: encabezado e índice interno. */
@@ -11,7 +11,7 @@ import { PairLine } from './pair-line';
     <div class="grid">
       <article>
         <header>
-          <p class="where">{{ l().module.title }}</p>
+          <p class="where"><a [routerLink]="'/cursos/' + course().slug">{{ course().title }}</a><span aria-hidden="true">/</span>{{ l().module.title }}</p>
           <h1>{{ l().title }}</h1>
           <p class="lead">{{ l().lead }}</p>
           <app-pair-line [width]="120" />
@@ -28,7 +28,7 @@ import { PairLine } from './pair-line';
   styles: `
     .grid{display:grid;grid-template-columns:minmax(0,52rem) 210px;gap:4rem;justify-content:center;padding:3.2rem 2.5rem 5rem}
     article{min-width:0}
-    .where{margin:0 0 1rem;color:var(--acc);font-weight:600}
+    .where{margin:0 0 1rem;color:var(--acc);font-weight:600;line-height:1.4}.where a{color:var(--ink-2);font-weight:450;text-decoration:none}.where a:hover{color:var(--acc);text-decoration:underline}.where span{color:var(--ink-2);margin:0 .4rem}
     h1{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:0 0 1.1rem;letter-spacing:-.03em;line-height:1.04}
     .lead{font-size:1.35rem;line-height:1.45;color:var(--ink-2);max-width:40rem;margin:0 0 1.6rem;text-wrap:pretty}
     header app-pair-line{display:block;margin-bottom:2.8rem}
@@ -44,6 +44,7 @@ import { PairLine } from './pair-line';
 export class LessonFrame {
   readonly slug = input.required<string>();
   protected readonly l = computed(() => findLesson(this.slug()));
+  protected readonly course = computed(() => courseOf(this.l().module.n));
   protected readonly heads = signal<{ id: string; text: string }[]>([]);
   protected readonly cur = signal('');
 

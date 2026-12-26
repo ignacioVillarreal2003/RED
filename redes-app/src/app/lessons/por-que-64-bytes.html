@@ -1,0 +1,50 @@
+<app-lesson slug="por-que-64-bytes">
+  <p class="big">Ethernet se niega a enviar un mensaje demasiado corto. Si solo tienes un byte para decir, le agrega 45 de relleno. No es un capricho: es la distancia máxima del cable, escrita en bytes.</p>
+
+  <h2 id="problema">Terminar de hablar demasiado pronto</h2>
+  <p>En <app-term t="CSMA/CD">CSMA/CD</app-term>, un equipo descubre un choque solo si <strong>sigue transmitiendo</strong> cuando la señal del otro le llega. Si ya terminó, da la trama por entregada y no la repite. Nadie se entera de que se perdió.</p>
+  <p>El peor caso es este. A empieza a transmitir. Su señal recorre todo el cable y, un instante antes de llegar, B empieza también. Chocan al lado de B. La noticia del choque tiene que desandar todo el camino hasta A.</p>
+  <p class="formula">tiempo para enterarse = 2 × tiempo de viaje por el cable</p>
+  <p>Para estar a salvo, la trama más corta debe durar al menos eso. Míralo en <a routerLink="/el-choque-en-el-cable">El choque en el cable</a>.</p>
+
+  <h2 id="cuenta">De dónde sale el número</h2>
+  <p>La Ethernet original iba a 10 Mbps y permitía hasta 2500 metros entre los equipos más alejados, con repetidores. Sumando el cable, los repetidores y un margen, la ida y vuelta se fijó en 51.2 microsegundos. Es el <app-term t="Tiempo de ranura">tiempo de ranura</app-term>.</p>
+  <p class="formula">10 000 000 bits/s × 0.0000512 s = 512 bits = 64 bytes</p>
+  <p>Ahí está. Los 64 bytes se cuentan desde la dirección de destino hasta el FCS: 14 de encabezado, 46 de datos como mínimo y 4 de cola. Si los datos no llegan a 46, se completan con <app-term t="Relleno">relleno</app-term>.</p>
+  <h3>Un ejemplo de todos los días</h3>
+  <p>Un acuse de recibo de TCP sin datos mide 40 bytes: 20 de IP y 20 de TCP. Ethernet le agrega 6 de relleno. El receptor no se confunde, porque el encabezado IP dice cuánto mide el paquete de verdad.</p>
+
+  <h2 id="velocidad">Más rápido significa más corto</h2>
+  <p>Los mismos 512 bits duran diez veces menos si la red va diez veces más rápido. Entonces la señal tiene menos tiempo para ir y volver, y el cable tiene que ser más corto.</p>
+  <app-figure title="Distancia en la que 64 bytes alcanzan a ir y volver" note="Solo cuenta el viaje por el cable, a 200 metros por microsegundo. Los repetidores y las placas reducen bastante estos valores."><app-bars [items]="alcance" /></app-figure>
+  <p>Con 100 Mbps, el límite real de una red de hubs era de unos 200 metros entre extremos. Con 1 Gbps el cálculo se vuelve absurdo. La norma tuvo que estirar artificialmente las tramas en semidúplex hasta 512 bytes. Casi nadie lo usó: ya existían los switches. En 10 Gbps, el semidúplex se eliminó.</p>
+  <app-note title="Lo que quedó">En un enlace en dúplex completo no hay choques, así que el mínimo de 64 bytes ya no hace falta. Se conserva para que una trama pueda pasar entre equipos de cualquier época. Y el largo del cable dejó de depender de él: por eso una fibra puede medir 40 kilómetros.</app-note>
+
+  <h2 id="tardias">Cortas, tardías y normales</h2>
+  <p>Con esa idea puedes leer los contadores de un puerto:</p>
+  <app-code title="Un puerto con problemas" lang="consola" [code]="puerto" />
+  <dl>
+    <dt>Colisión</dt><dd>Ocurrió dentro de los primeros 64 bytes. En semidúplex es normal.</dd>
+    <dt><app-term t="Trama enana">Trama enana</app-term></dt><dd>Mide menos de 64 bytes. En inglés, <em>runt</em>. Es lo que queda de una trama que chocó.</dd>
+    <dt><app-term t="Colisión tardía">Colisión tardía</app-term></dt><dd>Ocurrió después de los 64 bytes. En una red bien hecha es imposible: para entonces todos deberían haber oído la señal.</dd>
+  </dl>
+  <p>Si aparecen tardías, o el cable es demasiado largo, o el otro extremo no respeta los turnos porque está en dúplex completo. Hoy es casi siempre lo segundo.</p>
+
+  <h2 id="azar">Cuánto tarda en resolverse un choque</h2>
+  <p>Dos equipos chocan. En el primer sorteo coinciden 1 de cada 2 veces; en el segundo, 1 de cada 4; en el tercero, 1 de cada 8. Para seguir empatados tras tres sorteos tienen que coincidir en todos:</p>
+  <p class="formula">1/2 × 1/4 × 1/8 = 1/64 ≈ 1.6 %</p>
+  <p>El límite de 16 intentos parece exagerado para dos equipos, y lo es. Está pensado para una red con cientos.</p>
+  <h3>Por qué convienen las tramas largas</h3>
+  <p>Cada trama paga el mismo costo por conseguir el turno. Hay una aproximación conocida para una red donde muchos equipos quieren transmitir a la vez:</p>
+  <p class="formula">aprovechamiento ≈ 1 ÷ (1 + 5 × viaje ÷ duración de la trama)</p>
+  <p>Con el cable más largo permitido, el viaje dura 25.6 µs. Una trama de 1518 bytes a 10 Mbps dura 1214 µs, y el aprovechamiento ronda el 90 %. Una de 64 bytes dura 51.2 µs, y cae al 29 %. La misma red, con mensajes cortos, rinde un tercio.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una trama debe durar más que la ida y vuelta de la señal.</li>
+    <li>A 10 Mbps eso son 512 bits: 64 bytes.</li>
+    <li>Con más velocidad y el mismo mínimo, el cable tiene que ser más corto.</li>
+    <li>Una colisión tardía siempre indica un problema.</li>
+    <li>El dúplex completo eliminó la razón, y la medida quedó.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,30 @@
+<app-lesson slug="buscar-por-mitades">
+  <p class="big">Alguien piensa un número del 1 al 16. Puedes preguntar «¿es el 1?, ¿es el 2?». O puedes preguntar «¿es mayor que 8?». Con una red es igual.</p>
+
+  <h2 id="escena">Tres búsquedas, la misma falla</h2>
+  <app-figure title="Tres búsquedas, la misma falla" hint="Mueve el tramo dañado. Los que se apagan ya quedaron descartados."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Lo que vale una prueba</h2>
+  <p>Una prueba vale por lo que descarta. Si ya sabes qué va a responder, no descarta nada. La mejor es la que puede dar cualquiera de los dos resultados con la misma probabilidad.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tramos</th><th>De a uno, en promedio</th><th>Por la mitad</th></tr></thead>
+    <tbody>
+      <tr><th class="num">16</th><td class="num">8</td><td class="num">4</td></tr>
+      <tr><th class="num">64</th><td class="num">32</td><td class="num">6</td></tr>
+      <tr><th class="num">1024</th><td class="num">512</td><td class="num">10</td></tr>
+    </tbody>
+  </table></div>
+  <p>En la vida real los tramos no son todos iguales. Un cable de escritorio falla mucho más que un cable dentro de la pared. Con esa información, conviene mover la primera prueba hacia el lado más sospechoso. Eso es la experiencia. Cómo elegir está en <a routerLink="/elegir-un-metodo">Elegir un método</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Supone una sola falla, que no va y viene, y que cualquier tramo se puede probar con el mismo esfuerzo. Con dos fallas a la vez, la búsqueda encuentra una. Hay que arreglarla y volver a empezar.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada prueba en el medio descarta la mitad de lo que queda.</li>
+    <li>Duplicar el tamaño de la red agrega una sola prueba.</li>
+    <li>Con una buena pista, empieza por la pista.</li>
+  </ul>
+</app-lesson>

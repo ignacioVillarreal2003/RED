@@ -1,0 +1,60 @@
+<app-lesson slug="una-ruta-apoyada-en-otra">
+  <p class="big">«Pregúntale a Musa.» Bien, pero ¿dónde está Musa? Una ruta que solo nombra al siguiente salto deja una pregunta abierta. El router tiene que buscar dos veces.</p>
+
+  <h2 id="dos-busquedas">Buscar dos veces</h2>
+  <p>R1 recibe un paquete para 10.61.0.10. Encuentra la ruta, y la ruta le da un nombre, no una puerta:</p>
+  <app-code title="Las dos búsquedas" lang="txt" [code]="dos" />
+  <p>La segunda búsqueda resuelve la interfaz. Se llama <app-term t="Búsqueda recursiva">búsqueda recursiva</app-term>, y explica varios comportamientos que parecen caprichos:</p>
+  <ul>
+    <li>Una ruta cuyo siguiente salto no se puede resolver no entra en la tabla.</li>
+    <li>Cuando se cae la red conectada, caen todas las que se apoyaban en ella.</li>
+    <li>El siguiente salto no puede estar dentro de la misma red que la ruta intenta alcanzar. Sería como decir que la llave está dentro de la caja cerrada.</li>
+  </ul>
+
+  <h2 id="hardware">El router no lo hace en cada paquete</h2>
+  <p>Con millones de paquetes por segundo, dos búsquedas serían demasiado. Por eso hay dos tablas:</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Tabla de enrutamiento</th><th>Tabla de reenvío</th></tr></thead>
+    <tbody>
+      <tr><th>Sigla</th><td>RIB</td><td><app-term t="FIB">FIB</app-term></td></tr>
+      <tr><th>Qué guarda</th><td>Las mejores rutas y su origen</td><td>El resultado final: interfaz y MAC del próximo</td></tr>
+      <tr><th>Cuándo cambia</th><td>Al configurar o recibir novedades</td><td>Cuando cambia la primera</td></tr>
+      <tr><th>Cómo se ve en Cisco</th><td><code>show ip route</code></td><td><code>show ip cef</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>El trabajo difícil se hace una vez, por adelantado. Cada paquete encuentra la respuesta ya preparada.</p>
+
+  <h2 id="interfaz">El atajo que sale caro</h2>
+  <p>Si el problema es que falta la interfaz, ¿por qué no escribirla directamente? En un enlace serial es correcto. En Ethernet, mira lo que le pasa a este router de borde:</p>
+  <app-code title="Una ruta que solo dice por dónde salir" lang="consola" [code]="arp" />
+  <p>La ruta dice «Internet está conectada a Gi0/0/0». R7 lo toma al pie de la letra: trata a cada servidor del mundo como si fuera un vecino, y pregunta por ARP la MAC de cada uno.</p>
+  <p>Funciona solo si el router del proveedor contesta por todos. Ese favor se llama <app-term t="Proxy ARP">proxy ARP</app-term>. El precio es una tabla ARP con miles de líneas, y un corte total el día que el proveedor lo desactive.</p>
+  <app-note kind="precision" title="La regla práctica">En Ethernet, indica siempre el siguiente salto. Deja la interfaz sola para los enlaces punto a punto, donde no hay a quién confundir.</app-note>
+
+  <h2 id="demasiado-amplia">Cuando se apoya en la ruta equivocada</h2>
+  <p>R1 tiene estas rutas. La segunda es la buena para Lagos, y la primera es un resumen por Kano:</p>
+  <app-code title="Tabla de R1" lang="txt" [code]="ancha" />
+  <p>Se corta el enlace directo. La red 10.69.1.0/30 desaparece. ¿Desaparece también la ruta hacia Lagos? No necesariamente. El router busca 10.69.1.2 y encuentra una coincidencia: 10.0.0.0/8, por Kano. La ruta se queda, apoyada en un camino que nadie pensó para ella.</p>
+  <p>Con suerte llega dando un rodeo. Si Kano no sabe dónde está 10.69.1.2, el tráfico se pierde y una ruta flotante no entra nunca, porque la principal sigue en su lugar.</p>
+  <p>Se evita indicando las dos cosas, interfaz y siguiente salto:</p>
+  <app-code title="Ruta completamente especificada" lang="consola" [code]="full" />
+  <p>Ahora la ruta vale solo mientras Gi0/0/1 funcione. Y como también nombra al vecino, ARP pregunta por una única dirección.</p>
+
+  <h2 id="tres-formas">Las tres formas, juntas</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Forma</th><th>Se escribe</th><th>Dónde usarla</th></tr></thead>
+    <tbody>
+      <tr><th>Recursiva</th><td>Red, máscara y siguiente salto</td><td>Lo habitual</td></tr>
+      <tr><th>Conectada</th><td>Red, máscara e interfaz</td><td>Enlaces punto a punto</td></tr>
+      <tr><th>Completa</th><td>Red, máscara, interfaz y siguiente salto</td><td>Con rutas flotantes o resúmenes muy amplios. En IPv6, obligatoria si el vecino es fe80</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un siguiente salto se resuelve con otra búsqueda en la misma tabla.</li>
+    <li>El resultado se guarda preparado en la tabla de reenvío.</li>
+    <li>En Ethernet, una ruta con solo la interfaz obliga a hacer ARP por cada destino.</li>
+    <li>Interfaz y siguiente salto juntos evitan apoyos inesperados.</li>
+  </ul>
+</app-lesson>

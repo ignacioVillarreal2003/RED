@@ -1,7 +1,6 @@
 import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { GLOSSARY } from '../data/glossary';
-import { LESSONS } from '../data/curriculum';
+import { TERMS } from '../data/terms';
 
 /** Marco para diagramas y laboratorios. */
 @Component({
@@ -46,11 +45,11 @@ export class Term {
   protected readonly dx = signal(0);
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly g = computed(() => {
-    const g = GLOSSARY.find(x => x.term === this.t());
+    const g = TERMS.find(x => x.term === this.t());
     if (!g) throw new Error(`Término inexistente: ${this.t()}`);
     return g;
   });
-  protected readonly lesson = computed(() => LESSONS.find(l => l.source === this.g().source && l.module.dir === this.g().dir));
+  protected readonly lesson = computed(() => this.g().page);
   protected show() {
     const x = this.el.getBoundingClientRect().left, w = Math.min(300, innerWidth * .78);
     this.dx.set(Math.min(0, innerWidth - 16 - w - x));

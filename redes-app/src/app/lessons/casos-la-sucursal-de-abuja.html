@@ -1,0 +1,45 @@
+<app-lesson slug="casos-la-sucursal-de-abuja">
+  <p class="big">Halimah monta la sucursal de Abuja: un router, R9, y los switches de la oficina. Estos son los cuatro momentos en los que hubo que detenerse a pensar.</p>
+
+  <h2 id="compra">Caso 1: la lista de compras</h2>
+  <p>El plano pide lo siguiente:</p>
+  <app-code title="Equipos de la oficina" lang="txt" [code]="inventario" />
+  <p>Cada teléfono tiene un segundo puerto, y la computadora se conecta a través de él. ¿Alcanza un switch de 48 puertos con 370 W?</p>
+  <h3>Los puertos</h3>
+  <p>Las computadoras no ocupan puertos propios. Son 22 teléfonos, 2 impresoras, 3 puntos de acceso y 6 cámaras: 33. En 48 quedan 15 libres, casi un tercio.</p>
+  <h3>La energía</h3>
+  <p class="formula">22 × 7 + 3 × 25 + 6 × 13 = 154 + 75 + 78 = 307 W</p>
+  <app-code title="Una vez instalado" lang="consola" [code]="poe" />
+  <p><strong>Respuesta.</strong> Alcanza. Quedan 63 W, que son dos puntos de acceso más. Halimah lo anota: la ampliación se quedará sin vatios mucho antes que sin puertos.</p>
+  <p>También pide un segundo switch pequeño como repuesto. Si el único falla, la oficina entera queda sin red y sin teléfonos.</p>
+
+  <h2 id="lento">Caso 2: la oficina rápida con salida lenta</h2>
+  <p>Entre computadoras de Abuja todo va bien. Hacia la sede, una descarga llega a 3 Mbps, sobre un enlace contratado de 100. El proveedor entrega el servicio en un equipo propio, conectado a S9.</p>
+  <app-code title="El puerto hacia el proveedor" lang="consola" [code]="puerto" />
+  <p><strong>La pista.</strong> Semidúplex, con colisiones tardías. En un cable con dos equipos no debería haber ninguna colisión.</p>
+  <p><strong>Diagnóstico.</strong> El proveedor fijó su equipo en 100 Mbps y dúplex completo. S9 estaba en automático, no recibió anuncios y eligió semidúplex.</p>
+  <p><strong>Solución.</strong> Pedir que lo pongan en automático. Si el proveedor no puede, fijar también S9 en 100 y completo, y anotarlo en la descripción del puerto. Lo que no sirve es cambiar el cable.</p>
+
+  <h2 id="corte">Caso 3: funcionaba hasta el corte de luz</h2>
+  <p>Después de un corte, Abuja llega a la sede y a Internet, y no a Jos, una oficina pequeña que depende de ella. El día anterior funcionaba. Un compañero de guardia recuerda haber agregado algo «hace un mes». R9 sigue en marcha, y Halimah le pide lo que hizo.</p>
+  <app-code title="Después de volver a escribir la ruta" lang="consola" [code]="dif" />
+  <p><strong>La pista.</strong> La ruta a 10.64.0.0 está en la configuración en ejecución y no en la de arranque.</p>
+  <p><strong>Diagnóstico.</strong> Hace un mes se escribió y no se guardó. Funcionó hasta el primer reinicio. Y ahora está por pasar lo mismo otra vez.</p>
+  <p><strong>Solución.</strong> <code>copy running-config startup-config</code>. Para que no se repita, Halimah compara las dos configuraciones de cada equipo una vez por semana.</p>
+  <app-note title="El último cambio puede ser viejo">«Ayer funcionaba y nadie tocó nada» no descarta un error de configuración. Un cambio sin guardar espera, en silencio, hasta el próximo reinicio.</app-note>
+
+  <h2 id="rommon">Caso 4: la actualización de la noche</h2>
+  <p>Se programó un reinicio para cargar una versión nueva del sistema. R9 no volvió. Alguien conecta la consola y dicta lo que ve:</p>
+  <app-code title="La consola de R9" lang="consola" [code]="arranque" />
+  <p><strong>La pista.</strong> Busca un archivo que termina en 17 y en la flash está el que termina en 16.</p>
+  <p><strong>Diagnóstico.</strong> La orden <code>boot system</code> apunta a la imagen nueva, que nunca terminó de copiarse. El hardware está bien y la configuración también. Falla la segunda fase.</p>
+  <p><strong>Solución.</strong> En ROMMON, <code>boot flash:isr4300-universalk9.16.bin</code>. Arranca con el sistema anterior, y con calma se repite la copia, esta vez verificando la huella y dejando la imagen vieja como segunda opción.</p>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>Un switch se calcula dos veces: en puertos y en vatios.</li>
+    <li>Colisiones en un enlace de dos equipos: mira el dúplex.</li>
+    <li>Lo que se perdió al reiniciar nunca estuvo guardado.</li>
+    <li>El punto en el que se detiene el arranque dice qué pieza falta.</li>
+  </ul>
+</app-lesson>

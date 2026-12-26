@@ -1,0 +1,43 @@
+<app-lesson slug="ipv6-en-un-router-cisco">
+  <p class="big">Si sabes configurar IPv4 en un router Cisco, ya sabes casi todo. Cambia <code>ip</code> por <code>ipv6</code>, olvida la máscara y agrega una orden que nadie recuerda la primera vez.</p>
+
+  <h2 id="lado-a-lado">Lado a lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Para</th><th>IPv4</th><th>IPv6</th></tr></thead>
+    <tbody>
+      <tr><th>Asignar una dirección</th><td><code>ip address 10.50.11.1 255.255.255.0</code></td><td><code>ipv6 address 2001:db8:50:11::1/64</code></td></tr>
+      <tr><th>Activar la interfaz</th><td><code>no shutdown</code></td><td><code>no shutdown</code></td></tr>
+      <tr><th>Que el router reenvíe</th><td>Ya viene activado</td><td><code>ipv6 unicast-routing</code></td></tr>
+      <tr><th>Ver las interfaces</th><td><code>show ip interface brief</code></td><td><code>show ipv6 interface brief</code></td></tr>
+      <tr><th>Ver la tabla</th><td><code>show ip route</code></td><td><code>show ipv6 route</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="practica">Escribe las órdenes</h2>
+  <app-figure title="Una conversación con R1" hint="Escribe cada orden y mira qué contesta. Prueba también a equivocarte: pon un espacio antes de la barra." note="Las respuestas siguen a las de IOS, con la explicación en español."><lab-six-cli /></app-figure>
+
+  <h2 id="activar">La orden que se olvida</h2>
+  <p>Un router Cisco no enruta IPv6 de fábrica. Sin <app-term t="ipv6 unicast-routing"><code>ipv6 unicast-routing</code></app-term> acepta direcciones y contesta al ping, y parece que todo está bien. Pero se comporta como un equipo más: no reenvía paquetes ni envía anuncios.</p>
+  <app-code title="La oficina y los servidores" lang="consola" [code]="cfg" />
+
+  <h2 id="lla">Elegir la dirección de enlace local</h2>
+  <p>Al asignar una dirección global, el router crea la de enlace local por su cuenta, a partir de la MAC. Queda algo como <code>fe80::7279:b3ff:fe92:3640</code>. Funciona, y es imposible de recordar. Como es la puerta de enlace de toda la red, conviene fijar una corta.</p>
+  <p>Hay dos costumbres:</p>
+  <dl>
+    <dt>La misma en todas las interfaces</dt><dd><code>fe80::1</code> en cada una. Es válido, porque cada interfaz es otro enlace. La puerta de enlace es igual en toda la empresa.</dd>
+    <dt>Una distinta en cada interfaz</dt><dd><code>fe80::1:1</code>, <code>fe80::2:1</code> y así. Al verla en una tabla o en un tracert, sabes de qué router e interfaz se trata.</dd>
+  </dl>
+  <p>En este módulo R1 usa <code>fe80::1</code> del lado de los equipos.</p>
+  <app-note kind="precision" title="Agregar no es reemplazar">Una interfaz admite varias direcciones globales. Si escribes una segunda, la primera se queda. En IPv4 la nueva reemplaza a la anterior. Para corregir un error hay que borrar la equivocada con <code>no ipv6 address</code> y la dirección. La de enlace local es una sola, y esa sí se reemplaza.</app-note>
+
+  <h2 id="sin-global">IPv6 sin dirección global</h2>
+  <p>En un enlace entre dos routers puede alcanzar con la de enlace local. La orden <code>ipv6 enable</code>, dentro de la interfaz, activa IPv6 y crea solo esa.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La mayoría de las órdenes cambian <code>ip</code> por <code>ipv6</code>.</li>
+    <li>El prefijo va pegado a la dirección, sin espacio.</li>
+    <li>Sin <code>ipv6 unicast-routing</code>, el router no enruta ni se anuncia.</li>
+    <li>Una dirección fe80 escrita a mano lleva <code>link-local</code> al final.</li>
+  </ul>
+</app-lesson>

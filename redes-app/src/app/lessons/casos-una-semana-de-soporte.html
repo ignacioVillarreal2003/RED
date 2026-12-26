@@ -1,0 +1,55 @@
+<app-lesson slug="casos-una-semana-de-soporte">
+  <p class="big">La sucursal de Abuja abrió el lunes. Halimah quedó a cargo del soporte. Cinco días, cinco llamadas. Trata de adelantarte al diagnóstico en cada una.</p>
+
+  <h2 id="lunes">Lunes: la sala donde no se puede compartir pantalla</h2>
+  <p>«El Wi-Fi de la sala de reuniones es malísimo. Pongan un punto de acceso más fuerte». Halimah mide dos veces desde la misma silla:</p>
+  <app-code title="Dos mediciones" lang="txt" [code]="lunes" />
+  <p><strong>La pista.</strong> La señal y el enlace son idénticos. Solo cambia la cantidad de gente.</p>
+  <p><strong>Diagnóstico.</strong> No falta señal, falta aire. Veinte portátiles comparten un canal de 2.4 GHz.</p>
+  <p><strong>Solución.</strong> Activar 5 GHz en ese punto de acceso, agregar otro en un canal distinto y conectar por cable la pantalla de la sala. Más potencia no habría cambiado nada.</p>
+
+  <h2 id="martes">Martes: la cámara con la imagen congelada</h2>
+  <p>Una cámara muestra cuadros sueltos. Otra igual, al lado, anda perfecto. Halimah compara los dos puertos. El de la cámara sana muestra 1000 Mbps y cero errores. El otro:</p>
+  <app-code title="El puerto de la cámara que falla" lang="consola" [code]="martes" />
+  <p><strong>La pista.</strong> Dos cosas a la vez: 100 Mbps en lugar de 1000, y 41 288 tramas dañadas. Son todas de CRC, y el dúplex es completo.</p>
+  <p><strong>Diagnóstico.</strong> El cable. Uno de los pares azul o marrón no hace contacto, por eso bajó a 100, y otro lo hace a medias.</p>
+  <p><strong>Solución.</strong> Cambiar solo el cable y mirar el puerto: 1000 Mbps, y el contador deja de crecer. Al revisar el viejo, el conector mordía los hilos y no la funda.</p>
+
+  <h2 id="miercoles">Miércoles: el informe que se resolvió por teléfono</h2>
+  <p>Llama Ana: «La computadora no tiene red». Halimah está a media hora de viaje y pregunta.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pregunta</th><th>Respuesta</th><th>Descarta</th></tr></thead>
+    <tbody>
+      <tr><td>¿A alguien más le pasa?</td><td>No</td><td>Router, switch, proveedor</td></tr>
+      <tr><td>¿Hay luz donde entra el cable?</td><td>Ninguna</td><td>Direcciones, DNS, programas</td></tr>
+      <tr><td>¿El teléfono de tu escritorio funciona?</td><td>Tampoco. Está apagado</td><td>El cable de la PC</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>La pista.</strong> La PC se conecta a través del teléfono, y el teléfono recibe energía del switch por el mismo cable.</p>
+  <p><strong>Diagnóstico.</strong> Falla lo que comparten: el cable de pared o el puerto. Ana mira debajo del escritorio. El cable estaba a medio salir.</p>
+  <p><strong>Solución.</strong> Un clic. Tres preguntas ahorraron una hora de viaje.</p>
+
+  <h2 id="jueves">Jueves: la red que no llega a Jos</h2>
+  <p>Los puestos nuevos de Abuja, en 10.63.11.0/24, no llegan al servidor de Jos. Los viejos, en 10.63.10.0/24, sí.</p>
+  <app-code title="Desde un puesto nuevo" lang="consola" [code]="jueves" />
+  <p>Parece un corte después del salto 2. Pero los puestos viejos usan el mismo camino. Halimah mira el router de Jos:</p>
+  <app-code title="Las rutas de vuelta en R4" lang="consola" [code]="jueves2" />
+  <p><strong>La pista.</strong> R4 sabe volver a 10.63.10.0 y no a 10.63.11.0. No tiene tampoco una ruta predeterminada.</p>
+  <p><strong>Diagnóstico.</strong> Los paquetes llegan a Jos. Las respuestas no saben volver. <code>tracert</code> mostró dónde se perdía el rastro, no dónde estaba el error.</p>
+  <p><strong>Solución.</strong> <code>ip route 10.63.0.0 255.255.0.0 10.69.64.1</code> en R4. Una ruta para toda la sucursal, así la próxima red no repite el problema.</p>
+
+  <h2 id="viernes">Viernes: una sola portátil, un solo sistema</h2>
+  <p>Leo no puede abrir pagos.red.test. Internet le anda bien, y a los demás les abre.</p>
+  <app-code title="En la portátil de Leo" lang="consola" [code]="viernes" />
+  <p><strong>La pista.</strong> Le pregunta a 192.168.0.1. En la oficina no existe esa red.</p>
+  <p><strong>Diagnóstico.</strong> Leo está conectado al Wi-Fi de su teléfono, o al de un vecino. Tiene Internet, y ese servidor no conoce los nombres internos.</p>
+  <p><strong>Solución.</strong> Volver a la red de la oficina y quitar la otra de las que se conectan solas. «No encuentra el nombre» no siempre es culpa del DNS: a veces se le pregunta al equivocado.</p>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>Dos mediciones comparadas valen más que una.</li>
+    <li>Busca lo que comparten los afectados, y lo que no comparten con los demás.</li>
+    <li>El síntoma aparece en un lugar y la causa puede estar en otro.</li>
+    <li>Ninguna de las cinco se resolvió reiniciando.</li>
+  </ul>
+</app-lesson>

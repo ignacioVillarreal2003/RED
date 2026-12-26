@@ -1,0 +1,43 @@
+<app-lesson slug="el-wifi-que-no-conecta">
+  <p class="big">Un cable tiene dos estados: puesto o no puesto. El Wi-Fi tiene cuatro puertas, una detrás de otra. El mensaje del teléfono suele ser el mismo para todas.</p>
+
+  <h2 id="etapas">Cuatro etapas</h2>
+  <app-figure title="¿En qué puerta se quedó?" hint="Empieza con la clave equivocada. Corrígela y rompe otra cosa. Compara lo que ve el usuario."><lab-wifi-stop /></app-figure>
+
+  <h2 id="nombre">El nombre</h2>
+  <p>El <app-term t="SSID">SSID</app-term> admite hasta 32 caracteres y distingue mayúsculas de minúsculas. Si el punto de acceso lo anuncia, basta con elegirlo de la lista. Si está oculto, hay que escribirlo, y ahí empiezan los errores.</p>
+  <p>El caso contrario también ocurre: el equipo se conecta, pero a otra red con el mismo nombre. Puede ser el router viejo que alguien dejó encendido, o una trampa. El nombre no identifica a nadie.</p>
+
+  <h2 id="clave">La clave</h2>
+  <p>Con <app-term t="WPA2">WPA2</app-term>, la contraseña sirve para dos cosas: demostrar que puedes entrar y crear las claves que cifran los datos. La comprobación es un intercambio de cuatro mensajes en el que la contraseña nunca viaja.</p>
+  <app-note kind="precision" title="Asociado y sin poder enviar nada">En las redes antiguas con WEP se podía estar asociado con una clave equivocada: había conexión y ningún dato pasaba. Con WPA2 y WPA3, si la clave no coincide, el punto de acceso te desconecta. Ese síntoma hoy apunta más bien a DHCP.</app-note>
+  <p>Muchos puntos de acceso vienen de fábrica con <app-term t="Autenticación abierta">autenticación abierta</app-term>, sin contraseña. Cualquiera entra. Es lo primero que se cambia.</p>
+
+  <h2 id="compatible">El equipo que no ve la red</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Norma</th><th>Bandas</th><th>También se llama</th></tr></thead>
+    <tbody>
+      <tr><th>802.11b, g</th><td>2.4 GHz</td><td></td></tr>
+      <tr><th>802.11n</th><td>2.4 y 5 GHz</td><td>Wi-Fi 4</td></tr>
+      <tr><th>802.11ac</th><td>5 GHz</td><td>Wi-Fi 5</td></tr>
+      <tr><th>802.11ax</th><td>2.4, 5 y 6 GHz</td><td>Wi-Fi 6 y 6E</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una lámpara o una impresora económica suele tener solo 2.4 GHz. Para ella, una red de 5 GHz no existe. Los puntos de acceso actuales ofrecen las dos bandas a la vez, y eso evita casi todos estos casos. Otra causa frecuente es exigir solo WPA3 cuando hay equipos que no lo conocen.</p>
+
+  <h2 id="orden">En qué orden revisarlo</h2>
+  <ol>
+    <li>¿Se conecta otro equipo desde el mismo lugar? Si sí, el problema está en este.</li>
+    <li>¿Aparece la red en la lista? Si no: señal, banda o punto de acceso apagado.</li>
+    <li>¿Rechaza la clave? Borra la red guardada y escríbela de nuevo.</li>
+    <li>¿Se conecta sin dirección válida? Sigue con <a routerLink="/una-direccion-que-no-corresponde">DHCP</a>.</li>
+  </ol>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Encontrar, asociarse, demostrar la clave, recibir una dirección.</li>
+    <li>El SSID y la clave coinciden letra por letra, o no coinciden.</li>
+    <li>Un equipo de 2.4 GHz no ve una red de 5 GHz.</li>
+    <li>Compara siempre con otro equipo en el mismo lugar.</li>
+  </ul>
+</app-lesson>

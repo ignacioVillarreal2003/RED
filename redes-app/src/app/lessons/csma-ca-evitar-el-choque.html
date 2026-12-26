@@ -1,0 +1,50 @@
+<app-lesson slug="csma-ca-evitar-el-choque">
+  <p class="big">Si gritas, no oyes a quien te grita a la vez. Una radio tampoco. Si no puede darse cuenta de un choque mientras ocurre, solo le queda hacer lo posible para que no ocurra.</p>
+
+  <h2 id="por-que">Por qué no sirve CSMA/CD</h2>
+  <p>En un cable, la señal ajena llega casi tan fuerte como la propia, y es fácil notar que hay dos. En el aire no. Al transmitir, la placa se ensordece. Y aunque pudiera oír, el choque que importa es el que ocurre en la antena del <em>receptor</em>, que está en otro lugar.</p>
+  <p><app-term t="CSMA/CA">CSMA/CA</app-term> cambia una letra. CA es <em>collision avoidance</em>: evitar la colisión.</p>
+  <app-note kind="precision" title="Evitar, no detectar">A veces se traduce CA como «detección», igual que CD. No es lo mismo, y es una pregunta típica de examen. CD deja que el choque ocurra y reacciona. CA gasta tiempo antes, para que casi nunca ocurra.</app-note>
+
+  <h2 id="tres">Tres precauciones</h2>
+  <dl>
+    <dt>Esperar siempre un poco</dt><dd>Aunque el canal esté libre, se deja una pausa fija y, si hubo tráfico, una cantidad de turnos al azar. En CSMA/CD el azar viene después del choque. Aquí viene antes.</dd>
+    <dt>Decir cuánto vas a tardar</dt><dd>Cada trama declara cuánto tiempo ocupará el canal, contando la respuesta. Quien la oye lo anota y no intenta transmitir hasta entonces. Es la <app-term t="Reserva del canal">reserva del canal</app-term>.</dd>
+    <dt>Pedir confirmación</dt><dd>El receptor contesta con un <app-term t="Acuse de recibo">acuse de recibo</app-term>. Si no llega, el emisor supone que hubo un choque o interferencia, y reintenta con un sorteo más amplio.</dd>
+  </dl>
+  <app-figure title="Una ronda completa" hint="Avanza paso a paso. Después, cambia el tamaño de la trama y mira cuánto pesa la cortesía." note="Tiempos de Wi-Fi en 5 GHz. El costo no incluye la agrupación de tramas, que se explica más abajo."><lab-reserve /></app-figure>
+  <p>Mira de nuevo el último paso. B no vuelve a sortear: sigue con lo que le quedaba. Por eso nadie pierde siempre, y el reparto termina siendo bastante parejo sin que nadie lo dirija.</p>
+
+  <h2 id="ocultos">Los que no se oyen entre sí</h2>
+  <p>Escuchar solo sirve si se oye a todos. Dos portátiles en puntas opuestas pueden oír al punto de acceso y no oírse entre ellas. La reserva ayuda, porque el acuse del punto de acceso sí llega a las dos.</p>
+  <p>Para tramas largas existe un paso previo opcional. El emisor pide permiso con un mensaje muy corto, y el punto de acceso responde con otro que oyen todos. Ese intercambio, RTS y CTS, se puede ver funcionando en <a routerLink="/turnos-en-el-aire">Turnos en el aire</a>.</p>
+
+  <h2 id="costo">Lo que cuesta ser cortés</h2>
+  <p>En el simulador, una trama de 1500 bytes a 866 Mbps tarda 34 µs, y el ritual que la rodea, unos 145. Con 60 bytes es aún peor. Es la causa principal de que Wi-Fi nunca entregue la velocidad que anuncia.</p>
+  <p>La mejora más importante de los últimos estándares fue atacar justamente eso. Se juntan muchas tramas en un solo envío, con un único acuse. El ritual cuesta lo mismo, pero se reparte entre cincuenta.</p>
+
+  <h2 id="escala">Por qué no crece bien</h2>
+  <p>Con pocos equipos, CSMA/CA funciona muy bien. Con cuarenta en un aula, los sorteos coinciden cada vez más seguido, y cada coincidencia arruina una trama entera, porque nadie se entera hasta el final. El canal está ocupado casi todo el tiempo y entrega poco.</p>
+  <p>Pasa con todo sistema de contención. Las soluciones consisten en compartir menos: más puntos de acceso en canales distintos, equipos fijos por cable y uso de 5 y 6 GHz, donde hay más canales.</p>
+
+  <h2 id="comparar">Los dos, lado a lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>CSMA/CD</th><th>CSMA/CA</th></tr></thead>
+    <tbody>
+      <tr><th>Dónde</th><td>Ethernet con bus o hub</td><td>Wi-Fi</td></tr>
+      <tr><th>Escucha antes</th><td>Sí</td><td>Sí</td></tr>
+      <tr><th>Espera al azar</th><td>Después de un choque</td><td>Antes de transmitir</td></tr>
+      <tr><th>Sabe que hubo un choque</th><td>Mientras transmite</td><td>Porque falta el acuse</td></tr>
+      <tr><th>Un choque cuesta</th><td>El comienzo de la trama</td><td>La trama completa</td></tr>
+      <tr><th>¿Se usa hoy?</th><td>Prácticamente no</td><td>Todo el tiempo</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una radio no puede oír un choque mientras transmite, así que lo evita.</li>
+    <li>Espera al azar antes, reserva el tiempo y exige un acuse.</li>
+    <li>Las pausas y los acuses explican buena parte de la velocidad que falta.</li>
+    <li>Cuantos más equipos en un canal, peor funciona.</li>
+  </ul>
+</app-lesson>

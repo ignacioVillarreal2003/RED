@@ -1,0 +1,39 @@
+<app-lesson slug="leer-lo-que-dicen-las-herramientas">
+  <p class="big">Ejecutar <code>tracert</code> es fácil. Lo difícil es no acusar a un inocente. Las herramientas dicen la verdad, aunque no siempre responden lo que uno cree haber preguntado.</p>
+
+  <h2 id="tracert">tracert: leer hasta el final</h2>
+  <app-figure title="Cinco trazas" hint="Lee la salida completa antes de elegir."><lab-trace-read /></app-figure>
+  <p>Hay dos reglas que evitan casi todos los errores:</p>
+  <ul>
+    <li>Un salto con asteriscos no importa si los siguientes contestan.</li>
+    <li>Una demora importa si se mantiene hasta el final.</li>
+  </ul>
+  <p>Dos opciones ahorran tiempo. <code>-d</code> no busca los nombres y termina mucho antes. <code>-h 15</code> se rinde a los 15 saltos en lugar de 30.</p>
+  <app-note kind="precision" title="tracert no muestra el camino de vuelta">El tiempo de cada línea incluye la ida y la vuelta, y la vuelta puede ir por otro lado. Un salto que no contesta puede haber recibido el paquete y no tener ruta para responderte. El último que contesta indica dónde empezar a buscar, no dónde está la falla. Se ve en <a routerLink="/la-respuesta-tambien-viaja">La respuesta también viaja</a>.</app-note>
+
+  <h2 id="netstat">netstat: qué está conectado</h2>
+  <app-code title="Conexiones, puertos y procesos" lang="consola" [code]="netstat" />
+  <dl>
+    <dt>LISTENING</dt><dd>Un programa espera que lo llamen. En un servidor, es la prueba de que el servicio arrancó.</dd>
+    <dt>ESTABLISHED</dt><dd>Una conversación abierta.</dd>
+    <dt>SYN_SENT</dt><dd>El equipo pidió conectarse y nadie contestó todavía. Si se queda ahí, hay un filtro o un servidor apagado.</dd>
+  </dl>
+  <p>El PID identifica el programa en el Administrador de tareas. Una dirección que no reconoces no es, por sí sola, una señal de ataque: el navegador abre decenas. Preocupa más un <strong>programa</strong> que no reconoces. El camino completo está en <a routerLink="/sockets-y-netstat" fragment="desconocida">Sockets y netstat</a>.</p>
+
+  <h2 id="nslookup">nslookup: preguntarle a otro</h2>
+  <app-code title="La misma pregunta, dos servidores" lang="consola" [code]="nslookup" />
+  <p>El segundo argumento elige a qué servidor preguntar. Aquí el primero no conoce el nombre y el segundo sí: los dos servidores no tienen los mismos datos. Sin esa segunda consulta parecía que la página no existía.</p>
+  <ul>
+    <li><strong>«No encuentra»</strong>: el servidor contestó, y el nombre no está. Revisa cómo está escrito.</li>
+    <li><strong>Sin respuesta</strong>: el servidor no contestó. Es un problema de red o del servidor.</li>
+  </ul>
+  <p>Ojo con un detalle: <code>nslookup</code> pregunta siempre al servidor. El navegador mira antes su propia memoria. Si dan resultados distintos, prueba <code>ipconfig /flushdns</code>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un asterisco suelto en el medio no es una falla.</li>
+    <li>El último salto que contesta es un punto de partida.</li>
+    <li>LISTENING espera, ESTABLISHED conversa, SYN_SENT insiste.</li>
+    <li>Compara la respuesta de dos servidores DNS.</li>
+  </ul>
+</app-lesson>

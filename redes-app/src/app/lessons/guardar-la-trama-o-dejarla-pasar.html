@@ -1,0 +1,34 @@
+<app-lesson slug="guardar-la-trama-o-dejarla-pasar">
+  <p class="big">Un cartero puede leer la dirección y seguir caminando. O puede abrir el paquete, comprobar que nada esté roto y recién entonces entregarlo. Los switches también eligen entre rapidez y cuidado.</p>
+
+  <h2 id="metodos">¿Cuánto hay que leer?</h2>
+  <p>Para reenviar una trama alcanza con conocer su destino, y el destino son los primeros seis bytes. El <app-term t="CRC">CRC</app-term>, que dice si la trama llegó sana, está al final. Ahí está todo el dilema.</p>
+  <app-figure title="Leer antes de decidir" hint="Con una trama sana, compara los tiempos. Después elige una dañada y mira quién la detiene." note="La espera se cuenta desde el primer bit que entra hasta el primero que sale. Incluye los 8 bytes del preámbulo."><lab-forward-mode /></app-figure>
+  <dl>
+    <dt><app-term t="Almacenamiento y reenvío">Almacenamiento y reenvío</app-term></dt><dd>Recibe la trama completa, calcula el CRC y descarta las dañadas. En inglés, <em>store-and-forward</em>.</dd>
+    <dt><app-term t="Conmutación por corte">Conmutación por corte</app-term></dt><dd>Empieza a reenviar antes de terminar de recibir. En inglés, <em>cut-through</em>. Tiene dos variantes:</dd>
+    <dt>Avance rápido</dt><dd>Reenvía apenas lee el destino. Es la variante habitual, la más veloz, y deja pasar los errores. En inglés, <em>fast-forward</em>.</dd>
+    <dt>Libre de fragmentos</dt><dd>Espera 64 bytes, el tamaño mínimo. Con eso detiene los restos de <a routerLink="/por-que-64-bytes">colisiones</a>. En inglés, <em>fragment-free</em>.</dd>
+  </dl>
+
+  <h2 id="cuenta">La cuenta</h2>
+  <p>Una trama de 1518 bytes a 1 Gbps, con sus 8 bytes de preámbulo:</p>
+  <p class="formula">1526 × 8 ÷ 1 000 000 000 = 12.2 µs</p>
+  <p>Con avance rápido son 14 bytes, o 0.11 µs. Cien veces menos. Parece decisivo, hasta que se compara con el resto: una página web tarda cientos de miles de microsegundos. A 10 Gbps, además, los 12.2 µs se vuelven 1.2.</p>
+
+  <h2 id="cual">Cuál se usa</h2>
+  <p>En una oficina, almacenamiento y reenvío. La demora no se nota y ninguna trama dañada ocupa los demás enlaces. También permite leer más adentro de la trama para dar prioridad a la voz, lo que se llama <app-term t="QoS">QoS</app-term>.</p>
+  <p>El corte se usa en centros de datos, donde miles de servidores intercambian mensajes cortos y cada microsegundo se repite millones de veces. Algunos switches combinan los dos: empiezan por corte, cuentan los errores de cada puerto y, si superan un límite, pasan a almacenar. Cuando los errores bajan, vuelven.</p>
+  <h3>Cuando no se puede elegir</h3>
+  <p>Ni el switch más rápido puede reenviar por corte si la trama entra a 1 Gbps y sale a 10. Se quedaría sin bits a mitad de camino. Tampoco si la salida está ocupada. En los dos casos hay que guardar la trama, y de eso trata <a routerLink="/la-memoria-de-un-switch">La memoria de un switch</a>.</p>
+  <app-note kind="precision" title="El CRC no cuenta unos">A veces se dice que el CRC se basa en la cantidad de bits en 1. Eso describe la paridad, un método mucho más débil. El CRC es el resto de una división entre polinomios. Por eso detecta también dos bits cambiados, que dejarían igual la cuenta de unos.</app-note>
+  <p>Puedes ver cómo se acumula la diferencia en <a routerLink="/cruzar-varios-switches">Cruzar varios switches</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Almacenar y reenviar: lee todo, comprueba y descarta lo dañado.</li>
+    <li>Avance rápido: lee 6 bytes. Libre de fragmentos: lee 64.</li>
+    <li>Una trama dañada que pasa la descarta el equipo de destino.</li>
+    <li>El corte ahorra microsegundos, no milisegundos.</li>
+  </ul>
+</app-lesson>

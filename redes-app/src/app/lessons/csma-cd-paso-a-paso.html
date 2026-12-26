@@ -1,0 +1,53 @@
+<app-lesson slug="csma-cd-paso-a-paso">
+  <p class="big">Dos personas educadas llegan a la misma puerta. Las dos frenan. Las dos avanzan. Las dos vuelven a frenar. Ethernet tuvo ese problema y lo resolvió tirando una moneda.</p>
+
+  <h2 id="nombre">El nombre explica el método</h2>
+  <p><app-term t="CSMA/CD">CSMA/CD</app-term> es <em>carrier sense multiple access with collision detection</em>. Cada parte del nombre es una regla:</p>
+  <dl>
+    <dt>Detección de portadora (CS)</dt><dd>Escucha antes de hablar. Si hay señal en el cable, espera.</dd>
+    <dt>Acceso múltiple (MA)</dt><dd>Todos usan el mismo medio con los mismos derechos. Nadie manda.</dd>
+    <dt>Detección de colisiones (CD)</dt><dd>Escucha también <em>mientras</em> hablas. Si oyes algo que no enviaste, hubo un choque.</dd>
+  </dl>
+  <p>Se usó en la Ethernet de cable coaxial y en la de hubs, siempre en semidúplex.</p>
+
+  <h2 id="pasos">Tres PC y un hub</h2>
+  <p>PC1 quiere enviarle una trama a PC3. El <app-term t="Hub">hub</app-term> es un repetidor de varios puertos: recibe un bit por uno y lo regenera en todos los demás, sin leerlo.</p>
+  <app-figure title="Con choque y sin choque" hint="Recorre primero el caso simple. Después cambia a «Dos a la vez»."><lab-collision /></app-figure>
+  <p>En el primer caso, dos detalles pasan inadvertidos. PC2 esperó porque estaba <em>recibiendo</em>: en semidúplex, recibir es lo mismo que tener el canal ocupado. Y recibió la trama entera, aunque no era suya. La descartó por la dirección, no porque no le llegara. En una red con hub, cualquiera puede leer todo.</p>
+
+  <h2 id="por-que">¿Cómo chocan si las dos escucharon?</h2>
+  <p>Porque la señal tarda en llegar. PC1 empieza a transmitir y, durante unas millonésimas de segundo, PC2 todavía oye silencio. Si empieza justo en ese intervalo, choca sin haber roto ninguna regla.</p>
+  <p>Cuanto más largo es el cable, más grande es ese intervalo. Puedes verlo a cámara lenta en <a routerLink="/el-choque-en-el-cable">El choque en el cable</a>.</p>
+
+  <h2 id="detectar">Cómo se nota un choque</h2>
+  <p>En el cable coaxial, dos señales a la vez suman sus voltajes. La placa mide un nivel más alto que el que produciría una sola. En par trenzado con un hub es más sencillo: cada sentido tiene su par, y la placa sospecha si recibe algo por uno mientras transmite por el otro.</p>
+  <p>Entonces deja de enviar datos y emite 32 bits de relleno, la <app-term t="Señal de atasco">señal de atasco</app-term>. Sirve para que el choque dure lo suficiente y nadie deje de notarlo.</p>
+
+  <h2 id="espera">La moneda que se tira</h2>
+  <p>Si las dos reintentaran enseguida, chocarían de nuevo, para siempre. La salida es que cada una espere un tiempo al azar. Y si el azar coincide, que el próximo sorteo tenga más números. Es la <app-term t="Espera exponencial">espera exponencial</app-term>:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Choque número</th><th>Turnos posibles</th><th>Probabilidad de que dos equipos coincidan</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td>0 o 1</td><td>1 en 2</td></tr>
+      <tr><th>2</th><td>0 a 3</td><td>1 en 4</td></tr>
+      <tr><th>3</th><td>0 a 7</td><td>1 en 8</td></tr>
+      <tr><th>10 en adelante</th><td>0 a 1023</td><td>1 en 1024</td></tr>
+      <tr><th>16</th><td colspan="2">Se abandona la trama y se avisa del error a la capa superior</td></tr>
+    </tbody>
+  </table></div>
+  <p>Lo elegante es que se ajusta solo. Con dos equipos, una o dos rondas bastan. Con cincuenta, los choques repetidos ensanchan el sorteo hasta que hay lugar para todos. Nadie necesita saber cuántos son.</p>
+
+  <h2 id="hoy">¿Sirve de algo hoy?</h2>
+  <p>Con switches y <app-term t="Dúplex completo">dúplex completo</app-term>, CSMA/CD está apagado. Nadie más usa ese cable, así que no hay nada que detectar. En 10 Gbps y más, el semidúplex directamente no existe.</p>
+  <p>Conviene conocerlo por tres razones. Aparece al diagnosticar: un contador de colisiones que crece significa que un puerto quedó en semidúplex. Explica por qué una trama mide <a routerLink="/por-que-64-bytes">al menos 64 bytes</a>. Y su espera al azar creciente se usa hoy en todas partes: en Wi-Fi, y también en las aplicaciones que reintentan una conexión sin saturar al servidor.</p>
+  <app-note title="Una colisión no es una falla">En una red con hub, algunas colisiones son el funcionamiento normal. En un puerto que debería estar en dúplex completo, una sola ya merece una explicación.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Escucha, transmite y sigue escuchando mientras transmites.</li>
+    <li>Los choques ocurren porque la señal tarda en llegar.</li>
+    <li>Tras un choque: señal de atasco, espera al azar y nuevo intento.</li>
+    <li>Cada choque repetido duplica el rango del sorteo.</li>
+    <li>En una red con switches no se usa.</li>
+  </ul>
+</app-lesson>

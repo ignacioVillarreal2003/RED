@@ -1,0 +1,23 @@
+<app-lesson slug="el-par-que-se-turna">
+  <p class="big">Si dos personas caminan junto a una fogata, la de adentro se calienta más. Si cambian de lugar todo el tiempo, llegan igual de tibias. Los hilos de un par hacen lo segundo.</p>
+
+  <h2 id="escena">Un par junto a un cable eléctrico</h2>
+  <app-figure title="Un par junto a un cable eléctrico" hint="Cambia las vueltas y la distancia. Arrastra para girar la escena." note="El tamaño de cada esfera indica cuánto ruido capta el hilo en ese punto."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué basta con que sea parejo</h2>
+  <p>El receptor no mide el voltaje de cada hilo. Mide la diferencia entre los dos. Si el ruido aporta 5 a uno y 5 al otro, la resta da cero y la señal queda intacta.</p>
+  <p class="formula">(señal + ruido) − (−señal + ruido) = 2 × señal</p>
+  <p>El objetivo del trenzado no es que entre poco ruido, sino que entre <em>el mismo</em> en los dos hilos.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Se calcula la distancia de cada tramo de hilo a la fuente y se supone un ruido uniforme y lento. No incluye los otros tres pares ni lo que cambia a frecuencias altas.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Lo que daña no es el ruido, sino la diferencia de ruido entre los dos hilos.</li>
+    <li>Trenzar hace que se turnen y recibe lo mismo cada uno.</li>
+    <li>Alejar la fuente ayuda siempre.</li>
+  </ul>
+</app-lesson>

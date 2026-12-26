@@ -1,0 +1,38 @@
+<app-lesson slug="ipv6-en-un-equipo-con-windows">
+  <p class="big">Escribir una dirección IPv6 a mano se hace pocas veces, y casi siempre en un servidor. Son tres datos. Cada uno puede fallar a su manera.</p>
+
+  <h2 id="donde">Dónde se escribe</h2>
+  <p>En Windows está en las propiedades del adaptador de red, en «Protocolo de Internet versión 6 (TCP/IPv6)». Al elegir «Usar la siguiente dirección IPv6» se habilitan tres campos: la dirección, la longitud del prefijo de subred y la puerta de enlace. Los servidores DNS van aparte.</p>
+  <app-figure title="Un formulario y su diagnóstico" hint="Empieza por los ejemplos. Después cambia un dato y predice qué deja de funcionar." note="El equipo está en la red 2001:db8:50:11::/64. R1 tiene las direcciones 2001:db8:50:11::1 y fe80::1."><lab-six-form /></app-figure>
+
+  <h2 id="gateway">Dos puertas de enlace correctas</h2>
+  <p>La puerta de enlace es R1, y R1 tiene dos direcciones en ese cable. Las dos sirven:</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>La global</th><th>La de enlace local</th></tr></thead>
+    <tbody>
+      <tr><th>Ejemplo</th><td>2001:db8:50:11::1</td><td>fe80::1</td></tr>
+      <tr><th>Si la empresa cambia de proveedor</th><td>Hay que corregir cada equipo</td><td>No cambia</td></tr>
+      <tr><th>Es la que aprenden los equipos automáticos</th><td>No</td><td>Sí</td></tr>
+    </tbody>
+  </table></div>
+  <p>Se recomienda la de enlace local. En Windows se escribe sin el <code>%</code>, porque el formulario ya pertenece a una interfaz.</p>
+
+  <h2 id="tranquilos">Los errores que no avisan</h2>
+  <ul>
+    <li><strong>Prefijo /48 en lugar de /64.</strong> Internet funciona y los vecinos también. Lo que falla son las demás redes de la empresa, que el equipo busca en su propio cable.</li>
+    <li><strong>La dirección del router en el equipo.</strong> El sistema comprueba si está libre antes de usarla. Descubre que no, y no la activa. En IPv4 el choque podía dejar sin salida a toda la oficina.</li>
+    <li><strong>Escribir la dirección y dejar el DNS vacío.</strong> El ping a una dirección funciona y las páginas no abren.</li>
+  </ul>
+
+  <h2 id="cuando">Cuándo conviene</h2>
+  <p>Escribir direcciones a mano no escala: con cien equipos son trescientos datos para copiar sin errores. En los equipos de usuarios se usa la configuración automática, que aparece en las próximas páginas. A mano quedan los routers, los servidores y poco más.</p>
+  <app-note title="Manual no apaga lo automático">Un equipo con dirección fija puede seguir escuchando los anuncios del router y armar otra dirección más. No es un error: tendrá las dos. En un servidor suele desactivarse, para saber siempre desde qué dirección sale.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Dirección, prefijo /64 y puerta de enlace.</li>
+    <li>La puerta de enlace recomendada es la dirección fe80 del router.</li>
+    <li>El equipo comprueba que su dirección esté libre antes de usarla.</li>
+    <li>La configuración manual se reserva para servidores y equipos de red.</li>
+  </ul>
+</app-lesson>

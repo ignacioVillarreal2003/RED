@@ -1,0 +1,52 @@
+import type { Practice } from './kit';
+
+export const LABS: Practice[] = [
+  {
+    id: '7-basico', mod: 7, level: 'básico', title: 'Encontrar un equipo por su MAC', min: 15,
+    goal: 'Leer la tabla de direcciones MAC de un switch para ubicar un equipo y aislarlo.', skills: ['tabla MAC', 'consola del switch', 'interfaces'],
+    story: 'El área de seguridad avisó que un equipo con la dirección MAC 0242.0000.0500 está enviando tráfico extraño. No saben cuál es ni dónde está.\nTienes acceso a la consola del switch S1. Hay que encontrar su puerto y apagarlo, sin afectar a los demás.',
+    topo: { dev: 'S1 switch 380 220;PC1 pc 190 100;PC2 pc 570 100;PC3 pc 190 340;PC4 pc 570 340', wire: 'PC1 S1:f0/7;PC2 S1:f0/3;PC3 S1:f0/18;PC4 S1:f0/12', cfg: { PC1: 'ip 192.168.7.11/24', PC2: 'ip 192.168.7.12/24', PC3: 'ip 192.168.7.13/24', PC4: 'ip 192.168.7.14/24' } },
+    tasks: [
+      { text: 'Genera tráfico: haz ping desde PC1 a los otros tres equipos (192.168.7.12, .13 y .14).', check: c => ['12', '13', '14'].every(x => c.did('PC1', new RegExp(`^ping 192\\.168\\.7\\.${x}\\b`))), hints: ['Un switch recién encendido no conoce a nadie. Aprende cuando los equipos envían algo.'] },
+      { text: 'Mira la tabla de direcciones MAC de S1.', check: c => c.did('S1', /^show mac.address-table/), hints: ['En la consola de S1, entra al modo privilegiado con enable.', 'La orden es show mac address-table.'] },
+      { text: 'Apaga el puerto del equipo sospechoso. Los demás deben seguir comunicándose.', check: c => { const f = [...c.net.devs.values()].find(d => d.ifs.some(i => i.mac === '024200000500'))!, l = c.net.links.find(x => x.a.d === f.id || x.b.d === f.id); if (!l) return c.fail('No desconectes el cable: apaga el puerto desde el switch.'); const e = l.a.d === f.id ? l.b : l.a; return c.iface('S1', e.i)!.on ? c.fail('El equipo sospechoso sigue conectado.') : c.ping('PC1', 'PC2') && c.ping('PC1', 'PC3'); }, hints: ['Busca 0242.0000.0500 en la columna Mac Address. En la misma línea está su puerto.', 'En configuración: interface fa0/12 y después shutdown. Verifica antes que ese sea el puerto que viste.'] },
+    ],
+    result: 'El puerto del equipo sospechoso queda apagado y los otros tres se siguen respondiendo.',
+    sol: [{ on: 'PC1', cmd: 'ping 192.168.7.12\nping 192.168.7.13\nping 192.168.7.14' }, { on: 'S1', cmd: 'show mac address-table' }, { on: 'S1', run: 'interface fa0/12\nshutdown' }],
+    why: 'Cada vez que entra una trama, el switch anota la MAC de origen junto con el puerto por el que llegó. Nadie carga esa tabla: se arma sola con el tráfico.\nLa tabla permite ir de una dirección a un lugar físico. Es la forma habitual de encontrar un equipo en un edificio con cientos de puertos.',
+    errors: [['La tabla está vacía', 'Las entradas vencen a los cinco minutos sin tráfico. Vuelve a hacer ping y míralas enseguida.'], ['Apagar el puerto equivocado', 'Los puertos no siguen el orden de los equipos. Por eso se consulta la tabla antes de actuar.']],
+    read: ['tablas-de-direcciones-mac', 'switches-ethernet', 'casos-en-la-consola-del-switch'],
+  },
+  {
+    id: '7-intermedio', mod: 7, level: 'intermedio', title: 'Dos áreas en los mismos switches', min: 25,
+    goal: 'Separar dos áreas con VLAN y llevarlas de un switch a otro por un solo cable.', skills: ['VLAN', 'troncal 802.1Q', 'puertos de acceso'],
+    story: 'Una imprenta tiene dos pisos, con un switch en cada uno. Diseño y Ventas están mezclados en los dos pisos y comparten la red. La dirección pidió separarlos.\nVLAN 10, DISENO: DIS1 en Fa0/1 de S1 y DIS2 en Fa0/1 de S2. VLAN 20, VENTAS: VEN1 en Fa0/2 de S1 y VEN2 en Fa0/2 de S2. Los switches están unidos por Gi0/1.\nPor ahora los cuatro usan la misma red IP, para que se note que quien los separa es la VLAN.',
+    topo: { dev: 'S1 switch 290 220;S2 switch 520 220;DIS1 pc 110 110;VEN1 pc 110 330;DIS2 pc 700 110;VEN2 pc 700 330', wire: 'DIS1 S1:f0/1;VEN1 S1:f0/2;DIS2 S2:f0/1;VEN2 S2:f0/2;S1:g0/1 S2:g0/1', cfg: { DIS1: 'ip 10.7.0.11/24', DIS2: 'ip 10.7.0.12/24', VEN1: 'ip 10.7.0.21/24', VEN2: 'ip 10.7.0.22/24' } },
+    tasks: [
+      { text: 'Crea las VLAN 10 y 20 en los dos switches.', check: c => ['S1', 'S2'].every(s => (c.dev(s).g.vlans?.[10] && c.dev(s).g.vlans?.[20]) || c.fail(`A ${s} le falta una VLAN.`)), hints: ['En modo de configuración: vlan 10. Con name puedes ponerle un nombre.', 'Hay que hacerlo en S1 y en S2. Cada switch tiene su propia lista.'] },
+      { text: 'Asigna cada puerto a su VLAN.', check: c => (['S1', 'S2'] as const).every(s => (c.iface(s, 'f0/1')!.vlan === 10 && c.iface(s, 'f0/2')!.vlan === 20) || c.fail(`Revisa Fa0/1 y Fa0/2 de ${s}.`)), hints: ['En cada interfaz: switchport mode access y switchport access vlan 10 o 20.'] },
+      { text: 'Haz que cada área se comunique entre los dos pisos, y que Diseño no llegue a Ventas.', check: c => c.pings('DIS1>DIS2', 'VEN1>VEN2') && c.noPing('DIS1', 'VEN1') && c.noPing('DIS1', 'VEN2'), hints: ['El cable entre los switches pertenece a la VLAN 1. Las otras no pasan.', 'Necesita ser troncal, para llevar las dos con una etiqueta que las distinga.', 'En Gi0/1 de los dos switches: switchport mode trunk.'] },
+    ],
+    result: 'DIS1 llega a DIS2, VEN1 llega a VEN2 y ningún equipo de Diseño llega a uno de Ventas.',
+    sol: ['S1', 'S2'].map(on => ({ on, run: 'vlan 10\nname DISENO\nvlan 20\nname VENTAS\ninterface fa0/1\nswitchport mode access\nswitchport access vlan 10\ninterface fa0/2\nswitchport mode access\nswitchport access vlan 20\ninterface gi0/1\nswitchport mode trunk' })),
+    why: 'Una VLAN divide un switch en varios switches lógicos. Las difusiones de una no pasan a la otra, así que la pregunta ARP de DIS1 nunca llega a VEN1, aunque compartan red IP.\nEn el troncal, cada trama lleva una etiqueta 802.1Q con el número de VLAN. El switch que la recibe la usa para saber por qué puertos puede salir. En «Paso a paso» puedes ver la etiqueta en la capa 2.',
+    errors: [['Crear la VLAN en un solo switch', 'El puerto queda asignado a una VLAN que no existe y se comporta como apagado.'], ['Dejar el enlace entre switches como acceso', 'Solo cruza una VLAN. Las demás funcionan dentro de cada piso y fallan entre pisos.']],
+    read: ['vlan-stp-y-duplex', 'switches-ethernet', 'casos-en-la-consola-del-switch'],
+  },
+  {
+    id: '7-avanzado', mod: 7, level: 'avanzado', title: 'Redundancia sin tormentas', min: 35,
+    goal: 'Elegir la raíz del árbol de expansión, comprobar el respaldo y proteger un puerto de acceso.', skills: ['STP', 'redundancia', 'seguridad de puerto'],
+    story: 'Tres switches forman un triángulo. S1 está en la sala principal y es el más potente, pero el árbol de expansión eligió como raíz a S3, que es un switch de piso. Por eso el tráfico hace un recorrido peor.\nAdemás, S3 tiene un puerto en un pasillo, Fa0/1, donde está KIOSCO. Nadie más debería poder conectarse allí.',
+    topo: { dev: 'S3 switch 380 360;S1 switch 240 160;S2 switch 520 160;SRV server 90 90;PC2 pc 680 90;KIOSCO pc 380 500', wire: 'S1:g0/1 S2:g0/1;S1:g0/2 S3:g0/1;S2:g0/2 S3:g0/2;SRV S1:f0/1;PC2 S2:f0/1;KIOSCO S3:f0/1', cfg: { SRV: 'ip 10.77.0.5/24', PC2: 'ip 10.77.0.20/24', KIOSCO: 'ip 10.77.0.30/24' } },
+    tasks: [
+      { text: 'Haz que S1 sea la raíz de la VLAN 1.', check: c => { const n = c.test; return n.dev('S1').rt.stp.get(1)?.port === undefined || c.fail('S1 no es la raíz.'); }, hints: ['Con show spanning-tree puedes ver quién es la raíz. Gana la prioridad más baja.', 'En S1: spanning-tree vlan 1 root primary. También sirve fijar la prioridad a mano.'] },
+      { text: 'Conserva los tres enlaces entre switches y comprueba que, si se corta el de S1 con S2, PC2 siga llegando a SRV.', check: c => { if (!c.link('S1', 'S2') || !c.link('S1', 'S3') || !c.link('S2', 'S3')) return false; if (c.test.storm) return c.fail('Hay una tormenta de difusión.'); const off = c.all('switch').filter(d => d.g.stpOff?.length); if (off.length) return c.fail(`${off[0].g.name} tiene el árbol de expansión apagado.`); const o = c.cut('S1:g0/1'); return c.ping('PC2', 'SRV') && c.also(o, o.ping('PC2', 'SRV'), 'Al cortar el enlace entre S1 y S2'); }, hints: ['El punto naranja marca el puerto que STP bloqueó. No es una falla: es el respaldo.', 'Prueba a desconectar el cable entre S1 y S2, mira qué puerto cambia y deshaz el cambio.'] },
+      { text: 'Protege Fa0/1 de S3: puerto de acceso, una sola MAC, aprendida de forma fija (sticky), y que se apague ante un intruso.', check: c => { const i = c.iface('S3', 'f0/1')!; return i.mode !== 'access' ? c.fail('Fa0/1 no es un puerto de acceso.') : !i.sec ? c.fail('Falta activar switchport port-security.') : i.sec.max !== 1 ? c.fail(`Admite ${i.sec.max} direcciones.`) : !i.sec.sticky ? c.fail('No fija la MAC que aprende: falta sticky.') : i.sec.viol !== 'shutdown' ? c.fail('Ante un intruso no se apaga.') : c.ping('KIOSCO', 'SRV'); }, hints: ['La seguridad de puerto exige un puerto de acceso: switchport mode access.', 'Son tres órdenes: switchport port-security, switchport port-security maximum 1 y switchport port-security mac-address sticky.', 'El apagado (shutdown) es la reacción normal, no hace falta escribirla.'] },
+    ],
+    result: 'S1 es la raíz, un solo puerto está bloqueado y PC2 llega a SRV aunque se corte un enlace.',
+    sol: [{ on: 'S1', run: 'spanning-tree vlan 1 root primary' }, { on: 'S3', run: 'interface fa0/1\nswitchport mode access\nswitchport port-security maximum 1\nswitchport port-security mac-address sticky\nswitchport port-security' }],
+    why: 'Ethernet no tiene un contador como el TTL. En un triángulo sin control, una difusión giraría para siempre y se multiplicaría. STP elige una raíz, calcula el mejor camino hacia ella y bloquea lo que sobra.\nSi todos tienen la misma prioridad, gana la MAC más baja, que suele ser la del switch más viejo. Por eso conviene elegir la raíz.\nLa seguridad de puerto recuerda la primera MAC. Si aparece otra, apaga el puerto hasta que alguien lo revise.',
+    errors: [['Apagar STP para que «no bloquee puertos»', 'El puerto bloqueado es lo que evita la tormenta. Puedes probarlo en el área libre: el simulador detiene la red en milésimas.'], ['Reactivar un puerto err-disabled sin buscar la causa', 'Se volverá a apagar con la próxima trama del intruso. Primero se quita el equipo, después shutdown y no shutdown.']],
+    read: ['vlan-stp-y-duplex', 'la-tormenta-de-difusion', 'casos-en-la-consola-del-switch'],
+  },
+];

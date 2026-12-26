@@ -1,0 +1,22 @@
+<app-lesson slug="la-carrera-de-los-bits">
+  <p class="big">«Más megas» suena a que los datos corren más. No corren más: salen más seguido. Aquí hay dos enlaces iguales, con la misma carga de 10 bits, para verlo.</p>
+
+  <h2 id="escena">Dos enlaces, los mismos diez bits</h2>
+  <app-figure title="Dos enlaces, los mismos diez bits" hint="Cambia las dos velocidades y cuánto tarda el viaje." note="Los tiempos están muy ampliados: son bits por segundo, no millones."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">La cuenta</h2>
+  <p class="formula">tiempo total = bits ÷ ancho de banda + tiempo de viaje</p>
+  <p>El primer término depende del ancho de banda y del tamaño de lo que envías. El segundo, de la distancia. Descargar una película está dominado por el primero. Una partida en línea, que envía muy poco, está dominada por el segundo.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">En un cable real cada bit no es un punto: ocupa un tramo. A 10 Mbps, un bit mide unos 20 metros de cable; a 1 Gbps, unos 20 centímetros. En los dos casos avanza a la misma velocidad.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El ancho de banda cambia cada cuánto sale un bit.</li>
+    <li>La distancia y el medio deciden cuánto tarda en llegar.</li>
+    <li>El primer bit llega igual en un enlace lento y en uno rápido.</li>
+  </ul>
+</app-lesson>

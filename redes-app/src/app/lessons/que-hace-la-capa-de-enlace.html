@@ -1,0 +1,45 @@
+<app-lesson slug="que-hace-la-capa-de-enlace">
+  <p class="big">Halimah tiene los planos de la nueva sede sobre la mesa. Ya sabe qué cables hay en las paredes. Le falta entender otra cosa: cuando dos equipos comparten un medio, ¿quién decide a cuál de los dos le toca hablar?</p>
+
+  <h2 id="lugar">Entre los bits y los paquetes</h2>
+  <p>La <app-term t="Capa física">capa física</app-term> sabe enviar bits, pero no sabe qué significan ni para quién son. La capa de red sabe a qué dirección IP va un paquete, pero no sabe si debajo hay un cable, una fibra o una radio. Entre las dos trabaja la <app-term t="Capa de enlace de datos">capa de enlace de datos</app-term>.</p>
+  <p>Su tarea se puede decir en una frase: <strong>llevar un paquete hasta el próximo equipo, por el medio que haya</strong>. No hasta el destino final. Solo hasta el siguiente.</p>
+  <dl>
+    <dt>Arma la trama</dt><dd>Agrega un encabezado y una cola. El receptor sabe así dónde empieza y dónde termina el mensaje.</dd>
+    <dt>Escribe la dirección local</dt><dd>En Ethernet y Wi-Fi es la <app-term t="Dirección MAC">dirección MAC</app-term>. Indica qué equipo, de los que están en este medio, debe recibirla.</dd>
+    <dt>Decide cuándo transmitir</dt><dd>Es el <app-term t="Control de acceso al medio">control de acceso al medio</app-term>, y ocupa la segunda mitad de este módulo.</dd>
+    <dt>Descubre errores</dt><dd>Con el <app-term t="FCS">FCS</app-term>. En Ethernet, una trama dañada se descarta sin avisar. Recuperarla es tarea de otra capa.</dd>
+  </dl>
+  <app-figure title="Lo que agrega esta capa" hint="Selecciona cada parte."><app-anatomy [parts]="trama" label="Trama Ethernet simplificada" /></app-figure>
+  <p>La versión completa, campo por campo, está en <a routerLink="/trama-de-ethernet">La trama de Ethernet</a>.</p>
+
+  <h2 id="cada-tramo">Una trama nueva en cada tramo</h2>
+  <p>Imagina un viaje en avión, tren y taxi. La persona es siempre la misma; el boleto cambia en cada transporte. El paquete es la persona y la trama es el boleto.</p>
+  <p>Una portátil envía un paquete por Wi-Fi. El punto de acceso lo pasa a un cable Ethernet. El router lo pone en un enlace de larga distancia, con otro formato. En cada router la trama vieja se tira y se escribe una nueva, adecuada para el medio siguiente. El paquete cruza todo eso con las mismas direcciones IP de origen y destino, salvo que haya <a routerLink="/traduccion-de-direcciones-nat">NAT</a>.</p>
+  <app-note title="Por qué conviene separarlo así">El navegador no sabe si estás en Wi-Fi o por cable. Tampoco IP. Cuando aparece una tecnología nueva, solo cambian las dos capas de abajo. Por eso Internet pasó del teléfono a la fibra sin reescribir una sola página web.</app-note>
+
+  <h2 id="dos-mitades">Dos mitades: LLC y MAC</h2>
+  <p>El IEEE divide esta capa en dos subcapas:</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>LLC</th><th>MAC</th></tr></thead>
+    <tbody>
+      <tr><th>Mira hacia</th><td>Arriba, la capa de red</td><td>Abajo, el medio</td></tr>
+      <tr><th>Se ocupa de</th><td>Indicar qué protocolo viaja adentro</td><td>Armar la trama, direccionar y decidir cuándo transmitir</td></tr>
+      <tr><th>Norma</th><td>IEEE 802.2, común a todas</td><td>802.3 para Ethernet, 802.11 para Wi-Fi</td></tr>
+      <tr><th>Vive en</th><td>El controlador, dentro del sistema operativo</td><td>Sobre todo, la placa de red</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision" title="En la práctica">Ethernet casi nunca usa el encabezado LLC para el tráfico IP. Le basta con el campo Tipo de la trama. Wi-Fi sí lleva LLC en cada trama de datos.</app-note>
+
+  <h2 id="por-que-topologia">De qué depende todo esto</h2>
+  <p>¿Hace falta una dirección en la trama? Si solo hay dos equipos, no. ¿Hace falta un método para turnarse? Solo si el medio es compartido.</p>
+  <p>Las dos respuestas dependen de cómo están conectados los equipos, es decir, de la <app-term t="Topología">topología</app-term>. Por eso el módulo sigue este orden: primero las formas que puede tener una red, después las reglas para hablar en cada una.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La capa de enlace lleva un paquete hasta el próximo equipo.</li>
+    <li>La trama se rehace en cada router. El paquete continúa.</li>
+    <li>La subcapa MAC decide cuándo se puede usar el medio.</li>
+    <li>La topología determina qué direcciones y qué turnos hacen falta.</li>
+  </ul>
+</app-lesson>

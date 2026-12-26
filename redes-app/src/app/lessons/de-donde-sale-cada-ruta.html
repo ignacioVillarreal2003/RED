@@ -1,0 +1,32 @@
+<app-lesson slug="de-donde-sale-cada-ruta">
+  <p class="big">Conoces tu barrio porque vives ahí. Conoces otras ciudades porque alguien te contó cómo llegar. Y para todo lo demás, sabes dónde está la estación. Un router conoce el mundo de las mismas tres maneras.</p>
+
+  <h2 id="tres-tipos">Tres tipos de línea</h2>
+  <dl>
+    <dt><app-term t="Ruta conectada directamente">Red conectada directamente</app-term></dt><dd>Está del otro lado de una interfaz del router. Aparece sola cuando la interfaz tiene dirección y está activa.</dd>
+    <dt><app-term t="Red remota">Red remota</app-term></dt><dd>Está detrás de otro router. Alguien tiene que contárselo: un administrador, con una ruta estática, o los demás routers, con un protocolo dinámico.</dd>
+    <dt>Ruta predeterminada</dt><dd>La que se usa cuando ninguna otra coincide. En Cisco aparece como <app-term t="Puerta de enlace de último recurso">puerta de enlace de último recurso</app-term>.</dd>
+  </dl>
+
+  <h2 id="crece">Una tabla que se arma y se desarma</h2>
+  <p>La tabla no es un archivo de configuración. Es el resultado de lo que está configurado <em>y</em> de lo que funciona en este momento.</p>
+  <app-figure title="La tabla de LAGOS" hint="Activa los pasos uno por uno. Prueba también a escribir una ruta sin haber configurado el enlace, y a desenchufar el cable al final." note="LAGOS es el router de la sucursal: su red local es 10.61.0.0/24 y se une con la sede por 10.69.1.0/30."><lab-table-grow /></app-figure>
+  <p>Hay dos comportamientos que sorprenden:</p>
+  <ul>
+    <li><strong>Una ruta escrita puede no figurar.</strong> Si el siguiente salto no es alcanzable, el router la guarda en la configuración y la deja afuera de la tabla. No muestra ningún error.</li>
+    <li><strong>Un cable puede borrar varias líneas.</strong> Se van la red conectada y todas las que dependían de ella. Al volver el cable, vuelven.</li>
+  </ul>
+  <p>Por eso, para saber qué hace un router, se mira <code>show ip route</code> y no solo la configuración.</p>
+
+  <h2 id="activa">Qué significa «activa»</h2>
+  <p>En un router Cisco, las interfaces vienen apagadas. Para que aporte su red hacen falta tres cosas: una dirección, la orden <code>no shutdown</code> y un equipo encendido en la otra punta del cable. Si falta una, la red no está en la tabla y, para el router, no existe.</p>
+  <app-note kind="precision" title="Cada interfaz, su propia red">Dos interfaces de un router no pueden estar en la misma red: no sabría por cuál entregar. IOS rechaza la segunda con el mensaje <code>overlaps with</code> y el nombre de la primera.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las redes conectadas aparecen solas; las remotas hay que aprenderlas.</li>
+    <li>Las remotas se escriben a mano o llegan por un protocolo.</li>
+    <li>La predeterminada cubre todo lo que no está en otra línea.</li>
+    <li>La tabla muestra lo que funciona ahora, no lo que se configuró.</li>
+  </ul>
+</app-lesson>

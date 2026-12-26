@@ -1,0 +1,22 @@
+<app-lesson slug="cuando-el-router-se-apaga">
+  <p class="big">El router que usa PC1 se apaga. Nadie le avisa. ¿Cómo se da cuenta, y cuánto tarda?</p>
+
+  <h2 id="escena">Dos routers, uno en uso</h2>
+  <app-figure title="Dos routers, uno en uso" hint="Apaga R1 y mira la franja de abajo: cada barra roja es un paquete perdido." note="El tiempo corre cinco veces más rápido que el real."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">La duda, puesta a trabajar</h2>
+  <p>Los dos routers se anuncian, y PC1 conoce a ambos desde el principio. Lo que le falta es enterarse de que el suyo dejó de contestar. Para eso sirven los estados de <a routerLink="/la-cache-de-vecinos">la caché de vecinos</a>: 30 segundos de confianza, 5 de espera y 3 preguntas.</p>
+  <p>ARP, tal como se definió, no comprueba nada después de la primera respuesta. En IPv4 este problema se suele resolver del lado de los routers, con una dirección compartida que pasa de uno a otro. En IPv6 también se usa esa técnica cuando se necesita un cambio de un segundo o menos.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">PC1 envía sin recibir confirmaciones de TCP, y los tiempos son los de la norma. Los sistemas reales los eligen al azar alrededor de esos valores. Windows y Linux aplican hoy una comprobación parecida también a sus vecinos de IPv4.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un equipo IPv6 descubre solo que su router no responde.</li>
+    <li>Con los tiempos de la norma tarda, como mucho, unos 38 segundos.</li>
+    <li>El cambio solo es posible si hay otro router que se anuncia.</li>
+  </ul>
+</app-lesson>

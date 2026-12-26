@@ -1,0 +1,45 @@
+<app-lesson slug="leer-un-diagrama-logico">
+  <p class="big">Suena el teléfono: «el aula 2 no tiene red». Halimah todavía no se levantó de la silla y ya sabe que el problema no es el router. Lo dedujo mirando un dibujo.</p>
+
+  <h2 id="orden">En qué orden se lee</h2>
+  <ol>
+    <li><strong>Los límites.</strong> Busca los routers y firewalls. Cada interfaz de un router es el borde de una red.</li>
+    <li><strong>Las redes.</strong> Entre un borde y otro hay una red, con su dirección. Los switches están adentro: no separan redes, salvo que tengan VLAN.</li>
+    <li><strong>Las etiquetas.</strong> G0/2/0 a un lado y G0/1 al otro dicen qué puerto va con cuál.</li>
+    <li><strong>La salida.</strong> Ubica por dónde se llega a Internet. Es donde se aplican la seguridad y <app-term t="NAT">NAT</app-term>.</li>
+  </ol>
+  <h3>Cómo se lee G0/2/0</h3>
+  <p>G es Gigabit Ethernet. En un router modular, los números van de lo más grande a lo más chico: ranura del chasis, módulo y puerto. En un switch fijo alcanza con dos: G0/1 es el puerto 1. Muchos puertos Fast Ethernet se escriben F o Fa, y los seriales, S.</p>
+
+  <h2 id="usar">Úsalo para responder</h2>
+  <p>Un diagrama sirve si contesta preguntas más rápido que caminar hasta el equipo. Prueba con este.</p>
+  <app-figure title="Cinco preguntas para un diagrama" hint="Responde tocando un equipo o un puerto."><lab-read-map /></app-figure>
+  <p>En la pregunta del aula 2 hiciste lo más útil que se puede hacer con un diagrama: <strong>comparar lo que falla con lo que funciona</strong>. Lo que comparten está sano. Lo que no comparten es sospechoso.</p>
+
+  <h2 id="omitir">Lo que se deja afuera</h2>
+  <p>Un buen diagrama lógico omite cosas a propósito. Doscientas computadoras no caben ni aportan nada: se dibuja el switch, y a lo sumo un equipo que represente a todos. Los servidores sí van uno por uno, porque otros dependen de ellos.</p>
+  <p>Qué tanto detalle poner depende de quién lo va a leer. Para gerencia bastan las sedes y sus enlaces. Para quien está de guardia hacen falta interfaces y direcciones. Dos diagramas claros son mejores que uno donde está todo.</p>
+
+  <h2 id="compania">Los documentos que lo acompañan</h2>
+  <p>El dibujo muestra la forma. Los valores van en tablas, que se actualizan sin mover flechas:</p>
+  <app-code title="Plan de direcciones de R1" lang="txt" [code]="tarjeta" />
+  <dl>
+    <dt>Plan de direcciones IP</dt><dd>Interfaces, puertas de enlace, rangos de <app-term t="DHCP">DHCP</app-term> y direcciones fijas.</dd>
+    <dt>Políticas de seguridad</dt><dd>Qué tráfico permite el firewall, y sobre todo por qué. Una regla sin motivo nadie se anima a borrarla.</dd>
+    <dt>Inventario</dt><dd>Modelo, serie, versión de software, garantía y ubicación de cada equipo.</dd>
+    <dt>Estadísticas de la red</dt><dd>Tráfico y errores de un día normal. Sin esa referencia no se puede afirmar que hoy está lenta.</dd>
+    <dt>Respaldo y recuperación</dt><dd>Dónde están las copias de las configuraciones y cómo se vuelve a poner en marcha un equipo.</dd>
+  </dl>
+
+  <h2 id="vigente">Un diagrama viejo es peor que ninguno</h2>
+  <p>Sin diagrama, sabes que no sabes. Con uno desactualizado, buscas la falla en un cable que ya no existe. Tres costumbres ayudan: ponerle fecha, corregirlo como parte de cada cambio y contrastarlo de vez en cuando con lo que dicen los propios equipos. En Cisco, <code>show cdp neighbors</code> muestra qué vecino hay en cada puerto. Lo practicarás en el laboratorio de este módulo.</p>
+  <app-note title="También es información sensible">Un diagrama completo le ahorra semanas de trabajo a un atacante. Guárdalo con acceso restringido y no lo adjuntes en un correo a un proveedor que solo necesita una parte.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Primero los bordes, después las redes y al final los puertos.</li>
+    <li>Compara lo que falla con lo que funciona: el diagrama muestra qué no comparten.</li>
+    <li>El dibujo lleva la forma; las tablas, los valores.</li>
+    <li>Actualizarlo es parte del cambio, no una tarea para después.</li>
+  </ul>
+</app-lesson>

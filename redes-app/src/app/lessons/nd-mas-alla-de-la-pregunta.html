@@ -1,0 +1,41 @@
+<app-lesson slug="nd-mas-alla-de-la-pregunta">
+  <p class="big">ND resuelve direcciones, y eso es lo que se ve todos los días. En los bordes hay atajos, avisos sin pregunta y una debilidad heredada de ARP: le cree a cualquiera.</p>
+
+  <h2 id="redireccion">El quinto mensaje</h2>
+  <p>Una red puede tener dos routers. PC1 eligió uno, y no siempre es el mejor para cada destino.</p>
+  <app-figure title="Un consejo de R1" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="R1 reenvía un paquete por R2 y le avisa a PC1 que use a R2 para ese destino" /></app-figure>
+  <p>El primer paquete no se pierde: R1 lo entrega igual. La redirección evita que los siguientes pasen dos veces por el mismo cable. En redes con reglas estrictas se la suele desactivar, porque una redirección falsa sirve para desviar tráfico.</p>
+
+  <h2 id="sin-pregunta">Respuestas que nadie pidió</h2>
+  <p>Un equipo puede enviar un anuncio de vecino por iniciativa propia, a <code>ff02::1</code>. Lo hace cuando algo cambió: otra tarjeta, una máquina virtual que se mudó de servidor o un router de respaldo que toma el lugar del principal. Es el equivalente del <app-term t="ARP gratuito">ARP gratuito</app-term>.</p>
+  <p>Quien ya tenía una entrada la corrige, si el indicador O (reemplazar) está activo. Quien no la tenía, no la crea: no anota vecinos que no le interesan.</p>
+
+  <h2 id="direccion-propia">Preguntar por uno mismo</h2>
+  <p>Antes de estrenar una dirección, el equipo envía un NS por ella. Ese mensaje tiene dos rarezas. Su origen es <code>::</code>, porque todavía no puede usar la dirección. Y si alguien contesta, la respuesta va a <code>ff02::1</code>, porque no hay una dirección a la que enviársela. El proceso completo está en <a routerLink="/direcciones-que-nacen-y-vencen">Direcciones que nacen y vencen</a>.</p>
+
+  <h2 id="mentir">Mentir sigue siendo fácil</h2>
+  <p>Nada en un anuncio demuestra que sea verdad. Un equipo de la red puede decir «esa dirección es mía» o «yo soy el router». El límite de 255 saltos solo descarta a los de afuera.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Engaño</th><th>Efecto</th><th>Defensa en el switch</th></tr></thead>
+    <tbody>
+      <tr><th>Un RA falso</th><td>Todos usan una salida equivocada</td><td>RA Guard: los puertos de usuarios no pueden enviar anuncios de router</td></tr>
+      <tr><th>Un NA falso</th><td>El tráfico hacia un vecino pasa por el atacante</td><td><app-term t="Inspección de ND">Inspección de ND</app-term>: se compara con una lista de direcciones, MAC y puertos conocidos</td></tr>
+      <tr><th>Contestar toda comprobación de duplicados</th><td>Nadie consigue una dirección</td><td>La misma inspección</td></tr>
+    </tbody>
+  </table></div>
+  <app-code title="RA Guard en los puertos de los usuarios" lang="consola" [code]="guard" />
+  <p>Existe una versión de ND con firmas, llamada SEND. Está definida desde 2005 y casi nadie la usa, porque los sistemas más comunes no la incluyen. En la práctica se combinan las defensas del switch con el cifrado de los datos.</p>
+
+  <h2 id="agotar">Una red demasiado grande para recorrerla</h2>
+  <p>En un /64 hay 18 trillones de direcciones, y casi todas están vacías. Alguien desde Internet puede enviar paquetes a miles de ellas por segundo. Por cada una, el router crea una entrada incompleta, pregunta y espera. Si la memoria se llena, no queda lugar para los vecinos verdaderos.</p>
+  <p>Los routers actuales limitan cuántas entradas incompletas aceptan. Y en los enlaces entre dos routers se usa un /127, que no deja direcciones vacías para atacar.</p>
+  <app-note title="La misma razón ayuda">Recorrer un /64 completo, a un millón de direcciones por segundo, llevaría más de 500 000 años. Nadie encuentra equipos probando una por una, como se hace en IPv4.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La redirección corrige el camino hacia un destino, sin perder el primer paquete.</li>
+    <li>Un anuncio sin pregunta actualiza entradas que ya existen.</li>
+    <li>ND no verifica identidades: RA Guard e inspección de ND lo hacen en el switch.</li>
+    <li>Un /64 no se puede recorrer, pero sí usar para agotar la caché de un router.</li>
+  </ul>
+</app-lesson>

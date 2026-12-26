@@ -1,0 +1,37 @@
+<app-lesson slug="los-tres-destinos-de-un-host">
+  <p class="big">Una carta puede ser una nota para ti, un sobre para la vecina o un envío a otro país. La escribes igual. Lo que cambia es hasta dónde tiene que salir de tu casa.</p>
+
+  <h2 id="destinos">Todo paquete empieza en un host</h2>
+  <p>El equipo que crea el paquete es también el primero que decide por dónde enviarlo. Antes de que intervenga un router, el <app-term t="Host">host</app-term> ya eligió entre tres casos:</p>
+  <dl>
+    <dt>A sí mismo</dt><dd>El destino es el propio equipo. Se usa la interfaz de bucle invertido: 127.0.0.1 en IPv4 y ::1 en IPv6.</dd>
+    <dt><app-term t="Host local">Host local</app-term></dt><dd>El destino está en su misma red. Recibe la trama directamente, a través de un switch o de un punto de acceso.</dd>
+    <dt><app-term t="Host remoto">Host remoto</app-term></dt><dd>El destino está en otra red. El paquete se le entrega a un router.</dd>
+  </dl>
+  <app-figure title="Hasta dónde llega cada paquete" hint="Elige un destino. Después provoca una falla y mira cuáles siguen respondiendo." note="PC1 y PC2 están en 10.50.11.0/24. WEB está en Internet."><lab-three-ways /></app-figure>
+
+  <h2 id="diagnostico">Tres destinos, tres pruebas</h2>
+  <p>Cada destino usa todo lo que usaba el anterior y algo más. Por eso sirven para encontrar una falla: se prueba de adentro hacia afuera, y la primera que no responde señala el tramo.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Prueba</th><th>Si responde, funciona</th><th>Lo que no demuestra</th></tr></thead>
+    <tbody>
+      <tr><th>127.0.0.1</th><td>El software TCP/IP del equipo</td><td>Nada sobre la tarjeta, el cable o la dirección</td></tr>
+      <tr><th>Un vecino</th><td>La tarjeta, el cable, el switch y la dirección propia</td><td>Que haya salida</td></tr>
+      <tr><th>La puerta de enlace</th><td>El camino hasta el router</td><td>Que el equipo la tenga configurada</td></tr>
+      <tr><th>Un host remoto</th><td>Toda la cadena, de ida y de vuelta</td><td>Que el servicio que buscas esté activo</td></tr>
+    </tbody>
+  </table></div>
+  <p>Que una prueba falle no siempre es una mala noticia. Muchos equipos ignoran el ping por seguridad, como se cuenta en <a routerLink="/interpretar-los-resultados">Interpretar los resultados</a>.</p>
+
+  <h2 id="local-no-es-cerca">Local no quiere decir cerca</h2>
+  <p>Dos computadoras sobre la misma mesa pueden ser remotas entre sí, si están en redes distintas. Y dos en pisos diferentes pueden ser locales. Lo único que cuenta es la dirección de red.</p>
+  <app-note title="Bucle invertido, aunque no haya red">El tráfico a 127.0.0.1 no pasa por la tarjeta. Un programa que atiende solo en esa dirección no se ve desde ningún otro equipo, y muchas veces es a propósito: una base de datos que usa solo un programa del mismo equipo no tiene por qué estar en la red.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El host que crea el paquete toma la primera decisión de enrutamiento.</li>
+    <li>Hay tres destinos: él mismo, un host local o un host remoto.</li>
+    <li>Solo el remoto necesita un router.</li>
+    <li>Probarlos en orden indica en qué tramo está la falla.</li>
+  </ul>
+</app-lesson>

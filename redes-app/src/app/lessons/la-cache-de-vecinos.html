@@ -1,0 +1,40 @@
+<app-lesson slug="la-cache-de-vecinos">
+  <p class="big">Anotar una MAC es fácil. Lo difícil es saber cuándo dejar de creerle a la nota. El vecino pudo apagarse, cambiar de tarjeta o irse a su casa.</p>
+
+  <h2 id="estados">Una entrada cambia de estado</h2>
+  <p>La caché no guarda solo una pareja de direcciones. Anota también cuánta confianza merece. El RFC 4861 define cinco estados.</p>
+  <app-figure title="Vida de una entrada" hint="Envía un paquete y deja pasar el tiempo. Después apaga PC2 y repite. ¿En cuántos pasos se entera PC1?" note="Los tiempos son los valores iniciales de la norma. Cada sistema puede usar otros."><lab-nud /></app-figure>
+
+  <h2 id="tiempos">Los tiempos</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Estado</th><th>Dura</th><th>Qué pasa con los paquetes</th></tr></thead>
+    <tbody>
+      <tr><th>INCOMPLETE</th><td>Hasta 3 s: tres preguntas</td><td>Esperan</td></tr>
+      <tr><th>REACHABLE</th><td>Unos 30 s desde la última confirmación</td><td>Salen</td></tr>
+      <tr><th>STALE</th><td>Sin límite fijo</td><td>El primero sale y pasa a DELAY</td></tr>
+      <tr><th>DELAY</th><td>5 s</td><td>Salen</td></tr>
+      <tr><th>PROBE</th><td>Hasta 3 s: tres preguntas directas</td><td>Salen</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los 30 segundos son aproximados a propósito. Cada equipo elige al azar entre 15 y 45, para que no pregunten todos a la vez.</p>
+
+  <h2 id="confirmacion">Qué cuenta como confirmación</h2>
+  <p>Recibir algo de PC2 no alcanza: demuestra que ella te llega, no que tú le llegas. Hay dos pruebas válidas.</p>
+  <ul>
+    <li>Un anuncio de vecino que contesta a tu pregunta.</li>
+    <li>Un aviso de una capa superior. Si TCP recibe la confirmación de datos que enviaste, es que llegaron.</li>
+  </ul>
+  <p>Por eso, durante una descarga, la entrada se mantiene fresca sin enviar ni una pregunta.</p>
+  <app-note title="STALE no es un problema">Significa «no lo comprobé últimamente». Es normal que la mayoría de las entradas esté así. La que sí indica algo es INCOMPLETE, cuando no se va.</app-note>
+
+  <h2 id="para-que">Para qué sirve tanta vigilancia</h2>
+  <p>Esta comprobación se llama <app-term t="Detección de inaccesibilidad de vecinos">detección de inaccesibilidad de vecinos</app-term>, o NUD. Su mayor utilidad está en la puerta de enlace. Si un router se apaga y hay otro que se anuncia, el equipo cambia solo, en menos de un minuto. Compruébalo en <a routerLink="/cuando-el-router-se-apaga">Cuando el router se apaga</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>INCOMPLETE pregunta, REACHABLE confía, STALE duda, DELAY espera y PROBE comprueba.</li>
+    <li>Una entrada en duda se sigue usando.</li>
+    <li>Confirman una respuesta de ND o el avance de TCP.</li>
+    <li>Un vecino apagado se detecta en segundos, no en horas.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,56 @@
+import type { Practice } from './kit';
+
+export const LABS: Practice[] = [
+  {
+    id: '5-basico', mod: 5, level: 'básico', title: 'Las capas de una página web', min: 15,
+    goal: 'Ver qué protocolos trabajan juntos cuando se abre una página y qué dato aporta cada uno.', skills: ['capas', 'DNS', 'encapsulación'],
+    story: 'PC1 tiene dirección, máscara y puerta de enlace. Puede llegar a cualquier equipo por su número, pero no abre http://www.capas.test.\nEn su red hay un router, R1. El servidor SRV está en otra red, en 10.50.0.10, y también es servidor DNS.',
+    topo: { dev: 'PC1 pc 110 220;S1 switch 270 220;R1 router 430 220;SRV server 600 220', wire: 'PC1 S1:f0/1;S1:g0/1 R1:g0/0;R1:g0/1 SRV', cfg: { PC1: 'ip 10.10.0.20/24\ngw 10.10.0.1', SRV: 'ip 10.50.0.10/24\ngw 10.50.0.1\nweb Cada capa hizo su parte\ndnsd on\nrec www.capas.test A 10.50.0.10', R1: 'int g0/0\nip address 10.10.0.1 255.255.255.0\nno shutdown\nint g0/1\nip address 10.50.0.1 255.255.255.0\nno shutdown' } },
+    tasks: [
+      { text: 'Comprueba la capa de red: haz ping desde PC1 a 10.50.0.10.', check: c => c.did('PC1', /^ping 10\.50\.0\.10/), hints: ['Es una orden en la terminal de PC1.'] },
+      { text: 'Mira con arp -a qué dirección MAC aprendió PC1.', check: c => c.did('PC1', /^arp -a/), hints: ['La tabla se llena al enviar algo. Haz primero el ping.', 'Fíjate en qué falta: la MAC del servidor no aparece. Solo está la de la puerta de enlace.'] },
+      { text: 'Agrega a PC1 el dato que le falta y abre http://www.capas.test.', check: c => c.webOk('PC1', 'http://www.capas.test', 'capa') && c.did('PC1', /^curl .*www\.capas\.test/), hints: ['PC1 llega al servidor por número. Lo que no sabe es convertir el nombre en número.', 'Le falta un servidor DNS: 10.50.0.10.', 'Para ver las capas, pasa a «Paso a paso», abre la página y elige una fila de la lista de paquetes.'] },
+    ],
+    result: 'PC1 abre la página por su nombre. En la lista de paquetes se ven DNS, TCP y HTTP, cada uno dentro de IP y de Ethernet.',
+    sol: [{ on: 'PC1', cmd: 'ping 10.50.0.10\narp -a' }, { on: 'PC1', run: 'dns 10.50.0.10' }, { on: 'PC1', cmd: 'curl http://www.capas.test' }],
+    why: 'Cada protocolo responde una pregunta. DNS: qué número corresponde al nombre. IP: hacia qué equipo va. ARP: a quién se le entrega en esta red. TCP: cómo asegurar que llegue entero. HTTP: qué página se pide.\nARP muestra la MAC del router y no la del servidor porque las tramas de Ethernet solo viajan dentro de una red. En cada red se arma una trama nueva, con el mismo paquete IP adentro.',
+    errors: [['«No hay un servidor DNS configurado»', 'No es una falla de conexión. El ping por número lo demuestra.'], ['Esperar la MAC del servidor en arp -a', 'Está en otra red. PC1 nunca la conoce, y no la necesita.']],
+    read: ['la-pila-de-protocolos', 'la-burbuja-de-un-dispositivo', 'viaje-entre-capas'],
+  },
+  {
+    id: '5-intermedio', mod: 5, level: 'intermedio', title: 'Una falla en cada capa', min: 25,
+    goal: 'Diagnosticar de abajo hacia arriba y resolver cuatro fallas, una por capa.', skills: ['modelo OSI', 'diagnóstico por capas', 'VLAN'],
+    story: 'PC1 no abre la página de SRV (http://192.168.60.10). Alguien trabajó en el laboratorio y dejó cuatro errores. Cada uno está en una capa distinta: física, de enlace, de red y de aplicación.\nSi empiezas por la página, no verás nada útil. Empieza por el cable. La red de PC1 es 192.168.50.0/24, su puerta de enlace es 192.168.50.1 y en S1 se usa solo la VLAN 1.',
+    topo: { dev: 'PC1 pc 110 220;S1 switch 280 220;R1 router 450 220;SRV server 620 220', wire: 'PC1 S1:f0/1;S1:g0/1 R1:g0/0;R1:g0/1 SRV', cfg: { PC1: 'ip 192.168.50.20/24\ngw 192.168.50.254', SRV: 'ip 192.168.60.10/24\ngw 192.168.60.1\nweb Las cuatro capas en orden\nweb off', S1: 'vlan 99\nint f0/1\nswitchport mode access\nswitchport access vlan 99\nshutdown', R1: 'int g0/0\nip address 192.168.50.1 255.255.255.0\nno shutdown\nint g0/1\nip address 192.168.60.1 255.255.255.0\nno shutdown' } },
+    tasks: [
+      { text: 'Capa física: consigue que el enlace entre PC1 y S1 esté activo.', check: c => c.linked('PC1', 'S1'), hints: ['La punta del cable está en rojo. Selecciónalo y lee el motivo.', 'La interfaz Fa0/1 de S1 está apagada. Se enciende con no shutdown.'] },
+      { text: 'Capa de enlace: PC1 debe llegar a su puerta de enlace, 192.168.50.1.', check: c => c.ping('PC1', '192.168.50.1'), hints: ['Hay enlace, pero nadie contesta la pregunta ARP. ¿PC1 y el router están en la misma red local?', 'Mira show vlan brief en S1. ¿En qué VLAN está Fa0/1?', 'Ponlo en la VLAN 1: switchport access vlan 1.'] },
+      { text: 'Capa de red: PC1 debe llegar a SRV, en 192.168.60.10.', check: c => c.ping('PC1', '192.168.60.10'), hints: ['PC1 llega a sus vecinos, pero no a otra red. ¿A quién le entrega lo que va lejos?', 'Compara la puerta de enlace de PC1 con la dirección de R1.'] },
+      { text: 'Capa de aplicación: abre la página de SRV desde PC1.', check: c => c.webOk('PC1', 'http://192.168.60.10', 'capas'), hints: ['El ping funciona y la página no. «Conexión rechazada» significa que nadie escucha en ese puerto.', 'Activa el servicio web en SRV.'] },
+    ],
+    result: 'PC1 muestra «Las cuatro capas en orden».',
+    sol: [{ on: 'S1', run: 'interface fa0/1\nno shutdown\nswitchport access vlan 1' }, { on: 'PC1', run: 'gw 192.168.50.1' }, { on: 'SRV', run: 'web Las cuatro capas en orden' }],
+    why: 'Cada capa depende de la que tiene debajo. Con el puerto apagado no había trama posible, así que ningún cambio de direcciones habría servido.\nCada prueba acota el problema: la luz del enlace revisa la capa física; el ping a la puerta de enlace, la de enlace y parte de la de red; el ping a otra red, el enrutamiento; y la página, la aplicación.',
+    errors: [['Cambiar varias cosas a la vez', 'Si después funciona, no sabrás cuál era la causa. Si no funciona, tendrás más cosas para revisar.'], ['Pensar que ping lo prueba todo', 'El ping llega hasta la capa de red. Un servidor puede contestarlo y tener la web apagada.']],
+    read: ['modelos-tcp-ip-y-osi', 'casos-leer-una-captura', 'protocolos-en-accion'],
+  },
+  {
+    id: '5-avanzado', mod: 5, level: 'avanzado', title: 'El paquete que da vueltas', min: 25,
+    goal: 'Reconocer un bucle de enrutamiento por los mensajes ICMP y repararlo.', skills: ['TTL', 'tracert', 'ICMP'],
+    story: 'Los usuarios de la red A dicen que la red B «desapareció». Al hacer ping a PC2 (10.2.0.10), PC1 recibe un mensaje raro: el tiempo de vida expiró en tránsito.\nR1, R2 y R3 están en línea. Los enlaces funcionan. Alguien cambió una ruta ayer.',
+    topo: { dev: 'PC1 pc 80 220;R1 router 230 220;R2 router 400 220;R3 router 570 220;PC2 pc 720 220', wire: 'PC1 R1:g0/0;R1:g0/1 R2:g0/0;R2:g0/1 R3:g0/0;R3:g0/1 PC2', cfg: { PC1: 'ip 10.1.0.10/24\ngw 10.1.0.1', PC2: 'ip 10.2.0.10/24\ngw 10.2.0.1',
+      R1: 'int g0/0\nip address 10.1.0.1 255.255.255.0\nno shutdown\nint g0/1\nip address 10.0.12.1 255.255.255.252\nno shutdown\nip route 0.0.0.0 0.0.0.0 10.0.12.2',
+      R2: 'int g0/0\nip address 10.0.12.2 255.255.255.252\nno shutdown\nint g0/1\nip address 10.0.23.1 255.255.255.252\nno shutdown\nip route 10.1.0.0 255.255.255.0 10.0.12.1\nip route 10.2.0.0 255.255.255.0 10.0.12.1',
+      R3: 'int g0/0\nip address 10.0.23.2 255.255.255.252\nno shutdown\nint g0/1\nip address 10.2.0.1 255.255.255.0\nno shutdown\nip route 0.0.0.0 0.0.0.0 10.0.23.1' } },
+    tasks: [
+      { text: 'Usa tracert desde PC1 hacia 10.2.0.10 y observa qué routers se repiten.', check: c => c.did('PC1', /^tracert 10\.2\.0\.10/, false), hints: ['En la terminal de PC1: tracert 10.2.0.10. Puedes cortarlo con Ctrl C, pero deja que termine al menos una vez.', 'Aparecen dos direcciones que se alternan. El bucle está entre esos dos equipos.'] },
+      { text: 'Corrige la ruta equivocada.', check: c => { const r = c.via('R2', '10.2.0.10'); return r?.nh === '10.0.23.2' || c.fail(r ? `R2 envía lo que va a 10.2.0.10 hacia ${r.nh}.` : 'R2 no tiene ruta hacia 10.2.0.0.'); }, hints: ['R1 envía a R2, y R2 lo devuelve a R1. ¿Cuál de los dos está mal? Mira dónde está PC2.', 'En R2, show ip route muestra que 10.2.0.0 apunta a 10.0.12.1, que es R1.', 'Borra esa ruta con no ip route y escribe la correcta, por 10.0.23.2.'] },
+      { text: 'Comprueba que PC1 llega a PC2 en cuatro saltos.', check: c => c.ping('PC1', 'PC2') && (c.path('PC1', 'PC2').length === 4 || c.fail('El camino no tiene cuatro saltos.')), hints: ['Repite el tracert. Debe mostrar R1, R2, R3 y PC2.'] },
+    ],
+    result: 'El tracert muestra cuatro líneas y ninguna se repite.',
+    sol: [{ on: 'PC1', cmd: 'tracert 10.2.0.10' }, { on: 'R2', run: 'no ip route 10.2.0.0 255.255.255.0 10.0.12.1\nip route 10.2.0.0 255.255.255.0 10.0.23.2' }],
+    why: 'Cada router resta uno al TTL. Al llegar a cero, descarta el paquete y avisa al origen con ICMP. Sin ese contador, los paquetes en bucle circularían para siempre y ocuparían el enlace.\ntracert aprovecha ese aviso: envía paquetes con TTL 1, 2, 3 y así, y cada router que descarta uno revela su dirección. Dos direcciones que se alternan son la firma de un bucle.',
+    errors: [['Agregar la ruta correcta sin borrar la otra', 'Quedan dos rutas al mismo destino con igual distancia. Parte del tráfico puede seguir en el bucle.'], ['Subir el TTL', 'El paquete daría más vueltas. El problema es la ruta, no el contador.']],
+    read: ['protocolos-en-accion', 'casos-leer-una-captura', 'la-pila-de-protocolos'],
+  },
+];

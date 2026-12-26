@@ -1,0 +1,39 @@
+<app-lesson slug="casos-vecinos-que-no-contestan">
+  <p class="big">Cuatro consultas de la misma semana. En todas hay una pregunta que nadie responde, o una respuesta que ya no es verdad. La tabla de vecinos lo muestra antes que cualquier otra herramienta.</p>
+
+  <h2 id="firewall">Caso 1: el router está, y no está</h2>
+  <p>Musa instaló un programa de seguridad. Desde entonces no navega por IPv6. Imprime sin problemas, por IPv6 también, y sus compañeros navegan.</p>
+  <app-code title="La portátil de Musa" lang="consola" [code]="icmp" />
+  <p><strong>La pista.</strong> La impresora contesta y la puerta de enlace no. R1 funciona, porque los demás salen por él.</p>
+  <p><strong>Diagnóstico.</strong> En las reglas del programa hay una que bloquea ICMPv6 «desde routers». Descarta también los anuncios de vecino de R1. La portátil pregunta por fe80::1, R1 contesta y la respuesta muere en la propia portátil.</p>
+  <p><strong>Solución.</strong> Permitir los tipos 133 a 137 dentro del enlace. Se pueden filtrar otros tipos de ICMPv6. Esos cinco, no.</p>
+
+  <h2 id="prefijo">Caso 2: demasiados vecinos</h2>
+  <p>Ana llega a Internet y a la impresora. No llega al servidor de la empresa ni a Lagos. Su dirección está escrita a mano.</p>
+  <app-code title="A quién busca el equipo de Ana" lang="consola" [code]="prefijo" />
+  <p><strong>La pista.</strong> El servidor y Lagos están en otras redes. No deberían aparecer como vecinos.</p>
+  <p><strong>Diagnóstico.</strong> El equipo los busca en su propio cable porque cree que son locales. El prefijo se escribió como /48 y abarca toda la empresa. Internet funciona porque queda fuera de ese prefijo y sale por el router.</p>
+  <p><strong>Solución.</strong> Cambiar el prefijo a /64. En la tabla quedará fe80::1 en lugar de los dos remotos.</p>
+
+  <h2 id="fija">Caso 3: la nota escrita a mano</h2>
+  <p>Se reemplazó el servidor virtual ::5 por uno nuevo, con la misma dirección. Desde la red de servidores se lo alcanza. Desde la oficina, no.</p>
+  <app-code title="Lo que recuerda R1" lang="consola" [code]="fija" />
+  <p><strong>La pista.</strong> La entrada de ::5 tiene un guion en la edad. Y hay una fe80 en el mismo enlace, con una MAC que termina en 0077.</p>
+  <p><strong>Diagnóstico.</strong> Alguien fijó la entrada hace años. R1 envía las tramas a la MAC del servidor anterior, que ya no existe. Una entrada automática se habría corregido en segundos; una manual no se comprueba nunca.</p>
+  <p><strong>Solución.</strong> Quitarla con <code>no ipv6 neighbor</code> y dejar que ND haga su trabajo.</p>
+
+  <h2 id="barrido">Caso 4: miles de vecinos imaginarios</h2>
+  <p>La oficina se queda sin IPv6 durante unos minutos, varias veces al día. R1 tiene el procesador casi al máximo.</p>
+  <app-code title="La tabla de R1 en uno de esos momentos" lang="consola" [code]="barrido" />
+  <p><strong>La pista.</strong> Direcciones consecutivas, todas incompletas. Nadie numera sus equipos así.</p>
+  <p><strong>Diagnóstico.</strong> Alguien desde afuera recorre la red. Cada paquete obliga a R1 a preguntar por una dirección vacía. Cuando la tabla se llena, tampoco puede resolver las verdaderas.</p>
+  <p><strong>Solución.</strong> Filtrar en el borde lo que nadie pidió desde adentro, y limitar en R1 la cantidad de resoluciones pendientes. Así el barrido se frena antes de llegar a la oficina.</p>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>Compara dos vecinos: uno que contesta y uno que no. La diferencia señala la causa.</li>
+    <li>Una dirección remota en la lista de vecinos es un prefijo mal escrito.</li>
+    <li>Una entrada con guion en la edad no se corrige sola.</li>
+    <li>ICMPv6 no es opcional.</li>
+  </ul>
+</app-lesson>

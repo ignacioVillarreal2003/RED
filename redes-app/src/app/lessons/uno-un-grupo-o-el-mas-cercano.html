@@ -1,0 +1,39 @@
+<app-lesson slug="uno-un-grupo-o-el-mas-cercano">
+  <p class="big">Puedes llamar a una persona, avisar a un grupo o pedir «el taxi más cercano». IPv6 tiene una clase de dirección para cada cosa. Lo que ya no tiene es una para gritarle a toda la calle.</p>
+
+  <h2 id="tres">Tres clases de destino</h2>
+  <dl>
+    <dt>Unidifusión</dt><dd>La dirección es de una sola interfaz. Es la mayoría del tráfico.</dd>
+    <dt>Multidifusión</dt><dd>La dirección es de un grupo. Se envía un paquete y lo reciben todos sus miembros.</dd>
+    <dt>Anycast</dt><dd>La misma dirección está en varios equipos. El paquete llega a uno solo, el más cercano según los routers. Se la llama también <app-term t="Anycast">difusión por proximidad</app-term>.</dd>
+  </dl>
+  <app-figure title="Un paquete, cuatro destinos" hint="Elige la clase de destino y mira quién lo recibe. En anycast, apaga un servidor."><lab-cast-six /></app-figure>
+
+  <h2 id="sin-difusion">Por qué no hay difusión</h2>
+  <p>En IPv4, una difusión interrumpe a todos los equipos de la red, aunque el mensaje sea para uno. IPv6 reemplaza cada uso de la difusión por un grupo con un propósito: todos los routers, todos los servidores DHCPv6, los que comparten el final de una dirección.</p>
+  <p>Existe un grupo al que pertenecen todos, <code>ff02::1</code>. El efecto se parece mucho al de la difusión, y por eso se usa solo cuando el mensaje de verdad interesa a todos, como el anuncio de un router. Los demás grupos están en <a routerLink="/grupos-que-reemplazan-a-la-difusion">Grupos que reemplazan a la difusión</a>.</p>
+
+  <h2 id="anycast">Anycast no se reconoce a simple vista</h2>
+  <p>Una dirección de multidifusión empieza con <code>ff</code>. Una anycast, en cambio, es una dirección de unidifusión cualquiera que alguien asignó en varios lugares. Nada en sus dígitos lo revela. Quien la vuelve especial es la red, que anuncia el mismo destino desde varios sitios.</p>
+  <p>Así funcionan muchos servidores DNS públicos. Desde Lagos y desde Londres se usa la misma dirección y contestan equipos distintos. Puedes ver el reparto en <a routerLink="/una-direccion-muchos-lugares">Una dirección, muchos lugares</a>.</p>
+  <app-note kind="precision" title="«Más cercano» no significa menos kilómetros">Es el más cercano para los protocolos de enrutamiento. A veces un servidor del país vecino queda, para la red, más cerca que uno de tu propia ciudad.</app-note>
+
+  <h2 id="origen">Qué puede ir en cada extremo</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>¿Como origen?</th><th>¿Como destino?</th></tr></thead>
+    <tbody>
+      <tr><th>Unidifusión</th><td>Sí</td><td>Sí</td></tr>
+      <tr><th>Multidifusión</th><td>Nunca</td><td>Sí</td></tr>
+      <tr><th>Sin especificar, <code>::</code></th><td>Solo mientras el equipo no tiene dirección</td><td>Nunca</td></tr>
+    </tbody>
+  </table></div>
+  <p>Es lógico: un paquete lo envía siempre alguien en particular, nunca un grupo.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Unidifusión es a uno, multidifusión a un grupo y anycast al más cercano.</li>
+    <li>IPv6 no tiene direcciones de difusión.</li>
+    <li>Una dirección anycast se ve igual que una de unidifusión.</li>
+    <li>El origen de un paquete nunca es un grupo.</li>
+  </ul>
+</app-lesson>

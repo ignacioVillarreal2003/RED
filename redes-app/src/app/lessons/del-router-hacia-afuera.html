@@ -1,0 +1,39 @@
+<app-lesson slug="del-router-hacia-afuera">
+  <p class="big">«Se cayó Internet». Puede ser el Wi-Fi, el router, el módem o la calle. Antes de llamar a nadie, cuatro pings dicen de qué lado está.</p>
+
+  <h2 id="pings">Cuatro pruebas</h2>
+  <app-figure title="¿De qué lado está?" hint="Marca lo que observas. Sirve también para un problema real, en tu casa." note="La cuarta prueba se hace desde la página del router, o con un ping desde la PC a una dirección de Internet cuando la PC sí llega al router."><lab-three-pings /></app-figure>
+  <p>Es divide y vencerás, aplicado a una casa. El equipo con cable y el inalámbrico comparten el router y nada más. Si falla uno solo, el router queda libre de culpa.</p>
+
+  <h2 id="estado">La página de estado</h2>
+  <p>El router sabe si tiene salida. Entra en su página y busca «Estado» o «Internet»:</p>
+  <app-code title="Página de estado del router" lang="txt" [code]="estado" />
+  <div class="tw"><table>
+    <thead><tr><th>Si la dirección es</th><th>Entonces</th></tr></thead>
+    <tbody>
+      <tr><th>Pública, o entre 100.64 y 100.127</th><td>El proveedor contestó. El segundo rango también es normal: comparte una pública entre clientes</td></tr>
+      <tr><th>192.168 o 10</th><td>Delante hay otro router, quizá el propio módem. Suele funcionar igual</td></tr>
+      <tr><th>0.0.0.0 o vacía</th><td>No hay respuesta del proveedor, o no hay enlace con el módem</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="orden">Si no tiene dirección</h2>
+  <ol>
+    <li>Mira las luces del módem. Suele tener una para la línea y otra para Internet.</li>
+    <li>Revisa el cable entre el módem y el puerto <strong>Internet</strong> del router, y el que llega de la calle.</li>
+    <li>Si el proveedor pide usuario y contraseña, comprueba que sigan escritos. Se llama <app-term t="PPPoE">PPPoE</app-term>, y un router que volvió a sus valores de fábrica los pierde.</li>
+    <li>Usa el botón de conectar o renovar.</li>
+    <li>Apaga los dos. Enciende primero el módem y espera a que termine. Después, el router.</li>
+    <li>Conecta una PC directamente al módem. Si así tampoco hay salida, el problema no es tu router.</li>
+  </ol>
+  <app-note title="El módem recuerda al anterior">Muchos módems de cable aceptan un solo equipo y se quedan con la MAC del primero que ven. Al cambiar de router, o al probar con una PC, hay que reiniciar el módem para que acepte al nuevo.</app-note>
+  <p>Cuando nada de eso alcanza, llama al proveedor. Con estas pruebas hechas, la llamada dura la mitad.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Prueba por separado el cable, el Wi-Fi y la salida.</li>
+    <li>Si uno llega al router y otro no, el router funciona.</li>
+    <li>La página de estado dice si el proveedor contestó.</li>
+    <li>Primero el módem, después el router.</li>
+  </ul>
+</app-lesson>

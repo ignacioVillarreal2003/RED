@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "redes", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "redes-app", "start", "--", "--port", "4317"], "port": 4317 } ] }

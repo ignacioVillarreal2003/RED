@@ -36,9 +36,10 @@ const index = readdirSync(dir).filter(f => f.endsWith('.html')).flatMap(f => {
 });
 // Ejercicios: se indexan los enunciados, nunca las respuestas.
 const sets = join(root, 'src/app/exercises');
+const { tag } = await import(pathToFileURL(join(root, 'src/app/data/practice.ts')).href);
 const LEVELS = { basico: 'básico', intermedio: 'intermedio', avanzado: 'avanzado' };
 for (const f of readdirSync(sets).filter(f => /^modulo-\d+\.ts$/.test(f)).sort()) {
-  const { SET } = await import(pathToFileURL(join(sets, f)).href), s = `ejercicios-modulo-${Number(f.slice(7, 9))}`;
+  const { SET } = await import(pathToFileURL(join(sets, f)).href), s = `ejercicios-${tag(f.match(/\d+/)[0])}`;
   for (const [id, name] of Object.entries(LEVELS)) index.push({ s, id, h: `Ejercicios, nivel ${name}`, t: SET[id].map(x => x.q.replace(/`/g, '')).join(' ') });
 }
 writeFileSync(join(root, 'public/search-index.json'), JSON.stringify(index));

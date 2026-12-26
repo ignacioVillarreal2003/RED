@@ -1,0 +1,35 @@
+<app-lesson slug="cambiar-una-pieza-por-vez">
+  <p class="big">Halimah cambia el cable, el puerto y el adaptador. La red vuelve. ¿Cuál de los tres estaba mal? Ahora tiene tres piezas sospechosas en un cajón y ninguna respuesta.</p>
+
+  <h2 id="cadena">La cadena completa</h2>
+  <p>Entre una computadora y su switch no hay un cable. Suele haber tres, y dos conectores escondidos en la pared y el armario.</p>
+  <app-figure title="Una pieza dañada en cinco" hint="Reemplaza piezas y mira la luz. Prueba también a cambiar dos a la vez."><lab-one-piece /></app-figure>
+  <p>La regla cabe en una línea: <strong>un cambio, una prueba, y si no sirvió, vuelta atrás</strong>. Hay un detalle que muchos olvidan: la pieza de repuesto tiene que estar probada. Un cable del cajón de cables viejos no es una prueba.</p>
+
+  <h2 id="causas">Por qué falla un cable</h2>
+  <dl>
+    <dt>El tipo equivocado</dt><dd>Un cable cruzado donde va uno directo. Hoy <app-term t="Auto-MDIX">Auto-MDIX</app-term> suele corregirlo, salvo en equipos viejos o con la velocidad fija.</dd>
+    <dt>La terminación</dt><dd>Es la causa principal. Los dos extremos siguen la misma norma, T568A o T568B. Los pares se destrenzan lo mínimo, hasta 13 mm. Y la funda entra en el conector, para que el tirón no lo sufran los hilos.</dd>
+    <dt>El largo</dt><dd>100 metros en total para cobre, contando los cables de los dos extremos.</dd>
+    <dt>El puerto</dt><dd>El cable está sano y conectado donde no corresponde.</dd>
+    <dt>El maltrato</dt><dd>Una silla que lo pisa, una curva cerrada, un cable que cuelga de su propio conector.</dd>
+  </dl>
+  <app-note kind="precision" title="Destrenzar, no torcer">Algunos textos recomiendan no torcer demasiado los pares al armar el conector. El problema es el contrario: hay que conservar la torsión de fábrica hasta lo más cerca posible del contacto. Es lo que protege la señal.</app-note>
+
+  <h2 id="a-medias">El cable que falla a medias</h2>
+  <p>Es el peor, porque la luz enciende. Tres síntomas lo delatan:</p>
+  <ul>
+    <li><strong>100 Mbps donde debería haber 1000.</strong> Gigabit necesita los cuatro pares. Con uno cortado, los equipos se conforman con dos.</li>
+    <li><strong>Errores de CRC que crecen</strong> en <code>show interfaces</code>.</li>
+    <li><strong>Falla al mover el cable</strong>, o cuando enciende una máquina cercana.</li>
+  </ul>
+  <p>Un probador básico comprueba que los hilos lleguen. Uno que certifica mide si además transportan bien la señal. En <a routerLink="/casos-elegir-y-probar-cables" fragment="probador">Leer un probador</a> hay un ejemplo, y las normas de armado están en <a routerLink="/cableado-utp-por-dentro">Cableado UTP por dentro</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un cambio por vez, con repuestos probados.</li>
+    <li>Si no era eso, devuelve la pieza a su lugar.</li>
+    <li>La mayoría de los cables fallan en las puntas.</li>
+    <li>100 Mbps en un puerto Gigabit merece una mirada.</li>
+  </ul>
+</app-lesson>

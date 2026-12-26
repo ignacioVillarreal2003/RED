@@ -1,0 +1,22 @@
+<app-lesson slug="el-paquete-que-espera">
+  <p class="big">PC1 tiene un paquete listo y no puede enviarlo. Falta un dato de seis bytes. Mira todo lo que pasa en la red en el milisegundo que tarda en conseguirlo.</p>
+
+  <h2 id="escena">Una MAC que falta</h2>
+  <app-figure title="Una MAC que falta" hint="Elige el destino y avanza por los pasos. El bloque que flota sobre PC1 es el paquete en espera. Arrastra para girar."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Dos viajes con alcances distintos</h2>
+  <p>La solicitud y el anuncio nacen y mueren en el enlace. Su único trabajo es completar una línea en la caché de PC1. El paquete original puede ir mucho más lejos, y en cada enlace que cruce alguien tendrá que averiguar la MAC siguiente.</p>
+  <p>El contenido de cada mensaje está en <a routerLink="/pregunta-y-respuesta-entre-vecinos">Pregunta y respuesta entre vecinos</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Se supone un switch sin MLD snooping. Una PC suele retener el paquete, como se ve aquí. Muchos routers lo descartan y esperan que quien lo envió lo repita: por eso, en un router, el primer ping a veces se pierde.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El paquete espera mientras se averigua la MAC.</li>
+    <li>La trama llega a todas las tarjetas, y la lee un solo sistema.</li>
+    <li>La pregunta no cruza el router. El paquete sí.</li>
+  </ul>
+</app-lesson>

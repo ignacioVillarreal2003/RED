@@ -1,0 +1,48 @@
+<app-lesson slug="la-tabla-de-un-host">
+  <p class="big">Tu computadora tiene una tabla de enrutamiento, aunque no sea un router. La armó sola, con tres datos. Y la consulta para cada paquete que envía.</p>
+
+  <h2 id="verla">Cómo verla</h2>
+  <p>En Windows hay dos comandos que muestran lo mismo: <code>netstat -r</code> y <code>route print</code>. Con <code>route print -4</code> se ve solo la parte de IPv4.</p>
+  <app-code title="Una parte de la tabla de Halimah" lang="consola" [code]="win" />
+  <p>La salida completa tiene tres secciones:</p>
+  <dl>
+    <dt>Lista de interfaces</dt><dd>Cada adaptador del equipo, con su número y su dirección MAC: Ethernet, Wi-Fi, Bluetooth.</dd>
+    <dt>Tabla IPv4</dt><dd>Todas las rutas IPv4 que el equipo conoce.</dd>
+    <dt>Tabla IPv6</dt><dd>Lo mismo, para IPv6. Aparece aunque nadie la haya configurado.</dd>
+  </dl>
+
+  <h2 id="columnas">Qué dice cada columna</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Columna</th><th>Responde a</th></tr></thead>
+    <tbody>
+      <tr><th>Destino de red y máscara</th><td>¿Qué direcciones cubre esta línea?</td></tr>
+      <tr><th>Puerta de enlace</th><td>¿A quién se le entrega? <app-term t="En vínculo">En vínculo</app-term> significa que a nadie: el destino es vecino</td></tr>
+      <tr><th>Interfaz</th><td>¿Por cuál de mis direcciones sale?</td></tr>
+      <tr><th>Métrica</th><td>Si dos líneas empatan, ¿cuál prefiero? Gana la menor</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="armala">Arma la tabla y búscale un destino</h2>
+  <app-figure title="Tres datos, una tabla" hint="Cambia el prefijo y mira cómo se mueven la red y su difusión. Borra la puerta de enlace y prueba con 198.51.100.10." note="Las líneas resaltadas coinciden con el destino. La de color pleno es la que se usa. Los valores de la métrica cambian según la versión de Windows y la velocidad del adaptador."><lab-host-table /></app-figure>
+  <p>Fíjate en que la decisión de «local o remoto» no es un paso aparte. Es el resultado de buscar en la tabla: si gana la línea de tu red, es local. Si gana la primera, es remoto.</p>
+  <app-note kind="precision" title="La métrica no compite con el prefijo">La ruta predeterminada tiene métrica 25 y la de tu red, 281. Aun así, para un vecino gana la segunda. Primero se elige la más específica, y la métrica solo desempata entre líneas con la misma red y la misma máscara.</app-note>
+
+  <h2 id="linux">En Linux y macOS</h2>
+  <app-code title="La misma tabla, en Linux" lang="consola" [code]="lin" />
+  <p>Dice lo mismo en dos líneas. <code>default</code> es 0.0.0.0/0, <code>scope link</code> equivale a «en vínculo» y <code>proto</code> cuenta de dónde salió la ruta: de DHCP o del propio sistema. En macOS se usa <code>netstat -rn</code>.</p>
+
+  <h2 id="para-que">Para qué mirarla</h2>
+  <ul>
+    <li><strong>No hay línea 0.0.0.0.</strong> Falta la puerta de enlace, y no hace falta seguir probando.</li>
+    <li><strong>Hay dos líneas 0.0.0.0.</strong> Dos adaptadores ofrecen una salida. La de menor métrica es la que se usa.</li>
+    <li><strong>Aparece una red que no reconoces.</strong> Suele ser de una VPN o de una máquina virtual. Si se superpone con una red real, los paquetes van al lugar equivocado.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Todo host tiene una tabla de enrutamiento.</li>
+    <li>En Windows se ve con <code>netstat -r</code> o <code>route print</code>.</li>
+    <li>«En vínculo» significa entrega directa.</li>
+    <li>Gana la línea más específica. La métrica solo desempata.</li>
+  </ul>
+</app-lesson>

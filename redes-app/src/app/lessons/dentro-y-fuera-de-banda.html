@@ -1,0 +1,39 @@
+<app-lesson slug="dentro-y-fuera-de-banda">
+  <p class="big">Halimah cambia una ruta en el router de Abuja, a 700 kilómetros. Presiona Enter y la terminal se congela. Acaba de cortar la rama en la que estaba sentada.</p>
+
+  <h2 id="dos">Dos caminos hacia la terminal</h2>
+  <dl>
+    <dt><app-term t="Administración dentro de banda">Dentro de banda</app-term></dt><dd>Llegas al equipo por la misma red que él atiende. Sirven SSH, HTTPS y, en equipos viejos, Telnet. Es cómodo, funciona a cualquier distancia y depende de que la red funcione.</dd>
+    <dt><app-term t="Administración fuera de banda">Fuera de banda</app-term></dt><dd>Llegas por un camino que no usa esa red. El más conocido es el puerto de consola. Sirve para la primera configuración y para arreglar lo que dejó la red caída.</dd>
+  </dl>
+  <app-figure title="¿Cómo entras?" hint="Recorre las cuatro situaciones. Después arma la tuya."><lab-access-way /></app-figure>
+
+  <h2 id="metodos">Los métodos, comparados</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Método</th><th>Necesita</th><th>Cifra</th><th>Uso actual</th></tr></thead>
+    <tbody>
+      <tr><th>Consola</th><td>Estar al lado</td><td>No aplica</td><td>Primera vez y emergencias</td></tr>
+      <tr><th>SSH</th><td>Dirección IP, claves y usuarios</td><td>Sí</td><td>El de todos los días</td></tr>
+      <tr><th>Telnet</th><td>Dirección IP y contraseña</td><td>No</td><td>Desactivarlo</td></tr>
+      <tr><th>HTTPS</th><td>Dirección IP y el servicio activo</td><td>Sí</td><td>Paneles web</td></tr>
+      <tr><th>Puerto auxiliar</th><td>Un módem y una línea telefónica</td><td>No</td><td>Casi ninguno</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision" title="Fuera de banda no es solo la consola">Lo que importa es que el camino sea independiente. Un puerto de gestión conectado a una red separada también lo es. Y hay equipos, los servidores de consola, que se conectan a los puertos de consola y permiten usarlos a distancia, a menudo por una red móvil.</app-note>
+
+  <h2 id="switch">Una dirección para un switch</h2>
+  <p>Un switch de capa 2 no necesita dirección IP para reenviar tramas. La necesita para que lo administren. Se le pone a una interfaz virtual, que se crea para una VLAN:</p>
+  <app-code title="Administrar S9 a distancia" lang="consola" [code]="svi" />
+  <p>La última línea es la que más se olvida. Sin puerta de enlace, el switch contesta a los equipos de su propia red y no a los de la sede. La orden es <code>ip default-gateway</code>, distinta de la ruta predeterminada de un router, porque el switch no enruta: solo envía sus propias respuestas.</p>
+
+  <h2 id="red-seguridad">Una red de seguridad para cambios peligrosos</h2>
+  <p>Hay un truco para los cambios a distancia. Antes de empezar, programa un reinicio con <code>reload in 10</code>. Si el cambio te deja afuera, a los diez minutos el equipo reinicia con la configuración guardada y vuelve a responder. Si todo salió bien, lo cancelas con <code>reload cancel</code>, y recién ahí guardas.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Dentro de banda usa la red. Fuera de banda, no.</li>
+    <li>La consola funciona sin dirección, sin red y sin configuración.</li>
+    <li>Un switch necesita IP y puerta de enlace para que lo administren de lejos.</li>
+    <li>Antes de un cambio remoto, prepara cómo volver.</li>
+  </ul>
+</app-lesson>

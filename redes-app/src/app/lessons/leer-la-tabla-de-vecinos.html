@@ -1,0 +1,41 @@
+<app-lesson slug="leer-la-tabla-de-vecinos">
+  <p class="big">Un ping dice si un vecino contesta. La tabla de vecinos dice quién contestó, con qué tarjeta y hace cuánto. También muestra algo que el ping no puede: a quién se está llamando sin respuesta.</p>
+
+  <h2 id="cisco">En un router Cisco</h2>
+  <app-figure title="Los vecinos de R1" hint="Contesta tocando la línea que corresponde."><lab-nd-read /></app-figure>
+  <dl>
+    <dt>Age</dt><dd>Minutos desde la última confirmación. Un guion indica una entrada escrita a mano.</dd>
+    <dt>State</dt><dd>Los estados de la caché, abreviados: INCMP, REACH, STALE, DELAY y PROBE.</dd>
+    <dt>Interface</dt><dd>En qué enlace está el vecino. Una fe80 puede aparecer en dos interfaces y ser dos equipos.</dd>
+  </dl>
+  <p>El comando es <code>show ipv6 neighbors</code>. Para olvidar todo y empezar de nuevo, <code>clear ipv6 neighbors</code>.</p>
+
+  <h2 id="windows">En Windows</h2>
+  <app-code title="La caché de PC1" lang="consola" [code]="win" />
+  <p>En IPv6 no se usa <code>arp -a</code>: ese comando solo muestra IPv4. En PowerShell, la versión equivalente es <code>Get-NetNeighbor -AddressFamily IPv6</code>.</p>
+  <p>Las entradas que empiezan con <code>ff02</code> son permanentes. Nadie preguntó por ellas, porque su MAC se calcula. La que termina en <code>ff00:22</code> es la huella de la pregunta que se hizo por PC2.</p>
+
+  <h2 id="linux">En Linux</h2>
+  <app-code title="Los mismos vecinos" lang="consola" [code]="lin" />
+
+  <h2 id="pistas">Qué buscar</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que ves</th><th>Lo que sugiere</th></tr></thead>
+    <tbody>
+      <tr><th>La puerta de enlace, incompleta</th><td>El router está apagado, la dirección está mal escrita o están en VLAN distintas</td></tr>
+      <tr><th>Direcciones de otras redes de la empresa</th><td>El prefijo es demasiado corto: el equipo cree que todos son vecinos</td></tr>
+      <tr><th>Muchas incompletas a la vez</th><td>Alguien está recorriendo direcciones, o un cable se desconectó</td></tr>
+      <tr><th>Varias direcciones con la misma MAC</th><td>Es normal: la global, las temporales y la de enlace local</td></tr>
+      <tr><th>Un vecino que nadie reconoce</th><td>Lleva su MAC a <code>show mac address-table</code> y encontrarás el puerto</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Falta el que esperabas">Que un equipo no esté en la tabla no prueba que esté desconectado. Solo aparecen los que hablaron con este. Hazle ping primero y mira después.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cisco: show ipv6 neighbors. Windows: netsh interface ipv6 show neighbors. Linux: ip -6 neigh.</li>
+    <li>INCMP que no se va: nadie contesta en esa dirección.</li>
+    <li>Un destino remoto no aparece nunca; aparece el router.</li>
+    <li>La MAC de la tabla te lleva hasta el puerto del switch.</li>
+  </ul>
+</app-lesson>

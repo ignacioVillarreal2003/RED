@@ -1,0 +1,40 @@
+<app-lesson slug="encerrar-la-falla">
+  <p class="big">PC1 no abre ninguna página. Entre PC1 e Internet hay cables, dos switches, un router y un proveedor. Buscar en todos lleva una tarde. Hacer que se descarten solos lleva cinco minutos.</p>
+
+  <h2 id="quien">¿Quién habla con quién?</h2>
+  <p>La primera pregunta no es qué se rompió. Es qué equipos se comunican y cuáles no. Cada prueba divide la red en dos partes, y la falla queda en una de ellas.</p>
+  <ul>
+    <li><strong>Si un ping responde</strong>, funciona todo lo que atravesó: cables, switches y routers.</li>
+    <li><strong>Si falla</strong>, el problema está en algo que ese ping atraviesa. Todavía no se sabe en qué.</li>
+  </ul>
+  <app-figure title="Cada prueba descarta sospechosos" hint="Prueba desde distintos equipos. Trata de llegar a uno solo con pocas pruebas." note="PC1, PC2 y PC4 están en S1. PC3, el router y los servidores, en S2. Se supone que hay una sola falla."><lab-gap /></app-figure>
+  <p>Fíjate en que las mejores pruebas no siempre salen de PC1. Un ping desde PC3, que funciona, sirve para descartar medio camino de una vez.</p>
+
+  <h2 id="caso">El caso de los dos switches</h2>
+  <ol>
+    <li>La configuración de PC1 es correcta. Lo dice <code>ipconfig</code>.</li>
+    <li>PC1 llega a PC2, que está en su mismo switch.</li>
+    <li>PC1 no llega al router ni a los servidores.</li>
+    <li>Ningún equipo de S1 llega a uno de S2. Los de S2 sí navegan.</li>
+  </ol>
+  <p>Los dos grupos están sanos por dentro. Lo que falla es lo que los une. Quedan tres sospechosos: el cable y un puerto en cada extremo. Se mueve el cable a otro puerto de S1 y todo vuelve. El puerto anterior estaba dañado.</p>
+
+  <h2 id="terminar">Todavía falta algo</h2>
+  <p>La red anda, pero el puerto dañado sigue ahí, esperando a que alguien conecte otro cable. Antes de cerrar el caso:</p>
+  <ul>
+    <li>desactiva el puerto y escribe el motivo en su descripción</li>
+    <li>ponle una etiqueta en el frente</li>
+    <li>actualiza el plano con el puerto nuevo</li>
+    <li>pide a quien avisó que lo compruebe</li>
+  </ul>
+  <p>Puedes hacer este mismo caso en el simulador, en las <a routerLink="/laboratorios" [queryParams]="{ modulo: 207 }">prácticas de este módulo</a>.</p>
+  <app-note kind="precision" title="Cuando no responde, puede no ser una falla">Un equipo puede funcionar y no contestar pings, porque su firewall los descarta. Antes de usar un destino como prueba, asegúrate de que contestaba cuando todo andaba bien.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Averigua primero quién se comunica con quién.</li>
+    <li>Una respuesta descarta todo lo que atravesó.</li>
+    <li>Prueba también desde los equipos que funcionan.</li>
+    <li>El caso termina cuando la pieza dañada queda marcada.</li>
+  </ul>
+</app-lesson>

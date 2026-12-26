@@ -1,0 +1,32 @@
+<app-lesson slug="los-filtros-del-que-recibe">
+  <p class="big">La pregunta de PC1 recorre toda la red. Un equipo la contesta, y los demás ni la leen. ¿Quién decide, y en qué momento?</p>
+
+  <h2 id="tres-filtros">Tres filtros</h2>
+  <app-figure title="Lo que le llega a PC2" hint="Elige una trama y mira en qué filtro se detiene."><lab-nic-filter /></app-figure>
+  <ol>
+    <li><strong>La tarjeta de red.</strong> Compara la MAC de destino con una lista corta: la suya, la de difusión y las de los grupos en los que está. Lo hace por sí sola, sin avisar a nadie.</li>
+    <li><strong>IPv6.</strong> El sistema operativo comprueba que la dirección de destino sea suya o de uno de sus grupos.</li>
+    <li><strong>ICMPv6.</strong> Lee la dirección buscada completa y decide si contesta.</li>
+  </ol>
+  <p>El primer filtro es el que ahorra trabajo. Lo que se detiene ahí no consume procesador ni despierta a un equipo que está ahorrando batería.</p>
+
+  <h2 id="switch">Qué hace el switch</h2>
+  <p>Un switch sencillo reenvía la multidifusión por todos los puertos menos por el que entró. La trama llega a las tarjetas de todos, y ahí se detiene. Si el switch usa MLD snooping puede enviarla solo a donde hay miembros del grupo.</p>
+
+  <h2 id="router">Qué hace el router</h2>
+  <p>R1 también recibe la trama en su interfaz. Su tarjeta la descarta igual que las demás, salvo que pregunten por él. Y nunca la pasa a otra red: el <code>2</code> de <code>ff02</code> dice que el alcance es este enlace.</p>
+  <p>Por eso ND solo encuentra vecinos. Preguntar por un equipo de otra red no da error. Da silencio.</p>
+
+  <h2 id="ventaja">Cuánto se gana</h2>
+  <p>En una red de 200 equipos, una pregunta ARP hace trabajar a 199 para que conteste uno. Con ND, lo normal es que trabaje solo ese. La diferencia no se nota en una computadora de escritorio. Sí se nota en un sensor a pilas, o en un Wi-Fi con cientos de teléfonos.</p>
+  <app-note kind="precision" title="«Es para mí» o «puede ser para mí»">Se suele decir que la tarjeta determina si la pregunta es para ese equipo. En rigor, descarta las que seguro no lo son. Compara 24 bits, no 128, y la decisión final la toma el sistema.</app-note>
+  <p>Puedes compararlos en movimiento en <a routerLink="/el-timbre-justo">El timbre justo</a>, y ver el recorrido completo en <a routerLink="/el-paquete-que-espera">El paquete que espera</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La tarjeta filtra por MAC sin interrumpir al sistema.</li>
+    <li>IPv6 comprueba el destino; ICMPv6, la dirección buscada.</li>
+    <li>Un router no reenvía mensajes de ND.</li>
+    <li>ARP no permite ese primer filtro, porque usa la difusión.</li>
+  </ul>
+</app-lesson>

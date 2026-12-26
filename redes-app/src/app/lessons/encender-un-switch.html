@@ -1,0 +1,43 @@
+<app-lesson slug="encender-un-switch">
+  <p class="big">Un switch nuevo funciona apenas lo enchufas. Es cómodo, y es también el problema: funciona para cualquiera que conecte un cable.</p>
+
+  <h2 id="pasos">Tres pasos</h2>
+  <ol>
+    <li><strong>Revisar la caja.</strong> El equipo, el cable de alimentación, el de consola, los soportes y la guía. Anota el número de serie antes de atornillarlo: después queda escondido.</li>
+    <li><strong>Conectar los cables.</strong> El de consola a tu computadora, con el programa de terminal ya abierto. Así no te pierdes los primeros mensajes. Los de red pueden ir ahora o después.</li>
+    <li><strong>Darle energía.</strong> Muchos switches no tienen interruptor. Encienden al enchufarlos y se apagan al desenchufarlos.</li>
+  </ol>
+
+  <h2 id="post">La prueba de encendido</h2>
+  <p>Antes de trabajar, el switch se revisa a sí mismo. Es la <app-term t="POST">POST</app-term>, siglas en inglés de autoprueba de encendido.</p>
+  <app-figure title="Enchufar y esperar" hint="Elige una situación y avanza. Decide qué harías antes de leer el texto."><lab-power-on /></app-figure>
+  <app-note kind="precision" title="¿Parpadea o queda fijo?">Algunos materiales dicen que la prueba termina cuando SYST parpadea rápido en verde. En las guías de los Catalyst, el parpadeo indica que la prueba o la carga siguen en marcha, y el verde fijo, que el sistema funciona. Ante la duda, vale la guía de tu modelo.</app-note>
+
+  <h2 id="terminal">Lo primero que verás</h2>
+  <p>En la computadora hace falta un <app-term t="Emulador de terminal">emulador de terminal</app-term>, como Tera Term o PuTTY. Elige la conexión serial y el puerto COM que creó el adaptador USB. Los valores habituales son 9600 baudios, 8 bits, sin paridad y 1 bit de parada.</p>
+  <app-code title="Consola de un switch sin configurar" lang="consola" [code]="consola" />
+  <ul>
+    <li><strong>¿La pantalla está vacía?</strong> Presiona Enter. El switch ya arrancó y espera.</li>
+    <li><strong>¿Aparecen símbolos sin sentido?</strong> La velocidad del programa no coincide con la del puerto.</li>
+    <li><strong>¿Pregunta por la configuración inicial?</strong> Responde <code>no</code>. El asistente hace muchas preguntas y configura poco. Si entraste sin querer, sal con Ctrl+C.</li>
+  </ul>
+  <p>El símbolo <code>Switch&gt;</code> indica que ya estás en la línea de comandos.</p>
+
+  <h2 id="abierto">Abierto por defecto</h2>
+  <p>De fábrica, un switch tiene todos los puertos activos, todos en la VLAN 1, y ninguna contraseña. Un router es al revés: sus interfaces empiezan apagadas. Antes de instalarlo hay que hacer, como mínimo:</p>
+  <ul>
+    <li>ponerle nombre y contraseñas</li>
+    <li>habilitar SSH en lugar de Telnet</li>
+    <li>apagar los puertos sin uso</li>
+    <li>guardar la configuración</li>
+  </ul>
+  <p>Practícalo en el simulador, en las <a routerLink="/laboratorios" [queryParams]="{ modulo: 206 }">prácticas de este módulo</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Revisar, conectar, encender.</li>
+    <li>SYST en ámbar después de la prueba significa que falló.</li>
+    <li>El switch reenvía tramas sin configuración y sin seguridad.</li>
+    <li>9600, 8, ninguna, 1. Y a la primera pregunta, no.</li>
+  </ul>
+</app-lesson>

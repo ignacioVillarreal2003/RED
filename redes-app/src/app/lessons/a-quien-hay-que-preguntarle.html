@@ -1,0 +1,31 @@
+<app-lesson slug="a-quien-hay-que-preguntarle">
+  <p class="big">PC1 sabe a qué dirección IPv6 quiere escribir. La tarjeta de red no entiende de direcciones IPv6: necesita una MAC. Antes de preguntar cuál es, hay que saber de quién.</p>
+
+  <h2 id="dos-direcciones">Dos direcciones para dos viajes</h2>
+  <p>La dirección IPv6 lleva el paquete hasta su destino final, cruce las redes que cruce. La MAC lleva la trama hasta el próximo equipo del mismo enlace, y ahí termina su trabajo.</p>
+  <p>El <app-term t="Detección de vecinos">descubrimiento de vecinos</app-term>, o ND, une las dos: a partir de una dirección IPv6 averigua una MAC. En IPv4 lo hace ARP. Verás el nombre escrito también como NDP o «detección de vecinos».</p>
+  <app-figure title="¿De quién es la MAC que falta?" hint="Elige un destino. Fíjate en qué cambia y qué no cambia cuando está en otra red."><lab-ask-who /></app-figure>
+
+  <h2 id="cerca-lejos">Si está cerca y si está lejos</h2>
+  <ul>
+    <li><strong>El destino es de la misma red.</strong> Se busca la MAC del destino.</li>
+    <li><strong>El destino está en otra red.</strong> Se busca la MAC de la puerta de enlace, que suele ser la dirección fe80 del router.</li>
+  </ul>
+  <p>La MAC de un servidor remoto no sirve de nada en tu cable, y no la vas a ver nunca. La decisión de cerca o lejos está explicada en <a routerLink="/saber-si-un-destino-es-local">Saber si un destino es local</a>.</p>
+  <app-note title="Con un ping a Internet, un solo vecino">Puedes abrir veinte páginas de veinte países. En tu lista de vecinos habrá un único equipo por todas ellas: el router.</app-note>
+
+  <h2 id="cache">Primero, la memoria</h2>
+  <p>Preguntar por cada paquete sería absurdo. Cada equipo guarda lo que averigua en su <app-term t="Caché de vecinos">caché de vecinos</app-term>, que cumple el papel de la tabla ARP. Solo pregunta si la dirección no está.</p>
+  <p>Mientras espera la respuesta, el paquete queda retenido. Por eso el primer ping a un vecino suele tardar un poco más que los siguientes.</p>
+
+  <h2 id="multidifusion">Cuándo no hace falta preguntar</h2>
+  <p>Si el destino es un grupo, como <code>ff02::1</code>, la MAC se calcula. Se toma <code>33:33</code> y los últimos 32 bits del grupo. Es la salida al problema del huevo y la gallina: para preguntar por una MAC hay que enviar una trama, y esa trama también necesita una.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>ND averigua la MAC de una dirección IPv6 conocida.</li>
+    <li>Destino cercano: se busca su MAC. Destino lejano: la del router.</li>
+    <li>Antes de preguntar se mira la caché de vecinos.</li>
+    <li>La MAC de un grupo se calcula, no se pregunta.</li>
+  </ul>
+</app-lesson>

@@ -30,6 +30,25 @@
 [data-mod='4'] { --acc: var(--p4); --tint: color-mix(in oklab, var(--p4) 11%, var(--bg)); }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+/* Barra de desplazamiento: una pastilla del color del módulo, sin riel ni flechas. Las de adentro son grises hasta que se usan. */
+:root:has(app-root[data-mod='2']) { --acc: var(--p2); }
+:root:has(app-root[data-mod='3']) { --acc: var(--p3); }
+:root:has(app-root[data-mod='4']) { --acc: var(--p4); }
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+body::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-thumb { min-height: 48px; min-width: 48px; border: 3px solid transparent; border-radius: 99px; background: color-mix(in oklab, var(--ink-2) 45%, var(--bg)) content-box; }
+body::-webkit-scrollbar-thumb { background-color: color-mix(in oklab, var(--acc) 62%, var(--bg)); }
+::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: var(--acc); }
+::-webkit-scrollbar-thumb:active, body::-webkit-scrollbar-thumb:active { border-width: 1px; background-color: var(--acc); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ink-2) 45%, var(--bg)) transparent; }
+  :root { scrollbar-color: color-mix(in oklab, var(--acc) 62%, var(--bg)) transparent; }
+}
+@media (forced-colors: active) { ::-webkit-scrollbar-thumb { background: ButtonText content-box; } }
+
 html {  -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
 button, input, select { font: inherit; color: inherit; }

@@ -1,0 +1,43 @@
+<app-lesson slug="semiduplex-y-duplex-completo">
+  <p class="big">Un puente de un solo carril deja pasar autos en los dos sentidos, pero no al mismo tiempo. Mientras cruzan unos, los otros esperan. Con dos carriles nadie espera, y no hizo falta que los autos fueran más rápido.</p>
+
+  <h2 id="modos">Dos maneras de compartir un enlace</h2>
+  <dl>
+    <dt><app-term t="Semidúplex">Semidúplex</app-term></dt><dd>Los dos extremos pueden enviar y recibir, de a uno por vez. En inglés, <em>half-duplex</em>. Es el modo de Wi-Fi, y lo fue de los buses y los hubs.</dd>
+    <dt><app-term t="Dúplex completo">Dúplex completo</app-term></dt><dd>Los dos envían y reciben a la vez. En inglés, <em>full-duplex</em>. Es el modo de un puerto de switch.</dd>
+  </dl>
+  <app-figure title="El mismo intercambio, en los dos modos" hint="Cambia cuántas tramas van y cuántas vuelven. Prueba con cero de un lado." note="Cada bloque es una trama que tarda 1 ms."><lab-two-way /></app-figure>
+  <p>Fíjate en el caso extremo: con tráfico en un solo sentido no hay diferencia. Un enlace de 1 Gbps en dúplex completo ofrece 1 Gbps en cada dirección. No convierte una descarga de 1 Gbps en una de 2.</p>
+
+  <h2 id="que-hace-falta">Qué hace falta para hablar a la vez</h2>
+  <p>Que nadie más use el medio. En un cable entre una PC y un switch hay exactamente dos equipos, y cada sentido tiene su camino. En 100 Mbps es un par de hilos para cada uno. En 1 Gbps los dos sentidos comparten los cuatro pares, y cada extremo resta lo que él mismo envió, como se cuenta en <a routerLink="/gigabit-sobre-cobre">Gigabit sobre cobre</a>.</p>
+  <p>En un hub eso es imposible. Lo que uno envía ocupa todos los cables a la vez, así que recibir otra cosa mientras tanto es un choque.</p>
+  <app-note kind="precision" title="«Compartir» y «a la vez» no van juntos">Algunos materiales dicen que en dúplex completo dos equipos transmiten a la vez sobre un medio compartido. Es al revés: pueden hacerlo porque ese medio <em>no</em> se comparte con nadie más. Por eso en esos enlaces no existen las colisiones.</app-note>
+  <h3>¿Por qué Wi-Fi no lo hace?</h3>
+  <p>Una radio que transmite se ensordece a sí misma. Su propia señal, en su propia antena, puede ser miles de millones de veces más fuerte que la que llega del otro lado de la casa. Además, el canal es de todos los que están cerca.</p>
+
+  <h2 id="acuerdo">Los dos extremos deben coincidir</h2>
+  <p>El modo se decide en cada interfaz. Al conectar un cable, los puertos se anuncian lo que saben hacer y eligen la mejor opción en común: es la <app-term t="Negociación automática">negociación automática</app-term>. Un switch usa dúplex completo salvo que algo se lo impida.</p>
+  <p>Si un extremo queda en completo y el otro en semidúplex, hay una <app-term t="Discrepancia de dúplex">discrepancia de dúplex</app-term>. El enlace enciende y responde al ping. Pero uno habla cuando quiere y el otro interpreta cada interrupción como un choque: hay tramas perdidas, reenvíos y demora, y empeora cuanto más se usa. La causa típica es fijar un extremo a mano y dejar el otro en automático. Los contadores que lo delatan están en <a routerLink="/vlan-stp-y-duplex" fragment="duplex">VLAN, STP y dúplex</a>.</p>
+  <app-code title="Tres puertos de S2" lang="consola" [code]="salida" />
+  <p>La <em>a</em> de <code>a-full</code> significa que se negoció. Fa0/2 negoció semidúplex: conviene ver si la impresora no da para más o si alguien la fijó. Fa0/3 no lleva <em>a</em>, así que alguien lo escribió a mano. Puede ser correcto, si la cámara es vieja. Debería estar anotado.</p>
+
+  <h2 id="donde">Dónde aparece cada uno</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Medio</th><th>Modo</th><th>¿Hay que turnarse?</th></tr></thead>
+    <tbody>
+      <tr><th>PC con switch</th><td>Completo</td><td>No</td></tr>
+      <tr><th>Switch con switch</th><td>Completo</td><td>No</td></tr>
+      <tr><th>Equipos en un hub</th><td>Semidúplex</td><td>Sí, con CSMA/CD</td></tr>
+      <tr><th>Equipos en Wi-Fi</th><td>Semidúplex</td><td>Sí, con CSMA/CA</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Semidúplex: de a uno. Dúplex completo: los dos a la vez.</li>
+    <li>El dúplex completo exige un medio con solo dos equipos.</li>
+    <li>No duplica una descarga: agrega el otro sentido.</li>
+    <li>Los dos extremos deben usar el mismo modo.</li>
+  </ul>
+</app-lesson>

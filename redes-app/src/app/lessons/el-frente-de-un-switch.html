@@ -1,0 +1,41 @@
+<app-lesson slug="el-frente-de-un-switch">
+  <p class="big">Antes de escribir un solo comando, un switch ya te está diciendo cómo se siente. Hay que saber mirar las luces.</p>
+
+  <h2 id="partes">De izquierda a derecha</h2>
+  <app-figure title="El frente de un switch" hint="Toca cada parte. Después cambia la luz del primer puerto y lee qué significa." note="Inspirado en un Catalyst 9300 de 24 puertos. En otros modelos cambian la posición y algunos colores: la guía del equipo tiene la última palabra."><lab-switch-front /></app-figure>
+  <p>Atrás suele haber muy poco: la entrada de energía, los ventiladores y, en algunos modelos, conectores para unir varios switches y administrarlos como uno solo.</p>
+
+  <h2 id="luces">Lo que las luces pueden decir</h2>
+  <p>En muchos switches Cisco, un botón llamado Mode cambia el significado de las luces de los puertos. En el modo normal muestran el enlace. En otros muestran el dúplex, la velocidad o la alimentación PoE. Si las luces no tienen sentido, mira primero en qué modo está.</p>
+  <p>La misma información se obtiene desde la terminal, sin caminar hasta el armario:</p>
+  <app-code title="Las luces, en texto" lang="consola" [code]="salida" />
+  <dl>
+    <dt>connected</dt><dd>Verde. Hay enlace.</dd>
+    <dt>notconnect</dt><dd>Apagada. No llega señal desde el otro lado.</dd>
+    <dt>disabled</dt><dd>Apagada también. Alguien desactivó el puerto a propósito.</dd>
+  </dl>
+  <p>Fíjate en los dos últimos casos. La luz no los distingue, el comando sí. Y en Gi1/0/3: la impresora solo llega a 100 Mbps. La <em>a</em> indica que lo acordaron los dos extremos.</p>
+
+  <h2 id="poe">Energía por el mismo cable</h2>
+  <p>Con <app-term t="PoE">PoE</app-term>, el switch alimenta al equipo que tiene conectado. Antes de hacerlo comprueba que ese equipo lo admita, así que una computadora común no corre riesgo. Hay varias clases:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Norma</th><th>Entrega el puerto</th><th>Para</th></tr></thead>
+    <tbody>
+      <tr><th>802.3af, PoE</th><td>15.4 W</td><td>Teléfonos, cámaras sencillas</td></tr>
+      <tr><th>802.3at, PoE+</th><td>30 W</td><td>Puntos de acceso, cámaras con motor</td></tr>
+      <tr><th>802.3bt</th><td>60 o 90 W</td><td>Pantallas, equipos pequeños</td></tr>
+    </tbody>
+  </table></div>
+  <p>El nombre UPOE que aparece en algunos modelos es de Cisco y equivale a 60 W por puerto.</p>
+
+  <h2 id="consola">La puerta de servicio</h2>
+  <p>El puerto de consola tiene el mismo tamaño que los demás y no es Ethernet. Lo usas para la primera configuración y cuando la red no te deja llegar. Quien tiene acceso físico puede tomar el control del equipo, y por eso los switches van bajo llave. El cable se explica en <a routerLink="/directos-cruzados-y-de-consola" fragment="consola">Directos, cruzados y de consola</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Luces, consola, almacenamiento, puertos de acceso y enlaces ascendentes.</li>
+    <li>Verde que parpadea es normal. Ámbar fijo es un puerto que no reenvía.</li>
+    <li>Una luz apagada tiene varias causas. <code>show interfaces status</code> las separa.</li>
+    <li>La consola no usa la red.</li>
+  </ul>
+</app-lesson>

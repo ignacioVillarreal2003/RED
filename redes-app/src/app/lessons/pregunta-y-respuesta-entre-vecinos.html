@@ -1,0 +1,42 @@
+<app-lesson slug="pregunta-y-respuesta-entre-vecinos">
+  <p class="big">«¿Quién tiene la dirección 2001:db8:50:11::22? Mándame tu MAC.» Es toda la conversación. Lo interesante es cómo está escrita para molestar a la menor cantidad de gente.</p>
+
+  <h2 id="paso-a-paso">Seis pasos</h2>
+  <app-figure title="PC1 busca a PC2" hint="Avanza paso por paso."><app-sequence [actors]="actors" [msgs]="msgs" alt="PC1 envía una solicitud de vecino, PC2 contesta con un anuncio y el paquete que esperaba sale" /></app-figure>
+
+  <h2 id="por-dentro">Por dentro</h2>
+  <app-figure title="Las tres capas de cada mensaje" hint="Compara la pregunta con la respuesta. Después elige R1 y busca qué cambia en la suya."><lab-ns-na /></app-figure>
+
+  <h2 id="tres-destinos">Tres datos que se confunden</h2>
+  <p>En la pregunta, la dirección de PC2 aparece de tres maneras:</p>
+  <ul>
+    <li><strong>Entera, en ICMPv6.</strong> Es la <app-term t="Dirección buscada">dirección buscada</app-term>. Ahí está la pregunta.</li>
+    <li><strong>Resumida, como destino del paquete IPv6.</strong> El grupo <code>ff02::1:ff00:22</code>, con los últimos 24 bits.</li>
+    <li><strong>Resumida, como destino de la trama.</strong> La MAC <code>33:33:ff:00:00:22</code>, que sale del grupo.</li>
+  </ul>
+  <p>El destino del paquete no puede ser PC2, porque para entregárselo haría falta la MAC que se está buscando.</p>
+
+  <h2 id="arp">Comparado con ARP</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>ARP, en IPv4</th><th>ND, en IPv6</th></tr></thead>
+    <tbody>
+      <tr><th>Viaja dentro de</th><td>Una trama Ethernet, sin IP</td><td>ICMPv6, dentro de IPv6, dentro de Ethernet</td></tr>
+      <tr><th>La pregunta va a</th><td>Todos</td><td>Un grupo que casi siempre tiene un solo miembro</td></tr>
+      <tr><th>La respuesta va a</th><td>Quien preguntó</td><td>Quien preguntó</td></tr>
+      <tr><th>Quien contesta anota a quien preguntó</th><td>Sí</td><td>Sí</td></tr>
+      <tr><th>Comprueba que el vecino siga ahí</th><td>El protocolo no lo prevé</td><td>Sí</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="saltos">El 255 que protege</h2>
+  <p>Un paquete normal sale con un límite de saltos de 64 o 128. Los de ND salen con 255, el máximo, y quien los recibe exige ver ese número. Cada router resta uno, así que un mensaje enviado desde afuera llegaría con 254 o menos. Con eso, nadie puede inventar vecinos desde Internet.</p>
+  <app-note title="No protege de los de adentro">Un equipo malicioso en tu propio enlace puede enviar un 255 perfecto. De ese problema habla <a routerLink="/nd-mas-alla-de-la-pregunta">ND más allá de la pregunta</a>.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>NS: multidifusión al nodo solicitado. NA: unidifusión a quien preguntó.</li>
+    <li>La dirección completa va dentro de ICMPv6; el destino del paquete es el grupo.</li>
+    <li>El paquete original espera hasta conocer la MAC.</li>
+    <li>El límite de 255 garantiza que el mensaje es del mismo enlace.</li>
+  </ul>
+</app-lesson>

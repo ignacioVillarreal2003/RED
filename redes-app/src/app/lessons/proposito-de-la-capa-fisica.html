@@ -1,0 +1,64 @@
+<app-lesson slug="proposito-de-la-capa-fisica">
+  <p class="big">Halimah acaba de entrar al equipo de TI de una empresa de petróleo y gas, con una sede de varios edificios y sucursales en toda Nigeria. Su primera tarea no es configurar nada. Es entender por dónde pasan los cables.</p>
+  <p>Tiene sentido empezar por ahí. Una dirección IP perfecta no sirve de nada si el cable está desconectado. En este módulo vas a recorrer esa sede con ella, desde la placa de red de una computadora hasta la fibra que une los edificios.</p>
+
+  <h2 id="conexion">Primero, una conexión física</h2>
+  <p>Imprimir en la habitación de al lado y abrir un sitio de otro continente empiezan igual: el equipo tiene que estar unido a una red local. Esa <app-term t="Conexión física">conexión física</app-term> puede ser un cable o una onda de radio.</p>
+  <dl>
+    <dt>Red cableada</dt><dd>Los equipos se unen a un <app-term t="Switch">switch</app-term> con un cable. Es lo habitual en puestos fijos: escritorios, impresoras, cámaras y servidores.</dd>
+    <dt>Red inalámbrica</dt><dd>Los equipos se unen por radio a un <app-term t="AP">punto de acceso</app-term>. Es lo habitual cuando el equipo se mueve.</dd>
+  </dl>
+  <p>En la práctica conviven. Sigue el recorrido de un mensaje desde una tableta de la sede hasta una sucursal:</p>
+  <app-figure title="Un mensaje, tres medios" hint="Avanza paso a paso y fíjate en qué cambia en cada equipo."><app-net-map [nodes]="nodes" [links]="links" [steps]="steps" [height]="330" [mobileHeight]="620" label="Recorrido desde una tableta hasta una sucursal" /></app-figure>
+  <p>El router inalámbrico de una casa reúne varias de esas piezas en una sola caja: antenas, un switch de pocos puertos y un puerto para Internet. Está desarmado en <a routerLink="/el-router-por-dentro">El router, por dentro</a>.</p>
+
+  <h2 id="placas">La placa de red</h2>
+  <p>La <app-term t="NIC">placa de red</app-term>, o NIC, es la parte del equipo que toca el medio. Hay una por cada tipo de conexión: Ethernet para el cable y WLAN para el Wi-Fi.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Equipo</th><th>Placas habituales</th><th>Qué implica</th></tr></thead>
+    <tbody>
+      <tr><th>Portátil</th><td>Ethernet y WLAN, o solo WLAN</td><td>Puede elegir. Si solo trae Wi-Fi, un adaptador USB le agrega el puerto</td></tr>
+      <tr><th>Teléfono o tableta</th><td>WLAN</td><td>Sin cobertura de radio no hay red</td></tr>
+      <tr><th>Impresora de red básica</th><td>Ethernet</td><td>Hay que llevarle un cable, aunque quede lejos</td></tr>
+      <tr><th>Servidor</th><td>Dos o más Ethernet</td><td>Si falla una, sigue por la otra</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un equipo con dos placas tiene dos conexiones independientes, cada una con su dirección MAC. Es una fuente clásica de confusión: alguien apaga el Wi-Fi para «desconectar» una portátil que sigue en la red por el cable.</p>
+  <app-note title="No todas las conexiones rinden igual">El cable ofrece un medio propio y estable. El Wi-Fi comparte el aire: el rendimiento baja con la distancia, las paredes y la cantidad de usuarios. En la sede, los puestos fijos van por cable para dejarles el aire a los equipos que no tienen otra opción.</app-note>
+
+  <h2 id="trabajo">Qué hace la capa física</h2>
+  <p>La <app-term t="Capa física">capa física</app-term> es la número 1 del modelo OSI. Recibe una <app-term t="Trama">trama</app-term> completa de la capa de enlace de datos y tiene un solo objetivo: que esos bits aparezcan iguales en el otro extremo del medio. Lo hace en tres pasos.</p>
+  <ol>
+    <li><strong>Codificar.</strong> Traduce los bits a un patrón que el receptor pueda reconocer.</li>
+    <li><strong>Emitir.</strong> Genera la señal que corresponde al medio: eléctrica, de luz o de radio.</li>
+    <li><strong>Recuperar.</strong> En el destino, mide la señal, reconstruye los bits y los entrega hacia arriba como una trama.</li>
+  </ol>
+  <app-figure title="De una página web a una señal" hint="Avanza por las etapas. En «Señal», cambia de medio." note="Los números son bytes, para una trama llena. El ancho de los bloques no está a escala."><lab-to-signal /></app-figure>
+  <p>El envoltorio que agregan las capas de arriba está explicado en <a routerLink="/la-pila-de-protocolos">La pila de protocolos</a>. Aquí interesan los últimos pasos, cuando la trama deja de ser un dato y pasa a ser un fenómeno físico.</p>
+
+  <h2 id="limites">Lo que no hace</h2>
+  <p>Conocer los límites de esta capa ahorra mucho tiempo al buscar una falla.</p>
+  <ul>
+    <li><strong>No conoce direcciones.</strong> Ni MAC ni IP. Para ella son bits como los demás.</li>
+    <li><strong>No corrige una trama dañada.</strong> Si un bit llegó mal, lo descubre la capa de enlace al revisar el <app-term t="FCS">FCS</app-term>, y descarta la trama.</li>
+    <li><strong>No sabe si hay alguien útil del otro lado.</strong> La luz del puerto solo confirma que dos circuitos se entienden.</li>
+  </ul>
+  <app-note kind="precision">«La luz está encendida, así que el cable está bien» no siempre es cierto. La luz indica que hay enlace, pero un cable con un hilo roto puede enlazar a una velocidad menor, y uno con interferencia puede perder tramas con la luz encendida.</app-note>
+
+  <h2 id="halimah">Por qué se empieza por abajo</h2>
+  <p>Un usuario llama a Halimah: «no tengo Internet». Podría ser el sitio, el DNS, la dirección o el cable. Lo primero que comprueba tarda diez segundos:</p>
+  <ol>
+    <li>¿El equipo está encendido y su placa, activada?</li>
+    <li>¿El cable está firme en las dos puntas? ¿Hay luz en el puerto?</li>
+    <li>¿A qué velocidad enlazó? ¿Es la esperada?</li>
+  </ol>
+  <p>Si alguna respuesta es «no», el resto de la pila todavía no importa. Todas las demás capas se apoyan en esta.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Sin conexión física, por cable o por radio, no hay comunicación.</li>
+    <li>La NIC une el equipo con el medio. Un equipo puede tener varias.</li>
+    <li>La capa física convierte tramas en señales, y señales en tramas.</li>
+    <li>No entiende direcciones ni corrige tramas: de eso se ocupan las capas de arriba.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,44 @@
+<app-lesson slug="empezar-por-lo-que-se-ve">
+  <p class="big">Musa pasó una hora revisando la configuración de una impresora. Estaba desenchufada. A todos nos pasa una vez. Lo importante es que no pase dos.</p>
+
+  <h2 id="comunes">Lo que falla en la capa 1</h2>
+  <p>Una falla física no se arregla con comandos. Las más comunes son también las más fáciles de ver:</p>
+  <ul>
+    <li>un equipo apagado o desenchufado, a veces uno del que nadie se acuerda, como un switch debajo de un escritorio</li>
+    <li>un conector que no llegó a hacer clic</li>
+    <li>un cable dañado, del tipo equivocado o en el puerto equivocado</li>
+    <li>un punto de acceso sin energía</li>
+  </ul>
+
+  <h2 id="luces">Preguntarles a las luces</h2>
+  <app-figure title="Las luces de un router inalámbrico" hint="Elige una situación. Decide qué harías antes de abrir la respuesta." note="Los colores y los nombres cambian según el fabricante. La guía del equipo tiene la última palabra."><lab-led-read /></app-figure>
+  <dl>
+    <dt>Parpadea</dt><dd>Hay enlace y pasan datos. Es lo normal.</dd>
+    <dt>Fija</dt><dd>Hay enlace y, en ese momento, nada que enviar.</dd>
+    <dt>Apagada</dt><dd>No hay enlace. Puede ser el cable, el otro equipo, el puerto, la energía o un puerto desactivado a propósito.</dd>
+  </dl>
+  <p>Una luz encendida prueba que hay señal. No prueba que el cable esté en el puerto correcto, ni que la configuración sirva.</p>
+
+  <h2 id="sentidos">Mirar, oír, oler</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Sentido</th><th>Qué delata</th></tr></thead>
+    <tbody>
+      <tr><th>Vista</th><td>Cables sueltos, aplastados o mal puestos. Luces. Polvo que tapa una rejilla</td></tr>
+      <tr><th>Oído</th><td>Un ventilador que roza, uno que ya no suena, un disco que golpea, un zumbido eléctrico</td></tr>
+      <tr><th>Olfato</th><td>Plástico o aislante quemado. Es inconfundible</td></tr>
+      <tr><th>Tacto</th><td>Una carcasa demasiado caliente, un ventilador que no vibra</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision" title="Si huele a quemado, corta la energía">No sigas probando. Desconéctalo desde el tablero o desde una toma alejada, y no lo abras. Toca solo la carcasa por fuera, nunca una fuente ni un conector con corriente. El gusto, que algunos cursos mencionan junto al olfato, no se usa para nada.</app-note>
+
+  <h2 id="wps">El botón que conviene apagar</h2>
+  <p>La luz marcada WPS, o QSS en algunos equipos, corresponde a la conexión con un botón o un PIN. La variante con PIN se puede adivinar en pocas horas. Desactiva <app-term t="WPS">WPS</app-term> en la página del router. La razón está en <a routerLink="/una-red-domestica-robusta">Una red doméstica robusta</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Energía, luces y cables, antes que cualquier comando.</li>
+    <li>Sin luz no hay enlace. Con luz, falta comprobar todo lo demás.</li>
+    <li>Conoce cómo se ven y cómo suenan tus equipos cuando están bien.</li>
+    <li>Olor a quemado: se corta la energía.</li>
+  </ul>
+</app-lesson>

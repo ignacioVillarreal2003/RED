@@ -1,0 +1,61 @@
+<app-lesson slug="atenuacion-e-interferencia">
+  <p class="big">En una fiesta, una persona a tu lado te habla y la entiendes. Se aleja diez pasos, habla igual de fuerte y ya no. La música no subió: su voz llegó más débil. A los cables les pasa exactamente eso.</p>
+
+  <h2 id="cobre">Por qué el cobre está en todas partes</h2>
+  <p>El cobre es el medio cableado más común. Es barato, se instala con herramientas simples y opone poca resistencia a la corriente. Tiene dos enemigos: la distancia y la interferencia.</p>
+  <p>Los datos viajan como pulsos eléctricos. El receptor no necesita recibirlos intactos. Le alcanza con poder distinguir cada nivel. Mientras lo logre, el resultado es perfecto; cuando no, el bit está perdido. No hay término medio.</p>
+
+  <h2 id="atenuacion">Atenuación: la señal se cansa</h2>
+  <p>A medida que avanza, la señal pierde energía en forma de calor en el conductor y en el aislante. Esa pérdida es la <app-term t="Atenuación">atenuación</app-term>, y depende de tres cosas:</p>
+  <ul>
+    <li><strong>La distancia.</strong> El doble de cable, el doble de decibelios perdidos.</li>
+    <li><strong>La frecuencia.</strong> Una señal que cambia más rápido pierde más. Por eso la misma distancia es más difícil a 10 Gbps que a 1.</li>
+    <li><strong>El cable.</strong> Un conductor más grueso pierde menos. El cobre macizo pierde menos que el de muchas hebras, y por eso los cables flexibles de conexión se mantienen cortos.</li>
+  </ul>
+  <h3>Medir con decibelios</h3>
+  <p>El <app-term t="Decibelio">decibelio</app-term> compara cuánto entró con cuánto salió. Es una escala de proporciones. Sirve porque las pérdidas de cada tramo se suman, en vez de multiplicarse.</p>
+  <app-figure title="Cuánta potencia queda" note="Porcentaje de la potencia original. Cada 10 dB la dividen por diez."><app-bars [items]="db" /></app-figure>
+  <p>En un cable Cat 5e de 100 metros, una señal de 100 MHz puede perder hasta unos 22 dB. Llega menos del 1 % de la potencia, y aun así el receptor la entiende. Lo que importa no es cuánta señal queda, sino cuánta queda <em>frente al ruido</em>.</p>
+
+  <h2 id="ruido">Interferencia: lo que se suma en el camino</h2>
+  <p>Hay dos orígenes, y se combaten de forma distinta.</p>
+  <dl>
+    <dt>Desde afuera: EMI y RFI</dt><dd>La <app-term t="EMI">interferencia electromagnética</app-term> viene de motores, ascensores y tubos fluorescentes. La de <app-term t="RFI">radiofrecuencia</app-term>, de emisoras y transmisores. El cable se comporta como una antena que nadie pidió.</dd>
+    <dt>Desde el propio cable: diafonía</dt><dd>La corriente de un hilo crea un pequeño campo magnético a su alrededor, y el hilo vecino lo capta. Es la <app-term t="Diafonía">diafonía</app-term>. En los teléfonos antiguos se notaba de una forma muy clara: se oía la conversación de otra persona.</dd>
+  </dl>
+
+  <h2 id="simulador">Cuando un 0 se lee como 1</h2>
+  <p>Este simulador envía siempre los mismos trece bits. Entre el emisor y el receptor pierden fuerza y se les suma ruido. Mueve los controles hasta que aparezca un error.</p>
+  <app-figure title="Señal, ruido y lectura" hint="Lleva el cable a 100 metros. Después sube el ruido de a poco." note="Modelo de dos niveles, con la pérdida de un cable Cat 5e a 100 MHz. El ruido está exagerado: en un cable bien instalado son unos pocos milivoltios."><lab-noise-read /></app-figure>
+  <p>El primer bit que falla es el noveno: se envió <code>1011001001101</code> y se lee <code>1011001011101</code>. Un solo 0 convertido en 1 arruina la trama completa.</p>
+  <p>Mira la tercera gráfica. El receptor amplifica lo que llega hasta el tamaño normal, y el ruido crece en la misma proporción. Amplificar no separa una cosa de la otra. Lo que cuenta es la <app-term t="Relación señal a ruido">relación señal a ruido</app-term>.</p>
+  <p>Regenerar es otra cosa. Un switch lee los bits <em>mientras todavía se distinguen</em> y emite una señal nueva, sin rastro del ruido anterior. Por eso después de un switch el contador de metros vuelve a cero.</p>
+
+  <h2 id="cien">De dónde salen los 100 metros</h2>
+  <p>El límite de Ethernet sobre cobre no es una pared. A los 101 metros el cable no deja de funcionar. Lo que se termina es la garantía: hasta los 100, un cable que cumple la norma funciona con cualquier equipo que la cumpla, aun en el peor caso.</p>
+  <p>Un cable de 115 metros puede andar en la prueba del martes y fallar cuando encienden el aire acondicionado. Son las fallas más difíciles de encontrar, porque van y vienen.</p>
+
+  <h2 id="defensas">Tres defensas y tres hábitos</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Problema</th><th>Defensa en el cable</th><th>Cómo actúa</th></tr></thead>
+    <tbody>
+      <tr><th>EMI y RFI</th><td>Blindaje metálico, conectado a tierra</td><td>Desvía la interferencia antes de que llegue a los hilos</td></tr>
+      <tr><th>Diafonía</th><td>Pares trenzados</td><td>Cancela el campo de un hilo con el de su compañero</td></tr>
+      <tr><th>Las dos</th><td>Usar fibra</td><td>La luz no se altera con campos eléctricos ni magnéticos</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un buen cable mal instalado pierde esas defensas. Halimah revisa tres cosas en cada obra:</p>
+  <ol>
+    <li><strong>El cable adecuado al lugar.</strong> La sala de bombas de la empresa no es una oficina.</li>
+    <li><strong>El recorrido.</strong> Lejos de motores, transformadores y tubos fluorescentes. Si hay que cruzar un cable eléctrico, en ángulo recto.</li>
+    <li><strong>Las puntas.</strong> Destrenzadas lo mínimo y bien sujetas.</li>
+  </ol>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La atenuación crece con la distancia y con la frecuencia.</li>
+    <li>−3 dB es la mitad de la potencia; −10 dB, la décima parte.</li>
+    <li>La interferencia llega de afuera (EMI, RFI) o del hilo vecino (diafonía).</li>
+    <li>Amplificar aumenta también el ruido. Regenerar lo elimina.</li>
+  </ul>
+</app-lesson>

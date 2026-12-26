@@ -1,0 +1,66 @@
+<app-lesson slug="directos-cruzados-y-de-consola">
+  <p class="big">Dos personas se llaman por teléfono, y una de ellas sostiene el tubo al revés. Habla por el auricular y escucha por el micrófono. Los dos aparatos funcionan, la línea también, y nadie oye nada.</p>
+
+  <h2 id="hablar">Por dónde habla cada equipo</h2>
+  <p>En Ethernet de 10 y 100 Mbps, un par de hilos envía y otro recibe. Hay dos familias de puertos:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Familia</th><th>Envía por</th><th>Recibe por</th><th>Equipos</th></tr></thead>
+    <tbody>
+      <tr><th>MDI</th><td>1 y 2</td><td>3 y 6</td><td>Computadoras, impresoras, servidores y routers</td></tr>
+      <tr><th>MDI-X</th><td>3 y 6</td><td>1 y 2</td><td>Switches y hubs</td></tr>
+    </tbody>
+  </table></div>
+  <p>La X viene de cruce: esos puertos ya traen los pares intercambiados por dentro. Con esa tabla no hace falta memorizar qué cable va en cada caso. Alcanza con preguntar si los dos equipos hablan por los mismos contactos.</p>
+
+  <h2 id="cables">Directo o cruzado</h2>
+  <dl>
+    <dt><app-term t="Cable directo">Cable directo</app-term></dt><dd>Mismo orden en las dos puntas, sea <app-term t="T568A">T568A</app-term> o <app-term t="T568B">T568B</app-term>. Une familias distintas: una PC con un switch, un switch con un router.</dd>
+    <dt><app-term t="Cable cruzado">Cable cruzado</app-term></dt><dd>T568A en una punta y T568B en la otra. Une equipos de la misma familia: switch con switch, router con router, PC con PC o PC con router.</dd>
+  </dl>
+  <app-figure title="¿Hay enlace?" hint="Elige los dos equipos y el cable. Al final, activa Auto-MDIX." note="Muestra los contactos que usan 10 y 100 Mbps. Con 1 Gbps, los cuatro pares envían y reciben a la vez, y Auto-MDIX es prácticamente universal."><lab-link /></app-figure>
+  <p>Una combinación incorrecta no daña nada. Simplemente no hay enlace. En los laboratorios es el error más común, y por eso lo primero que se verifica es el cable.</p>
+
+  <h2 id="auto">Auto-MDIX: el puerto se da cuenta</h2>
+  <p>Con <app-term t="Auto-MDIX">Auto-MDIX</app-term>, el puerto escucha por qué hilos llega la señal y, si hace falta, intercambia sus pares por dentro. Alcanza con que lo tenga uno de los dos extremos. Por eso los cables cruzados casi no se venden y hoy se usa uno directo para todo.</p>
+  <p>Conviene conocerlos igual por dos motivos. Primero, hay equipos industriales y routers antiguos que no lo tienen. Segundo, en algunos switches Auto-MDIX deja de actuar si alguien fija a mano la velocidad y el dúplex. Un cable que funcionó cinco años falla después de un cambio de configuración, y nadie sospecha del cable.</p>
+
+  <h2 id="ab">T568A y T568B</h2>
+  <p>Las dos normas dicen qué color va en cada contacto. Solo se diferencian en que intercambian el par verde con el naranja. El azul está siempre en 4 y 5, y el marrón en 7 y 8.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Contactos</th><th>T568A</th><th>T568B</th></tr></thead>
+    <tbody>
+      <tr><th>1 y 2</th><td>Par 3, verde</td><td>Par 2, naranja</td></tr>
+      <tr><th>3 y 6</th><td>Par 2, naranja</td><td>Par 3, verde</td></tr>
+      <tr><th>4 y 5</th><td>Par 1, azul</td><td>Par 1, azul</td></tr>
+      <tr><th>7 y 8</th><td>Par 4, marrón</td><td>Par 4, marrón</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ninguna es mejor. Lo importante es usar la misma en todo el edificio y dejarlo escrito. En América es más frecuente la B.</p>
+  <app-figure title="Arma el conector" hint="Practica con las dos normas hasta que te salgan sin mirar." note="El conector se ve con los contactos hacia arriba y la pestaña del otro lado: el 1 queda a la izquierda."><lab-pinout /></app-figure>
+  <app-note title="Para recordarlo">Los contactos impares llevan siempre el hilo rayado. Fija primero lo que no cambia: azul en 4, blanco y azul en 5, blanco y marrón en 7, marrón en 8. Lo único que hay que recordar es quién va en 1 y 2: verde en la A, naranja en la B.</app-note>
+
+  <h2 id="consola">El cable de consola</h2>
+  <p>El <app-term t="Cable de consola">cable de consola</app-term>, también llamado <em>rollover</em> o transpuesto, es propio de Cisco. Invierte los ocho hilos: el 1 llega al 8, el 2 al 7, y así. No lleva Ethernet, sino una conexión serial muy lenta entre una computadora y el puerto de consola de un equipo.</p>
+  <app-code title="Adónde llega cada contacto" lang="txt" [code]="consola" />
+  <p>Sirve cuando la red no puede ayudarte: un switch recién sacado de la caja, sin dirección, o un router al que un cambio dejó inaccesible. La configuración habitual es 9600 baudios, 8 bits, sin paridad y 1 bit de parada. Los equipos actuales suelen traer además una consola por USB.</p>
+
+  <h2 id="tabla">Los tres, en una tabla</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Cable</th><th>Puntas</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><th>Directo</th><td>Las dos iguales</td><td>Un host con un switch o un hub, un switch con un router</td></tr>
+      <tr><th>Cruzado</th><td>Una T568A y otra T568B</td><td>Dos equipos de la misma familia, si no tienen Auto-MDIX</td></tr>
+      <tr><th>De consola</th><td>Orden inverso</td><td>Una computadora con el puerto de consola</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Reconocerlos sin etiqueta</h3>
+  <p>Pon las dos fichas una al lado de la otra, en la misma posición, y compara los colores. Iguales: directo. Verde y naranja intercambiados: cruzado. Orden espejado: de consola.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>PC y router envían por 1 y 2. Switch y hub, por 3 y 6.</li>
+    <li>Familias distintas, cable directo. Misma familia, cruzado.</li>
+    <li>Auto-MDIX lo resuelve solo en casi todos los equipos actuales.</li>
+    <li>El de consola no es un cable de red: administra el equipo de cerca.</li>
+  </ul>
+</app-lesson>

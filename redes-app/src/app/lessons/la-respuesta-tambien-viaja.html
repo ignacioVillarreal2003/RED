@@ -1,0 +1,27 @@
+<app-lesson slug="la-respuesta-tambien-viaja">
+  <p class="big">«Tiempo de espera agotado» parece decir que el mensaje no llegó. Puede haber llegado perfectamente. Lo que se perdió fue la respuesta.</p>
+
+  <h2 id="escena">Dos caminos, no uno</h2>
+  <app-figure title="Dos caminos, no uno" hint="Avanza por los cinco pasos con la falla en la vuelta. Repite con la falla en la ida y compara lo que ve PC1."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cómo distinguirlas</h2>
+  <p>Cada router decide por su cuenta y solo mira el destino. Que R1 sepa llegar al servidor no obliga a nadie a saber volver. Hay tres maneras de averiguar cuál falla:</p>
+  <ol>
+    <li><strong>Mirar en el otro extremo.</strong> Una captura en el servidor, o el contador de una lista de acceso, muestra si la solicitud llegó.</li>
+    <li><strong>Hacer la prueba al revés.</strong> Un <code>tracert</code> desde el servidor hacia PC1 recorre el otro camino.</li>
+    <li><strong>Leer las rutas.</strong> En cada router del camino, buscar la red de destino y también la de origen.</li>
+  </ol>
+  <p>La pista más común: un equipo de tu red llega y otro, de una red recién agregada, no. Falta la ruta de regreso hacia la red nueva. Es el caso del jueves en <a routerLink="/casos-una-semana-de-soporte" fragment="jueves">Una semana de soporte</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Muestra un paquete y dos rutas fijas. En una red real, RA podría avisar con un mensaje de destino inalcanzable en lugar de callar. Aquí se supone que ese aviso está filtrado.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un ping necesita una ruta de ida y otra de vuelta.</li>
+    <li>Desde un solo extremo, las dos fallas se ven iguales.</li>
+    <li>Comprueba en el destino si la solicitud llegó.</li>
+  </ul>
+</app-lesson>

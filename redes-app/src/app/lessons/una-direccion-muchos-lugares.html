@@ -1,0 +1,23 @@
+<app-lesson slug="una-direccion-muchos-lugares">
+  <p class="big">Tres servidores en tres ciudades tienen la misma dirección IP. No es un error de configuración. Es una de las ideas más útiles de Internet.</p>
+
+  <h2 id="escena">Tres servidores, una dirección</h2>
+  <app-figure title="Tres servidores, una dirección" hint="Apaga y enciende servidores. El color de cada router indica quién le contesta." note="Los círculos son routers con clientes. Todos los enlaces cuestan lo mismo. Las líneas punteadas existen y nadie las necesita ahora."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Para la red es un solo destino</h2>
+  <p>Cada servidor anuncia la misma dirección, como si fuera la única. Un router recibe varios anuncios y se queda con el camino más corto, que es lo que hace siempre. No sabe que detrás hay equipos distintos, ni le hace falta.</p>
+  <p>Se usa para los servidores DNS raíz, para los DNS públicos y para entregar páginas desde un lugar cercano. También funciona con IPv4. En IPv6 forma parte del diseño: la dirección de todos ceros de cada subred es una anycast de sus routers.</p>
+  <app-note title="Mejor para preguntas cortas">Si las rutas cambian en medio de una descarga larga, los paquetes empiezan a llegar a otro servidor que no conoce esa conexión, y se corta. Una consulta DNS cabe en un paquete y no tiene ese problema.</app-note>
+  <app-note kind="precision" title="Qué simplifica este modelo">Al apagar un servidor, todos los routers cambian en el acto. En Internet pueden pasar desde segundos hasta algunos minutos. Tampoco se dibuja la respuesta, y las ciudades no están en su lugar real.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Anycast es la misma dirección anunciada desde varios lugares.</li>
+    <li>Eligen los routers, con su criterio de siempre: el mejor camino.</li>
+    <li>Si un servidor se retira, el tráfico va al siguiente más cercano.</li>
+  </ul>
+</app-lesson>

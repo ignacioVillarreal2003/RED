@@ -1,0 +1,38 @@
+<app-lesson slug="grupos-que-reemplazan-a-la-difusion">
+  <p class="big">Tocar todos los timbres del edificio para encontrar a una persona funciona, y molesta a todos. IPv6 toca un timbre que casi siempre suena en una sola puerta.</p>
+
+  <h2 id="conocidos">Grupos con un número fijo</h2>
+  <p>Las direcciones de multidifusión empiezan con <code>ff</code>. Algunas están asignadas a un propósito y valen en cualquier red del mundo:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Grupo</th><th>Quién está</th><th>Quién le escribe</th></tr></thead>
+    <tbody>
+      <tr><th><code>ff02::1</code></th><td>Todos los nodos con IPv6</td><td>Un router, con sus anuncios</td></tr>
+      <tr><th><code>ff02::2</code></th><td>Todos los routers IPv6</td><td>Un equipo, con su solicitud</td></tr>
+      <tr><th><code>ff02::5</code></th><td>Los routers con OSPF</td><td>Otro router con OSPF</td></tr>
+      <tr><th><code>ff02::1:2</code></th><td>Los servidores DHCPv6 y sus agentes</td><td>Un equipo que pide datos</td></tr>
+    </tbody>
+  </table></div>
+  <p>El 2 de <code>ff02</code> es el alcance: el mensaje no sale del enlace. Nadie se inscribe a mano. Un equipo entra en ff02::1 al activar IPv6, y un router entra en ff02::2 cuando se ejecuta <code>ipv6 unicast-routing</code>.</p>
+
+  <h2 id="nodo">Un grupo casi a medida</h2>
+  <p>¿Cómo se averigua la MAC de un vecino? En IPv4, ARP les pregunta a todos. En IPv6 se pregunta a un grupo que se calcula a partir de la dirección buscada: el <app-term t="Multidifusión de nodo solicitado">nodo solicitado</app-term>.</p>
+  <p>La cuenta es corta. Se toma <code>ff02::1:ff</code> y se agregan los últimos 24 bits, es decir, los últimos seis dígitos. Cada equipo está en el grupo de cada una de sus direcciones.</p>
+  <app-figure title="¿A quién interrumpe la pregunta?" hint="Busca a cada vecino. La impresora y la portátil tienen algo en común: descúbrelo."><lab-solicited /></app-figure>
+
+  <h2 id="tarjeta">Lo resuelve la tarjeta</h2>
+  <p>El ahorro está en que el grupo tiene su propia dirección MAC de multidifusión. Se forma con <code>33:33</code> y los últimos 32 bits de la dirección del grupo. La tarjeta de red compara esos números por sí misma y descarta lo que no le interesa, sin despertar al procesador.</p>
+  <p>Una difusión, en cambio, atraviesa todos los filtros. El sistema operativo tiene que leerla para descubrir que no era para él. En una red con cientos de equipos, o en un teléfono con poca batería, se nota.</p>
+  <app-note kind="precision" title="El cable no se entera">La trama puede viajar igual por todos los puertos. Un switch sencillo reenvía la multidifusión como si fuera difusión. Lo que se ahorra es el trabajo de cada equipo. Para ahorrar también tráfico, el switch tiene que llevar la cuenta de los grupos, con una función llamada <app-term t="MLD">MLD snooping</app-term>.</app-note>
+  <p>Compara los dos métodos con una red entera en <a routerLink="/el-timbre-justo">El timbre justo</a>.</p>
+
+  <h2 id="destino">Solo como destino</h2>
+  <p>Una dirección que empieza con <code>ff</code> nunca es el origen de un paquete. Si ves una en esa posición dentro de una captura, el paquete está mal formado o es malicioso.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>ff02::1, todos los nodos. ff02::2, todos los routers.</li>
+    <li>Nodo solicitado: ff02::1:ff más los últimos 24 bits.</li>
+    <li>La tarjeta filtra por la MAC 33:33 y no molesta al sistema.</li>
+    <li>La multidifusión es solo destino.</li>
+  </ul>
+</app-lesson>

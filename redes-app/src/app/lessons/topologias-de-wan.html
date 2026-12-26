@@ -1,0 +1,41 @@
+<app-lesson slug="topologias-de-wan">
+  <p class="big">Unir cinco oficinas con todas las demás requiere diez enlaces. Unirlas a una sede central, cuatro. La diferencia es dinero todos los meses, hasta el día en que se corta uno.</p>
+
+  <h2 id="por-que">Por qué en una WAN la forma se paga</h2>
+  <p>Dentro de un edificio, agregar un cable es barato y se hace una vez. Entre ciudades, cada enlace se alquila a un proveedor. Por eso la topología de una <app-term t="WAN">WAN</app-term> es una negociación entre tres cosas: cuánto cuesta, cuánto tarda y qué pasa si algo se rompe.</p>
+
+  <h2 id="cuatro">Las cuatro formas</h2>
+  <dl>
+    <dt><app-term t="Punto a punto">Punto a punto</app-term></dt><dd>Un enlace permanente entre dos sitios. Es la más simple, y la pieza con la que se arman las demás.</dd>
+    <dt><app-term t="Hub and spoke">Hub and spoke</app-term></dt><dd>Una estrella: un sitio central y varias sucursales, cada una con un enlace al centro. Dos sucursales solo se comunican pasando por él.</dd>
+    <dt>Malla completa</dt><dd>Cada sitio tiene un enlace con cada uno de los otros. Es la que mejor resiste y la que más cuesta.</dd>
+    <dt><app-term t="Malla parcial">Malla parcial</app-term></dt><dd>Algunos sitios tienen enlaces de más, y otros no. Se llama también híbrida.</dd>
+  </dl>
+  <app-figure title="Cuánto cuesta y cuánto aguanta" hint="Cambia la forma y la cantidad de sitios. Toca un enlace para cortarlo."><lab-wan-shape /></app-figure>
+
+  <h2 id="cuenta">La cuenta de los enlaces</h2>
+  <p>En una malla completa, cada uno de los <em>n</em> sitios se une con otros <em>n − 1</em>. Al multiplicar se cuenta cada enlace dos veces, una por extremo, así que se divide por dos:</p>
+  <p class="formula">malla completa = n × (n − 1) ÷ 2&nbsp;&nbsp;&nbsp;&nbsp;estrella = n − 1</p>
+  <div class="tw"><table>
+    <thead><tr><th>Sitios</th><th>Estrella</th><th>Malla completa</th></tr></thead>
+    <tbody><tr><th>4</th><td>3</td><td>6</td></tr><tr><th>10</th><td>9</td><td>45</td></tr><tr><th>50</th><td>49</td><td>1225</td></tr></tbody>
+  </table></div>
+  <p>Con cincuenta sucursales, la malla completa deja de ser una opción cara y pasa a ser imposible. Además del precio, cada router necesitaría cuarenta y nueve puertos.</p>
+
+  <h2 id="estrella">Lo bueno y lo malo del centro</h2>
+  <p>Hub and spoke es la más común en empresas con muchas sucursales, y no solo por el precio. Si todo pasa por la sede, ahí se pone un buen firewall y se controla en un único lugar. Agregar una sucursal no obliga a tocar las otras.</p>
+  <p>Tiene dos costos. El primero es la demora: una llamada entre dos ciudades vecinas puede viajar mil kilómetros hasta la sede y otros mil de vuelta. El segundo es el punto único de falla. Si cae el centro, caen todas las comunicaciones entre sucursales, aunque sus enlaces estén perfectos. Por eso muchas empresas ponen dos centros.</p>
+  <app-note title="Dónde agregar el enlace de más">En una malla parcial no se reparten enlaces por igual. Se mide qué par de sucursales intercambia más datos, o cuál no puede quedarse aislada, y se agrega ahí.</app-note>
+
+  <h2 id="hoy">Cuando los enlaces no son cables</h2>
+  <p>Hoy es frecuente que cada sucursal tenga una conexión común a Internet y arme túneles cifrados, o <app-term t="VPN">VPN</app-term>, hacia los otros sitios. La topología física es una nube. La lógica la decide la configuración: puede ser una estrella hoy y una malla mañana, sin mover un cable.</p>
+  <p>Eso abarata la malla, porque un túnel más no se alquila aparte. No elimina el problema de fondo: si la sucursal tiene una sola conexión a Internet y se corta, se caen todos sus túneles juntos.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Punto a punto une dos sitios; estrella, todos con un centro; malla, todos con todos.</li>
+    <li>Malla completa: n(n − 1) ÷ 2 enlaces. La cuenta crece muy rápido.</li>
+    <li>La estrella concentra el control y también el riesgo.</li>
+    <li>La malla parcial pone la redundancia donde de verdad importa.</li>
+  </ul>
+</app-lesson>

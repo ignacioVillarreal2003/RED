@@ -1,0 +1,54 @@
+<app-lesson slug="casos-la-sede-de-halimah">
+  <p class="big">Cuatro situaciones de las primeras semanas de Halimah. Antes de leer cada solución, decide qué harías tú y con qué dato lo justificarías.</p>
+
+  <h2 id="enlaces">Caso 1: tres edificios, tres enlaces</h2>
+  <p>Hay que unir el edificio central con otros tres. Selecciona cada equipo para ver sus condiciones.</p>
+  <app-figure title="La sede" hint="Toca los equipos."><app-net-map [nodes]="nodes" [links]="links" [zones]="zones" [height]="430" [mobileHeight]="680" label="Plano de la sede con tres enlaces por definir" /></app-figure>
+  <h3>Cómo se decide</h3>
+  <p>El orden de las preguntas importa: primero lo que descarta opciones, después lo que las compara.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Enlace</th><th>Lo que decide</th><th>Elección</th></tr></thead>
+    <tbody>
+      <tr><th>Laboratorio</th><td>70 m, 1 Gbps, misma tierra eléctrica, sin interferencia</td><td>UTP Cat 6. Alcanza, y es lo más económico</td></tr>
+      <tr><th>Taller</th><td>260 m descartan el cobre. Las soldadoras también</td><td>Fibra. Multimodo OM3 cubre 1 Gbps; monomodo cuesta parecido y permite crecer</td></tr>
+      <tr><th>Planta</th><td>3.2 km y 10 Gbps</td><td>Fibra monomodo con módulos 10GBASE-LR, que llegan a 10 km</td></tr>
+    </tbody>
+  </table></div>
+  <p>Halimah propone monomodo también para el taller. Así compra un solo tipo de fibra, un solo tipo de módulo de repuesto y nadie puede equivocarse de cable. Estandarizar también es una decisión técnica.</p>
+
+  <h2 id="cable">Caso 2: todo nuevo y no enciende</h2>
+  <p>El enlace con la planta se instaló ayer. La fibra se certificó y los módulos son nuevos. La luz no enciende. Halimah lee las etiquetas:</p>
+  <app-code title="Etiquetas" lang="txt" [code]="tapa" />
+  <p><strong>Lo que no coincide.</strong> Los módulos son LR, de 1310 nm, para monomodo. El cable de conexión que une el switch con el panel dice OM3 50/125: es multimodo.</p>
+  <p><strong>Por qué falla.</strong> Del lado que recibe, la luz sale de un núcleo de 50 micras y tiene que entrar en uno de 9. Solo entra una pequeña parte. Son dos metros de cable equivocado en un enlace de 3200.</p>
+  <p><strong>Solución.</strong> Un cable LC-LC monomodo, amarillo. El conector era el mismo, y eso confundió al instalador: entró perfecto.</p>
+
+  <h2 id="horario">Caso 3: la falla que almuerza</h2>
+  <p>Una máquina del taller pierde la conexión con el servidor «a veces». Halimah anota los errores de su puerto durante un día:</p>
+  <app-code title="Errores acumulados" lang="consola" [code]="crc" />
+  <p>Resta para ver cuántos aparecieron en cada tramo: 2 en la primera media hora, 1476 en la siguiente, 3831 durante la mañana y 2 en el almuerzo.</p>
+  <ul>
+    <li>Son errores de CRC, así que los bits llegan cambiados. Es la capa física.</li>
+    <li>Un cable roto falla todo el tiempo. Este falla cuando el taller trabaja.</li>
+    <li>El cable es UTP y va por la misma bandeja que la alimentación de las soldadoras.</li>
+  </ul>
+  <p><strong>Solución.</strong> A corto plazo, mover el cable a otra bandeja. Definitiva: STP con conexión a tierra o fibra. Cambiar la placa de la máquina, que era lo que pedía el proveedor, no habría servido de nada.</p>
+  <app-note title="La hora es un dato">Cuando una falla va y viene, busca qué más cambia al mismo ritmo: turnos, temperatura, lluvia, ascensores.</app-note>
+
+  <h2 id="copia">Caso 4: la copia que no termina</h2>
+  <p>El laboratorio debe enviar cada noche 900 GB al servidor central, entre las 22 y las 6. El enlace es de 1 Gbps. ¿Alcanza?</p>
+  <p class="formula">900 × 10⁹ bytes × 8 = 7.2 × 10¹² bits</p>
+  <p class="formula">7.2 × 10¹² ÷ 1 × 10⁹ = 7200 s = 2 horas</p>
+  <p>Parece que sobra. Pero la cuenta correcta usa los datos útiles, no el ancho de banda. Con un 94.9 % de eficiencia son 2 h 6 min. Sigue siendo cómodo.</p>
+  <p>Sin embargo, la copia tarda 21 horas. Diez veces más. Ese factor es una pista muy conocida: el enlace no está a 1000, está a 100. La interfaz lo confirma, y un probador muestra que el hilo 7 no llega. Con el par marrón cortado, los puertos negociaron 100 Mbps sin avisar.</p>
+  <p class="formula">7.2 × 10¹² ÷ (100 × 10⁶ × 0.949) = 75 869 s ≈ 21 horas</p>
+  <p>La solución fue rehacer una ficha. La cuenta sirvió para no comprar un switch de 10 Gbps.</p>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>Distancia, interferencia y tierra eléctrica descartan. Velocidad y costo eligen entre lo que queda.</li>
+    <li>Un enlace óptico es una cadena: módulo, cable de conexión, fibra instalada, cable de conexión y módulo. Todos del mismo tipo.</li>
+    <li>Los contadores se miran dos veces. Lo que informa es la diferencia.</li>
+    <li>Calcula lo que debería tardar. Si la realidad es diez veces peor, hay un motivo concreto.</li>
+  </ul>
+</app-lesson>

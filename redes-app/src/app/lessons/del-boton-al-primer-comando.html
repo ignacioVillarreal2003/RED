@@ -1,0 +1,22 @@
+<app-lesson slug="del-boton-al-primer-comando">
+  <p class="big">Un router apagado no recuerda nada de lo que estaba haciendo. Mira cómo se reconstruye, pieza por pieza, y qué se queda en el camino.</p>
+
+  <h2 id="escena">Una placa, cuatro memorias</h2>
+  <app-figure title="Una placa, cuatro memorias" hint="Avanza por los ocho pasos. Antes del corte, elige si el cambio se guardó. Arrastra para girar."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué tantas memorias</h2>
+  <p>Ninguna reúne todas las virtudes. La RAM es rápida y olvida. La flash es grande, recuerda y es lenta. La ROM no se altera por error, y por eso guarda lo mínimo para empezar. La NVRAM es pequeña: solo tiene que caber un archivo de texto.</p>
+  <p>El arranque es una mudanza: de las memorias que recuerdan a la que trabaja rápido. El detalle de cada una está en <a routerLink="/las-cuatro-memorias">Las cuatro memorias</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Las formas y posiciones son ilustrativas. En los equipos actuales varias de estas memorias comparten chip, y el IOS puede funcionar como un programa dentro de Linux. El orden del arranque es el mismo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>ROM, después flash, después NVRAM. Todo termina en la RAM.</li>
+    <li>Guardar es copiar de la RAM a la NVRAM.</li>
+    <li>Un cambio sin guardar se pierde sin dejar ningún error.</li>
+  </ul>
+</app-lesson>

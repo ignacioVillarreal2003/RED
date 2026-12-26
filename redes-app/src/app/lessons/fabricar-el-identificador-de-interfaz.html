@@ -1,0 +1,42 @@
+<app-lesson slug="fabricar-el-identificador-de-interfaz">
+  <p class="big">El router dio la primera mitad de la dirección. Faltan 64 bits, y los tiene que poner el equipo. Puede estirar su MAC o tirar los dados.</p>
+
+  <h2 id="eui">Estirar la MAC: EUI-64</h2>
+  <p>Una MAC tiene 48 bits y hacen falta 64. <app-term t="EUI-64">EUI-64</app-term> agrega los 16 que faltan en el medio, entre el código del fabricante (OUI) y el número del dispositivo. Después invierte un bit.</p>
+  <app-figure title="De 48 a 64 bits" hint="Usa un ejemplo o escribe la MAC de tu equipo. No sale de esta página."><lab-eui /></app-figure>
+
+  <h3>Por qué se invierte un bit</h3>
+  <p>El séptimo bit de una MAC, llamado <app-term t="Bit U/L">U/L</app-term>, vale 0 si la asignó un fabricante y 1 si alguien la inventó. En el identificador de IPv6 se guarda al revés. El motivo es práctico: así, un administrador que escribe a mano <code>fe80::1</code> obtiene un identificador «local» sin hacer nada especial. Con la regla original habría tenido que escribir <code>fe80::200:0:0:1</code>.</p>
+  <app-note title="Cómo reconocerlo">Si ves <code>ff:fe</code> justo en el medio de los últimos cuatro grupos, casi seguro es EUI-64. Y puedes deshacer la cuenta para averiguar la MAC.</app-note>
+
+  <h2 id="ejemplo">El mismo equipo, de las dos maneras</h2>
+  <app-code title="Con EUI-64, desde la MAC fc:99:47:75:ce:e0" lang="consola" [code]="viejo" />
+  <app-code title="Con un identificador aleatorio" lang="consola" [code]="nuevo" />
+  <p>En los dos casos el sistema usó el mismo identificador para la dirección global y para la de enlace local.</p>
+  <app-note kind="precision" title="fc se convierte en fe">En algunos ejemplos publicados la dirección termina en fc99:47ff:fe75:cee0, con el <code>fffe</code> insertado y sin el bit invertido. Eso no es EUI-64. Con esa MAC, el resultado es fe99:47ff:fe75:cee0.</app-note>
+
+  <h2 id="azar">Tirar los dados</h2>
+  <p>EUI-64 tiene un problema. La MAC no cambia, así que el final de tu dirección sería el mismo en tu casa, en la oficina y en el aeropuerto. Cualquier sitio podría seguirte de red en red. Y la MAC revela, además, el fabricante de tu equipo.</p>
+  <p>Por eso los sistemas de escritorio y los teléfonos actuales usan identificadores aleatorios. Windows lo hace desde Vista. Los routers Cisco siguen con EUI-64, porque un router no se muda ni necesita esconderse.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>EUI-64</th><th>Aleatorio</th></tr></thead>
+    <tbody>
+      <tr><th>De dónde sale</th><td>De la MAC</td><td>Del azar</td></tr>
+      <tr><th>Permite hallar el equipo</th><td>Sí, a quien administra y a cualquiera</td><td>Solo con el registro de la red</td></tr>
+      <tr><th>Se reconoce por</th><td>ff:fe en el medio</td><td>No tiene patrón</td></tr>
+      <tr><th>Dónde se ve</th><td>Routers, impresoras, sensores</td><td>Computadoras y teléfonos</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="unico">Comprobar que nadie la use</h2>
+  <p>Sea cual sea el método, el equipo no confía. Antes de usar una dirección pregunta si alguien la tiene. Es la <app-term t="Detección de direcciones duplicadas">detección de direcciones duplicadas</app-term>, o DAD. Si nadie contesta en un segundo, es suya.</p>
+  <p>Cómo se renuevan las direcciones y qué ocurre cuando hay un duplicado está en <a routerLink="/direcciones-que-nacen-y-vencen">Direcciones que nacen y vencen</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>EUI-64: partir la MAC, insertar fffe e invertir el séptimo bit.</li>
+    <li>El ff:fe en el medio lo delata.</li>
+    <li>Los equipos personales usan identificadores aleatorios, por privacidad.</li>
+    <li>Toda dirección se comprueba antes de usarse.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,22 @@
+<app-lesson slug="el-corte-y-el-desvio">
+  <p class="big">Cierran una calle. Quien lleva un mapa impreso sigue hasta la valla. Quien recibe avisos dobla antes. Y si nadie informa el cierre, los dos llegan a la valla.</p>
+
+  <h2 id="escena">Dos caminos entre A y E</h2>
+  <app-figure title="Dos caminos entre A y E" hint="Elige las rutas y el tipo de falla. Después corta el enlace entre B y E, y cuenta los perdidos. Arrastra para girar." note="Un segundo en pantalla equivale a cuatro en la red. Los tiempos de OSPF son los habituales en Ethernet."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">El enlace de repuesto no era el problema</h2>
+  <p>En los cuatro experimentos hay exactamente los mismos cables. El camino por C y D siempre estuvo ahí, libre. Lo que cambia es quién se entera del corte y cuánto tarda en contarlo.</p>
+  <p>Por eso, al planificar una red con respaldo, comprar el segundo enlace es la mitad del trabajo. La otra mitad es responder una pregunta: ¿cómo se va a dar cuenta el router? Los tiempos de cada opción están en <a routerLink="/cuando-cae-un-enlace">Cuando cae un enlace</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Todos los routers cambian de camino en el mismo instante. En una red real hay milisegundos de diferencia, y en ese lapso algún paquete puede dar una vuelta de más. Tampoco se dibuja el camino de regreso, que se corta y se recupera igual.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un segundo camino no sirve si nadie sabe que hay que usarlo.</li>
+    <li>Una interfaz apagada se nota al instante.</li>
+    <li>Una falla muda cuesta lo que tarde en cumplirse el intervalo muerto.</li>
+  </ul>
+</app-lesson>

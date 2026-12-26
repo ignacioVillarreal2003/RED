@@ -71,10 +71,48 @@ const GEN = {
     const no = [0, 1, 2].map(() => others.splice(int(0, others.length - 1), 1)[0][0]);
     return { k: 'opcion', q: `Una captura muestra tráfico hacia el puerto ${p}. ¿Qué servicio es lo más probable?`, ok: s, no: no.map(n => [n] as [string]), why: `El puerto ${p} es el habitual de ${s}. No es una garantía: el número indica una costumbre, no el contenido.` };
   },
+  malla(): Fill {
+    const n = int(4, 12), m = (n * (n - 1)) / 2;
+    return { k: 'completar', q: `Una empresa tiene ${n} sitios. ¿Cuántos enlaces necesita una malla completa? ¿Y una estrella con uno de ellos como centro?`, hint: 'Cada sitio se une con todos los demás. Cada enlace tiene dos extremos: no lo cuentes dos veces.', fields: [{ l: 'Malla completa', a: [`${m}`, `${m} enlaces`] }, { l: 'Estrella', a: [`${n - 1}`, `${n - 1} enlaces`] }], why: `Malla: ${n} × ${n - 1} ÷ 2 = ${m}. Estrella: ${n} − 1 = ${n - 1}.` };
+  },
+  linea(): Fill {
+    const [c, ad, m, de] = pick([['O', 110, int(2, 60), 'OSPF'], ['S', 1, 0, 'una ruta estática'], ['D', 90, int(30, 990) * 256, 'EIGRP']] as [string, number, number, string][]);
+    const net = `10.${int(1, 250)}.${int(0, 250)}.0/24`, via = `172.16.${int(0, 250)}.${pick([1, 2])}`;
+    return { k: 'completar', q: 'Lee esta línea de show ip route y completa los datos.', code: `${c}    ${net} [${ad}/${m}] via ${via}`, codeTitle: 'show ip route', hint: 'Entre corchetes va primero la confianza en el origen y después el costo del camino.', fields: [{ l: 'Distancia administrativa', a: [`${ad}`] }, { l: 'Métrica', a: [`${m}`] }, { l: 'Siguiente salto', a: [via] }], why: `La letra ${c} indica ${de}, con distancia ${ad}. La métrica es ${m}, y el paquete se le entrega a ${via}.` };
+  },
+  eui(): Fill {
+    const h = (n: number) => n.toString(16).padStart(2, '0'), b = [int(0, 63) * 4, int(0, 255), int(0, 255), int(0, 255), int(0, 255), int(0, 255)], x = [h(b[0] ^ 2), h(b[1]), h(b[2]), 'ff', 'fe', h(b[3]), h(b[4]), h(b[5])], g = [0, 2, 4, 6].map(i => x[i] + x[i + 1]);
+    return { k: 'completar', q: `Forma con EUI-64 el identificador de interfaz de la MAC ${b.map(h).join(':')}.`, hint: 'Inserta fffe en el medio e invierte el séptimo bit del primer byte: suma 2 a ese byte.', fields: [{ l: 'ID de interfaz', a: [g.join(':'), g.map(q => q.replace(/^0{1,3}/, '')).join(':')] }], why: `El primer byte pasa de ${h(b[0])} a ${x[0]}. Con fffe en el medio queda ${g.join(':')}.` };
+  },
+  nodo(): Fill {
+    const h = [int(4096, 65535), int(4096, 65535), int(4096, 65535), int(4096, 65535)].map(n => n.toString(16)), t = 'ff' + h[2].slice(2) + ':' + h[3];
+    return { k: 'completar', q: `¿Cuál es el grupo de nodo solicitado de 2001:db8:50:11:${h.join(':')}?`, hint: 'ff02::1:ff y los últimos seis dígitos.', fields: [{ l: 'Grupo', a: [`ff02::1:${t}`] }], why: `Los últimos 24 bits son ${h[2].slice(2)}${h[3]}. Se agregan a ff02::1:ff y queda ff02::1:${t}.` };
+  },
+  quien(): Choice {
+    const s = int(1, 99), near = Math.random() < .5, o = near ? s : s + int(1, 40), d = int(16, 99), dst = Math.random() < .25 ? `fe80::${d}` : `2001:db8:50:${o}::${d}`, loc = near || dst.startsWith('fe80');
+    return { k: 'opcion', q: `Un equipo es 2001:db8:50:${s}::${int(100, 199)}/64 y su puerta de enlace es fe80::1. Envía un paquete a ${dst}. ¿De quién necesita la MAC?`, ok: loc ? `De ${dst}` : 'De fe80::1', no: [loc ? ['De fe80::1', 'El destino está en el mismo enlace. No hace falta el router.'] : [`De ${dst}`, 'Está en otra red. Su MAC no sirve en este cable.'], ['De ff02::1', 'Es un grupo. Su MAC se calcula, no se averigua.']], why: loc ? (dst.startsWith('fe80') ? 'Una dirección fe80 está siempre en el mismo enlace.' : 'Los primeros 64 bits coinciden: es un vecino.') : `La subred ${o} no es la ${s}. El paquete va al router.` };
+  },
+  poe(): Fill {
+    const w = pick([370, 740]), a = int(4, 14), b = int(2, 7), u = a * 13 + b * 25, l = w - u;
+    return { k: 'completar', q: `Un switch entrega ${w} W por PoE. Tiene ${a} cámaras de 13 W y ${b} puntos de acceso de 25 W.`, fields: [{ l: 'Vatios usados', a: [String(u)] }, { l: 'Vatios libres', a: [String(l)] }], why: `${a} × 13 + ${b} × 25 = ${u}. Quedan ${w} − ${u} = ${l} W.` };
+  },
+  espera(): Fill {
+    const n = pick([125, 250, 500, 1000, 1500]), v = pick([10, 100, 1000]), t = (n * 8) / v;
+    return { k: 'completar', q: `Un switch almacena y reenvía. ¿Cuántos microsegundos tarda en recibir ${n} bytes a ${v} Mbps?`, fields: [{ l: 'Microsegundos', a: [String(t), String(t).replace('.', ',')] }], why: `${n} × 8 = ${n * 8} bits. A ${v} Mbps pasan ${v} bits por microsegundo: ${n * 8} ÷ ${v} = ${t}.` };
+  },
+  encerrar(): Choice {
+    const P = ['El cable de PC1', 'El enlace entre S1 y S2', 'El router R1', 'La salida a Internet'], T: [string, number[]][] = [['PC1 a PC2, los dos en S1', [0]], ['PC1 a PC3, que está en S2', [0, 1]], ['PC3 a R1, los dos en S2', [2]], ['PC3 a Internet', [2, 3]]], f = int(0, 3);
+    const no = ['PC1 no llegaría ni a PC2, y PC3 navegaría.', 'PC1 llegaría a PC2 y no a PC3. PC3 navegaría.', 'Los equipos se verían entre ellos, y nadie llegaría a R1.', 'Todos llegarían a R1, y nadie más lejos.'];
+    return { k: 'opcion', q: 'Hay una sola falla. ¿Dónde está?', code: T.map(([n, p]) => `${n.padEnd(28)}${p.includes(f) ? 'falla' : 'responde'}`).join('\n'), codeTitle: 'Pruebas', ok: P[f], no: P.map((x, i) => [x, no[i]] as [string, string]).filter((_, i) => i !== f), why: 'Lo que responde descarta todo lo que atravesó. La falla está en lo que comparten las pruebas que fallan y no usan las demás.' };
+  },
+  mitades(): Fill {
+    const e = int(3, 10), n = 2 ** e;
+    return { k: 'completar', q: `Hay ${n} tramos y una sola falla. ¿Cuántas pruebas necesitas si siempre partes por la mitad?`, fields: [{ l: 'Pruebas', a: [String(e)] }], why: `Cada prueba deja la mitad. Hay que dividir ${n} por 2, ${e} veces, para llegar a 1.` };
+  },
 } satisfies Record<string, () => Item>;
 export type Drill = keyof typeof GEN;
-export const DRILL_NAMES: Record<Drill, string> = { bin: 'Binario y decimal', tiempo: 'Tiempo de descarga', mascara: 'Prefijos y máscaras', red: 'Datos de una subred', misma: '¿Vecino o router?', hex: 'Hexadecimal', v6: 'Acortar IPv6', ruta: 'Elegir la ruta', puerto: 'Puertos' };
+export const DRILL_NAMES: Record<Drill, string> = { encerrar: 'Encerrar la falla', mitades: 'Buscar por mitades', poe: 'Vatios de PoE', espera: 'Espera en un switch', quien: 'Por quién preguntar', eui: 'EUI-64', nodo: 'Nodo solicitado', linea: 'Leer una ruta', malla: 'Enlaces de una malla', bin: 'Binario y decimal', tiempo: 'Tiempo de descarga', mascara: 'Prefijos y máscaras', red: 'Datos de una subred', misma: '¿Vecino o router?', hex: 'Hexadecimal', v6: 'Acortar IPv6', ruta: 'Elegir la ruta', puerto: 'Puertos' };
 export const drill = (k: Drill): Item => GEN[k]();
 
 /** Generadores que corresponden a cada módulo. */
-export const DRILLS: Record<number, Drill[]> = { 1: ['bin', 'tiempo'], 7: ['hex'], 8: ['bin', 'mascara', 'red'], 9: ['red', 'mascara', 'misma'], 10: ['hex', 'v6'], 12: ['misma'], 13: ['misma'], 14: ['ruta', 'misma'], 15: ['puerto'], 16: ['puerto'], 17: ['misma', 'red', 'ruta'] };
+export const DRILLS: Record<number, Drill[]> = { 1: ['bin', 'tiempo'], 7: ['hex'], 8: ['bin', 'mascara', 'red'], 9: ['red', 'mascara', 'misma'], 10: ['hex', 'v6'], 12: ['misma'], 13: ['misma'], 14: ['ruta', 'misma'], 15: ['puerto'], 16: ['puerto'], 17: ['misma', 'red', 'ruta'], 201: ['tiempo'], 202: ['malla'], 203: ['ruta', 'linea', 'misma'], 204: ['v6', 'eui', 'nodo'], 205: ['quien', 'nodo', 'eui'], 206: ['espera', 'poe'], 207: ['encerrar', 'mitades'] };

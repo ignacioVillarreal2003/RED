@@ -1,0 +1,46 @@
+<app-lesson slug="leer-show-ip-route">
+  <p class="big">La tabla de un router no tiene encabezados de columna. Parece ruido hasta que sabes qué va en cada lugar. Después se lee como una frase.</p>
+
+  <h2 id="una-linea">Una línea, siete datos</h2>
+  <p>El comando es <code>show ip route</code>, desde el modo privilegiado. Esta es una línea de R1, separada en partes. Toca cada una:</p>
+  <app-anatomy [parts]="parts" label="Partes de una línea de show ip route" />
+  <p>Como frase: «por OSPF supe que a 10.61.0.0/24 se llega a través de 10.69.1.2, saliendo por Gi0/0/1. Cuesta 2, y lo sé desde hace casi tres minutos».</p>
+
+  <h2 id="codigos">La letra del comienzo</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Código</th><th>Origen</th><th>Distancia</th></tr></thead>
+    <tbody>
+      <tr><th>C</th><td>Red conectada directamente</td><td>0</td></tr>
+      <tr><th>L</th><td>Dirección propia de una interfaz, con /32</td><td>0</td></tr>
+      <tr><th>S</th><td>Ruta estática, escrita por alguien</td><td>1</td></tr>
+      <tr><th>D</th><td>EIGRP</td><td>90</td></tr>
+      <tr><th>O</th><td>OSPF</td><td>110</td></tr>
+      <tr><th>*</th><td>Candidata a predeterminada. Acompaña a otra letra, como en S*</td><td>La de su origen</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las líneas C y L no muestran corchetes: no hay nada que comparar.</p>
+
+  <h2 id="lee">Lee una tabla completa</h2>
+  <app-figure title="show ip route en R1" hint="Contesta tocando la parte de la salida que corresponde." note="R1 une la oficina de la sede con Lagos, Kano y el proveedor. Es una versión reducida de la red de Halimah, con otra numeración de puertos."><lab-route-read /></app-figure>
+  <p>¿Por qué aparece <code>10.0.0.0/8 is variably subnetted</code>? IOS ordena la lista por las antiguas clases de direcciones. «Variably» indica que hay subredes de distintos tamaños. No es una ruta, y ningún paquete la usa.</p>
+
+  <h2 id="precisiones">Lo que suele malinterpretarse</h2>
+  <app-note kind="precision" title="La antigüedad no es la última señal de vida">A veces se explica como el tiempo desde la última actualización recibida. En RIP coincide, porque repite todo cada 30 segundos. OSPF no repite: el reloj cuenta desde que la ruta entró en la tabla o cambió. Una ruta OSPF de tres semanas es una buena noticia. Una de diez segundos, en una red que nadie tocó, merece una pregunta.</app-note>
+  <ul>
+    <li><strong>Una red C termina en su dirección de red.</strong> Si lees <code>10.50.11.0/24</code>, es la red. La dirección de la interfaz está en la línea L.</li>
+    <li><strong>La distancia no mide kilómetros ni saltos.</strong> Mide confianza en el origen.</li>
+    <li><strong>La tabla solo muestra a los ganadores.</strong> Si una estática y OSPF conocen la misma red, verás la estática.</li>
+  </ul>
+  <p>El orden en que se aplican esos criterios está en <a routerLink="/como-piensa-un-router">Cómo piensa un router</a>.</p>
+
+  <h2 id="pregunta-directa">Preguntarle por un destino</h2>
+  <p>En una tabla larga no hace falta buscar a ojo. <code>show ip route 10.61.0.10</code> muestra qué línea se usaría para esa dirección. Es el comando más útil de esta página.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La letra dice de dónde salió la ruta.</li>
+    <li>Entre corchetes: distancia administrativa y métrica.</li>
+    <li>Después de <code>via</code>, el siguiente salto.</li>
+    <li>S* es una ruta estática predeterminada.</li>
+  </ul>
+</app-lesson>

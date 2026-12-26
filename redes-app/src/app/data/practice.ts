@@ -70,11 +70,42 @@ const PAGES: Record<number, [Omit<Lesson, 'kind'>, Omit<Lesson, 'kind'>]> = {
     { slug: 'metodo-de-diagnostico', title: 'Un método de diagnóstico', lead: 'Los comandos son herramientas. Lo que ahorra tiempo es el orden en que se usan y lo que se anota.' },
     { slug: 'casos-diagnosticos-completos', title: 'Casos: diagnósticos completos', lead: 'Cuatro reportes de usuarios, de la primera queja a la causa, con cada prueba y lo que descarta.' },
   ],
+  201: [
+    { slug: 'gigabit-sobre-cobre', title: 'Gigabit sobre cobre', lead: 'Cómo pasan mil millones de bits por segundo por un cable pensado para cien, y qué contadores mirar cuando algo sale mal.' },
+    { slug: 'casos-la-sede-de-halimah', title: 'Casos: la sede de Halimah', lead: 'Tres edificios para unir, un enlace nuevo que no enciende, una falla que se va a almorzar y una copia que tarda diez veces más.' },
+  ],
+  202: [
+    { slug: 'por-que-64-bytes', title: 'Por qué 64 bytes', lead: 'Ethernet rellena los mensajes demasiado cortos. La razón está en el largo del cable y en el tiempo que tarda una mala noticia en volver.' },
+    { slug: 'casos-los-planos-de-la-sede', title: 'Casos: los planos de la sede', lead: 'Un plano que no coincide con la red, dos enlaces para repartir, una caja debajo de una mesa y una sala con demasiadas portátiles.' },
+  ],
+  203: [
+    { slug: 'una-ruta-apoyada-en-otra', title: 'Una ruta apoyada en otra', lead: 'La tabla dice a quién entregarle el paquete, no por dónde salir. El router busca dos veces, y ahí se esconden varias fallas.' },
+    { slug: 'casos-las-tablas-de-la-sede', title: 'Casos: las tablas de la sede', lead: 'Una VPN que conecta y no sirve, un paquete que rebota, un respaldo que nadie usa y una ruta que siempre es joven.' },
+  ],
+  204: [
+    { slug: 'direcciones-que-nacen-y-vencen', title: 'Direcciones que nacen y vencen', lead: 'Tentativa, preferida, obsoleta. Por qué tu equipo tiene tantas direcciones y qué pasa cuando una ya tiene dueño.' },
+    { slug: 'casos-ipv6-llega-a-la-sede', title: 'Casos: IPv6 llega a la sede', lead: 'Un router que no se presenta, teléfonos sin DNS, una segunda puerta que nadie instaló y un prefijo que no se va.' },
+  ],
+  205: [
+    { slug: 'nd-mas-alla-de-la-pregunta', title: 'ND más allá de la pregunta', lead: 'Redirecciones, avisos que nadie pidió, engaños y una red tan grande que se vuelve un problema.' },
+    { slug: 'casos-vecinos-que-no-contestan', title: 'Casos: vecinos que no contestan', lead: 'Un firewall demasiado estricto, vecinos que no lo son, una nota vieja y miles de equipos imaginarios.' },
+  ],
+  206: [
+    { slug: 'cuando-el-arranque-se-detiene', title: 'Cuando el arranque se detiene', lead: 'El registro de configuración, una contraseña olvidada y cómo actualizar el sistema sin quedarte sin él.' },
+    { slug: 'casos-la-sucursal-de-abuja', title: 'Casos: la sucursal de Abuja', lead: 'Una compra que se mide en vatios, un proveedor que fijó su puerto, una ruta que nadie guardó y un router que no vuelve.' },
+  ],
+  207: [
+    { slug: 'dejar-pistas-antes-de-la-falla', title: 'Dejar pistas antes de la falla', lead: 'Registros, relojes en hora, supervisión y cambios con vuelta atrás. Lo que se prepara cuando todo funciona.' },
+    { slug: 'casos-una-semana-de-soporte', title: 'Casos: una semana de soporte', lead: 'Una sala llena, una cámara congelada, una llamada de tres preguntas, una red que no vuelve y un DNS equivocado.' },
+  ],
 };
+
+/** Cómo se nombra un módulo en las direcciones: «modulo-6» en el primer curso, «curso-2-modulo-1» en los demás. */
+export const tag = (n: number | string) => (+n < 100 ? `modulo-${+n}` : `curso-${Math.floor(+n / 100)}-modulo-${+n % 100}`);
 
 export const PRACTICE: Record<number, Lesson[]> = Object.fromEntries(Object.entries(PAGES).map(([n, [more, cases]]) => [n, [
   { ...more, kind: 'mas' },
   { ...cases, kind: 'mas' },
-  { slug: `ejercicios-modulo-${n}`, title: 'Ejercicios', kind: 'ejercicios', lead: 'De menor a mayor dificultad, con corrección inmediata y el porqué de cada respuesta.' },
-  { slug: `repaso-modulo-${n}`, title: 'Repaso y prueba', kind: 'repaso', lead: 'Lo que hay que recordar, lo que se suele confundir y una prueba para saber dónde estás.' },
+  { slug: `ejercicios-${tag(n)}`, title: 'Ejercicios', kind: 'ejercicios', lead: 'De menor a mayor dificultad, con corrección inmediata y el porqué de cada respuesta.' },
+  { slug: `repaso-${tag(n)}`, title: 'Repaso y prueba', kind: 'repaso', lead: 'Lo que hay que recordar, lo que se suele confundir y una prueba para saber dónde estás.' },
 ] satisfies Lesson[]]));

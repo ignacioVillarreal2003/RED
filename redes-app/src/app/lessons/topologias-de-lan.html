@@ -1,0 +1,38 @@
+<app-lesson slug="topologias-de-lan">
+  <p class="big">Durante años, un empleado que movía su escritorio podía dejar sin red a todo el piso. Hoy desenchufa su cable y nadie se entera. Los datos son los mismos: cambió la forma.</p>
+
+  <h2 id="hoy">Lo que se usa hoy</h2>
+  <dl>
+    <dt>Estrella</dt><dd>Cada equipo tiene su propio cable hasta un switch central.</dd>
+    <dt><app-term t="Estrella extendida">Estrella extendida</app-term></dt><dd>Varios switches, cada uno con su estrella, unidos entre sí. Es cualquier red de más de un piso.</dd>
+  </dl>
+  <p>Ganaron por tres motivos muy concretos. Son fáciles de instalar, porque agregar un puesto es tender un cable. Crecen bien, porque si faltan puertos se suma un switch. Y son fáciles de reparar: si un puesto falla, el problema está en su cable, en su puerto o en su equipo.</p>
+
+  <h2 id="antes">Lo que se usó antes</h2>
+  <dl>
+    <dt><app-term t="Bus">Bus</app-term></dt><dd>Todos enganchados a un cable coaxial, con una pieza en cada punta. Era barato y no necesitaba ningún equipo central.</dd>
+    <dt><app-term t="Topología de anillo">Anillo</app-term></dt><dd>Cada equipo se une con dos vecinos y repite lo que recibe. No necesita terminadores, porque no hay puntas.</dd>
+  </dl>
+  <app-figure title="A le envía una trama a D" hint="Recorre las cuatro formas y mira quién recibe la señal. Después apaga el equipo B." note="Naranja: por dónde pasa la señal."><lab-lan-shape /></app-figure>
+  <h3>Para qué servían las puntas del bus</h3>
+  <p>Una señal que llega al final de un cable abierto rebota, como una ola contra un muro, y vuelve encima de las siguientes. El <app-term t="Terminador">terminador</app-term> es una resistencia que absorbe esa energía. Si faltaba uno, o si el cable se cortaba en el medio, aparecían rebotes y dejaba de funcionar todo. Puedes cortar uno en <a routerLink="/cable-coaxial">Cable coaxial</a>.</p>
+  <h3>Cómo sobrevivía un anillo</h3>
+  <p>Un anillo simple se interrumpe con un solo equipo apagado. <app-term t="Token Ring">Token Ring</app-term> lo resolvía cableando todo hasta una caja central que salteaba los puertos sin nadie. Por fuera era una estrella; por dentro, un anillo. <app-term t="FDDI">FDDI</app-term>, su pariente de fibra a 100 Mbps, usaba dos anillos en sentidos opuestos. Ante un corte, los unía en uno más largo.</p>
+
+  <h2 id="historia">Cómo se llegó a la estrella</h2>
+  <app-timeline [items]="historia" label="Evolución de las topologías de LAN" />
+  <p>El paso decisivo fue reemplazar el hub por el switch. No hubo que cambiar un solo cable: la topología física ya era una estrella. Lo que cambió fue la lógica, que pasó de compartir el medio a tener un camino propio en cada puerto.</p>
+
+  <h2 id="debil">El punto débil de la estrella</h2>
+  <p>El centro. Si se apaga el switch, se quedan sin red todos los que cuelgan de él. En una estrella extendida, un cable entre switches puede dejar aislado un piso entero.</p>
+  <p>Por eso esos enlaces se duplican. Dos cables entre los mismos switches forman un círculo, y un círculo en Ethernet es un desastre si nadie lo controla. De eso se ocupa el árbol de expansión, en <a routerLink="/vlan-stp-y-duplex" fragment="stp">VLAN, STP y dúplex</a>.</p>
+  <app-note kind="precision" title="Dos routers también forman una LAN">Si unes dos routers con un cable Ethernet, no hay estrella: hay un enlace punto a punto, aunque uses tecnología de red local. La topología depende de quiénes están conectados, no del cable.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las LAN actuales son estrellas y estrellas extendidas.</li>
+    <li>En un bus y en un hub, la señal les llega a todos.</li>
+    <li>En un anillo, cada equipo es parte del camino.</li>
+    <li>La estrella limita la falla a un puesto, salvo que caiga el centro.</li>
+  </ul>
+</app-lesson>

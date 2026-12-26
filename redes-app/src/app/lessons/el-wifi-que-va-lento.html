@@ -1,0 +1,46 @@
+<app-lesson slug="el-wifi-que-va-lento">
+  <p class="big">Todas las barras de señal, y el video se detiene. Las barras dicen qué tan fuerte te oyen. No dicen cuánta gente está hablando.</p>
+
+  <h2 id="causas">Cuatro cosas distintas</h2>
+  <app-figure title="¿Qué lo frena?" hint="Cambia un valor por vez. Busca una situación con buena señal y poca velocidad." note="Modelo simple: 802.11n con dos antenas y canal de 20 MHz, y se aprovecha el 60 % de la velocidad del enlace. En tu casa los números cambian, las proporciones no."><lab-wifi-share /></app-figure>
+  <dl>
+    <dt>Distancia y paredes</dt><dd>La señal se debilita y el equipo usa una velocidad más baja para que lo entiendan. Más lejos, directamente se corta.</dd>
+    <dt>Compañeros</dt><dd>En un canal habla uno por vez. Diez equipos descargando se reparten el mismo tiempo de aire.</dd>
+    <dt>Vecinos en el canal</dt><dd>También esperan su turno, aunque sean de otra red.</dd>
+    <dt>Interferencia</dt><dd>Un horno de microondas o una cámara inalámbrica no esperan turnos. Tapan la señal y obligan a repetir.</dd>
+  </dl>
+
+  <h2 id="lento">Uno lento frena a todos</h2>
+  <p>El equipo del fondo, con poca señal, necesita diez veces más tiempo para enviar lo mismo. Mientras habla, los demás callan. Por eso un solo teléfono lejano puede arruinar una reunión entera, y acercarlo mejora la conexión de todos.</p>
+
+  <h2 id="medir">Medir en lugar de contar barras</h2>
+  <app-code title="El Wi-Fi visto desde Windows" lang="consola" [code]="wlan" />
+  <p>Anota señal, canal y velocidad en varios lugares, y vuelve a hacerlo a la hora en que se quejan. Eso es, en pequeño, una <app-term t="Inspección del sitio">inspección del sitio</app-term>. Una aplicación que muestre los canales cercanos completa el cuadro.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Señal</th><th>Qué esperar</th></tr></thead>
+    <tbody>
+      <tr><th class="num">−50 dBm</th><td>Excelente</td></tr>
+      <tr><th class="num">−67 dBm</th><td>Suficiente para llamadas y video</td></tr>
+      <tr><th class="num">−75 dBm</th><td>Navega, con demoras</td></tr>
+      <tr><th class="num">−85 dBm</th><td>Se corta</td></tr>
+    </tbody>
+  </table></div>
+  <p>Son valores negativos: −50 es más fuerte que −70.</p>
+
+  <h2 id="arreglar">Qué hacer según la causa</h2>
+  <ul>
+    <li><strong>Poca señal:</strong> mover el punto de acceso al centro y en alto, o agregar otro.</li>
+    <li><strong>Muchos equipos:</strong> repartirlos en más puntos de acceso, cada uno en su canal. Lo que no se mueve, por cable.</li>
+    <li><strong>Canal ocupado:</strong> pasar a 5 GHz, o elegir entre 1, 6 y 11 en 2.4 GHz.</li>
+  </ul>
+  <app-note title="Subir la potencia no es la solución">El punto de acceso gritará más, y el teléfono seguirá hablando bajito. Lo oirás bien y él no te oirá a ti. Además molestará más a los vecinos.</app-note>
+  <p>Los canales se practican en <a routerLink="/estandares-wifi" fragment="canales">Estándares Wi-Fi</a>, y cómo se reparten los turnos, en <a routerLink="/turnos-en-el-aire">Turnos en el aire</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Buena señal no significa buena velocidad.</li>
+    <li>El aire de un canal se comparte entre todos, incluso los vecinos.</li>
+    <li>Un equipo con mala señal les quita tiempo a los demás.</li>
+    <li>Mide en el lugar y a la hora del problema.</li>
+  </ul>
+</app-lesson>

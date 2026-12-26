@@ -1,0 +1,22 @@
+<app-lesson slug="el-anillo-y-su-turno">
+  <p class="big">En la fila del banco esperas siempre un rato, y sabes más o menos cuánto. En una barra llena, a veces te atienden al instante y a veces nunca. Las redes también eligieron entre la fila y la barra.</p>
+
+  <h2 id="escena">Estaciones que comparten un medio</h2>
+  <app-figure title="Estaciones que comparten un medio" hint="Cambia el método y la carga. Con más velocidad, las mediciones se estabilizan antes. Arrastra para girar." note="Cada bloque de una torre es una trama que espera. Una trama ocupa 8 turnos; un choque o el paso del token, 1."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">El promedio y el peor caso</h2>
+  <p>Hay dos preguntas que se confunden con facilidad. ¿Cuánto se espera <em>en general</em>? ¿Y cuánto se puede llegar a esperar <em>como máximo</em>?</p>
+  <p>Con poca carga, competir gana en la primera. Para navegar o copiar archivos es lo que importa. Pero si la red mueve un brazo mecánico, una sola espera larga arruina una pieza, aunque el promedio sea excelente. Ahí se busca un método que garantice la segunda.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Las estaciones oyen todo al instante, así que solo chocan si eligen el mismo turno. Cada torre admite 12 tramas, y las que llegan después se pierden. Un anillo real tenía además prioridades y una estación que vigilaba que el token no desapareciera.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Con poca carga, competir hace esperar menos.</li>
+    <li>Con mucha, el turno aprovecha mejor el medio y reparte parejo.</li>
+    <li>Solo con turnos se puede calcular la espera máxima.</li>
+  </ul>
+</app-lesson>

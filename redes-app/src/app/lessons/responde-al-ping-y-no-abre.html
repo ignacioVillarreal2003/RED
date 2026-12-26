@@ -1,0 +1,35 @@
+<app-lesson slug="responde-al-ping-y-no-abre">
+  <p class="big">El servidor contesta el ping y la página no abre. Es una buena noticia: la mitad de la red acaba de quedar descartada.</p>
+
+  <h2 id="que-dice">Lo que ya sabes</h2>
+  <p>El ping fue y volvió. Los cables, las direcciones y las rutas funcionan en los dos sentidos. Queda lo que está por encima de la capa 3: un filtro, el programa o la configuración de la aplicación.</p>
+  <app-figure title="Quién dijo que no" hint="Cambia lo que lo impide y compara las dos pruebas. Después haz que el filtro también corte el ping."><lab-filter-chain /></app-figure>
+
+  <h2 id="probar">Probar el puerto, no el equipo</h2>
+  <p>Ping pregunta si el equipo está. Hace falta preguntar si el servicio está:</p>
+  <app-code title="En Windows, con PowerShell" lang="consola" [code]="prueba" />
+  <p>En Linux y macOS, <code>nc -vz 10.50.99.10 443</code> hace lo mismo. Las dos respuestas negativas significan cosas distintas:</p>
+  <dl>
+    <dt>Rechazada, al instante</dt><dd>El paquete llegó y algo contestó que no. Casi siempre, el programa no está en marcha.</dd>
+    <dt>Sin respuesta, después de esperar</dt><dd>Algo lo descartó en silencio. Casi siempre, un <app-term t="Firewall">firewall</app-term>.</dd>
+  </dl>
+
+  <h2 id="donde">Dónde puede estar el filtro</h2>
+  <ul>
+    <li><strong>En el equipo del usuario.</strong> Su firewall o su antivirus. Prueba desde otro equipo.</li>
+    <li><strong>En el router o el firewall de la red.</strong> Busca listas de acceso y mira sus contadores: <code>show access-lists</code> dice cuántos paquetes detuvo cada regla.</li>
+    <li><strong>En el servidor.</strong> Prueba desde el propio servidor. Si allí funciona, el programa está bien.</li>
+    <li><strong>En el router doméstico.</strong> Control parental, red de invitados o aislamiento entre clientes.</li>
+  </ul>
+  <p>Una regla abre un protocolo y un puerto. Un servicio web usa TCP 443. DNS usa UDP 53, y a veces también TCP. Olvidar uno de los dos es un clásico.</p>
+  <app-note title="No apagues el firewall para probar">Si lo haces, no sabrás qué regla faltaba, y es fácil olvidarse de encenderlo. Mira su registro, o agrega una regla que permita solo ese puerto. Si de verdad hace falta apagarlo, que sea un minuto, en una red controlada y con alguien que lo sepa.</app-note>
+  <p>También ocurre lo contrario: no contesta el ping y la página abre. Muchos servidores ignoran los pings a propósito. Por eso un ping fallido, solo, no prueba que un equipo esté caído. Más ejemplos en <a routerLink="/casos-conexiones-y-puertos">Conexiones y puertos</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Ping responde: la red funciona hasta la capa 3.</li>
+    <li>Prueba el puerto del servicio.</li>
+    <li>Rechazo rápido: programa. Espera larga: filtro.</li>
+    <li>Corrige la regla, no apagues el firewall.</li>
+  </ul>
+</app-lesson>

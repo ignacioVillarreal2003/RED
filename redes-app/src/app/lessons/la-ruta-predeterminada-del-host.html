@@ -1,0 +1,30 @@
+<app-lesson slug="la-ruta-predeterminada-del-host">
+  <p class="big">Si una red es una habitación, la puerta de enlace es la puerta. Se puede fallar de varias maneras: que no haya puerta, que alguien te señale un armario, o que esté cerrada con llave.</p>
+
+  <h2 id="de-dato-a-ruta">De un dato a una ruta</h2>
+  <p>Lo que en la configuración se llama <app-term t="Puerta de enlace predeterminada">puerta de enlace predeterminada</app-term>, en la tabla del equipo se convierte en una <app-term t="Ruta predeterminada">ruta predeterminada</app-term>: «para cualquier destino que no figure en otra línea, entrégaselo a esta dirección».</p>
+  <p class="formula">0.0.0.0/0 por 10.50.11.1</p>
+  <p>El dato llega al equipo por tres vías: lo entrega DHCP, alguien lo escribe o, en IPv6, lo anuncia el router. El resultado es la misma línea.</p>
+
+  <h2 id="requisitos">Qué tiene que cumplir</h2>
+  <ul>
+    <li><strong>Estar en la misma red que el equipo.</strong> Si no, el equipo no puede entregarle una trama.</li>
+    <li><strong>Pertenecer a un equipo que enruta.</strong> Un router, un switch de capa 3 o un firewall. Una impresora tiene dirección IP y no sirve.</li>
+    <li><strong>Saber cómo seguir.</strong> También ella necesita una ruta hacia el destino, y otra para la respuesta.</li>
+  </ul>
+  <app-figure title="Seis configuraciones de TI" hint="Antes de tocar cada botón, piensa qué pruebas van a fallar." note="TI es la portátil 10.50.11.21. R1 es 10.50.11.1. El sitio de Internet y el servidor responden al ping."><lab-gw-fault /></app-figure>
+  <p>Mira las filas de las tres configuraciones con error: son idénticas. El ping dice que la salida falla, pero no por qué. Para eso hay que leer la configuración.</p>
+  <app-note kind="precision" title="Que el router responda no alcanza">Es común hacer ping a la puerta de enlace, ver que contesta y descartarla como causa. Ese ping prueba que R1 está vivo y es un vecino. No prueba que tu equipo lo tenga anotado como salida.</app-note>
+
+  <h2 id="mas-de-una">¿Y si hay más de una?</h2>
+  <p>Una portátil con cable y Wi-Fi recibe dos puertas de enlace, una por cada red. No se turnan: el sistema usa la de menor <app-term t="Métrica">métrica</app-term>, que casi siempre es la del cable, por ser más rápida. La otra queda en reserva.</p>
+  <p>Una VPN aprovecha lo mismo. Al conectarse agrega su propia ruta predeterminada, con prioridad, y todo el tráfico empieza a salir por el túnel. Si solo agrega las rutas de la empresa, el resto sigue por tu conexión de siempre.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La puerta de enlace se guarda como una ruta hacia 0.0.0.0/0.</li>
+    <li>Debe estar en la red del equipo, y debe enrutar.</li>
+    <li>Sin ella, la red local funciona y lo remoto no.</li>
+    <li>Con varias, gana la de menor métrica.</li>
+  </ul>
+</app-lesson>

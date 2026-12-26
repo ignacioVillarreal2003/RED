@@ -1,0 +1,36 @@
+<app-lesson slug="elegir-un-metodo">
+  <p class="big">Un buen técnico no prueba más rápido que los demás. Empieza en un lugar mejor. Hay siete maneras conocidas de elegir ese lugar.</p>
+
+  <h2 id="capas">Tres que siguen las capas</h2>
+  <dl>
+    <dt><app-term t="Método ascendente">Ascendente</app-term></dt><dd>Empieza por el cable y sube. Es lento y seguro. Conviene si se sospecha del hardware o si la instalación es nueva.</dd>
+    <dt><app-term t="Método descendente">Descendente</app-term></dt><dd>Empieza por la aplicación y baja. Conviene si falla un solo programa y lo demás anda.</dd>
+    <dt><app-term t="Divide y vencerás">Divide y vencerás</app-term></dt><dd>Empieza por una capa del medio, casi siempre la 3, con un ping. Si responde, las capas de abajo funcionan entre esos dos equipos, y se sigue hacia arriba. Si falla, hacia abajo.</dd>
+  </dl>
+
+  <h2 id="otras">Cuatro que siguen otra pista</h2>
+  <dl>
+    <dt>Seguir la ruta</dt><dd>Se averigua por dónde va el tráfico y se ignora todo lo demás. Acompaña a cualquiera de las otras.</dd>
+    <dt>Sustitución</dt><dd>Se cambia la pieza sospechosa por una que funciona. Ideal cuando lo urgente es volver a trabajar.</dd>
+    <dt>Comparación</dt><dd>Se pone lo que falla al lado de lo que anda y se buscan diferencias. Arregla sin explicar: copiar una configuración entera puede tapar la causa.</dd>
+    <dt>Deducción informada</dt><dd>Se va directo a la causa más probable, por experiencia. Con experiencia es lo más rápido. Sin ella, es adivinar.</dd>
+  </dl>
+
+  <h2 id="elegir">¿Cuál usarías?</h2>
+  <app-figure title="Siete situaciones" hint="Lee la situación y elige por dónde empezar. A veces hay más de una buena respuesta."><lab-method /></app-figure>
+  <p>En la práctica se combinan. Una llamada habitual empieza con una deducción informada. Si no se confirma con la primera prueba, sigue con divide y vencerás, y termina cambiando un cable.</p>
+  <app-note title="La señal para cambiar de método">Si llevas quince minutos con la misma corazonada y ya buscas excusas para las pruebas que la contradicen, vuelve a empezar con un método ordenado.</app-note>
+
+  <h2 id="cuenta">Por qué dividir ahorra tanto</h2>
+  <p>Con 16 tramos posibles, avanzar de a uno lleva unas 8 pruebas en promedio. Partiendo por la mitad son 4, siempre. Con 1000 tramos serían 500 contra 10.</p>
+  <p class="formula">pruebas = log₂(tramos)</p>
+  <p>Míralo en <a routerLink="/buscar-por-mitades">Buscar por mitades</a>. Y si quieres repasar cómo se aplica a un camino concreto, está en <a routerLink="/metodo-de-diagnostico" fragment="orden">Un método de diagnóstico</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Hardware o instalación nueva: de abajo hacia arriba.</li>
+    <li>Un solo programa: de arriba hacia abajo.</li>
+    <li>Sin pistas: por el medio, con un ping.</li>
+    <li>Apuro y repuesto a mano: sustituir primero, investigar después.</li>
+  </ul>
+</app-lesson>

@@ -1,6 +1,6 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { shuffle } from '../core/exercise';
-import { GLOSSARY, Term } from '../data/glossary';
+import { TERMS, TermRef } from '../data/terms';
 
 /** Tarjetas de repaso con los términos del glosario de un módulo. Las que no se recuerdan vuelven al final del mazo. */
 @Component({
@@ -15,9 +15,9 @@ import { GLOSSARY, Term } from '../data/glossary';
   styles: `.card{background:var(--bg);border-radius:12px;padding:1.4rem;min-height:12.5rem;margin-bottom:1rem}.w{color:var(--ink-2);font-size:.95rem}.t{font-size:1.5rem;font-weight:700;line-height:1.25;color:var(--acc);margin:.2rem 0!important}.d{margin-top:.8rem!important}`,
 })
 export class CardsLab {
-  readonly dir = input.required<string>();
-  protected readonly all = computed(() => GLOSSARY.filter(g => g.dir === this.dir()));
-  protected readonly deck = linkedSignal<Term[]>(() => shuffle(this.all()));
+  readonly mod = input.required<number>();
+  protected readonly all = computed(() => TERMS.filter(g => g.page.module.n === this.mod()));
+  protected readonly deck = linkedSignal<TermRef[]>(() => shuffle(this.all()));
   protected readonly open = signal(false);
   protected mix() { return shuffle(this.all()); }
   protected answer(known: boolean) { this.open.set(false); this.deck.update(([c, ...rest]) => (known ? rest : [...rest, c])); }

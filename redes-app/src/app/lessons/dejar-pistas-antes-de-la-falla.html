@@ -1,0 +1,54 @@
+<app-lesson slug="dejar-pistas-antes-de-la-falla">
+  <p class="big">La red falló a las tres de la mañana y volvió sola a los treinta segundos. Cuando llegas, todo anda. Si nadie estaba mirando, no hay nada que investigar. Salvo que los propios equipos lo hayan anotado.</p>
+
+  <h2 id="registro">Los equipos escriben un diario</h2>
+  <p>Casi todos los equipos de red envían mensajes con un formato común, <app-term t="Syslog">syslog</app-term>:</p>
+  <app-code title="show logging en R9" lang="consola" [code]="syslog" />
+  <p>Se leen por partes. En <code>%LINK-3-UPDOWN</code>, LINK es el tema, 3 es la gravedad y UPDOWN, el suceso. La escala va de 0 a 7, y <strong>menos es más grave</strong>:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Nivel</th><th>Significa</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><th class="num">0 a 2</th><td>Emergencia, alerta, crítico</td><td>Temperatura fuera de rango</td></tr>
+      <tr><th class="num">3 y 4</th><td>Error, advertencia</td><td>Una interfaz que cae</td></tr>
+      <tr><th class="num">5 y 6</th><td>Aviso, información</td><td>Alguien cambió la configuración</td></tr>
+      <tr><th class="num">7</th><td>Depuración</td><td>Cada detalle. Solo por un rato</td></tr>
+    </tbody>
+  </table></div>
+  <p>La última línea del ejemplo responde la pregunta más rentable de todas: qué cambió, cuándo y desde dónde.</p>
+
+  <h2 id="hora">Una sola hora para todos</h2>
+  <app-code title="Preparar R9" lang="consola" [code]="conf" />
+  <p>Sin <app-term t="NTP">NTP</app-term>, cada equipo tiene su propia hora y los diarios no se pueden comparar. Con la misma hora, las líneas de dos equipos cuentan una historia que ninguno conoce solo:</p>
+  <app-code title="Dos registros, ordenados por hora" lang="txt" [code]="cruce" />
+  <p>El enlace no falló. Se quedó sin energía el equipo del otro extremo. Un segundo de diferencia en un reloj habría invertido el orden, y la conclusión.</p>
+  <p>El registro local está en la RAM y se borra al reiniciar, justo cuando más falta hace. Por eso <code>logging host</code> envía una copia a otro equipo.</p>
+
+  <h2 id="supervisar">Que avise la red, no los usuarios</h2>
+  <p>Syslog cuenta sucesos. Para saber cuánto se usa un enlace o cuántos errores tiene un puerto hay que preguntar cada tanto, y eso hace <app-term t="SNMP">SNMP</app-term>. Un programa de supervisión pregunta cada pocos minutos, dibuja la curva y avisa cuando se sale de lo habitual.</p>
+  <p>Las curvas muestran lo que un ping no puede: un enlace que cada mes se llena un poco más, o errores que aparecen solo cuando enciende el aire acondicionado.</p>
+
+  <h2 id="cambios">Cambiar sin miedo</h2>
+  <p>Una buena parte de las caídas empieza con un cambio propio. Cada cambio planificado responde cuatro preguntas por escrito, antes de empezar:</p>
+  <ol>
+    <li>¿Qué se cambia, y para qué?</li>
+    <li>¿Cómo se comprueba que quedó bien?</li>
+    <li>¿Cómo se vuelve atrás, y en cuánto tiempo?</li>
+    <li>¿A qué hora se decide volver atrás, aunque falte poco?</li>
+  </ol>
+  <p>La cuarta es la que más cuesta y la que evita las noches largas.</p>
+
+  <h2 id="medir">Cuánto es «casi siempre»</h2>
+  <app-figure title="Tiempo sin servicio según la disponibilidad" note="Un año de 8760 horas."><app-bars [items]="bars" /></app-figure>
+  <p>Hay dos maneras de mejorar ese número: fallar menos veces o volver antes. La segunda suele ser más barata, y depende de todo lo anterior: enterarse pronto, tener registros, un repuesto y una copia de la configuración.</p>
+  <p class="formula">disponibilidad = tiempo entre fallas ÷ (tiempo entre fallas + tiempo de reparación)</p>
+  <p>Con una falla cada 30 días y 4 horas para arreglarla, es 720 ÷ 724, un 99.4 %. Si se arregla en 30 minutos, un 99.9 %. Las fallas son las mismas.</p>
+  <app-note title="Después de la falla, sin buscar culpables">Reúnan a quienes participaron y escriban la línea de tiempo: qué pasó, cómo se supo, qué demoró el arreglo. La pregunta útil no es quién se equivocó, sino por qué fue tan fácil equivocarse. Donde se castiga el error, los errores se ocultan.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Registros fuera del equipo, y todos con la misma hora.</li>
+    <li>En syslog, un número más bajo es más grave.</li>
+    <li>Ningún cambio sin una prueba y una vuelta atrás.</li>
+    <li>Reparar más rápido vale tanto como fallar menos.</li>
+  </ul>
+</app-lesson>

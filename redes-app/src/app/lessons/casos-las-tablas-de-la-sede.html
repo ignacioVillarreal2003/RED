@@ -1,0 +1,43 @@
+<app-lesson slug="casos-las-tablas-de-la-sede">
+  <p class="big">Cuatro quejas y ningún mensaje de error que las explique. En todas, la respuesta está escrita en una tabla. Lee la salida e intenta encontrarla antes de seguir.</p>
+
+  <h2 id="vpn">Caso 1: la VPN conecta y el servidor no aparece</h2>
+  <p>Musa trabaja desde su casa. La VPN dice «conectado», pero el servidor de archivos de una oficina vieja, 192.168.1.50, no responde. A sus compañeros sí les funciona. Esta es su tabla:</p>
+  <app-code title="La portátil de Musa" lang="consola" [code]="vpn" />
+  <p><strong>La pista.</strong> Hay dos líneas para 192.168.1.0. Una es la red de la oficina, a través del túnel. La otra es la red de su casa, que usa los mismos números. Tienen la misma máscara, así que decide la métrica: gana 306, la de su casa.</p>
+  <p><strong>Diagnóstico.</strong> La portátil busca al servidor en la sala de Musa. No es un fallo de la VPN.</p>
+  <p><strong>Solución inmediata.</strong> Una ruta para esa única dirección. Con 32 bits es más específica que cualquiera de las dos:</p>
+  <app-code title="Como administrador" lang="consola" [code]="fija" />
+  <p><strong>Solución de fondo.</strong> Cambiar el rango de esa oficina. 192.168.0.0 y 192.168.1.0 son los que traen casi todos los routers domésticos, y el choque se va a repetir con cada persona nueva.</p>
+
+  <h2 id="bucle">Caso 2: el paquete que rebota</h2>
+  <p>Desde la sede se llega a Lagos y no a Kano. El enlace con Kano está activo. TI prueba con <code>tracert</code>:</p>
+  <app-code title="Desde la portátil de TI" lang="consola" [code]="traza" />
+  <p>Las direcciones 10.69.1.1 y 10.69.1.2 se alternan. Son las dos puntas del enlace entre la sede y Lagos. Halimah le pregunta a cada router por el mismo destino:</p>
+  <app-code title="Dos tablas, una pregunta" lang="consola" [code]="bucle" />
+  <p><strong>Diagnóstico.</strong> R1 envía a Lagos lo que va a Kano: alguien escribió 10.69.1.2 donde iba 10.69.2.2. Lagos no conoce esa red, así que usa su ruta predeterminada, que apunta a R1. Ninguno de los dos está roto. Juntos forman un bucle.</p>
+  <p><strong>Solución.</strong> En R1, quitar la ruta con <code>no ip route</code> y escribirla bien. Agregar la correcta sin quitar la otra no sirve: las dos tienen la misma distancia, y R1 repartiría el tráfico entre el camino bueno y el malo.</p>
+
+  <h2 id="tapada">Caso 3: OSPF funciona y nadie lo usa</h2>
+  <p>El mes pasado, la empresa pasó de rutas estáticas a OSPF para tener respaldo. Hoy falló el circuito del proveedor entre la sede y Lagos. Existe otro camino por Kano, y sin embargo Lagos quedó aislada.</p>
+  <app-code title="En R1, durante el corte" lang="consola" [code]="tapa" />
+  <p><strong>Lo que se ve.</strong> OSPF ya notó la falla: Lagos no figura entre los vecinos. Conoce el camino por Kano. Pero la ruta de la tabla empieza con <strong>S</strong>.</p>
+  <p><strong>Diagnóstico.</strong> En la migración quedó una estática olvidada. Su distancia es 1, y la de OSPF, 110. Para la misma red gana siempre la estática. Y no se retiró, porque el puerto de R1 sigue encendido: el equipo del proveedor está de su lado.</p>
+  <p><strong>Solución.</strong> Borrar la estática en R1. Después, buscar otras en todos los routers con <code>show running-config | include ip route</code>. En un mes sin fallas nadie notó nada, porque el camino era el mismo.</p>
+  <app-note title="La lección">Una migración termina cuando se retira lo viejo y se prueba un corte. No cuando lo nuevo aparece en la configuración.</app-note>
+
+  <h2 id="edad">Caso 4: la ruta siempre es joven</h2>
+  <p>Lagos se queja de microcortes: las llamadas se entrecortan varias veces por hora. Cada vez que alguien revisa, todo funciona. Halimah consulta la misma ruta durante unos minutos:</p>
+  <app-code title="show ip route 10.61.0.10, cuatro veces" lang="consola" [code]="edad" />
+  <p><strong>La pista.</strong> Cada línea, por separado, es correcta. Lo raro es la antigüedad: nunca llega a un minuto. En una red tranquila debería marcar días.</p>
+  <p><strong>Diagnóstico.</strong> El enlace directo se cae y vuelve. OSPF hace bien su trabajo y desvía el tráfico por Kano, y en cada cambio se pierde algo. El respaldo es tan bueno que esconde la falla.</p>
+  <p><strong>Solución.</strong> Los contadores de errores de Gi0/0/1 llevan al cable, que tenía un conector flojo. Se cambia, y al día siguiente la antigüedad dice <code>1d03h</code>.</p>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>Pregúntale a cada equipo por el destino que falla, no por la tabla entera.</li>
+    <li>Compara prefijos primero, después la distancia, y al final la métrica.</li>
+    <li>La letra dice quién puso la ruta ahí. A veces es alguien que ya no está.</li>
+    <li>La antigüedad cuenta la historia que la red no te está contando.</li>
+  </ul>
+</app-lesson>

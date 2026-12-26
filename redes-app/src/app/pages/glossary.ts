@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { GLOSSARY } from '../data/glossary';
-import { LESSONS, MODULES, tone } from '../data/curriculum';
+import { TERMS } from '../data/terms';
+import { COURSES, modulesOf, tone } from '../data/curriculum';
 import { termId } from '../ui/search';
 
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -24,10 +24,11 @@ function split(text: string, q: string): string[] {
   host: { '(window:scroll)': 'spy()' },
   template: `
     <header><h1>Glosario</h1><p>{{ all.length }} términos de redes en pocas palabras, cada uno con un enlace a la página que lo explica.</p></header>
-    <div class="mods" role="group" aria-label="Filtrar por módulo">
-      <button type="button" [attr.aria-pressed]="!mod()" (click)="pick(0)">Todos</button>
-      @for (m of modules; track m.n) { <button type="button" [attr.data-mod]="tone(m.n)" [attr.aria-pressed]="mod() === m.n" (click)="pick(m.n)">{{ m.title }}</button> }
-    </div>
+    @for (c of courses; track c.n) { <p class="cn" [id]="'curso-' + c.n">{{ c.title }}</p>
+    <div class="mods" role="group" [attr.aria-labelledby]="'curso-' + c.n">
+      @if ($first) { <button type="button" [attr.aria-pressed]="!mod()" (click)="pick(0)">Todos</button> }
+      @for (m of c.modules; track m.n) { <button type="button" [attr.data-mod]="tone(m.n)" [attr.aria-pressed]="mod() === m.n" (click)="pick(m.n)">{{ m.title }}</button> }
+    </div> }
     <div class="bar" data-pegado>
       <div class="q">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4 4" /></svg>
@@ -57,6 +58,7 @@ function split(text: string, q: string): string[] {
     :host{display:block;max-width:1240px;padding:3.2rem 2.5rem 6rem;margin:0 auto}
     h1{font-size:clamp(2.6rem,5.6vw,4.4rem);letter-spacing:-.04em;line-height:1;margin:0 0 1rem}header p{font-size:1.2rem;line-height:1.5;color:var(--ink-2);margin:0 0 1.8rem;max-width:38rem}
     svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .cn{margin:1.2rem 0 .5rem;font-weight:650;color:var(--ink-2)}
     .mods{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}.mods button{border:1px solid var(--line);background:none;border-radius:99px;padding:.45rem 1rem;line-height:1.3}
     .mods button:hover{border-color:var(--acc);color:var(--acc)}.mods button[aria-pressed='true']{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:650}
     .bar{position:sticky;top:var(--top);z-index:10;display:flex;align-items:center;gap:.6rem 1.6rem;background:var(--bg);padding:.8rem 0;border-bottom:1px solid var(--line)}
@@ -77,12 +79,12 @@ function split(text: string, q: string): string[] {
 })
 export class GlossaryPage {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  protected readonly modules = MODULES;
+  protected readonly courses = COURSES.map(c => ({ ...c, modules: modulesOf(c.n) }));
   protected readonly tone = tone;
   protected readonly q = signal('');
   protected readonly mod = signal(0);
   protected readonly here = signal('');
-  protected readonly all = GLOSSARY.map(g => ({ ...g, id: termId(g.term), k: plain(g.term)[0].toUpperCase(), page: LESSONS.find(l => l.source === g.source && l.module.dir === g.dir)! }))
+  protected readonly all = TERMS.map(g => ({ ...g, id: termId(g.term), k: plain(g.term)[0].toUpperCase() }))
     .sort((a, b) => a.term.localeCompare(b.term, 'es'));
   protected readonly letters = [...new Set([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ...this.all.map(g => g.k)])].sort();
   protected readonly list = computed(() => {

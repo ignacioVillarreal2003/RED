@@ -1,0 +1,35 @@
+<app-lesson slug="cuando-cae-un-enlace">
+  <p class="big">Que exista otro camino no alcanza. Alguien tiene que darse cuenta de que el primero dejó de servir. La mayor parte de una interrupción no se va en arreglar: se va en enterarse.</p>
+
+  <h2 id="dos-tiempos">Notar y reaccionar</h2>
+  <p>Entre la falla y la recuperación hay dos etapas:</p>
+  <dl>
+    <dt>Detectar</dt><dd>El router descubre que el camino ya no funciona. Si se apaga su interfaz, es inmediato. Si la falla está más lejos, depende de que alguien deje de saludar.</dd>
+    <dt>Converger</dt><dd>Los routers se avisan, recalculan y vuelven a estar de acuerdo. Ese estado final se llama <app-term t="Convergencia">convergencia</app-term>.</dd>
+  </dl>
+  <app-figure title="Cuánto dura el corte" hint="Compara los dos tipos de falla con cada clase de ruta." note="Valores habituales en un enlace Ethernet, sin ajustes: saludo OSPF cada 10 s e intervalo muerto de 40 s. Se supone que existe un segundo camino."><lab-converge /></app-figure>
+
+  <h2 id="falla-muda">La falla muda</h2>
+  <p>¿Cómo se corta un enlace sin que se apague ninguna interfaz? Pasa cuando hay algo en el medio. R1 está unido a un equipo del proveedor, y ese equipo sigue encendido. El corte está del otro lado, donde R1 no ve nada. La luz del puerto está en verde.</p>
+  <p>Para una ruta estática, esa es la peor situación: la línea sigue en la tabla, y los paquetes se pierden sin un solo aviso. OSPF sí se entera, porque espera saludos periódicos. Si no recibe ninguno durante el <app-term t="Intervalo muerto">intervalo muerto</app-term>, da al vecino por perdido.</p>
+  <app-note title="Por qué no saludar cada milésima de segundo">Se notaría antes, y también daría falsas alarmas: un saludo perdido por un pico de tráfico bastaría para cambiar todas las rutas, y volver atrás un segundo después. <app-term t="BFD">BFD</app-term> resuelve parte del problema con mensajes muy livianos, que en muchos equipos atiende el hardware.</app-note>
+
+  <h2 id="durante">Qué pasa mientras tanto</h2>
+  <ul>
+    <li><strong>Los paquetes se pierden.</strong> Los que ya salieron no se recuperan. TCP los repite; una llamada de voz no.</li>
+    <li><strong>Las tablas no coinciden.</strong> Unos routers ya cambiaron y otros no. Por un momento puede haber un círculo, que el TTL limita.</li>
+    <li><strong>Las conexiones suelen sobrevivir.</strong> Una descarga se detiene unos segundos y sigue. A TCP no le importa el camino, siempre que las direcciones de los extremos no cambien.</li>
+  </ul>
+  <p>Puedes contar los paquetes perdidos en <a routerLink="/el-corte-y-el-desvio">El corte y el desvío</a>.</p>
+
+  <h2 id="probarlo">Probarlo antes de necesitarlo</h2>
+  <p>Un respaldo que nunca se probó es una suposición. En un horario acordado, se desconecta el enlace principal, se mide cuánto tarda el servicio en volver y se comprueba la vuelta atrás. Es también el momento de descubrir que el segundo enlace no tenía capacidad suficiente.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Recuperarse exige detectar la falla y ponerse de acuerdo.</li>
+    <li>Una interfaz caída se nota al instante; una falla lejana, no.</li>
+    <li>Las rutas estáticas no detectan fallas lejanas por sí solas.</li>
+    <li>OSPF espera 40 segundos en Ethernet; con BFD, menos de uno.</li>
+  </ul>
+</app-lesson>

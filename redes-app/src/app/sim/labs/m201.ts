@@ -1,0 +1,67 @@
+import type { Practice } from './kit';
+
+export const LABS: Practice[] = [
+  {
+    id: '201-basico', mod: 201, level: 'básico', title: 'Tres quejas, una sola capa', min: 15,
+    goal: 'Revisar la capa física de tres puestos antes de tocar cualquier configuración.', skills: ['estado de los puertos', 'placa de red', 'enlace físico'],
+    story: 'Primera mañana de Halimah. Tres personas dicen lo mismo: «no tengo red». Sus direcciones están bien, y ayer funcionaba todo.\nLas tres causas son físicas, y son distintas. El switch puede decirte bastante sin levantarte de la silla.',
+    topo: { dev: 'S1 switch 400 230;ADA pc 140 90;EMEKA pc 140 230;NGOZI pc 140 370;ARCHIVOS server 640 230', wire: 'ADA S1:f0/1;NGOZI S1:f0/3;ARCHIVOS S1:g0/1', cfg: { ADA: 'ip 10.20.0.11/24\nnic off', EMEKA: 'ip 10.20.0.12/24', NGOZI: 'ip 10.20.0.13/24', ARCHIVOS: 'ip 10.20.0.5/24', S1: 'int f0/1\ndescription ADA\nint f0/2\ndescription EMEKA\nint f0/3\ndescription NGOZI\nshutdown\nint g0/1\ndescription ARCHIVOS' } },
+    tasks: [
+      { text: 'Mira en S1 el estado de todos los puertos.', check: c => c.did('S1', /^show interfaces? status/), hints: ['En la terminal de S1, entra al modo privilegiado con enable.', 'La orden es show interfaces status. Compara la columna Status de los tres puestos.'] },
+      { text: 'Recupera el enlace de EMEKA, en el puerto Fa0/2.', check: c => { const l = c.link('EMEKA', 'S1'); return !!l && ([l.a.i, l.b.i].includes('FastEthernet0/2') || c.fail('EMEKA está en otro puerto. El suyo es Fa0/2.')) && c.linked('EMEKA', 'S1'); }, hints: ['notconnect significa que el puerto está activo y no detecta a nadie.', 'Mira el dibujo: ¿qué le falta a EMEKA? Es una PC y un switch: va un cable directo.'] },
+      { text: 'Recupera el enlace de NGOZI.', check: c => c.linked('NGOZI', 'S1'), hints: ['disabled no es lo mismo que notconnect: alguien lo apagó a propósito.', 'En S1: configure terminal, interface f0/3, no shutdown.'] },
+      { text: 'Recupera el enlace de ADA.', check: c => c.linked('ADA', 'S1'), hints: ['El puerto del switch está activo y el cable está puesto. Queda un extremo por revisar.', 'Abre las propiedades de ADA y mira si su placa de red está activada.'] },
+      { text: 'Comprueba que los tres llegan al servidor ARCHIVOS.', check: c => c.pings('ADA>ARCHIVOS', 'EMEKA>ARCHIVOS', 'NGOZI>ARCHIVOS'), hints: ['Haz ping a 10.20.0.5 desde cada puesto.'] },
+    ],
+    result: 'Los tres enlaces están en verde y cada puesto recibe respuesta de 10.20.0.5.',
+    sol: [{ on: 'S1', cmd: 'show interfaces status' }, { wire: 'EMEKA S1:f0/2 straight' }, { on: 'S1', run: 'int f0/3\nno shutdown' }, { on: 'ADA', run: 'nic on' }],
+    why: 'Un enlace necesita tres cosas: un puerto activo en cada extremo y un medio entre los dos. Aquí faltaba una distinta en cada caso.\nEl switch las separa a medias. «disabled» indica que se apagó ese puerto. «notconnect» indica que no detecta señal, y eso puede ser el cable o el equipo del otro lado.',
+    errors: [['Cambiar las direcciones IP', 'El enunciado dice que están bien, y sin enlace no importan. Cambiarlas agrega un segundo problema.'], ['Suponer que las tres quejas tienen la misma causa', 'El síntoma era idéntico. Las causas, no. Cada puesto se comprueba por separado.']],
+    read: ['proposito-de-la-capa-fisica', 'directos-cruzados-y-de-consola'],
+  },
+  {
+    id: '201-intermedio', mod: 201, level: 'intermedio', title: 'El enlace que nadie miraba', min: 20,
+    goal: 'Encontrar y corregir una velocidad y un dúplex mal fijados entre dos switches.', skills: ['velocidad y dúplex', 'cuello de botella', 'rendimiento'],
+    story: 'Los puestos del edificio nuevo bajan planos del servidor. Tardan muchísimo y a veces la descarga se detiene. En el edificio central, el mismo archivo baja enseguida.\nUn técnico anterior «dejó fijos» algunos valores en el enlace entre S1 y S2. Todas las luces están en verde.',
+    topo: { dev: 'S1 switch 300 220;S2 switch 530 220;CENTRAL pc 100 120;PLANOS server 100 320;NUEVO1 pc 720 120;NUEVO2 pc 720 320', wire: 'CENTRAL S1:f0/1;PLANOS S1:g0/2;S1:g0/1 S2:g0/1 cross 60;NUEVO1 S2:f0/1;NUEVO2 S2:f0/2', cfg: { CENTRAL: 'ip 10.30.0.11/24', PLANOS: 'ip 10.30.0.5/24\nweb Planos de la sede\nfile plano.bin 400', NUEVO1: 'ip 10.30.0.21/24', NUEVO2: 'ip 10.30.0.22/24', S1: 'int g0/1\ndescription Enlace a S2\nspeed 10\nduplex full', S2: 'int g0/1\ndescription Enlace a S1\nduplex half' } },
+    tasks: [
+      { text: 'Mide la descarga desde CENTRAL con curl http://10.30.0.5/plano.bin.', check: c => c.did('CENTRAL', /^curl .*plano\.bin/), hints: ['Es tu medida de referencia. Anota cuánto tarda.'] },
+      { text: 'Mira los detalles de Gi0/1 en S1 y en S2.', check: c => c.did('S1', /^show interfaces? (g|status)/i) && c.did('S2', /^show interfaces? (g|status)/i), hints: ['En modo privilegiado: show interfaces g0/1.', 'Compara el renglón que dice duplex y velocidad en los dos equipos.'] },
+      { text: 'Haz que los dos extremos trabajen en dúplex completo.', check: c => ['S1', 'S2'].every(n => c.iface(n, 'g0/1')?.duplex !== 'half' || c.fail(`Gi0/1 de ${n} sigue en medio dúplex.`)), hints: ['Un lado cree que puede hablar siempre y el otro espera su turno.', 'En S2: configure terminal, interface g0/1, duplex auto.'] },
+      { text: 'Recupera la velocidad del enlace: NUEVO1 debe tardar casi lo mismo que CENTRAL.', check: c => { const u = 'http://10.30.0.5/plano.bin', a = c.web('CENTRAL', u), b = c.web('NUEVO1', u); return a.ok && b.ok && (b.ms < a.ms * 1.8 || c.fail(`NUEVO1 tarda ${Math.round(b.ms)} ms y CENTRAL, ${Math.round(a.ms)} ms.`)); }, hints: ['El puerto es Gigabit. ¿A cuánto está trabajando?', 'En S1, dentro de interface g0/1: speed auto y duplex auto.'] },
+    ],
+    result: 'NUEVO1 y NUEVO2 bajan plano.bin casi tan rápido como CENTRAL, sin pausas.',
+    sol: [{ on: 'CENTRAL', cmd: 'curl http://10.30.0.5/plano.bin' }, { on: 'S1', cmd: 'show interfaces g0/1' }, { on: 'S2', cmd: 'show interfaces g0/1' }, { on: 'S2', run: 'int g0/1\nduplex auto' }, { on: 'S1', run: 'int g0/1\nspeed auto\nduplex auto' }],
+    why: 'Había dos problemas en el mismo enlace. La velocidad fijada en 10 Mbps lo convertía en el cuello de botella de todo un edificio. El dúplex distinto provocaba choques tardíos: tramas perdidas que TCP debía enviar otra vez.\nUn enlace verde solo dice que los extremos se detectan. Con los dos en automático, negocian la mejor opción que tienen en común.',
+    errors: [['Revisar solo un extremo', 'El dúplex mal combinado se ve al comparar los dos. Cada uno, por separado, parece correcto.'], ['Culpar al servidor', 'CENTRAL usa el mismo servidor y no tiene problemas. Lo que no comparten es el enlace entre switches.']],
+    read: ['gigabit-sobre-cobre', 'capacidad-rendimiento-y-datos-utiles'],
+  },
+  {
+    id: '201-avanzado', mod: 201, level: 'avanzado', title: 'La sede completa', min: 35,
+    goal: 'Poner en marcha los enlaces de una sede con cobre, fibra y serial, cada uno con un problema distinto.', skills: ['fibra', 'cobre', 'serial', 'diagnóstico por capas'],
+    story: 'La empresa inaugura el lunes, y solo la oficina central tiene red. El plan de direcciones y las rutas ya están cargados. Lo que falla es físico:\nLABORATORIO está a 70 m y su cable de cobre está tendido.\nTALLER está a 260 m, entre soldadoras. Todavía no tiene cable: se reservó Gi0/2 en SC y Gi0/1 en ST.\nPLANTA está a 3200 m, con la fibra ya instalada.\nLAGOS es otra ciudad, con una línea serial alquilada.',
+    topo: {
+      dev: 'R1 router 400 240;SC switch 220 240;OFI pc 70 240;SL switch 220 90;LAB pc 70 90;ST switch 220 400;TAL pc 70 400;R2 router 600 130;PLA pc 750 130;R3 router 600 360;LAG pc 750 360',
+      wire: 'OFI SC:f0/1;SC:g0/1 R1:g0/0 straight;SC:f0/24 SL:f0/24 cross 70;LAB SL:f0/1;TAL ST:f0/1;R1:g0/2 R2:g0/2 fiber 3200;R2:g0/0 PLA;R1:s0/0/0 R3:s0/0/0 serial 120000;R3:g0/0 LAG',
+      cfg: {
+        OFI: 'ip 10.40.0.10/24\ngw 10.40.0.1', LAB: 'ip 10.40.0.20/24\ngw 10.40.0.1', TAL: 'ip 10.40.0.30/24\ngw 10.40.0.1', PLA: 'ip 10.41.0.10/24\ngw 10.41.0.1', LAG: 'ip 10.42.0.10/24\ngw 10.42.0.1',
+        SC: 'int f0/24\nspeed 100', SL: 'int f0/24\nspeed 10',
+        R1: 'int g0/0\nip address 10.40.0.1 255.255.255.0\nno shutdown\nint g0/2\nip address 10.49.0.1 255.255.255.252\nno shutdown\nint s0/0/0\nip address 10.49.0.5 255.255.255.252\nno clock rate\nno shutdown\nip route 10.41.0.0 255.255.255.0 10.49.0.2\nip route 10.42.0.0 255.255.255.0 10.49.0.6',
+        R2: 'int g0/0\nip address 10.41.0.1 255.255.255.0\nno shutdown\nint g0/2\nip address 10.49.0.2 255.255.255.252\nshutdown\nip route 0.0.0.0 0.0.0.0 10.49.0.1',
+        R3: 'int g0/0\nip address 10.42.0.1 255.255.255.0\nno shutdown\nint s0/0/0\nip address 10.49.0.6 255.255.255.252\nno shutdown\nip route 0.0.0.0 0.0.0.0 10.49.0.5',
+      },
+    },
+    tasks: [
+      { text: 'Laboratorio: haz que LAB llegue a OFI.', check: c => c.linked('SC', 'SL') && c.ping('LAB', 'OFI'), hints: ['El cable mide 70 metros y es del tipo correcto. Compara los dos extremos.', 'Usa show running-config en SC y en SL, y mira Fa0/24.', 'Un extremo está fijado en 100 Mbps y el otro en 10. En los dos: speed auto.'] },
+      { text: 'Taller: tiende el enlace entre SC y ST con el medio adecuado y su longitud de 260 metros.', check: c => { const l = c.link('SC', 'ST'); return !!l && (l.c === 'fiber' || c.fail('Ese medio no sirve para 260 metros entre soldadoras.')) && (l.len === 260 || c.fail('Falta indicar que mide 260 metros.')) && c.linked('SC', 'ST') && c.ping('TAL', 'OFI'); }, hints: ['Hay dos motivos para descartar el cobre: la distancia y la interferencia.', 'Elige fibra y une Gi0/2 de SC con Gi0/1 de ST. La longitud se escribe en las propiedades del cable.'] },
+      { text: 'Planta: haz que PLA llegue a OFI.', check: c => c.linked('R1', 'R2') && c.ping('PLA', 'OFI'), hints: ['La fibra está bien. Mira show ip interface brief en R1 y en R2.', 'administratively down significa que la interfaz se apagó por configuración.', 'En R2: interface g0/2 y no shutdown.'] },
+      { text: 'Lagos: haz que LAG llegue a OFI.', check: c => c.ping('LAG', 'OFI'), hints: ['Aquí el estado es distinto: la interfaz está up y el protocolo, down.', 'En una línea serial, un extremo marca el ritmo. show interfaces s0/0/0 dice cuál es el DCE.', 'En R1, dentro de interface s0/0/0: clock rate 2000000.'] },
+      { text: 'Prueba final: la planta y Lagos se comunican a través de la sede, y el taller llega a los dos.', check: c => c.pings('PLA>LAG', 'TAL>PLA', 'TAL>LAG'), hints: ['Si los cuatro enlaces están en verde, no hace falta tocar nada más. Repite el ping: el primero puede perderse por ARP.'] },
+    ],
+    result: 'Todos los enlaces están en verde y cualquier puesto llega a los demás.',
+    sol: [{ on: 'SC', run: 'int f0/24\nspeed auto' }, { on: 'SL', run: 'int f0/24\nspeed auto' }, { wire: 'SC:g0/2 ST:g0/1 fiber 260' }, { on: 'R2', run: 'int g0/2\nno shutdown' }, { on: 'R1', run: 'int s0/0/0\nclock rate 2000000' }],
+    why: 'Cada enlace falló por una razón distinta, y el estado de la interfaz orienta. «administratively down»: la apagó una persona. «down/down»: no hay señal, o los extremos no se entienden. «up/down»: hay señal, pero falta un acuerdo, como el reloj.\nPara el taller, la distancia ya descartaba el cobre. La interferencia de las soldadoras lo confirma.',
+    errors: [['Agregar rutas porque el ping falla', 'Las rutas estaban bien. Un router no usa una ruta cuya interfaz de salida está caída.'], ['Corregir un solo extremo del laboratorio y seguir de largo', 'En automático, ese extremo se adapta al otro y el enlace enciende a 10 Mbps. Funciona, pero deja un cuello de botella escondido.']],
+    read: ['casos-la-sede-de-halimah', 'fibra-optica-en-la-empresa', 'codificacion-y-senalizacion'],
+  },
+];

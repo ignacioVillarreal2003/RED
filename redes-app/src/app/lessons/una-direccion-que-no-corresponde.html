@@ -1,0 +1,33 @@
+<app-lesson slug="una-direccion-que-no-corresponde">
+  <p class="big">El cable está bien y la luz, encendida. El equipo tiene una dirección. ¿Es la que le corresponde?</p>
+
+  <h2 id="comparar">Dos versiones de la misma historia</h2>
+  <p>El equipo dice qué dirección usa. El router recuerda cuál entregó, y a qué <app-term t="Dirección MAC">dirección MAC</app-term>. Si las dos versiones no coinciden, ahí está el problema.</p>
+  <app-figure title="Cinco equipos de la oficina" hint="Compara los dos lados y decide qué pasó. La red de la oficina es 10.63.11.0/24."><lab-lease-match /></app-figure>
+  <p>En un router doméstico, esa lista aparece en su página web, como «clientes DHCP» o «dispositivos conectados». En uno Cisco, con <code>show ip dhcp binding</code>.</p>
+
+  <h2 id="tres">Tres comprobaciones</h2>
+  <ol>
+    <li><strong>¿La dirección es de esta red?</strong> Compárala con la del router en la LAN, usando la máscara.</li>
+    <li><strong>¿La puerta de enlace es la dirección del router?</strong> Exactamente esa. Un dígito distinto deja al equipo encerrado en su red.</li>
+    <li><strong>¿Hay un servidor DNS, y contesta?</strong> Sin él, se llega por dirección y no por nombre.</li>
+  </ol>
+
+  <h2 id="renovar">Soltar y volver a pedir</h2>
+  <app-code title="Tres comandos, en este orden" lang="consola" [code]="renovar" />
+  <p>El primero deja registrado lo que había. Es la prueba, y los otros dos la borran. En particular, la línea «Servidor DHCP» dice quién entregó esos datos.</p>
+  <app-note title="No lo hagas desde lejos"><code>ipconfig /release</code> deja al equipo sin dirección. Si estás conectado a él por escritorio remoto, acabas de cortar tu propia conexión.</app-note>
+  <p>Renovar corrige un dato viejo. No corrige un servidor mal configurado: volverá a entregar lo mismo. Si varios equipos reciben los mismos datos equivocados, el error está en el servidor, o en un servidor que no debería estar ahí.</p>
+
+  <h2 id="router">El router también es un cliente</h2>
+  <p>Del lado de Internet, el router doméstico pide su propia dirección al proveedor. Tiene las mismas fallas que cualquier PC, y se arreglan igual: en su página hay un botón para liberar y otro para renovar. Sigue en <a routerLink="/del-router-hacia-afuera">Del router hacia afuera</a>.</p>
+  <p>Cómo se piden y se entregan las direcciones está en <a routerLink="/los-mensajes-de-dhcp">Los mensajes de DHCP</a>, y el problema de los dos servidores, en <a routerLink="/dos-servidores-una-red">Dos servidores en la misma red</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Compara lo que usa el equipo con lo que anotó el router.</li>
+    <li>169.254 significa que nadie contestó.</li>
+    <li>Una red desconocida significa que contestó otro, o que alguien la escribió.</li>
+    <li>Mira <code>ipconfig /all</code> antes de renovar.</li>
+  </ul>
+</app-lesson>

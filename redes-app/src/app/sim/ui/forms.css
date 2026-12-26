@@ -1,0 +1,14 @@
+:host{display:block;font-size:.95rem;line-height:1.45}
+h3{font-size:1.02rem;margin:1.4rem 0 .55rem;letter-spacing:0}h2{font-size:1.2rem;margin:0}p{margin:.3rem 0 .7rem}.mut{color:var(--ink-2);font-size:.9rem}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.head{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem}.head app-icon{color:var(--p1)}.head div{min-width:0;flex:1}.head p{margin:0}
+label.f{display:grid;gap:.2rem;font-size:.88rem;color:var(--ink-2);min-width:0}label.f input,label.f select,label.f textarea{color:var(--ink);font-size:.95rem}
+input[type=text],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:.35rem .55rem;min-height:36px;width:100%;font:inherit;color:inherit}input.m{font-family:var(--mono)}textarea{resize:vertical;min-height:64px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.stack{display:grid;gap:.55rem}.row{gap:.45rem .6rem}
+.btn{min-height:36px;padding:.3rem .75rem;font-size:.93rem}.btn.dan{color:var(--bad)}.btn.dan:hover{border-color:var(--bad)}
+.lk{border:0;background:none;color:var(--p1);padding:.15rem .2rem;text-decoration:underline;text-underline-offset:.18em;font-size:.9rem}
+.check{min-height:30px;font-size:.93rem}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:.5rem;padding:.5rem .1rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary b{font:600 .88rem var(--mono)}summary span{margin-left:auto;color:var(--ink-2);font:500 .82rem var(--mono);text-align:right}details[open]>summary{color:var(--p1)}details>.in{padding:.1rem 0 .9rem}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--bad)}.dot.up{background:var(--ok)}.dot.adm{background:var(--ink-2);opacity:.6}.dot.blk{background:var(--p2)}
+pre.eq{font:500 .8rem/1.5 var(--mono);background:var(--soft);border-radius:7px;padding:.6rem .7rem;margin:.6rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+ul.rec{list-style:none;margin:.3rem 0 .6rem;padding:0}ul.rec li{display:flex;gap:.5rem;align-items:center;padding:.25rem 0;border-bottom:1px solid var(--line);font:500 .84rem var(--mono);overflow-wrap:anywhere}ul.rec button{margin-left:auto;flex:none}
+.page{border:1px solid var(--line);border-radius:8px;padding:.9rem;min-height:90px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.6rem}

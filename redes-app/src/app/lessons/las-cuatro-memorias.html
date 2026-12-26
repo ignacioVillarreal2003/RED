@@ -1,0 +1,37 @@
+<app-lesson slug="las-cuatro-memorias">
+  <p class="big">El cambio funcionó, todos lo probaron y Halimah se fue a su casa. A las tres de la mañana hubo un corte de luz. A las ocho, nada funcionaba. El router no falló: obedeció a la última configuración que alguien guardó.</p>
+
+  <h2 id="memorias">Cada memoria tiene su trabajo</h2>
+  <app-figure title="Qué sobrevive a un corte" hint="Cambia el nombre y corta la energía sin guardar. Después repite, pero guarda antes."><lab-four-mem /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th>Memoria</th><th>Qué contiene</th><th>Sin energía</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="ROM">ROM</app-term></th><td>La prueba de encendido, el programa de arranque y un modo de rescate</td><td>Se conserva</td></tr>
+      <tr><th><app-term t="Memoria flash">Flash</app-term></th><td>La imagen del sistema, el IOS, y otros archivos</td><td>Se conserva</td></tr>
+      <tr><th><app-term t="NVRAM">NVRAM</app-term></th><td><code>startup-config</code>, la configuración de arranque</td><td>Se conserva</td></tr>
+      <tr><th>RAM</th><td>El sistema en marcha, <code>running-config</code>, la tabla de rutas, ARP y las colas</td><td>Se borra</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="dos-archivos">Dos configuraciones</h2>
+  <dl>
+    <dt><app-term t="running-config">running-config</app-term></dt><dd>La que se está usando. Cada comando la modifica y tiene efecto en el momento.</dd>
+    <dt><app-term t="startup-config">startup-config</app-term></dt><dd>La que se leerá en el próximo arranque. No cambia hasta que la guardas.</dd>
+  </dl>
+  <app-code title="Guardar" lang="consola" [code]="guardar" />
+  <p>Se lee «copia la que está en ejecución sobre la de arranque». El orden importa: primero el origen, después el destino. La versión corta, <code>write memory</code>, hace lo mismo.</p>
+
+  <h2 id="ventaja">Que no se guarde sola es una ventaja</h2>
+  <p>Mientras no guardes, reiniciar deshace todos los cambios. Es la salida de emergencia cuando algo salió mal y no recuerdas qué escribiste. La costumbre correcta es cambiar, probar y, solo si funciona, guardar.</p>
+  <p>Antes de irte, compara <code>show running-config</code> con <code>show startup-config</code>. Si difieren, hay un cambio que un corte de luz va a borrar.</p>
+  <app-note title="Copiar al revés no reemplaza"><code>copy startup-config running-config</code> no vuelve atrás del todo. En IOS, esa copia se mezcla: agrega y corrige líneas, y no borra lo que sobra. Para volver exactamente a lo guardado hay que reiniciar. El simulador de este sitio sí reemplaza todo.</app-note>
+  <app-note kind="precision" title="La NVRAM de los switches">En muchos switches Cisco no hay un chip de NVRAM. El sistema reserva una parte de la flash, donde la configuración se guarda como un archivo llamado config.text, y la presenta con ese nombre. Los comandos son los mismos.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El sistema está en la flash y la configuración guardada, en la NVRAM.</li>
+    <li>Todo lo que está en uso vive en la RAM y se pierde sin energía.</li>
+    <li><code>copy running-config startup-config</code> guarda.</li>
+    <li>Cambia, prueba y recién entonces guarda.</li>
+  </ul>
+</app-lesson>

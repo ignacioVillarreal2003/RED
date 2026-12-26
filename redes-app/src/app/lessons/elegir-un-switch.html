@@ -1,0 +1,42 @@
+<app-lesson slug="elegir-un-switch">
+  <p class="big">A Halimah le encargaron la red de una sucursal nueva, en Abuja. Lo primero no es configurar: es decidir qué comprar. El router de su casa tiene cuatro puertos. La oficina tendrá treinta personas.</p>
+
+  <h2 id="cuando">Cuándo deja de alcanzar el equipo de la casa</h2>
+  <p>Un router inalámbrico reúne varias funciones en una caja: enruta, reparte direcciones, da Wi-Fi y trae un switch pequeño. Se configura desde una página web y para una familia es suficiente.</p>
+  <p>El primer límite que se nota son los puertos. Agregar un switch lo resuelve sin cambiar nada de lo que ya funciona. Después aparecen otros: no se puede separar el área de pagos de la de visitas, ni saber qué puerto tiene errores.</p>
+
+  <h2 id="cual">Qué equipo para qué tarea</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Equipo</th><th>Une</th><th>Decide con</th></tr></thead>
+    <tbody>
+      <tr><th>Switch</th><td>Equipos de una misma red</td><td>Direcciones MAC, capa 2</td></tr>
+      <tr><th>Router</th><td>Redes distintas, y la empresa con el exterior</td><td>Direcciones IP, capa 3</td></tr>
+      <tr><th>Punto de acceso</th><td>Equipos sin cable con la red cableada</td><td>Direcciones MAC, capa 2</td></tr>
+      <tr><th>Cortafuegos</th><td>Zonas con distinto nivel de confianza</td><td>Direcciones, puertos y, a veces, el contenido</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cuanto más arriba lee un equipo, más criterios tiene para decidir. También hace más trabajo por paquete. La frontera ya no es nítida: hay switches que enrutan y routers con puertos de switch. La pregunta útil sigue siendo la misma: ¿tiene que unir equipos o unir redes?</p>
+
+  <h2 id="factores">Cuatro preguntas antes de comprar</h2>
+  <app-figure title="¿Qué switch alcanza?" hint="Empieza con la oficina vacía y agrega necesidades de a una. El borde marca el equipo más sencillo que cumple." note="Equipos y potencias de ejemplo. Cada cámara cuenta como 13 W."><lab-switch-pick /></app-figure>
+  <dl>
+    <dt>¿Qué puertos?</dt><dd>Cuántos, y de qué tipo. Los de cobre llegan a 100 metros. Para otro edificio hace falta fibra, y eso pide puertos para <app-term t="SFP">módulos SFP</app-term>.</dd>
+    <dt>¿Qué velocidad?</dt><dd>La de los usuarios y, aparte, la de los enlaces hacia el resto de la red. Un puerto de 100 Mbps limita a 100 a cualquier equipo que se conecte.</dd>
+    <dt>¿Podrá crecer?</dt><dd>Un switch fijo tiene los puertos con los que se compró. Uno <app-term t="Equipo modular">modular</app-term> tiene ranuras y se amplía con tarjetas.</dd>
+    <dt>¿Se puede administrar?</dt><dd>Los más económicos no se configuran. Un <app-term t="Switch administrable">switch administrable</app-term> permite controlar cada puerto, separar áreas, aplicar seguridad y medir.</dd>
+  </dl>
+
+  <h2 id="subida">El enlace que comparten todos</h2>
+  <p>Un switch tiene 48 puertos de 1 Gbps y dos enlaces de 40 Gbps hacia el resto de la red. ¿Alcanzan?</p>
+  <p class="formula">48 × 1 Gbps ÷ (2 × 40 Gbps) = 0.6</p>
+  <p>Sobra lugar aunque todos transmitan al máximo. Con un solo enlace de 10 Gbps, la relación sería 4.8 a 1. Se llama <app-term t="Sobresuscripción">sobresuscripción</app-term>, y en una oficina es aceptable, porque casi nunca transmiten todos a la vez. Frente a servidores, no.</p>
+  <app-note title="No compres solo lo que falta hoy">Una regla sencilla: que quede libre un quinto de los puertos. El segundo switch cuesta más que la diferencia, y además hay que alimentarlo, montarlo y administrarlo.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un switch une equipos. Un router une redes.</li>
+    <li>Puertos, velocidad, crecimiento y administración: esas son las preguntas.</li>
+    <li>El enlace de subida se calcula aparte.</li>
+    <li>Con PoE importan los vatios totales, no solo los puertos.</li>
+  </ul>
+</app-lesson>

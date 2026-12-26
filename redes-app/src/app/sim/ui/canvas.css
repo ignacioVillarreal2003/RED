@@ -1,0 +1,21 @@
+:host{position:relative;display:block;overflow:hidden;background:var(--bg);min-width:0;min-height:0}
+:host>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;cursor:default;outline-offset:-2px}
+svg.t-add,svg.t-note{cursor:crosshair}svg.t-cable .dev,svg.t-ping .dev{cursor:crosshair}svg.t-delete .dev,svg.t-delete .link,svg.t-delete .note{cursor:not-allowed}
+pattern circle{fill:var(--line)}
+.range{fill:color-mix(in oklab,var(--p1) 7%,transparent);stroke:var(--p1);stroke-dasharray:4 6;stroke-width:1.2;pointer-events:none}
+.link{cursor:pointer}.hit{fill:none;stroke:transparent;stroke-width:16}.ln{fill:none;stroke:var(--ink-2);stroke-width:2.200;stroke-linejoin:round;transition:stroke .12s,stroke-width .12s}
+.c-cross .ln{stroke-dasharray:8 5}.c-fiber .ln{stroke:var(--p2)}.c-serial .ln{stroke:var(--bad)}.c-coax .ln{stroke:var(--p1);stroke-width:3.500}.c-wifi{pointer-events:none}.c-wifi .ln{stroke-dasharray:1 7;stroke-linecap:round;stroke:var(--p1)}
+.link:hover .ln,.link.sel .ln{stroke:var(--p1);stroke-width:3.500}.link.glow .ln{stroke:var(--p3);stroke-width:3.800}
+circle.up{fill:var(--ok);stroke:var(--bg);stroke-width:1.500}circle.blk{fill:var(--p2);stroke:var(--bg);stroke-width:1.500}.down{stroke:var(--bad);stroke-width:2.600;stroke-linecap:round;fill:none}
+text{font-family:var(--sans);fill:var(--ink);text-anchor:middle}.pl{font:500 11px var(--mono);fill:var(--ink-2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.rub{stroke:var(--p1);stroke-width:2;stroke-dasharray:5 5;pointer-events:none}
+.dev{cursor:grab;outline:none}.dev rect{fill:var(--bg);stroke:var(--ink-2);stroke-width:1.500;transition:stroke .12s}.dev>path{fill:none;stroke:var(--ink);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+.dev:hover rect{stroke:var(--p1)}.dev.sel rect,.dev:focus-visible rect,.dev.from rect{stroke:var(--p1);stroke-width:2.800;fill:color-mix(in oklab,var(--p1) 9%,var(--bg))}.dev.ev rect{stroke:var(--p3);stroke-width:3}.dev.ev.bad rect{stroke:var(--bad);fill:color-mix(in oklab,var(--bad) 10%,var(--bg))}
+.dev.off{opacity:.45}.dev .nm{font-weight:650;font-size:13.500px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}.dev .ip{font:500 11px var(--mono);fill:var(--ink-2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.al circle{fill:var(--bad)}.al path{stroke:var(--bg);stroke-width:2;stroke-linecap:round}
+.note{cursor:grab;outline:none}.note rect{fill:var(--soft);stroke:var(--line)}.note.sel rect,.note:focus-visible rect{stroke:var(--p1)}.note text{text-anchor:start;font-size:13px}
+.pk{pointer-events:none}.pk rect{fill:currentColor}.pk path{fill:none;stroke:var(--bg);stroke-width:1.600}.pk text{font:650 11px var(--mono);fill:currentColor;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.menu{position:absolute;z-index:5;width:236px;max-height:260px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.35rem;box-shadow:0 8px 28px rgb(0 0 0/.18)}.menu p{margin:.3rem .5rem .4rem;font-size:.86rem;color:var(--ink-2)}.menu .no{color:var(--bad)}
+.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;border-radius:6px;padding:.38rem .5rem;font:500 .88rem var(--mono);text-align:left}.menu button:hover:not(:disabled){background:var(--soft)}.menu button:disabled{opacity:.5;cursor:default}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}.zoom button{width:38px;height:36px;border:0;background:none;font-size:1.15rem;display:grid;place-items:center}.zoom button+button{border-left:1px solid var(--line)}.zoom button:hover{background:var(--soft)}.zoom svg{width:17px;fill:none;stroke:currentColor;stroke-width:2}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--ink-2);padding:1rem}.empty p{margin:0;font-size:1.25rem;font-weight:650;color:var(--ink)}

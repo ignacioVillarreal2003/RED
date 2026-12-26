@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { findLesson, tone } from '../data/curriculum';
-import { GLOSSARY } from '../data/glossary';
+import { TERMS } from '../data/terms';
 
 interface Section { s: string; id: string; h: string; t: string }
 interface Hit { kind: string; title: string; text: string; path: string; fragment?: string; mod: number; score: number }
@@ -56,9 +56,9 @@ export class Search {
       return n;
     };
     const out: Hit[] = [];
-    for (const g of GLOSSARY) {
+    for (const g of TERMS) {
       const s = score(`${g.term} ${g.alt}`, g.def);
-      if (s) out.push({ kind: 'Glosario', title: g.term, text: g.def, path: '/glosario', fragment: termId(g.term), mod: Number(g.dir.slice(7, 9)), score: s + 1 });
+      if (s) out.push({ kind: 'Glosario', title: g.term, text: g.def, path: '/glosario', fragment: termId(g.term), mod: g.page.module.n, score: s + 1 });
     }
     for (const x of this.sections()) {
       const l = findLesson(x.s), s = score(`${x.h} ${l.title}`, x.t);

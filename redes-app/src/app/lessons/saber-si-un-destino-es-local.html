@@ -1,0 +1,41 @@
+<app-lesson slug="saber-si-un-destino-es-local">
+  <p class="big">¿Cómo sabes si alguien es de tu edificio? Puedes mirar su dirección y compararla con la tuya. O puede haber un cartel en la entrada que diga: «Aquí viven los de la calle 50, número 11». IPv4 hace lo primero. IPv6, lo segundo.</p>
+
+  <h2 id="ipv4">En IPv4, el host hace la cuenta</h2>
+  <p>Usa tres datos: su dirección, su máscara y la dirección de destino. Aplica la máscara a las dos direcciones. Si el resultado es igual, el destino es local.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Destino</th><th>Red, con máscara 255.255.255.0</th><th>Para 10.50.11.21 es</th></tr></thead>
+    <tbody>
+      <tr><th>10.50.11.30</th><td>10.50.11.0</td><td>Local</td></tr>
+      <tr><th>10.50.100.5</th><td>10.50.100.0</td><td>Remoto</td></tr>
+    </tbody>
+  </table></div>
+  <p>La máscara del destino no aparece, porque el host no la conoce. Solo tiene la suya. Si está mal escrita, la conclusión también sale mal. La cuenta bit por bit está en <a routerLink="/redes-y-hosts">Redes y hosts</a>, y puedes probarla en <a routerLink="/puerta-de-enlace-predeterminada">La puerta de enlace predeterminada</a>.</p>
+
+  <h2 id="ipv6">En IPv6, el router lo anuncia</h2>
+  <p>Cada tanto, el router envía a toda la red un <app-term t="Anuncio de router">anuncio de router</app-term>. Es un mensaje de <app-term t="ICMPv6">ICMPv6</app-term> que dice qué prefijo se usa ahí y si el router acepta ser la salida. Un equipo que acaba de encender puede pedirlo sin esperar.</p>
+  <app-figure title="Qué aprende PC1 de un anuncio" hint="Quita partes del anuncio y observa qué hace PC1 con cada paquete." note="PC1 recibió 2001:db8:50:11::21 por DHCPv6, que entrega la dirección sin decir quiénes son los vecinos."><lab-announce /></app-figure>
+  <p>Los datos llegan separados. Un prefijo <app-term t="Prefijo en vínculo">en vínculo</app-term> significa «estas direcciones están en este mismo cable». La salida se anuncia aparte, y siempre es una dirección de enlace local, de las que empiezan con fe80.</p>
+  <app-note kind="precision" title="El anuncio no es la única vía">Suele decirse que en IPv6 el router informa el prefijo a todos los equipos. Es lo habitual, y no lo único: al escribir a mano una dirección con /64, el sistema también anota ese prefijo como local. Lo que IPv6 no hace es deducirlo de una dirección sola.</app-note>
+
+  <h2 id="comparacion">Lado a lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead>
+    <tbody>
+      <tr><th>Cómo sabe qué es local</th><td>Su dirección y su máscara</td><td>Los prefijos en vínculo que anuncia el router</td></tr>
+      <tr><th>Cómo conoce la salida</th><td>DHCP o a mano</td><td>El anuncio de router, o a mano</td></tr>
+      <tr><th>Dirección de la salida</th><td>Una de la misma red, como 10.50.11.1</td><td>Una de enlace local, como fe80::1</td></tr>
+      <tr><th>Cómo halla la MAC</th><td>ARP</td><td>Detección de vecinos</td></tr>
+    </tbody>
+  </table></div>
+  <p>DHCPv6 puede entregar direcciones y servidores DNS, pero no la puerta de enlace. Ese dato sale del anuncio.</p>
+  <app-note title="Un anuncio falso">Cualquier equipo de la red podría enviar un anuncio y ofrecerse como salida. Ocurre por error, cuando alguien enchufa un router propio, y también a propósito. Los switches administrables tienen una función que solo admite anuncios en los puertos autorizados: RA Guard.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>En IPv4, el host compara redes con su propia máscara.</li>
+    <li>En IPv6, los anuncios del router dicen qué prefijos son locales.</li>
+    <li>El mismo anuncio ofrece la salida, con una dirección fe80.</li>
+    <li>Un dato equivocado en cualquiera de los dos cambia a quién se entrega cada paquete.</li>
+  </ul>
+</app-lesson>

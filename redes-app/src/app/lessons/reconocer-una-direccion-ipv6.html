@@ -1,0 +1,44 @@
+<app-lesson slug="reconocer-una-direccion-ipv6">
+  <p class="big">Un equipo lee el tipo de una dirección en sus primeros bits, antes de mirar el resto. Tú puedes hacer lo mismo con los primeros dígitos.</p>
+
+  <h2 id="clasificador">Pruébalo</h2>
+  <app-figure title="¿Qué tipo de dirección es?" hint="Escribe cualquiera, o elige un ejemplo. Los bits resaltados son los que deciden el tipo."><lab-kind-six /></app-figure>
+
+  <h2 id="unidifusion">Las direcciones de unidifusión</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Rango</th><th>Se ve como</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="Dirección de unidifusión global">Global (GUA)</app-term></th><td>2000::/3</td><td>Empieza con 2 o con 3</td></tr>
+      <tr><th>Enlace local (LLA)</th><td>fe80::/10</td><td>Empieza con fe80</td></tr>
+      <tr><th><app-term t="Dirección local única">Local única (ULA)</app-term></th><td>fc00::/7</td><td>Empieza con fd</td></tr>
+      <tr><th>Bucle local</th><td>::1/128</td><td>Una sola dirección</td></tr>
+      <tr><th><app-term t="Dirección sin especificar">Sin especificar</app-term></th><td>::/128</td><td>Todo ceros</td></tr>
+      <tr><th>IPv4 integrada</th><td>::ffff:0:0/96</td><td>Termina con una dirección IPv4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un equipo normal tiene, como mínimo, dos: una de enlace local, que es obligatoria, y casi siempre una global. En IPv4 esperabas una dirección por interfaz. En IPv6, varias es lo normal.</p>
+
+  <h2 id="rango">Por qué «2 o 3»</h2>
+  <p>La regla 2000::/3 mira tres bits: 001. El cuarto bit del primer dígito queda libre, y puede ser 0 o 1. 0010 es 2 y 0011 es 3. Por eso las globales van de <code>2000</code> a <code>3fff</code>.</p>
+  <p>Tres bits fijos dejan un octavo de todo el espacio. El resto está casi sin usar, guardado por si algún día hace falta empezar de nuevo con otras reglas.</p>
+
+  <h2 id="ula">Las locales únicas no son «las 192.168 de IPv6»</h2>
+  <p>Se parecen: no se enrutan en Internet y son para uso interno, como una impresora o un servidor que nadie de afuera debe alcanzar. Pero hay diferencias.</p>
+  <ul>
+    <li><strong>No necesitan traducción.</strong> Un equipo con una local única puede tener también una global. Usa la primera hacia adentro y la segunda hacia afuera.</li>
+    <li><strong>Son casi únicas.</strong> Después de <code>fd</code> van 40 bits elegidos al azar. Si dos empresas se fusionan, es muy difícil que sus redes choquen. Con 192.168 el choque es casi seguro.</li>
+  </ul>
+  <app-note kind="precision" title="fc y fd">El rango fc00::/7 abarca desde fc00 hasta fdff. La mitad que empieza con fc está reservada y no tiene uso definido. En una red real solo verás las que empiezan con fd.</app-note>
+  <app-note title="Ocultar no es proteger">Que una dirección no se enrute en Internet no la vuelve segura. El IETF recomienda proteger los routers y firewalls de borde igual, con cualquier tipo de dirección. Alguien que ya entró a la red alcanza las direcciones privadas sin dificultad.</app-note>
+
+  <h2 id="ejemplos">Las direcciones de este curso</h2>
+  <p><code>2001:db8::/32</code> está reservado para documentación. Si copias un ejemplo por error en un router real, no chocas con nadie. Desde 2024 existe un segundo rango, más grande, para el mismo fin: <code>3fff::/20</code>.</p>
+  <p>El repaso general de los tipos está en <a routerLink="/tipos-de-direcciones-ipv6">Tipos de direcciones IPv6</a>, del primer curso.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>2 o 3: global. fe80: enlace local. fd: local única. ff: multidifusión.</li>
+    <li>El tipo se decide por los primeros bits, no por el aspecto.</li>
+    <li>Tener varias direcciones por interfaz es lo normal.</li>
+  </ul>
+</app-lesson>

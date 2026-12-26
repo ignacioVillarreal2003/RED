@@ -1,0 +1,34 @@
+<app-lesson slug="preguntar-antes-de-tocar">
+  <p class="big">«No anda Internet». Es lo que dice casi todo el mundo, y puede significar treinta cosas distintas. La herramienta más rápida para saber cuál es una pregunta.</p>
+
+  <h2 id="preguntas">Tres preguntas</h2>
+  <app-figure title="Una llamada, tres preguntas" hint="Elige las que más te ayuden a decidir a dónde ir."><lab-ask-first /></app-figure>
+  <p>Las buenas preguntas son abiertas y no buscan culpables. Comprueba además lo que te cuentan: pide que lo repitan delante de ti, o por pantalla compartida. A veces el problema es otro.</p>
+
+  <h2 id="datos">Qué más hay que juntar</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Sobre</th><th>Datos</th><th>Dónde están</th></tr></thead>
+    <tbody>
+      <tr><th>El problema</th><td>Síntoma, alcance, hora, mensaje exacto</td><td>Quien avisó y los demás afectados</td></tr>
+      <tr><th>El equipo</th><td>Fabricante, modelo, versión del sistema o del <app-term t="Firmware">firmware</app-term>, garantía</td><td>El inventario, la etiqueta, <code>show version</code></td></tr>
+      <tr><th>La red</th><td>Planos físico y lógico, configuraciones, registros</td><td>La documentación y los propios equipos</td></tr>
+      <tr><th>Lo ya hecho</th><td>Qué se probó y qué pasó</td><td>El informe del caso</td></tr>
+    </tbody>
+  </table></div>
+  <p>La versión importa más de lo que parece. Una falla que solo aparece con cierta versión puede estar ya resuelta en la siguiente.</p>
+  <p>En las redes grandes, un programa de supervisión reúne todo esto sin parar y avisa cuando algo se sale de lo normal. En las pequeñas, un cuaderno alcanza. Lo que no sirve es la memoria.</p>
+
+  <h2 id="anotar">Anotar, también lo que no sirvió</h2>
+  <app-code title="Un registro breve" lang="txt" [code]="nota" />
+  <p>Cada línea ahorra trabajo a alguien. Los intentos fallidos evitan repetirlos. La causa ayuda a reconocer el próximo caso igual. Y la prevención es la única parte que hace que haya menos casos.</p>
+  <app-note title="Guarda una copia antes de cambiar nada">Antes del primer cambio, copia la configuración actual. Si algo empeora, puedes volver al punto de partida. Sin esa copia, a la falla original se le suman las tuyas.</app-note>
+  <p>El orden completo, desde la definición hasta el cierre, está en <a routerLink="/metodo-de-diagnostico">Un método de diagnóstico</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>A quién le pasa, desde cuándo y qué cambió.</li>
+    <li>Comprueba el síntoma antes de buscar la causa.</li>
+    <li>Junta modelo, versión, planos y registros.</li>
+    <li>Escribe también lo que no funcionó.</li>
+  </ul>
+</app-lesson>

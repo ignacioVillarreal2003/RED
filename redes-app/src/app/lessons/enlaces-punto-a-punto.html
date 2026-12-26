@@ -1,0 +1,36 @@
+<app-lesson slug="enlaces-punto-a-punto">
+  <p class="big">En una mesa de ocho personas, dices un nombre antes de hablar. En una conversación de dos, no hace falta. Con los protocolos de enlace pasa lo mismo.</p>
+
+  <h2 id="dos">Solo dos extremos</h2>
+  <p>En una topología <app-term t="Punto a punto">punto a punto</app-term>, un medio une a dos equipos y a nadie más. Lo que sale de uno solo puede llegar al otro. De ahí se deducen dos ahorros:</p>
+  <ul>
+    <li><strong>No hace falta dirección.</strong> El receptor no tiene que preguntarse si la trama es para él.</li>
+    <li><strong>No hay que competir por el medio.</strong> Si cada sentido tiene su propio camino, cada uno transmite cuando quiere.</li>
+  </ul>
+
+  <h2 id="ppp">PPP: una trama sin destinatario</h2>
+  <p>El <app-term t="PPP">protocolo punto a punto</app-term>, PPP, se diseñó para eso. Se usó en las conexiones telefónicas y en líneas seriales entre routers. Mira qué lleva y qué no:</p>
+  <app-figure title="Una trama PPP" hint="Selecciona cada campo. Busca dónde dice quién la envía."><app-anatomy [parts]="ppp" label="Campos de una trama PPP" /></app-figure>
+  <p>No hay dirección de origen, y la de destino es siempre la misma. A cambio, PPP ofrece cosas que Ethernet no tiene. Antes de transportar datos, los dos extremos negocian el tamaño máximo, y pueden exigirse una identificación con usuario y clave.</p>
+  <p>Por esa última función sobrevive. Muchos proveedores de fibra y de DSL usan PPPoE, que es PPP dentro de Ethernet, para identificar a cada cliente. Sus 8 bytes extra explican por qué en esas conexiones la <app-term t="MTU">MTU</app-term> suele ser 1492 y no 1500.</p>
+
+  <h2 id="ethernet">Dos routers con un cable Ethernet</h2>
+  <p>Hoy muchos enlaces entre sedes son Ethernet sobre fibra. Aunque haya solo dos equipos, la trama es la de siempre, con sus dos direcciones MAC. El receptor igual compara la de destino con la suya, porque Ethernet no sabe que del otro lado hay un solo vecino.</p>
+  <p>Son unos pocos bytes desperdiciados, a cambio de usar los mismos puertos y las mismas placas en todas partes. Fue un buen negocio.</p>
+  <h3>Una red con dos direcciones</h3>
+  <p>Aunque sean dos, los extremos necesitan direcciones IP de una misma red. Lo habitual es un prefijo /30, que da exactamente dos direcciones utilizables. También existe el /31, pensado solo para estos enlaces: usa sus dos direcciones y no reserva ninguna. Las cuentas están en <a routerLink="/mascaras-de-cualquier-tamano">Máscaras de cualquier tamaño</a>.</p>
+
+  <h2 id="medio">Lo que hay en el medio no cuenta</h2>
+  <p>Un enlace entre Abuya y Lagos no es un cable de 500 kilómetros. La señal atraviesa paneles, multiplexores y equipos del proveedor. Sin embargo, para los dos routers es un enlace directo.</p>
+  <app-figure title="Abuya a Lagos, visto por dentro y por fuera" hint="Cambia la vista."><lab-cloud /></app-figure>
+  <p>Eso es una topología lógica punto a punto sobre una topología física complicada. Los equipos intermedios no participan de la conversación de capa 2 entre los routers, y ninguno de los dos los tiene en su configuración.</p>
+  <app-note kind="precision" title="La consecuencia incómoda">Si algo falla en el medio, tu puerto puede seguir en verde: está bien unido al equipo del proveedor, y el corte está cien kilómetros más allá. Una luz encendida confirma el primer tramo, no el enlace completo. Por eso los routers se envían mensajes de control entre sí.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Con dos equipos no hace falta decir para quién es la trama ni esperar turno.</li>
+    <li>PPP aprovecha eso. Agrega negociación e identificación.</li>
+    <li>Ethernet revisa la MAC igual, aunque haya un solo vecino.</li>
+    <li>Los equipos del camino no cambian la topología lógica.</li>
+  </ul>
+</app-lesson>

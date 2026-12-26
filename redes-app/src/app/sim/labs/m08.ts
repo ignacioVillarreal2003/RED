@@ -1,0 +1,55 @@
+import type { Practice } from './kit';
+
+export const LABS: Practice[] = [
+  {
+    id: '8-basico', mod: 8, level: 'básico', title: 'Direcciones que no se pueden usar', min: 15,
+    goal: 'Reconocer direcciones IPv4 mal asignadas y corregirlas.', skills: ['dirección de red', 'difusión', 'parte de red y de host'],
+    story: 'Una inmobiliaria usa la red 192.168.10.0 con máscara 255.255.255.0. Un pasante cargó las direcciones a mano. Solo PC4 quedó bien, con 192.168.10.14.\nLas otras tres computadoras no se comunican. Cada una tiene un error distinto.',
+    topo: { dev: 'S1 switch 380 220;PC1 pc 170 100;PC2 pc 590 100;PC3 pc 170 340;PC4 pc 590 340', wire: 'PC1 S1:f0/1;PC2 S1:f0/2;PC3 S1:f0/3;PC4 S1:f0/4', cfg: { PC1: 'ip 192.168.10.0/24', PC2: 'ip 192.168.10.255/24', PC3: 'ip 192.168.1.13/24', PC4: 'ip 192.168.10.14/24' } },
+    tasks: [
+      { text: 'Corrige la dirección de PC1.', check: c => c.ping('PC1', '192.168.10.14'), hints: ['Con esta máscara, los tres primeros números son la red y el último es el equipo. ¿Qué significa que el último sea 0?', 'La dirección terminada en 0 nombra a la red completa. Elige un número libre entre 1 y 254.'] },
+      { text: 'Corrige la dirección de PC2.', check: c => c.ping('PC2', '192.168.10.14'), hints: ['255 en binario son ocho unos: todos los bits de host encendidos.', 'Es la dirección de difusión, la que usan los mensajes para todos. Elige otra.'] },
+      { text: 'Corrige la dirección de PC3.', check: c => c.ping('PC3', '192.168.10.14'), hints: ['Compárala con la de PC4, número por número.', 'Al tercer número le falta un dígito, y por eso está en otra red.'] },
+      { text: 'Comprueba que las cuatro direcciones son distintas y que todas se comunican.', check: c => { const l = ['PC1', 'PC2', 'PC3', 'PC4'].map(n => c.ip(n)); return new Set(l).size === 4 ? c.pings('PC1>PC2', 'PC2>PC3', 'PC3>PC1') : c.fail('Hay direcciones repetidas.'); }, hints: ['Con el botón Direcciones encendido, las ves debajo de cada equipo.'] },
+    ],
+    result: 'Las cuatro computadoras tienen direcciones distintas entre 192.168.10.1 y 192.168.10.254, y se responden.',
+    sol: [{ on: 'PC1', run: 'ip 192.168.10.11/24' }, { on: 'PC2', run: 'ip 192.168.10.12/24' }, { on: 'PC3', run: 'ip 192.168.10.13/24' }],
+    why: 'En cada red hay dos direcciones reservadas. La primera, con todos los bits de host en 0, nombra a la red. La última, con todos en 1, es la difusión.\nPC3 tenía una dirección válida, pero de otra red. Para ella, 192.168.10.14 no es un vecino, y sin puerta de enlace no tiene a quién entregarle el paquete.',
+    errors: [['Pensar que 0 y 255 están siempre prohibidos', 'Depende de la máscara. Con /23, por ejemplo, 192.168.10.255 es una dirección de equipo válida.'], ['Repetir una dirección', 'Dos equipos con la misma IP se quitan el tráfico uno al otro.']],
+    read: ['la-direccion-ipv4', 'estructura-de-la-direccion', 'casos-configurar-direcciones'],
+  },
+  {
+    id: '8-intermedio', mod: 8, level: 'intermedio', title: 'La máscara que engaña', min: 25,
+    goal: 'Entender cómo la máscara decide si un destino es vecino, y corregir dos máscaras equivocadas.', skills: ['máscara de subred', 'decisión local o remota', 'ARP'],
+    story: 'R1 une dos redes: 10.20.1.0/24 y 10.20.2.0/24. PC1 y la impresora IMP están en la primera. SRV está en la segunda.\nPC1 llega a IMP, pero no a SRV. PC3, que está en la primera red, llega a SRV y no a IMP. Todos los cables y el router están bien.',
+    topo: { dev: 'R1 router 420 220;S1 switch 260 220;PC1 pc 90 100;PC3 pc 90 220;IMP printer 90 340;SRV server 600 220', wire: 'PC1 S1:f0/1;PC3 S1:f0/2;IMP S1:f0/3;S1:g0/1 R1:g0/0;R1:g0/1 SRV', cfg: { PC1: 'ip 10.20.1.10/16\ngw 10.20.1.1', PC3: 'ip 10.20.1.100/24\ngw 10.20.1.1', IMP: 'ip 10.20.1.40/27', SRV: 'ip 10.20.2.20/24\ngw 10.20.2.1', R1: 'int g0/0\nip address 10.20.1.1 255.255.255.0\nno shutdown\nint g0/1\nip address 10.20.2.1 255.255.255.0\nno shutdown' } },
+    tasks: [
+      { text: 'Reproduce el problema: haz ping de PC1 a 10.20.2.20 y después mira arp -a.', check: c => c.did('PC1', /^ping 10\.20\.2\.20/, false) && c.did('PC1', /^arp -a/, false), hints: ['En el modo «Paso a paso» se ve a quién le pregunta PC1. ¿Por qué busca con ARP a un equipo que está en otra red?'] },
+      { text: 'Corrige PC1 para que llegue a SRV.', check: c => c.ping('PC1', 'SRV') && (c.dev('PC1').ifs[0].len === 24 || c.fail('PC1 llega, pero su máscara no es la de la red.')), hints: ['PC1 cree que 10.20.2.20 es su vecino. ¿Qué dato usa para decidirlo?', 'Su máscara es 255.255.0.0. Con ella, todo lo que empieza con 10.20 parece local.', 'La máscara de esa red es 255.255.255.0.'] },
+      { text: 'Corrige IMP para que se comunique con PC3.', check: c => c.ping('PC3', 'IMP') && c.is('IMP', '10.20.1.40/24'), hints: ['La máscara de IMP es 255.255.255.224. Calcula entre qué direcciones están sus vecinos.', 'Con /27, las redes van de 32 en 32. IMP ve de la 32 a la 63, y PC3 es la 100.'] },
+      { text: 'Haz que SRV pueda llegar a IMP.', check: c => c.ping('SRV', 'IMP'), hints: ['IMP recibe el pedido, pero ¿por dónde devuelve la respuesta a otra red?', 'Le falta la puerta de enlace: 10.20.1.1.'] },
+    ],
+    result: 'PC1, PC3, IMP y SRV se responden entre sí.',
+    sol: [{ on: 'PC1', cmd: 'ping 10.20.2.20\narp -a' }, { on: 'PC1', run: 'ip 10.20.1.10/24' }, { on: 'IMP', run: 'ip 10.20.1.40/24\ngw 10.20.1.1' }],
+    why: 'Antes de enviar, un equipo compara la red del destino con la suya, usando su propia máscara. Si coinciden, lo busca con ARP. Si no, entrega el paquete a la puerta de enlace.\nUna máscara demasiado corta hace que equipos lejanos parezcan vecinos: se los busca con ARP y nadie contesta. Una demasiado larga hace que los vecinos parezcan lejanos.\nEl equipo no puede detectar el error. Desde su punto de vista, la cuenta le da bien.',
+    errors: [['Culpar al router', 'El paquete de PC1 nunca llegó al router. La tabla ARP lo muestra.'], ['Corregir solo un sentido', 'PC3 enviaba bien, pero IMP no sabía cómo responder. La comunicación necesita los dos caminos.']],
+    read: ['redes-y-hosts', 'mascaras-de-cualquier-tamano', 'casos-configurar-direcciones'],
+  },
+  {
+    id: '8-avanzado', mod: 8, level: 'avanzado', title: 'Pasan los pequeños, no los grandes', min: 30,
+    goal: 'Descubrir el tamaño máximo de paquete de un camino y corregir un enlace mal configurado.', skills: ['MTU', 'fragmentación', 'marca DF'],
+    story: 'Entre dos oficinas funcionan el ping y los mensajes de texto. Las copias de seguridad, en cambio, nunca terminan. El programa de copias envía paquetes de 1500 bytes y prohíbe fragmentarlos.\nPC1 está en 10.8.1.10 y el servidor de copias, en 10.8.2.10. En algún lugar del camino hay un enlace que admite paquetes más pequeños.',
+    topo: { dev: 'PC1 pc 80 220;R1 router 230 220;R2 router 400 220;R3 router 570 220;COPIAS server 720 220', wire: 'PC1 R1:g0/0;R1:g0/1 R2:g0/0;R2:g0/1 R3:g0/0;R3:g0/1 COPIAS', cfg: { PC1: 'ip 10.8.1.10/24\ngw 10.8.1.1', COPIAS: 'ip 10.8.2.10/24\ngw 10.8.2.1',
+      R1: 'int g0/0\nip address 10.8.1.1 255.255.255.0\nno shutdown\nint g0/1\nip address 10.0.12.1 255.255.255.252\nno shutdown\nip route 0.0.0.0 0.0.0.0 10.0.12.2', R2: 'int g0/0\nip address 10.0.12.2 255.255.255.252\nno shutdown\nint g0/1\nip address 10.0.23.1 255.255.255.252\nip mtu 576\nno shutdown\nip route 10.8.1.0 255.255.255.0 10.0.12.1\nip route 10.8.2.0 255.255.255.0 10.0.23.2', R3: 'int g0/0\nip address 10.0.23.2 255.255.255.252\nno shutdown\nint g0/1\nip address 10.8.2.1 255.255.255.0\nno shutdown\nip route 0.0.0.0 0.0.0.0 10.0.23.1' } },
+    tasks: [
+      { text: 'Demuestra el problema: haz ping a COPIAS con 1472 bytes y sin permitir que se fragmente.', check: c => c.did('PC1', /^ping 10\.8\.2\.10 -l 1472 -f/, false), hints: ['En la terminal de PC1, -l elige el tamaño y -f prohíbe fragmentar.', 'ping -f -l 1472 10.8.2.10. Son 1472 bytes de datos, más 8 de ICMP y 20 de IP: 1500.'] },
+      { text: 'Encuentra el mayor tamaño que pasa sin fragmentarse.', check: c => c.did('PC1', /^ping 10\.8\.2\.10 -l 548 -f/), hints: ['Prueba con la mitad y ve ajustando, como en el juego de adivinar un número.', 'Hay enlaces configurados para paquetes de 576 bytes. Resta los 28 bytes de encabezados.', 'El valor es 548.'] },
+      { text: 'Corrige el enlace para que admita paquetes de 1500 bytes.', check: c => c.ping('PC1', 'COPIAS', { size: 1472, df: true }) && c.ping('COPIAS', 'PC1', { size: 1472, df: true }), hints: ['En modo «Paso a paso», el inspector muestra qué router descarta el paquete grande.', 'Mira la configuración de R2. En una de sus interfaces hay una línea ip mtu.', 'En esa interfaz: ip mtu 1500, o no ip mtu.'] },
+    ],
+    result: 'El ping de 1472 bytes con -f recibe respuesta en los dos sentidos.',
+    sol: [{ on: 'PC1', cmd: 'ping -f -l 1472 10.8.2.10\nping -f -l 548 10.8.2.10' }, { on: 'R2', run: 'interface g0/1\nip mtu 1500' }],
+    why: 'Cada enlace tiene un tamaño máximo de paquete, la MTU. Si un paquete no cabe, el router lo divide, salvo que tenga la marca DF. En ese caso lo descarta y avisa al origen con ICMP.\nUn ping normal es pequeño y pasa siempre. Por eso la falla aparecía solo con las copias. El ping con -f permite medir el camino desde un extremo, sin entrar a los routers.',
+    errors: [['Olvidar los encabezados', 'La opción -l cuenta solo los datos. Un paquete de 1500 lleva 1472 bytes de datos.'], ['Bloquear todo el ICMP por seguridad', 'El aviso de «hay que fragmentar» también es ICMP. Sin él, el programa espera para siempre sin saber por qué.']],
+    read: ['cuando-el-paquete-no-cabe', 'cada-paquete-por-su-cuenta', 'mascaras-de-cualquier-tamano'],
+  },
+];

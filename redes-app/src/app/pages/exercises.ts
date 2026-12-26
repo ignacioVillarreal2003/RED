@@ -3,6 +3,7 @@ import { ViewportScroller } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DRILLS } from '../core/drills';
 import { ExerciseSet, LEVELS, Level, doneKey, itemId } from '../core/exercise';
+import { tag } from '../data/practice';
 import { store } from '../core/store';
 import { DrillLab } from '../labs/drill-lab';
 import { Figure } from '../ui/bits';
@@ -13,7 +14,7 @@ import { LessonFrame } from '../ui/lesson';
 @Component({
   selector: 'page-exercises',
   imports: [RouterLink, LessonFrame, Exercise, Figure, DrillLab],
-  template: `<app-lesson [slug]="'ejercicios-modulo-' + n()">
+  template: `<app-lesson [slug]="'ejercicios-' + tag(n())">
     <p class="big">{{ set().intro }}</p>
     <div class="pg"><p><strong>{{ total() }} de {{ size() }}</strong> resueltos</p><div class="bar" role="progressbar" aria-label="Ejercicios resueltos" aria-valuemin="0" [attr.aria-valuemax]="size()" [attr.aria-valuenow]="total()"><i [style.width.%]="(100 * total()) / size()"></i></div>
       <p class="s">El avance se guarda en este navegador. @if (total()) { <button type="button" (click)="reset()">Borrar el avance</button> }</p></div>
@@ -28,7 +29,7 @@ import { LessonFrame } from '../ui/lesson';
       <app-figure title="Genera tu ejercicio" hint="Elige un tipo, responde y pide otro."><lab-drill [kinds]="d" /></app-figure>
     }
     <h2 id="seguir">Para seguir</h2>
-    <p>Cuando termines, comprueba qué quedó con el <a [routerLink]="'/repaso-modulo-' + n()">repaso del módulo</a>: datos clave, errores frecuentes, tarjetas y una prueba corta.</p>
+    <p>Cuando termines, comprueba qué quedó con el <a [routerLink]="'/repaso-' + tag(n())">repaso del módulo</a>: datos clave, errores frecuentes, tarjetas y una prueba corta.</p>
   </app-lesson>`,
   styles: `.pg{margin:0 0 1rem}.pg p{margin:0}.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:.5rem 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}.s{color:var(--ink-2);font-size:.95rem}.s button{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:.18em}`,
 })
@@ -37,6 +38,7 @@ export class ExercisesPage {
   readonly set = input.required<ExerciseSet>();
   protected readonly LEVELS = LEVELS;
   protected readonly key = itemId;
+  protected readonly tag = tag;
   protected readonly drills = computed(() => DRILLS[this.n()]);
   protected readonly done = linkedSignal(() => store.get<Record<string, boolean>>(doneKey(this.n()), {}));
   protected readonly size = computed(() => LEVELS.reduce((s, l) => s + this.set()[l.id].length, 0));

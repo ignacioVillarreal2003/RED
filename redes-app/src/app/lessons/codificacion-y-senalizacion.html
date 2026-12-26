@@ -1,0 +1,63 @@
+<app-lesson slug="codificacion-y-senalizacion">
+  <p class="big">Imagina que alguien te dicta números golpeando una mesa: un golpe es un 1 y el silencio es un 0. «Uno, cero, uno» se entiende. Ahora te dicta cien ceros. ¿Cuántos fueron? ¿Cien, noventa y nueve, o se fue a almorzar?</p>
+
+  <h2 id="dos">Dos decisiones distintas</h2>
+  <p>La <app-term t="Codificación">codificación</app-term> es la receta que convierte los bits en un patrón fácil de reconocer. La <app-term t="Señalización">señalización</app-term> es el fenómeno físico que dibuja ese patrón. La misma codificación puede viajar como voltaje o como luz.</p>
+
+  <h2 id="reloj">El problema: dos relojes que no son iguales</h2>
+  <p>El emisor cambia la señal al ritmo de su reloj. El receptor la mide al ritmo del suyo. Ningún par de relojes marcha exactamente igual, así que el segundo se adelanta o se atrasa un poco en cada bit.</p>
+  <p>La solución es corregirse sobre la marcha. Cada vez que la señal cambia de nivel, el receptor sabe que allí empezaba un bit y vuelve a poner su reloj en hora. Si la señal no cambia durante mucho tiempo, no hay con qué corregirse.</p>
+  <app-figure title="Tres códigos, un reloj imperfecto" hint="Toca los bits, cambia el código y sube el error del reloj." note="El error está muy exagerado. En Ethernet real, los relojes difieren en unas pocas cienmilésimas."><lab-line-code /></app-figure>
+  <p>Prueba esto: con «Un nivel por bit», elige «Todo ceros». El receptor empieza a leer fuera de lugar. Sin tocar nada más, cambia a Manchester.</p>
+
+  <h2 id="manchester">Manchester: un cambio en cada bit</h2>
+  <p>En la <app-term t="Codificación Manchester">codificación Manchester</app-term>, el dato no está en el nivel sino en el cambio. En la mitad de cada bit hay siempre una transición:</p>
+  <ul>
+    <li>De alto a bajo es un <strong>0</strong>.</li>
+    <li>De bajo a alto es un <strong>1</strong>.</li>
+  </ul>
+  <p>El reloj viaja dentro de los datos. La usó Ethernet de 10 Mbps, por ejemplo 10BASE-T. Su costo es alto: para enviar 10 millones de bits, la señal puede tener que cambiar 20 millones de veces por segundo. A 100 Mbps, el cable de la época no lo habría soportado.</p>
+  <app-note kind="precision">Existe la convención contraria, en la que un cambio de bajo a alto es un 0. Es la original, de G. E. Thomas. Ethernet sigue la del IEEE, la que se explica aquí.</app-note>
+
+  <h2 id="bloques">Códigos por bloques: elegir solo los patrones buenos</h2>
+  <p><app-term t="4B/5B">4B/5B</app-term> resuelve el mismo problema con menos gasto. Reemplaza cada grupo de 4 bits por uno de 5. Con 5 bits hay 32 combinaciones y solo hacen falta 16, así que se eligen las que tienen suficientes unos y se descartan las demás.</p>
+  <app-code title="Tabla de 4B/5B" lang="txt" [code]="tabla" />
+  <p>Mira el primer renglón: cuatro ceros se convierten en 11110. Ninguna combinación de símbolos produce más de tres ceros seguidos. Algunos de los códigos sobrantes se usan como marcas, por ejemplo para señalar dónde empieza y termina una trama.</p>
+  <p class="formula">100 Mbps de datos × 5 ÷ 4 = 125 millones de símbolos por segundo</p>
+  <p>El gasto adicional es del 25 %, contra el 100 % de Manchester.</p>
+
+  <h2 id="niveles">Más niveles: varios bits de un golpe</h2>
+  <p>Hasta aquí cada <app-term t="Símbolo">símbolo</app-term> tenía dos valores posibles. Con cuatro niveles de voltaje, cada símbolo lleva 2 bits. Con dieciséis, 4 bits. Así crece la velocidad sin que la señal cambie más seguido.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Ethernet</th><th>Código</th><th>Símbolos por segundo, en cada par</th><th>Pares que usa para enviar</th></tr></thead>
+    <tbody>
+      <tr><th>10BASE-T</th><td>Manchester</td><td>10 millones de bits, con hasta 20 millones de cambios</td><td>1</td></tr>
+      <tr><th>100BASE-TX</th><td>4B/5B y tres niveles (MLT-3)</td><td>125 millones</td><td>1</td></tr>
+      <tr><th>1000BASE-T</th><td>Cinco niveles (PAM-5)</td><td>125 millones</td><td>4, en los dos sentidos a la vez</td></tr>
+      <tr><th>10GBASE-T</th><td>Dieciséis niveles (PAM-16)</td><td>800 millones</td><td>4, en los dos sentidos a la vez</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hay un dato que sorprende: 1000BASE-T es diez veces más rápido que 100BASE-TX con el mismo ritmo de símbolos. Lo logra con más niveles y con los cuatro pares.</p>
+  <app-note kind="precision" title="8B/10B no es de 1000BASE-T">Es común leer que 1000BASE-T usa 8B/10B. Ese código corresponde a 1000BASE-X, la familia de fibra (SX y LX). La versión de cobre, 1000BASE-T, usa cinco niveles por par con corrección de errores.</app-note>
+  <p>El límite de los niveles es el ruido. Cuanto más cerca está un nivel del siguiente, menos interferencia hace falta para confundirlos. Puedes ver ese margen achicarse en <a routerLink="/el-bit-en-el-osciloscopio">El bit en el osciloscopio</a>.</p>
+
+  <h2 id="medios">La señal en cada medio</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Medio</th><th>Qué cambia</th><th>Un 1 y un 0, en su forma más simple</th></tr></thead>
+    <tbody>
+      <tr><th>Cobre</th><td>El voltaje entre los dos hilos de un par</td><td>Un nivel positivo y uno negativo</td></tr>
+      <tr><th>Fibra</th><td>La intensidad de la luz</td><td>Mucha luz y casi nada de luz</td></tr>
+      <tr><th>Radio</th><td>La amplitud, la frecuencia o la fase de una onda</td><td>Una onda y la misma onda invertida</td></tr>
+    </tbody>
+  </table></div>
+  <p>En fibra, el 0 no suele ser oscuridad total. Apagar y encender un láser por completo es más lento que atenuarlo.</p>
+  <p>Cómo se escribe un bit en una onda de radio está en <a routerLink="/senales-y-medios" fragment="modulacion">Señales y medios</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Codificar es elegir el patrón. Señalizar es darle forma física.</li>
+    <li>Los cambios de nivel le permiten al receptor corregir su reloj.</li>
+    <li>Manchester pone un cambio en cada bit y duplica los cambios. 4B/5B solo agrega un 25 %.</li>
+    <li>Más niveles por símbolo dan más velocidad y menos tolerancia al ruido.</li>
+  </ul>
+</app-lesson>

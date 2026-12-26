@@ -1,0 +1,43 @@
+<app-lesson slug="rutas-estaticas-paso-a-paso">
+  <p class="big">Una ruta estática es un cartel clavado en un cruce: «Lagos, por aquí». Es claro, no gasta nada y nunca cambia de opinión. Tampoco cuando el puente se cayó.</p>
+
+  <h2 id="anatomia">Una orden, tres datos</h2>
+  <p>R1, en la sede, no conoce la red de la sucursal de Lagos. Se le dice con una línea:</p>
+  <app-anatomy [parts]="parts" label="Partes de una ruta estática" />
+  <p>Se lee así: «para llegar a la red 10.61.0.0, de máscara 255.255.255.0, entrégale el paquete a 10.69.1.2». R1 no necesita saber qué hay después.</p>
+  <app-code title="La ruta, escrita y comprobada" lang="consola" [code]="cfg" />
+
+  <h2 id="arma">Escribe las tuyas</h2>
+  <app-figure title="Cuatro objetivos para LAGOS" hint="Elige los tres datos. El router contesta como lo haría IOS." note="LAGOS tiene la dirección 10.69.1.2 en el enlace con la sede y 10.69.9.1 en el enlace con Kano."><lab-static-build /></app-figure>
+  <p>En lugar del siguiente salto se puede indicar la <app-term t="Interfaz de salida">interfaz de salida</app-term>. En un enlace serial funciona bien, porque del otro lado hay un solo equipo. En Ethernet trae problemas, que se explican en <a routerLink="/una-ruta-apoyada-en-otra">Una ruta apoyada en otra</a>.</p>
+
+  <h2 id="cambio">Cuando la red cambia</h2>
+  <p>Se cortó el enlace entre la sede y Lagos. Queda un camino, pasando por Kano. Nadie lo va a usar hasta que alguien lo escriba, y no alcanza con tocar R1:</p>
+  <app-code title="Lo que hay que cambiar" lang="consola" [code]="cambio" />
+  <ul>
+    <li><strong>R1</strong> tiene que enviar a Kano lo que va a Lagos.</li>
+    <li><strong>KANO</strong> tiene que saber que Lagos está del otro lado de su enlace directo.</li>
+    <li><strong>LAGOS</strong> necesita un camino de vuelta. Sin él, los paquetes llegan y las respuestas no.</li>
+  </ul>
+  <p>Son tres equipos, con la red caída y gente esperando. Y cuando el enlace se repare, hay que deshacerlo.</p>
+  <app-note kind="precision" title="«No se adapta» tiene un matiz">Una ruta estática sí desaparece si cae la interfaz por la que sale. Lo que no hace es buscar otra. Si dejaste escrita una segunda, con mayor distancia, el router pasa a ella sin ayuda. Es una <app-term t="Ruta flotante">ruta flotante</app-term>.</app-note>
+
+  <h2 id="cuando">Cuándo conviene</h2>
+  <div class="tw"><table>
+    <thead><tr><th>A favor</th><th>En contra</th></tr></thead>
+    <tbody>
+      <tr><td>El camino es siempre el que decidiste</td><td>Cada cambio exige una persona</td></tr>
+      <tr><td>No envía mensajes ni consume cálculo</td><td>Un error de tipeo no se corrige solo</td></tr>
+      <tr><td>No anuncia nada a nadie</td><td>El trabajo crece mucho con la red</td></tr>
+    </tbody>
+  </table></div>
+  <p>Encaja en redes pequeñas, con pocos caminos alternativos o ninguno. El caso ideal es la sucursal con una sola salida, que se llama <app-term t="Red stub">red stub</app-term>: le basta una ruta predeterminada.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Una ruta estática indica la red, su máscara y el siguiente salto.</li>
+    <li>El siguiente salto es un vecino, nunca una dirección propia.</li>
+    <li>Cada ida necesita su vuelta, configurada en el otro extremo.</li>
+    <li>Sirve en redes pequeñas y con una sola salida.</li>
+  </ul>
+</app-lesson>

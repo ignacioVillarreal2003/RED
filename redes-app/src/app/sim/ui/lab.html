@@ -1,0 +1,69 @@
+<h1 class="sr">{{ practice()?.title ?? 'Laboratorio de redes' }}</h1>
+@if (missing()) { <div class="lost"><p>Esa práctica no existe.</p><a routerLink="/laboratorios">Ver todas las prácticas</a></div> }
+@else {
+<div class="tools" role="toolbar" aria-label="Herramientas del laboratorio">
+  <a class="back" routerLink="/laboratorios">Prácticas</a>
+  @if (practice(); as p) { <span class="name" [title]="p.title">{{ p.title }}</span> }
+  @else { <input #nm class="name" type="text" [value]="file().name" aria-label="Nombre de la red" maxlength="50" (change)="rename(nm.value)"> }
+  <button class="t" type="button" (click)="showFiles()">Mis redes</button>
+  <i class="sepa"></i>
+  <button class="t ic" type="button" (click)="s.undo()" [disabled]="!s.canUndo()" aria-label="Deshacer" title="Deshacer (Ctrl Z)"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3" /></svg></button>
+  <button class="t ic" type="button" (click)="s.redo()" [disabled]="!s.canRedo()" aria-label="Rehacer" title="Rehacer (Ctrl Y)"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3" /></svg></button>
+  <i class="sepa"></i>
+  <button class="t" type="button" [attr.aria-pressed]="is('ping')" (click)="pick({ t: 'ping' })">Ping</button>
+  <button class="t" type="button" [attr.aria-pressed]="is('note')" (click)="pick({ t: 'note' })">Nota</button>
+  <button class="t" type="button" [attr.aria-pressed]="is('delete')" (click)="pick({ t: 'delete' })">Borrar</button>
+  <i class="sepa"></i>
+  <button class="t" type="button" [attr.aria-pressed]="labels()" (click)="flag('labels')">Puertos</button>
+  <button class="t" type="button" [attr.aria-pressed]="ips()" (click)="flag('ips')">Direcciones</button>
+  <span class="grow"></span>
+  <button class="t" type="button" (click)="skip()" title="Avanza el reloj de la red. Útil para esperar a RIP, OSPF o DHCP">+30 s</button>
+  <span class="clock" title="Tiempo transcurrido en la red">{{ clock() }}</span>
+  <div class="seg" role="group" aria-label="Modo"><button type="button" [attr.aria-pressed]="s.mode() === 'real'" (click)="mode('real')">Tiempo real</button><button type="button" [attr.aria-pressed]="s.mode() === 'sim'" (click)="mode('sim')">Paso a paso</button></div>
+  <button class="t" type="button" (click)="showScope()">Alcance</button>
+</div>
+<div class="work" [class.noside]="!side()">
+  <aside class="pal" aria-label="Equipos y cables">
+    @for (g of GROUPS; track g.name) { <h2>{{ g.name }}</h2><div class="gr">@for (k of g.kinds; track k) {
+      <button type="button" draggable="true" [attr.aria-pressed]="is('add', k)" (click)="pick({ t: 'add', kind: k })" (keydown.enter)="place($event, k)" (dragstart)="drag($event, k)" [title]="SPEC[k].label + ': arrástralo, o tócalo y toca el área de trabajo'"><app-icon [name]="icon(k)" [size]="30" /><span>{{ SPEC[k].label }}</span></button> }</div> }
+    <h2>Cables</h2><div class="cb">
+      <button type="button" [attr.aria-pressed]="is('cable', 'auto')" (click)="pick({ t: 'cable', c: 'auto' })" title="Elige el cable y los puertos por ti"><i class="auto"></i>Automático</button>
+      @for (c of CABLES; track c[0]) { <button type="button" [attr.aria-pressed]="is('cable', c[0])" (click)="pick({ t: 'cable', c: $any(c[0]) })" [title]="c[1].hint"><i [class]="c[0]"></i>{{ c[1].label }}</button> }</div>
+  </aside>
+  <div class="mid">
+    <div class="stage"><sim-canvas [s]="s" [labels]="labels()" [ips]="ips()" (opened)="dock.set('term')" />
+      @if (hint()) { <p class="tip">{{ hint() }} <button type="button" (click)="s.tool.set({ t: 'select' })">Terminar</button></p> }
+      @if (storm()) { <p class="tip bad" role="alert">Tormenta de difusión: hay un bucle y las tramas se multiplican sin fin. El simulador detuvo el tráfico. Quita un cable del bucle o activa el árbol de expansión.</p> }
+      @if (s.msg(); as m) { <p class="toast" role="status" [class.bad]="m.bad">{{ m.text }}</p> }
+    </div>
+    <div class="dock" [class.shut]="!dock()" [style.height.px]="dock() ? dockH() : null">
+      @if (dock()) { <div class="grip" role="separator" aria-orientation="horizontal" aria-label="Altura del panel" tabindex="0" (pointerdown)="resize($event)" (keydown.arrowup)="size(dockH() + 30); $event.preventDefault()" (keydown.arrowdown)="size(dockH() - 30); $event.preventDefault()"></div> }
+      <div class="tabs">
+        <button type="button" [attr.aria-expanded]="dock() === 'term'" (click)="showDock('term')">Terminal</button><button type="button" [attr.aria-expanded]="dock() === 'pkts'" (click)="showDock('pkts')">Paquetes</button>
+        @if (dock() === 'term') { <select #ts aria-label="Equipo de la terminal" (change)="term(ts.value)">@for (d of termDevs(); track d.id) { <option [value]="d.id" [selected]="d.id === s.termFor()">{{ d.g.name }}</option> }</select><span class="keys">Tab completa, ? muestra opciones, Ctrl C interrumpe</span> }
+        @if (dock()) { <button class="x" type="button" (click)="dock.set(null)">Cerrar</button> }
+      </div>
+      @if (dock() === 'term' && termNow(); as t) { @if (s.mode() === 'sim' && t.busy) { <p class="wait">El tiempo está detenido. <button type="button" (click)="s.step()">Avanzar un paso</button> <button type="button" (click)="mode('real')">Volver a tiempo real</button></p> } <sim-terminal [s]="s" [term]="t" /> }
+      @if (dock() === 'pkts') { <sim-events [s]="s" /> }
+    </div>
+  </div>
+  <aside class="side" [class.open]="side()" aria-label="Guía y propiedades">
+    <div class="tabs">@if (practice()) { <button type="button" [attr.aria-expanded]="side() === 'guide'" (click)="side.set(side() === 'guide' ? null : 'guide')">Práctica</button> }<button type="button" [attr.aria-expanded]="side() === 'props'" (click)="side.set(side() === 'props' ? null : 'props')">Propiedades</button>@if (side()) { <button class="x" type="button" (click)="side.set(null)">Ocultar</button> }</div>
+    @if (side()) { <div class="body">
+      @if (practice(); as p) { <div [hidden]="side() !== 'guide'"><p class="md">{{ course()?.title }}, módulo {{ p.mod % 100 }}: {{ mod()?.title }}</p>@for (k of [p.id]; track k) { <sim-guide [s]="s" [p]="p" [siblings]="sibs()" (reset)="restart()" /> }</div> }
+      @if (side() === 'props') { <sim-inspector [s]="s" (terminal)="dock.set('term')" /> }
+    </div> }
+  </aside>
+</div>
+}
+<dialog #dfiles aria-labelledby="dlg-f" (click)="backdrop($event)"><div class="dlg"><div class="dh"><h2 id="dlg-f">Mis redes</h2><button class="btn" type="button" (click)="dfiles.close()">Cerrar</button></div>
+  <p class="mut">Se guardan solas en este navegador. Para llevarlas a otro, expórtalas a un archivo.</p>
+  <div class="row"><button class="btn pri" type="button" (click)="practice() ? clone() : create()">{{ practice() ? 'Seguir esta red en el área libre' : 'Red nueva' }}</button>@if (!practice()) { <button class="btn" type="button" (click)="clone()">Duplicar la actual</button> }<button class="btn" type="button" (click)="export()">Exportar</button>@if (!practice()) { <button class="btn" type="button" (click)="imp.click()">Importar</button> }<input #imp type="file" accept=".json,application/json" hidden (change)="import(imp)"></div>
+  @if (!practice()) {
+    <ul class="fl">@for (f of list(); track f.id) { <li><button class="op" type="button" (click)="use(f)">{{ f.name }}@if (f.id === file().id) { <span> · abierta</span> }</button><span>{{ f.topo.devs.length }} equipos</span><button class="lk" type="button" (click)="drop(f)" [attr.aria-label]="'Eliminar ' + f.name">Eliminar</button></li> }</ul>
+    <h3>Ejemplos para explorar</h3><ul class="fl">@for (e of EXAMPLES; track e.name) { <li><button class="op" type="button" (click)="example(e)">{{ e.name }}</button><p>{{ e.about }}</p></li> }</ul>
+  } @else { <p><a routerLink="/laboratorio" (click)="dfiles.close()">Ir al área libre</a></p> }
+</div></dialog>
+<dialog #dscope aria-labelledby="dlg-s" (click)="backdrop($event)"><div class="dlg"><div class="dh"><h2 id="dlg-s">Alcance del simulador</h2><button class="btn" type="button" (click)="dscope.close()">Cerrar</button></div>
+  <h3>Lo que calcula</h3><ul>@for (x of DOES; track $index) { <li>{{ x }}</li> }</ul><h3>Lo que simplifica o no incluye</h3><ul>@for (x of LIMITS; track $index) { <li>{{ x }}</li> }</ul>
+</div></dialog>

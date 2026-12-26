@@ -1,0 +1,23 @@
+<app-lesson slug="el-arbol-de-los-prefijos">
+  <p class="big">Una tabla con un millón de rutas no se puede leer línea por línea para cada paquete. El truco es no leerla: se camina. Cada bit del destino es una esquina donde se dobla a la izquierda o a la derecha.</p>
+
+  <h2 id="escena">Bajar por los bits</h2>
+  <app-figure title="Cinco rutas en un árbol" hint="Mueve el destino y mira hasta dónde baja. Apaga alguna ruta y prueba otra vez." note="Los primeros 16 bits, 10.50, ya coincidieron. El dibujo muestra los cinco siguientes. Los puntos grandes son rutas."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Por qué el orden no importa</h2>
+  <p>La tabla que ves en pantalla está ordenada por dirección, y es fácil creer que el router la recorre de arriba abajo. Aquí se ve que no hace falta. Una dirección IPv4 tiene 32 bits, así que hay como máximo 32 pasos, sean diez rutas o un millón.</p>
+  <p>También se ve qué significa «más larga». No es la más difícil de escribir. Es la que está más abajo, porque comparte más bits con el destino.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Los routers no bajan de a un bit. Muchos leen varios por paso, y otros usan una memoria especial, la TCAM, que compara el destino con todas las rutas a la vez. El resultado es siempre el mismo que el de este árbol.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada bit del destino elige una rama.</li>
+    <li>Se anota la última ruta encontrada y se sigue bajando.</li>
+    <li>Gana la más profunda: el prefijo más largo.</li>
+    <li>La predeterminada es la raíz, y queda si no apareció otra.</li>
+  </ul>
+</app-lesson>

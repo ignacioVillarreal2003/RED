@@ -1,0 +1,70 @@
+<app-lesson slug="fibra-optica-en-la-empresa">
+  <p class="big">Imagina un tubo de cartón de un kilómetro, forrado por dentro con espejo. En una punta, alguien enciende y apaga un puntero láser. En la otra se ven los destellos, casi tan nítidos como salieron. Una fibra es eso, del grosor de un cabello.</p>
+
+  <h2 id="porque">Qué compra una empresa cuando compra fibra</h2>
+  <p>La <app-term t="Fibra óptica">fibra óptica</app-term> cuesta más que el cobre y pide más cuidado. Se paga cuando se necesita alguna de estas cuatro cosas:</p>
+  <dl>
+    <dt>Distancia</dt><dd>La señal pierde muy poco. Una monomodo pierde unos 0.35 dB por kilómetro a 1310 nm. El cobre pierde hasta 22 dB en 100 metros.</dd>
+    <dt>Capacidad</dt><dd>Es el medio con más ancho de banda, y crece con solo cambiar los equipos de las puntas.</dd>
+    <dt>Inmunidad</dt><dd>La EMI y la RFI no la afectan. Puede pasar junto a un generador.</dd>
+    <dt>Aislamiento eléctrico</dt><dd>El vidrio no conduce. Una descarga en un edificio no viaja al otro por la fibra.</dd>
+  </dl>
+  <p>Para la sede de Halimah, las cuatro pesan. Los edificios están separados, hay maquinaria pesada y las tormentas eléctricas son frecuentes.</p>
+
+  <h2 id="tipos">Monomodo y multimodo</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th><app-term t="Fibra monomodo">Monomodo</app-term> (SMF)</th><th><app-term t="Fibra multimodo">Multimodo</app-term> (MMF)</th></tr></thead>
+    <tbody>
+      <tr><th>Núcleo</th><td>9 micras</td><td>50 o 62.5 micras</td></tr>
+      <tr><th>Revestimiento</th><td>125 micras</td><td>125 micras</td></tr>
+      <tr><th>Fuente de luz</th><td>Láser</td><td>LED, o un láser económico (VCSEL)</td></tr>
+      <tr><th>Caminos de la luz</th><td>Uno</td><td>Muchos, con ángulos distintos</td></tr>
+      <tr><th>Distancia</th><td>Decenas de kilómetros, y cientos con amplificadores</td><td>Hasta 550 metros</td></tr>
+      <tr><th>Se elige para</th><td>Edificios, ciudades, telefonía, televisión por cable</td><td>Redes locales y centros de datos</td></tr>
+    </tbody>
+  </table></div>
+  <p>Por fuera, el vidrio de las dos mide lo mismo: 125 micras. La diferencia está en el núcleo, que no se ve. Por eso la industria usa colores en la cubierta.</p>
+
+  <h2 id="dispersion">Dispersión: el límite de la multimodo</h2>
+  <p>La luz de un pulso entra en la multimodo con varios ángulos. Los rayos que rebotan más recorren más camino y llegan después. El pulso se estira. Es la <app-term t="Dispersión">dispersión</app-term>.</p>
+  <app-figure title="El pulso que se estira" hint="Compara las dos fibras a la misma distancia." note="Modelo simplificado a 10 Gbps. Los núcleos no están a escala."><lab-mode /></app-figure>
+  <p>Hay una consecuencia que suele pasarse por alto: <strong>más potencia no lo arregla</strong>. La luz llega de sobra, pero los pulsos están mezclados. Y cuanto más rápido se transmite, más juntos salen, así que la distancia máxima se acorta.</p>
+  <app-note kind="precision">Los «550 metros» de la multimodo son para 1 Gbps. A 10 Gbps, la misma fibra llega a 300 metros si es OM3 y a 400 si es OM4. Una OM1 antigua se queda en 33. Siempre hay que leer la distancia junto con la velocidad.</app-note>
+
+  <h2 id="alcance">Qué llega hasta dónde</h2>
+  <app-figure title="Elige para tu distancia" hint="Mueve la distancia y compara 1 con 10 Gbps." note="Alcances de los estándares del IEEE. La escala es logarítmica. Los fabricantes venden módulos que llegan más lejos."><lab-reach /></app-figure>
+  <p>¿Conviene instalar monomodo aunque alcance la multimodo? Muchas empresas ya lo hacen. El cable cuesta parecido y no hay que cambiarlo cuando suba la velocidad. Lo que sigue siendo más caro son los emisores, aunque la diferencia se achica cada año.</p>
+
+  <h2 id="usos">Cuatro lugares donde se usa</h2>
+  <dl>
+    <dt>Redes empresariales</dt><dd>El cableado troncal: une pisos, edificios y los equipos centrales. Es el foco de este curso.</dd>
+    <dt><app-term t="FTTH">Fibra hasta el hogar</app-term></dt><dd>Banda ancha siempre activa para casas y pequeñas empresas.</dd>
+    <dt>Larga distancia</dt><dd>Los proveedores unen ciudades y países.</dd>
+    <dt>Cables submarinos</dt><dd>Cruzan océanos a miles de metros de profundidad y llevan casi todo el tráfico entre continentes. Puedes ver los recorridos buscando «submarine cable map».</dd>
+  </dl>
+
+  <h2 id="comparacion">Fibra y cobre, lado a lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Aspecto</th><th>UTP</th><th>Fibra óptica</th></tr></thead>
+    <tbody>
+      <tr><th>Velocidad habitual en empresas</th><td>10 Mbps a 10 Gbps</td><td>10 Mbps a 10 Gbps, y 400 Gbps o más en centros de datos</td></tr>
+      <tr><th>Distancia por tramo</th><td>Hasta 100 m</td><td>Cientos de metros a 100 km</td></tr>
+      <tr><th>Inmunidad a EMI y RFI</th><td>Baja</td><td>Total</td></tr>
+      <tr><th>Riesgo eléctrico</th><td>Conduce descargas</td><td>No conduce</td></tr>
+      <tr><th>Costo de cable y conectores</th><td>Menor</td><td>Mayor</td></tr>
+      <tr><th>Habilidad para instalar</th><td>Menor</td><td>Mayor</td></tr>
+      <tr><th>Precauciones</th><td>Pocas</td><td>Luz invisible que puede dañar los ojos, y astillas de vidrio</td></tr>
+      <tr><th>Alimentar equipos</th><td>Sí, con PoE</td><td>No. El equipo necesita su propia energía</td></tr>
+    </tbody>
+  </table></div>
+  <p>La última fila explica por qué la fibra no reemplaza al cobre en el techo de una oficina. Una cámara o un punto de acceso necesitan datos y corriente, y el UTP trae las dos cosas.</p>
+  <p>Resultado: en casi todas las empresas, fibra en el troncal y entre edificios, cobre del switch al puesto y radio para lo que se mueve.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Se paga por distancia, capacidad, inmunidad y aislamiento eléctrico.</li>
+    <li>Monomodo: núcleo de 9 micras, láser, kilómetros. Multimodo: 50 o 62.5, hasta 550 m.</li>
+    <li>La dispersión limita a la multimodo, y la potencia no la corrige.</li>
+    <li>El alcance depende de la velocidad, no solo del cable.</li>
+  </ul>
+</app-lesson>

@@ -19,4 +19,11 @@ export const EXERCISES: Record<number, () => Promise<ExerciseSet>> = {
   15: () => import('./modulo-15').then(m => m.SET),
   16: () => import('./modulo-16').then(m => m.SET),
   17: () => import('./modulo-17').then(m => m.SET),
+  201: () => import('./modulo-201').then(m => m.SET),
+  202: () => import('./modulo-202').then(m => m.SET),
+  203: () => import('./modulo-203').then(m => m.SET),
+  204: () => import('./modulo-204').then(m => m.SET),
+  205: () => import('./modulo-205').then(m => m.SET),
+  206: () => import('./modulo-206').then(m => m.SET),
+  207: () => import('./modulo-207').then(m => m.SET),
 };

@@ -1,0 +1,61 @@
+<app-lesson slug="estandares-y-componentes-fisicos">
+  <p class="big">Halimah saca de una caja un cable hecho en Vietnam, lo mete en una placa taiwanesa y en un switch de California. Hace clic, se enciende una luz y funciona. Nadie de esas tres empresas habló con las otras.</p>
+
+  <h2 id="hardware">Un acuerdo hecho de metal y plástico</h2>
+  <p>Los protocolos de las capas superiores son programas. Los define el <app-term t="IETF">IETF</app-term>, y un error se corrige con una actualización. La capa física es distinta: son circuitos, cables y conectores. Un puerto un milímetro más angosto no se arregla con software.</p>
+  <app-figure title="Quién define cada capa" hint="Selecciona una capa."><app-anatomy [parts]="layers" [blocks]="true" label="Capas y quién las define" /></app-figure>
+  <p>Por eso sus estándares los escriben organizaciones de ingeniería eléctrica y de telecomunicaciones.</p>
+
+  <h2 id="quien">Quién escribe qué</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Organización</th><th>De qué se ocupa</th><th>Ejemplo que vas a encontrar</th></tr></thead>
+    <tbody>
+      <tr><th><app-term t="IEEE">IEEE</app-term></th><td>Cómo se comportan las señales de Ethernet y Wi-Fi</td><td>802.3 y 802.11</td></tr>
+      <tr><th><app-term t="ANSI">ANSI</app-term> y <app-term t="TIA">TIA</app-term></th><td>El cableado de los edificios: cables, distancias, conectores y pruebas</td><td><app-term t="ANSI/TIA-568">ANSI/TIA-568</app-term></td></tr>
+      <tr><th><app-term t="ISO">ISO</app-term></th><td>El equivalente internacional para cableado, y el modelo OSI</td><td>ISO/IEC 11801</td></tr>
+      <tr><th><app-term t="ITU">ITU</app-term></th><td>Telecomunicaciones entre países: fibra, DSL, uso del espectro</td><td>G.652, la fibra monomodo más común</td></tr>
+      <tr><th>FCC, ETSI y autoridades de cada país</th><td>Regulación: qué se puede emitir y con cuánta potencia</td><td>Los canales de Wi-Fi permitidos</td></tr>
+    </tbody>
+  </table></div>
+  <p>También hay organismos regionales de cableado, como CSA en Canadá, CENELEC en Europa y JSA en Japón. Adaptan las normas a las condiciones y los códigos de construcción de cada lugar.</p>
+  <app-note title="Dos normas para un mismo cable">El IEEE dice qué señal debe pasar por el cable para lograr 1 Gbps. La TIA dice cómo debe estar hecho e instalado un cable para que esa señal pase. Se completan: una red funciona cuando se cumplen las dos.</app-note>
+  <app-note kind="precision">En muchos materiales verás «EIA/TIA-568». La EIA dejó de existir en 2011 y la norma actual es ANSI/TIA-568. Es el mismo documento, en versiones posteriores.</app-note>
+
+  <h2 id="areas">Tres cosas que un estándar define</h2>
+  <dl>
+    <dt>Componentes físicos</dt><dd>El hardware: placas, puertos, conectores, materiales y diseño del cable. También el <app-term t="Diagrama de pines">diagrama de pines</app-term>, que dice qué señal va en cada contacto.</dd>
+    <dt>Codificación</dt><dd>Con qué patrón se escriben los bits.</dd>
+    <dt>Señalización</dt><dd>Qué fenómeno representa un 1 y cuál un 0.</dd>
+  </dl>
+  <p>Las dos últimas tienen su propia página: <a routerLink="/codificacion-y-senalizacion">Codificación y señalización</a>. Una comparación ayuda a separarlas. En el código Morse, la <em>codificación</em> es la tabla que dice que la A es punto y raya. La <em>señalización</em> es si ese punto es un tono, un destello o un clic.</p>
+
+  <h2 id="nombre">Leer el nombre de un estándar</h2>
+  <p>Los nombres de Ethernet parecen contraseñas, pero siguen un patrón. Una vez que lo ves, un catálogo de equipos se vuelve legible.</p>
+  <app-figure title="Descifra el nombre" hint="Elige un estándar y selecciona cada parte."><lab-norm /></app-figure>
+  <p>Halimah lo usa para comprar. Si el equipo dice 10GBASE-T, necesita cable de cobre Cat 6A. Si dice 10GBASE-LR, necesita fibra monomodo. La velocidad es la misma y no comparten ni el cable ni el conector.</p>
+
+  <h2 id="puertos">Reconocer los puertos de un router</h2>
+  <p>Un router de empresa reúne varios componentes físicos en su parte trasera. Cada uno tiene una forma distinta a propósito, para que cueste equivocarse.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Puerto</th><th>Forma</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><th>Ethernet</th><td>RJ-45</td><td>Unir una red local</td></tr>
+      <tr><th>SFP</th><td>Ranura metálica rectangular</td><td>Insertar un módulo de fibra o de cobre</td></tr>
+      <tr><th>Consola</th><td>RJ-45, casi siempre celeste, o USB</td><td>Administrar el equipo de cerca, sin red</td></tr>
+      <tr><th>Serial</th><td>Conector ancho de muchos pines</td><td>Enlaces antiguos con otra ciudad</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hay una trampa: el puerto de consola suele tener la misma forma que uno de red. Conectar allí el cable de la LAN no rompe nada, pero tampoco funciona. El color y la etiqueta son la pista.</p>
+
+  <h2 id="sin">Qué pasaría sin estándares</h2>
+  <p>Hasta los años ochenta era común que cada fabricante tuviera su propio cable y su conector. Cambiar de marca obligaba a recablear el edificio. Un estándar abierto trae tres ventajas: se puede comprar a cualquiera, los precios bajan y un cable instalado hoy servirá para equipos que aún no existen.</p>
+  <p>El precio es la lentitud. Un estándar nuevo tarda años en acordarse, y mientras tanto aparecen productos «compatibles con el borrador» que a veces no cumplen con la versión final.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Los estándares TCP/IP viven en software y los rige el IETF. Los de la capa física viven en hardware.</li>
+    <li>IEEE define la señal, TIA e ISO definen el cableado, y los reguladores limitan lo que se emite.</li>
+    <li>Un estándar físico cubre componentes, codificación y señalización.</li>
+    <li>En 1000BASE-T se leen la velocidad, el tipo de señal y el medio.</li>
+  </ul>
+</app-lesson>

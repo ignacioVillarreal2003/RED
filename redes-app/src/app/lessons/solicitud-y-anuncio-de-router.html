@@ -1,0 +1,36 @@
+<app-lesson slug="solicitud-y-anuncio-de-router">
+  <p class="big">Entras a un edificio que no conoces. Puedes preguntar «¿hay alguien de la administración?» o esperar a que pase y se presente. Un equipo IPv6 hace las dos cosas.</p>
+
+  <h2 id="dos-mensajes">Dos mensajes</h2>
+  <dl>
+    <dt>Solicitud de router (RS)</dt><dd>La envía un equipo a <code>ff02::2</code>, el grupo de todos los routers. Es <app-term t="Solicitud de router">una pregunta</app-term> sin datos: «¿Hay un router aquí?».</dd>
+    <dt>Anuncio de router (RA)</dt><dd>Lo envía el router a <code>ff02::1</code>, el grupo de todos los nodos. Explica cómo es la red y cómo conseguir una dirección.</dd>
+  </dl>
+  <p>Los dos son mensajes de ICMPv6. No hay un servidor aparte: el que contesta es el propio router.</p>
+  <app-figure title="PC1 llega a la red" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="PC1 envía una solicitud de router y R1 contesta con un anuncio para todos los nodos" /></app-figure>
+
+  <h2 id="espera">Por qué preguntar</h2>
+  <p>Un router Cisco repite el anuncio cada 200 segundos, más o menos. Quien acaba de llegar no tiene por qué esperar tanto.</p>
+  <app-figure title="Cuánto espera un equipo" hint="Mueve el momento en que se enciende PC1 y activa la solicitud." note="El intervalo real varía un poco al azar, para que varios routers no anuncien siempre a la vez."><lab-ra-wait /></app-figure>
+  <p>Los anuncios periódicos siguen haciendo falta. Sirven para renovar los plazos y para que todos se enteren de un cambio.</p>
+
+  <h2 id="contenido">Qué dice el anuncio</h2>
+  <app-figure title="Por dentro de un anuncio" hint="Selecciona cada parte."><app-anatomy label="Partes de un anuncio de router" [parts]="parts" /></app-figure>
+  <app-note title="Es una sugerencia">El anuncio propone y el sistema operativo decide. Dos equipos con distinto sistema, en la misma red, pueden terminar configurados de manera diferente.</app-note>
+
+  <h2 id="estado">Con estado y sin estado</h2>
+  <p>Piensa en lo que entrega un servidor DHCP de IPv4. La máscara, la puerta de enlace y el DNS son iguales para todos: no hace falta anotar a quién se le dijeron. Es información <strong>sin estado</strong>.</p>
+  <p>La dirección es distinta para cada uno, y el servidor tiene que llevar una lista para no repetirla. Eso es información <strong>con estado</strong>.</p>
+  <p>La idea de IPv6 es separar las dos cosas. El router anuncia lo que es igual para todos. Lo único que cambia, el final de la dirección, lo puede poner cada equipo. Si nadie reparte, no hay lista que llevar.</p>
+
+  <h2 id="activar">Cuándo anuncia un router</h2>
+  <p>Un router Cisco envía anuncios por sus interfaces Ethernet cuando se cumplen dos condiciones: tiene activado <code>ipv6 unicast-routing</code> y la interfaz tiene una dirección IPv6. Si tus equipos solo muestran una dirección fe80, empieza por revisar eso.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>RS: el equipo pregunta a ff02::2. RA: el router contesta a ff02::1.</li>
+    <li>El anuncio lleva el prefijo y los indicadores. Su dirección de origen es la puerta de enlace.</li>
+    <li>Sin estado significa que nadie anota qué recibió cada equipo.</li>
+    <li>Sin ipv6 unicast-routing no hay anuncios.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,42 @@
+<app-lesson slug="un-router-es-una-computadora">
+  <p class="big">No tiene pantalla, teclado ni ventanas. Por lo demás, un router es una computadora: procesador, memoria, almacenamiento y un sistema operativo. Solo que hace una cosa todo el día.</p>
+
+  <h2 id="adentro">Por dentro</h2>
+  <dl>
+    <dt>CPU</dt><dd>Ejecuta el sistema: inicia el equipo, calcula rutas y atiende la terminal.</dd>
+    <dt>Sistema operativo</dt><dd>El <app-term t="Cisco IOS">IOS</app-term> de Cisco. El mismo nombre reúne versiones para routers, switches y puntos de acceso. Por eso lo que aprendes en uno sirve en los demás.</dd>
+    <dt>RAM, ROM, flash y NVRAM</dt><dd>Cuatro memorias con tareas distintas, explicadas en <a routerLink="/las-cuatro-memorias">Las cuatro memorias</a>.</dd>
+  </dl>
+
+  <h2 id="diferencia">Por qué se ven tan distintos</h2>
+  <p>Un switch tiene muchos puertos iguales, porque une equipos. Un router tiene pocos, y a menudo de tipos distintos, porque une redes.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Switch de acceso</th><th>Router de sucursal</th></tr></thead>
+    <tbody>
+      <tr><th>Puertos</th><td>24 o 48 iguales</td><td>2 a 4, más ranuras</td></tr>
+      <tr><th>De fábrica</th><td>Todos encendidos</td><td>Todos apagados</td></tr>
+      <tr><th>Cada puerto</th><td>Pertenece a una VLAN</td><td>Tiene su dirección y su red</td></tr>
+      <tr><th>Interruptor</th><td>A menudo no tiene</td><td>Suele tener. Enchufarlo no alcanza</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="atras">La parte de atrás de un 4321</h2>
+  <p>El Cisco 4321 es un router para sucursales. Estas son sus conexiones:</p>
+  <app-figure title="¿Dónde va el cable?" hint="Lee cada tarea y elige la conexión."><lab-router-port /></app-figure>
+  <dl>
+    <dt>Interfaces LAN</dt><dd>GE 0/0/0 y GE 0/0/1, de 1 Gbps. La primera ofrece dos conectores, RJ-45 y SFP, y se usa uno por vez.</dd>
+    <dt><app-term t="NIM">Ranuras NIM</app-term></dt><dd>Reciben módulos: seriales, DSL, red móvil o puertos de switch. Así un mismo router sirve para sucursales muy distintas.</dd>
+    <dt>Puertos de administración</dt><dd>Consola RJ-45 y USB, auxiliar y una interfaz de gestión. No son para el tráfico de los usuarios.</dd>
+  </dl>
+  <h3>Leer el nombre de una interfaz</h3>
+  <p>En <code>GigabitEthernet0/0/1</code>, los números van de lo grande a lo pequeño: ranura 0, tarjeta 0, puerto 1. Un módulo en la primera ranura NIM se vería como <code>Serial0/1/0</code>. No hace falta adivinar: <code>show ip interface brief</code> da la lista.</p>
+  <app-note title="La velocidad del puerto no es la del router">El 4321 tiene puertos de 1 Gbps, y su capacidad de reenvío es de 50 Mbps, ampliable a 100 con una licencia. En un router, el dato que hay que mirar es cuántos datos puede procesar, no lo que dice el conector.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Un router tiene CPU, memorias y sistema operativo, como cualquier computadora.</li>
+    <li>Tiene pocos puertos porque une redes, no equipos.</li>
+    <li>Las ranuras permiten agregar otros tipos de conexión.</li>
+    <li>Sus interfaces empiezan apagadas.</li>
+  </ul>
+</app-lesson>

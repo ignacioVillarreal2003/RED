@@ -1,0 +1,41 @@
+<app-lesson slug="que-hace-un-router-con-un-paquete">
+  <p class="big">Un router no sabe quién eres ni qué estás mirando. Recibe un paquete, se hace unas pocas preguntas y lo suelta por otra puerta. Tarda millonésimas de segundo, y después se olvida.</p>
+
+  <h2 id="preguntas">Las preguntas, en orden</h2>
+  <p>PC1, en la oficina de la sede, envía un paquete a un servidor de Lagos. Llega a la interfaz G0/0/0 de R1:</p>
+  <ol>
+    <li>R1 revisa la trama y le quita el encabezado y el final. Queda el paquete.</li>
+    <li>Lee la dirección IP de destino y busca la mejor coincidencia en su tabla.</li>
+    <li>Pone el paquete en una trama nueva y la envía al siguiente salto.</li>
+  </ol>
+  <p>Ese es el resumen. Por dentro, cada paso puede salir mal, y lo que ocurre es distinto en cada caso:</p>
+  <app-figure title="Un paquete entra en R1" hint="Cambia la situación y mira en qué pregunta se detiene." note="Es el orden conceptual. En un equipo real, el hardware resuelve varias a la vez."><lab-forward /></app-figure>
+
+  <h2 id="tres-finales">Tres respuestas posibles de la tabla</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que encuentra</th><th>Qué hace</th><th>¿De quién es la MAC de destino?</th></tr></thead>
+    <tbody>
+      <tr><th>Una red conectada</th><td>Entrega directamente</td><td>Del equipo de destino</td></tr>
+      <tr><th>Una red remota</th><td>Entrega al siguiente salto</td><td>Del router vecino</td></tr>
+      <tr><th>Solo la predeterminada</th><td>Entrega al que quizá sepa más</td><td>Del router vecino</td></tr>
+      <tr><th>Nada</th><td>Descarta y avisa al emisor</td><td>No hay trama</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si coinciden varias, usa la más larga, es decir, la de <app-term t="Prefijo más largo">prefijo más largo</app-term>. Puedes practicar esa búsqueda en <a routerLink="/tabla-de-enrutamiento">La tabla de enrutamiento</a> y verla como un recorrido en <a routerLink="/el-arbol-de-los-prefijos">El árbol de los prefijos</a>.</p>
+
+  <h2 id="quien-avisa">Quién se entera cuando algo falla</h2>
+  <p>Cuando el problema es del paquete, el router lo descarta y envía un mensaje ICMP al emisor. En un ping se nota en quién contesta: si dice «Respuesta desde 10.69.1.1: red de destino inalcanzable», el que habla es ese router, y es el que no tiene la ruta.</p>
+  <p>Cuando el problema es de la trama, no avisa. Ni siquiera puede confiar en la dirección del emisor: el error pudo caer justo ahí.</p>
+  <app-note title="El silencio también informa">Muchas redes desactivan esos avisos o los limitan. Un «tiempo de espera agotado» quiere decir que no volvió nada. Pudo perderse la ida, la vuelta o solo el aviso.</app-note>
+
+  <h2 id="no-recuerda">No recuerda el paquete anterior</h2>
+  <p>Cada paquete se decide por separado, y cada router decide solo. Ninguno conoce el camino completo. Si la tabla cambia en medio de una descarga, los paquetes siguientes toman el camino nuevo y la descarga sigue.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Quita una trama, consulta la tabla y arma otra trama.</li>
+    <li>Una red conectada se entrega directamente; una remota, al siguiente salto.</li>
+    <li>Sin coincidencia ni ruta predeterminada, descarta y avisa.</li>
+    <li>Una trama dañada se descarta en silencio.</li>
+  </ul>
+</app-lesson>

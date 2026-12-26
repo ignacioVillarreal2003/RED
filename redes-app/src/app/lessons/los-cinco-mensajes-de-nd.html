@@ -1,0 +1,40 @@
+<app-lesson slug="los-cinco-mensajes-de-nd">
+  <p class="big">En IPv4, encontrar a un vecino, encontrar al router y corregir un camino son tareas de protocolos distintos. IPv6 las reunió en uno solo, que habla con cinco mensajes.</p>
+
+  <h2 id="cinco">Dos parejas y uno suelto</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Mensaje</th><th>Tipo</th><th>Va a</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><th>Solicitud de router, RS</th><td>133</td><td>ff02::2</td><td>Pedir un anuncio ahora</td></tr>
+      <tr><th>Anuncio de router, RA</th><td>134</td><td>ff02::1</td><td>Informar el prefijo y la salida</td></tr>
+      <tr><th><app-term t="Solicitud de vecino">Solicitud de vecino</app-term>, NS</th><td>135</td><td>Nodo solicitado</td><td>Preguntar por una MAC</td></tr>
+      <tr><th><app-term t="Anuncio de vecino">Anuncio de vecino</app-term>, NA</th><td>136</td><td>Quien preguntó</td><td>Contestar con la MAC</td></tr>
+      <tr><th><app-term t="Redirección ICMPv6">Redirección</app-term></th><td>137</td><td>Quien envió el paquete</td><td>Señalar un camino mejor</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los cinco son mensajes de ICMPv6. El primer par es entre equipos y routers, y lo viste en <a routerLink="/solicitud-y-anuncio-de-router">Solicitud y anuncio de router</a>. El segundo es entre dos equipos cualesquiera, y un router cuenta como uno más.</p>
+
+  <h2 id="practica">Elige el mensaje</h2>
+  <app-figure title="¿Qué mensaje corresponde?" hint="Lee la situación y toca el mensaje. Si te equivocas, lee qué dice el que elegiste."><lab-nd-five /></app-figure>
+
+  <h2 id="servicios">Los servicios que prestan</h2>
+  <dl>
+    <dt>Descubrir routers</dt><dd>RS y RA. De ahí salen el prefijo, la puerta de enlace y la configuración automática.</dd>
+    <dt>Resolver direcciones</dt><dd>NS y NA. De una dirección IPv6 a una MAC.</dd>
+    <dt>Redirigir</dt><dd>Un router avisa que otro equipo del mismo enlace es mejor próximo salto.</dd>
+    <dt>Comprobar que un vecino sigue ahí</dt><dd>NS y NA otra vez, ahora directamente entre los dos. ARP no tiene nada parecido.</dd>
+    <dt>Comprobar que una dirección está libre</dt><dd>Un NS por la dirección propia, antes de usarla.</dd>
+  </dl>
+  <app-note kind="precision" title="Más de tres servicios">Muchos resúmenes mencionan solo los tres primeros. El documento que define ND, el RFC 4861, incluye también los otros dos, y el detalle de las direcciones duplicadas está en el RFC 4862.</app-note>
+
+  <h2 id="bloquear">Por qué no se debe bloquear ICMPv6</h2>
+  <p>Algunos administradores bloquean ICMP en IPv4 «por seguridad», y la red sigue andando con molestias. En IPv6 eso la apaga. Sin estos mensajes, un equipo no encuentra a su router ni a sus vecinos.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>RS y RA: entre equipos y routers. NS y NA: entre vecinos. Redirección: un consejo del router.</li>
+    <li>Son mensajes de ICMPv6, tipos 133 a 137.</li>
+    <li>ND además vigila a los vecinos y detecta direcciones repetidas.</li>
+    <li>Bloquear todo ICMPv6 deja la red sin funcionar.</li>
+  </ul>
+</app-lesson>

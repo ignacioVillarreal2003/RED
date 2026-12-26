@@ -1,0 +1,62 @@
+<app-lesson slug="conectores-y-cables-de-fibra">
+  <p class="big">Halimah tiene el switch, el módulo y la fibra instalada. Le falta un cable de dos metros. En el catálogo hay cuarenta que cuestan lo mismo, y treinta y nueve no sirven.</p>
+
+  <h2 id="conectores">Cuatro conectores</h2>
+  <p>Un conector termina la fibra y la sostiene frente a otra, núcleo contra núcleo, con precisión de micras. Se diferencian en el tamaño y en la forma de trabarse. Lo óptico es igual en todos.</p>
+  <app-figure title="Reconocerlos por su forma" hint="Selecciona un conector."><lab-conn /></app-figure>
+  <p>No hay uno «mejor»: se usa el que tenga el equipo. En instalaciones nuevas, casi todo es <app-term t="LC">LC</app-term>, porque entran el doble en el mismo panel.</p>
+
+  <h2 id="dos">Dos fibras, o una con dos colores</h2>
+  <p>En una fibra, lo habitual es que la luz viaje en un solo sentido. Para hablar y escuchar a la vez, en dúplex completo, hacen falta dos. Por eso los cables de conexión suelen venir de a pares y los conectores, dobles.</p>
+  <p>La regla para conectarlos es que el emisor de un lado llegue al receptor del otro. Los cables dúplex ya vienen cruzados. Si un enlace nuevo no enciende, se intercambian los dos LC en una sola punta: es la primera prueba, y no cuesta nada.</p>
+  <p>Los estándares <strong>BX</strong>, como 100BASE-BX, usan una sola fibra. Cada sentido viaja con una longitud de onda distinta, por ejemplo 1310 nm de ida y 1490 nm de vuelta. Los módulos se compran en parejas complementarias: dos iguales no se entienden.</p>
+
+  <h2 id="sfp">El módulo SFP</h2>
+  <p>Los switches y routers no traen el láser soldado. Traen una ranura para un <app-term t="SFP">SFP</app-term>, un módulo del tamaño de un dedo que convierte entre electricidad y luz. Así, el mismo switch puede tener un puerto para 300 metros y otro para 10 kilómetros.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Módulo</th><th>Velocidad</th><th>Se ve en</th></tr></thead>
+    <tbody>
+      <tr><th>SFP</th><td>1 Gbps</td><td>Switches de acceso</td></tr>
+      <tr><th>SFP+</th><td>10 Gbps</td><td>Troncales y servidores</td></tr>
+      <tr><th>SFP28</th><td>25 Gbps</td><td>Servidores de centros de datos</td></tr>
+      <tr><th>QSFP+ y QSFP28</th><td>40 y 100 Gbps</td><td>Equipos centrales. Son más anchos</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los dos extremos deben coincidir en velocidad, longitud de onda y tipo de fibra. No tienen que ser de la misma marca, aunque algunos equipos rechazan módulos de otros fabricantes.</p>
+
+  <h2 id="colores">Leer los colores</h2>
+  <p>Un <app-term t="Cable de conexión">cable de conexión</app-term> se nombra por sus puntas y su fibra: «LC-SC monomodo, 2 metros». El color de la cubierta dice qué fibra lleva dentro.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Color de la cubierta</th><th>Fibra</th></tr></thead>
+    <tbody>
+      <tr><th>Amarillo</th><td>Monomodo</td></tr>
+      <tr><th>Naranja</th><td>Multimodo OM1 y OM2</td></tr>
+      <tr><th>Celeste verdoso (aqua)</th><td>Multimodo OM3 y OM4</td></tr>
+      <tr><th>Verde lima</th><td>Multimodo OM5</td></tr>
+    </tbody>
+  </table></div>
+  <p>El color del <em>conector</em> dice otra cosa: cómo está pulida la punta. Azul es un pulido recto y verde es uno en ángulo, llamado APC, común en la fibra que llega a los hogares. <strong>Azul y verde no se unen</strong>, porque las caras no apoyan y se pierde mucha luz.</p>
+  <app-note kind="precision">Los colores son una convención, y hay cables que no la siguen. Antes de confiar, lee lo que está impreso en la cubierta: OS2, OM3, OM4.</app-note>
+  <app-figure title="Elige el cable de conexión" hint="Lee la situación, arma el cable y comprueba."><lab-patch /></app-figure>
+
+  <h2 id="cuidado">Tratarlos bien</h2>
+  <ul>
+    <li><strong>Con tapa siempre que no se usen.</strong> Un núcleo monomodo mide 9 micras. Un grano de polvo puede medir más.</li>
+    <li><strong>Limpiar antes de conectar.</strong> También los nuevos, con un limpiador para fibra. Nunca con la ropa ni con el dedo.</li>
+    <li><strong>Curvas amplias.</strong> En una muy cerrada, la luz se escapa del núcleo.</li>
+    <li><strong>No mirar la punta.</strong> La luz es infrarroja: no se ve, y puede dañar la retina.</li>
+  </ul>
+
+  <h2 id="lectura">Preguntarle al equipo cuánta luz recibe</h2>
+  <p>Muchos módulos miden su propia luz. Halimah revisa un enlace que no levanta:</p>
+  <app-code title="Consola de S1" lang="consola" [code]="optica" />
+  <p>Emite a −5.6 dBm, que es normal para un LX. Recibe −31, y ese módulo necesita al menos −19. Su lado funciona, y la luz del otro casi no llega. Quedan pocas causas: un conector sucio, las dos fibras invertidas, una curva cerrada o el equipo remoto apagado. Todo sin moverse de la silla.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>ST gira, SC es cuadrado y se empuja, LC es pequeño y tiene pestaña.</li>
+    <li>Lo común son dos fibras. BX usa una sola con dos longitudes de onda.</li>
+    <li>El SFP define velocidad, distancia y tipo de fibra.</li>
+    <li>Amarillo es monomodo. Naranja y celeste verdoso, multimodo.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,33 @@
+<app-lesson slug="la-direccion-de-enlace-local">
+  <p class="big">Conecta dos computadoras con un cable, sin router, sin servidor y sin configurar nada. En IPv6 ya pueden hablar. Cada una nace con una dirección que vale solo en ese cable.</p>
+
+  <h2 id="siempre">Siempre está</h2>
+  <p>Toda interfaz con IPv6 tiene una dirección de enlace local, o LLA. El equipo la crea solo, sin preguntarle a ningún servidor. La global es opcional; esta no.</p>
+  <p>Un <strong>enlace</strong> es lo que en IPv4 llamabas red o subred: los equipos que se alcanzan sin pasar por un router. La dirección vale ahí adentro y en ningún otro lugar.</p>
+  <app-figure title="Hasta dónde llega" hint="Elige un destino. Después quítale a PC1 su dirección global y prueba otra vez."><lab-link-reach /></app-figure>
+
+  <h2 id="para-que">Para qué sirve</h2>
+  <ul>
+    <li><strong>Hablar con el router.</strong> La puerta de enlace de un equipo suele ser la dirección fe80 del router. Está en el mismo cable, así que alcanza.</li>
+    <li><strong>Entre routers.</strong> OSPF y otros protocolos se envían los mensajes desde la dirección de enlace local, y anotan la del vecino como siguiente salto.</li>
+    <li><strong>Empezar.</strong> Un equipo necesita una dirección para pedir su dirección. Usa esta.</li>
+  </ul>
+  <app-note kind="precision" title="El router mira también el origen">No reenvía un paquete si el destino es de enlace local, y tampoco si lo es el origen. Tiene sentido: aunque llegara, la respuesta no podría volver.</app-note>
+
+  <h2 id="repetidas">Pueden repetirse</h2>
+  <p>Tiene que ser única en su enlace, nada más. Un router puede usar <code>fe80::1</code> en todas sus interfaces, porque cada una es un enlace distinto.</p>
+  <p>Eso trae una pregunta que en IPv4 no existía. Si tu portátil está conectada por cable y por Wi-Fi, y escribes <code>ping fe80::1</code>, ¿a cuál de los dos te refieres? Hay que decirlo:</p>
+  <app-code title="El 12 es el número de la interfaz en este equipo" lang="consola" [code]="zona" />
+  <p>Lo que sigue al signo <code>%</code> es el <app-term t="Identificador de zona">identificador de zona</app-term>. Solo tiene sentido dentro de tu equipo: el de otra persona será distinto, aunque estén en la misma red. En Linux y macOS se usa el nombre de la interfaz, como <code>fe80::1%eth0</code>.</p>
+
+  <h2 id="diez-bits">Diez bits, y después ceros</h2>
+  <p>El rango es <code>fe80::/10</code>. Diez bits fijos permiten, en teoría, que el primer grupo vaya de fe80 a febf. Pero la norma pide que los 54 bits siguientes sean cero. En la práctica todas empiezan con <code>fe80::</code> y su prefijo real es /64.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Toda interfaz con IPv6 tiene una dirección fe80, creada por el propio equipo.</li>
+    <li>Ningún router la deja salir de su enlace, ni como origen ni como destino.</li>
+    <li>Se usa como puerta de enlace y entre routers.</li>
+    <li>Puede repetirse en enlaces distintos, y por eso a veces hay que indicar la interfaz.</li>
+  </ul>
+</app-lesson>

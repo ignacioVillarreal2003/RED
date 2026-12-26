@@ -1,0 +1,63 @@
+<app-lesson slug="tipos-de-cable-de-cobre">
+  <p class="big">En el depósito de la sede hay tres rollos: uno gris y flexible, otro más grueso con una malla que asoma y otro negro y rígido. Los tres son de cobre. Elegir mal significa volver a abrir el techo.</p>
+
+  <h2 id="corte">Los tres, cortados al medio</h2>
+  <app-figure title="Corte transversal" hint="Elige un cable y selecciona sus capas." note="Las proporciones están ajustadas para que se distingan las capas."><lab-cross-cut /></app-figure>
+
+  <h2 id="utp">UTP: sin blindaje</h2>
+  <p>El par trenzado sin blindaje, <app-term t="UTP">UTP</app-term>, es el medio de red más usado. Une equipos finales con switches y routers mediante conectores <app-term t="RJ-45">RJ-45</app-term>. Es fino, flexible y tolera bien una instalación común.</p>
+  <p>No lleva metal que lo proteja, así que toda su defensa está en el trenzado. En una oficina alcanza de sobra. La página siguiente, <a routerLink="/cableado-utp-por-dentro">Cableado UTP por dentro</a>, explica por qué.</p>
+
+  <h2 id="stp">STP: el mismo cable con armadura</h2>
+  <p>El par trenzado blindado, <app-term t="STP">STP</app-term>, suma láminas o mallas de metal. El trenzado combate la diafonía y el blindaje combate la EMI y la RFI. A cambio es más caro, más grueso y más difícil de terminar.</p>
+  <p>Hay varias combinaciones, y el nombre completo las describe. La letra antes de la barra es el blindaje general; la de después, el de cada par.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Nombre</th><th>Alrededor de todo</th><th>Alrededor de cada par</th></tr></thead>
+    <tbody>
+      <tr><th>U/UTP</th><td>Nada</td><td>Nada. Es el UTP común</td></tr>
+      <tr><th>F/UTP</th><td>Lámina</td><td>Nada</td></tr>
+      <tr><th>U/FTP</th><td>Nada</td><td>Lámina</td></tr>
+      <tr><th>S/FTP</th><td>Malla</td><td>Lámina. Es el más protegido, y el que muestra la figura</td></tr>
+    </tbody>
+  </table></div>
+  <h3>El blindaje necesita tierra</h3>
+  <p>El metal capta la interferencia. Si tiene una <app-term t="Conexión a tierra">conexión a tierra</app-term>, esa energía se va por ahí. Si no la tiene, queda en el blindaje, que actúa como una antena pegada a los hilos que debía proteger. Por eso todo el camino debe ser blindado: el cable, los conectores, el panel y el equipo.</p>
+  <app-note kind="precision">Un cable STP mal conectado a tierra puede ser peor que un UTP. Si no se va a hacer la instalación completa, conviene UTP bien instalado o directamente fibra.</app-note>
+
+  <h2 id="coaxial">Coaxial: dos conductores, un eje</h2>
+  <p>El <app-term t="Cable coaxial">cable coaxial</app-term> tiene un conductor central y una malla que lo rodea. Los dos comparten el eje, y de ahí viene el nombre. La malla cierra el circuito y a la vez bloquea la interferencia.</p>
+  <p>Los switches y el UTP lo sacaron de las redes locales. Sigue en dos lugares donde ningún otro cobre lo reemplaza:</p>
+  <dl>
+    <dt>Antenas</dt><dd>Lleva la energía de radio entre el equipo y la antena de un enlace inalámbrico.</dd>
+    <dt>Internet por cable</dt><dd>El proveedor llega con fibra hasta el barrio, y el coaxial recorre el tramo final hasta la casa.</dd>
+  </dl>
+  <h3>Tres conectores</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Conector</th><th>Cómo se une</th><th>Dónde lo verás</th></tr></thead>
+    <tbody>
+      <tr><th>Tipo <app-term t="Conector F">F</app-term></th><td>Rosca. El propio conductor del cable es el contacto</td><td>Televisores y módems de cable</td></tr>
+      <tr><th>Tipo <app-term t="Conector N">N</app-term></th><td>Rosca grande, con junta contra el agua</td><td>Antenas exteriores y equipos de radio</td></tr>
+      <tr><th><app-term t="BNC">BNC</app-term></th><td>Empujar y girar un cuarto de vuelta</td><td>Video profesional e instrumentos</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="elegir">Cuál llevaría Halimah a cada lugar</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lugar</th><th>Elección</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><th>Oficinas del primer piso</th><td>UTP</td><td>Poca interferencia y muchos puestos: importan el costo y la rapidez</td></tr>
+      <tr><th>Taller con soldadoras, a 40 m</th><td>STP con tierra, o fibra</td><td>Los arcos eléctricos generan mucha interferencia</td></tr>
+      <tr><th>Antena que apunta a la torre de perforación</th><td>Coaxial con conector N</td><td>Es energía de radio, y el conector está a la intemperie</td></tr>
+      <tr><th>Edificio de al lado, a 240 m</th><td>Ninguno de los tres</td><td>Supera los 100 m y une dos instalaciones eléctricas: va fibra</td></tr>
+    </tbody>
+  </table></div>
+  <p>El recorrido por el coaxial de una casa está en <a routerLink="/cable-coaxial">Cable coaxial</a>, y puedes desarmar los cables en tres dimensiones en <a routerLink="/cables-en-tres-dimensiones">Cables en tres dimensiones</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>UTP se defiende con el trenzado. Es barato, simple y el más usado.</li>
+    <li>STP agrega blindaje, que solo sirve con conexión a tierra.</li>
+    <li>El coaxial usa su malla como segundo conductor y como escudo.</li>
+    <li>El entorno y la distancia deciden antes que el precio.</li>
+  </ul>
+</app-lesson>

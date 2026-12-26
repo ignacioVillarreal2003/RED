@@ -1,0 +1,53 @@
+<app-lesson slug="gigabit-sobre-cobre">
+  <p class="big">El Cat 5e se diseñó para señales de 100 MHz. Gigabit pasa mil millones de bits por segundo por él. No hay magia: hay cuatro pares, cinco niveles y mucha resta.</p>
+
+  <h2 id="techo">Cuánto cabe en un canal</h2>
+  <p>En 1948, Claude Shannon demostró que todo canal tiene una capacidad máxima. Depende de dos cosas: la gama de frecuencias que deja pasar y la <app-term t="Relación señal a ruido">relación señal a ruido</app-term>.</p>
+  <p class="formula">capacidad = frecuencia × log₂(1 + señal ÷ ruido)</p>
+  <p>Con 100 MHz y una señal mil veces más potente que el ruido, que son 30 dB:</p>
+  <p class="formula">100 000 000 × log₂(1001) ≈ 997 Mbps por cada par</p>
+  <p>Es un techo teórico, imposible de alcanzar del todo. Sirve para dos conclusiones. Con cuatro pares, 1 Gbps entra con holgura. Y mejorar la relación señal a ruido ayuda poco: duplicar la potencia agrega apenas un bit por ciclo. Conviene más ampliar la frecuencia, y eso es lo que hace cada categoría nueva.</p>
+
+  <h2 id="receta">La receta de 1000BASE-T</h2>
+  <ol>
+    <li><strong>Repartir.</strong> Los 1000 Mbps se dividen entre los cuatro pares: 250 cada uno.</li>
+    <li><strong>Usar cinco niveles.</strong> Cada <app-term t="Símbolo">símbolo</app-term> transporta 2 bits. Cuatro niveles alcanzarían; el quinto da combinaciones de sobra para corregir errores.</li>
+    <li><strong>Mantener el ritmo.</strong> 250 Mbps ÷ 2 bits son 125 millones de símbolos por segundo, los mismos que usaba 100BASE-TX. Por eso el cable aguanta.</li>
+    <li><strong>Hablar y escuchar por el mismo par.</strong> Los cuatro pares llevan señal en los dos sentidos a la vez.</li>
+  </ol>
+  <p class="formula">4 pares × 125 millones de símbolos × 2 bits = 1000 Mbps en cada sentido</p>
+  <h3>Oír al otro mientras se grita</h3>
+  <p>¿Cómo se escucha una señal débil en el mismo par por el que se está transmitiendo fuerte? Restando. Cada placa sabe exactamente qué envió, así que descuenta su propia voz de lo que mide. Lo mismo hace con los ecos que rebotan en los conectores y con la diafonía que provocan sus otros tres pares.</p>
+  <p>Eso explica por qué gigabit es sensible a una mala terminación. Un conector flojo cambia los ecos, y la resta deja de ser exacta.</p>
+
+  <h2 id="acuerdo">El acuerdo antes de la luz</h2>
+  <p>Los puertos no adivinan la velocidad: la negocian.</p>
+  <app-figure title="Qué pasa al enchufar un cable" hint="Avanza por las etapas."><app-sequence [actors]="actors" [msgs]="msgs" alt="Negociación entre una PC y un switch" /></app-figure>
+  <h3>Cuando solo uno negocia</h3>
+  <p>Alguien fija a mano un extremo en «100 Mbps, dúplex completo» y deja el otro en automático. El automático detecta la velocidad por la forma de la señal, pero no puede saber el dúplex. La norma le ordena suponer lo peor: medio dúplex.</p>
+  <p>El enlace enciende y los pings pasan. Con tráfico, un lado transmite cuando quiere y el otro cree que hay choques. Aparecen <app-term t="Colisión">colisiones</app-term> tardías y todo se vuelve lento.</p>
+  <app-note title="Regla">Los dos extremos en automático, o los dos fijos con los mismos valores. Nunca uno y uno. En 1000BASE-T la negociación es obligatoria, así que el automático es la única opción sensata.</app-note>
+
+  <h2 id="contadores">Lo que cuenta la interfaz</h2>
+  <p>La capa física no avisa que tiene problemas. Los deja anotados en contadores:</p>
+  <app-code title="Consola de S1" lang="consola" [code]="cont" />
+  <p>El enlace está activo y a la velocidad correcta. Sin embargo, 1284 tramas llegaron con bits cambiados. El <app-term t="CRC">CRC</app-term> es la prueba. Cada una se descartó, y TCP tuvo que pedirla otra vez.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que ves</th><th>Suele indicar</th></tr></thead>
+    <tbody>
+      <tr><th>CRC que aumenta</th><td>Cable dañado, mala terminación, interferencia o conector de fibra sucio</td></tr>
+      <tr><th>Colisiones tardías</th><td>Un lado en dúplex completo y el otro en medio</td></tr>
+      <tr><th>Muchos <code>interface resets</code></th><td>Un enlace que cae y vuelve: ficha floja o cable al límite</td></tr>
+      <tr><th>Velocidad menor a la esperada</th><td>Un par cortado, o un extremo fijado a mano</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un número alto no dice mucho por sí solo: pudo acumularse hace un año. Se borran los contadores, se espera y se vuelve a mirar. Lo que importa es si crece.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La capacidad de un canal depende de la frecuencia y de la relación señal a ruido.</li>
+    <li>Gigabit usa los cuatro pares en los dos sentidos, con cinco niveles.</li>
+    <li>Negociación en los dos extremos o en ninguno.</li>
+    <li>Un enlace activo con errores de CRC tiene un problema físico.</li>
+  </ul>
+</app-lesson>

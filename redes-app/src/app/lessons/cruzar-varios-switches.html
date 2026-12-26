@@ -1,0 +1,23 @@
+<app-lesson slug="cruzar-varios-switches">
+  <p class="big">Tres tramas iguales salen al mismo tiempo. Cambia una sola cosa: cuánto lee cada switch antes de reenviar. Mira cómo una espera mínima se repite en cada paso.</p>
+
+  <h2 id="escena">La misma trama, tres métodos</h2>
+  <app-figure title="La misma trama, tres métodos" hint="Cambia el tamaño y la cantidad de switches. Cada barra es un enlace. El círculo se colorea mientras el switch espera." note="Todos los enlaces son de 1 Gbps. Unos microsegundos se muestran en siete segundos."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Pagar una vez o pagar en cada switch</h2>
+  <p>Poner una trama en el cable lleva un tiempo que depende de su tamaño. Con almacenar y reenviar, ese tiempo se paga completo en cada enlace. Con corte se paga una vez, más una pequeña espera por switch.</p>
+  <p class="formula">almacenar: (switches + 1) × trama<br>corte: trama + switches × espera</p>
+  <p>La ventaja es real y la escala, minúscula. Una persona no nota la diferencia entre 13 y 73 millonésimas de segundo. Un programa que consulta la memoria de otro servidor un millón de veces, sí. Los detalles están en <a routerLink="/guardar-la-trama-o-dejarla-pasar">Guardar la trama o dejarla pasar</a>.</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">No cuenta el viaje de la señal, unos 0.5 µs cada 100 metros, ni el tiempo que tarda cada switch en consultar su tabla. Supone salidas siempre libres. Si una está ocupada, la trama se guarda con cualquier método.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Almacenar y reenviar repite la espera en cada switch.</li>
+    <li>El corte casi no suma, pero propaga las tramas dañadas.</li>
+    <li>Cuanto más larga la trama y más switches, mayor la diferencia.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,54 @@
+<app-lesson slug="casos-los-planos-de-la-sede">
+  <p class="big">Primera semana de Halimah con la red a su cargo. Le entregaron unos planos, una lista de quejas y un presupuesto. En cada caso, intenta decidir antes de leer la respuesta.</p>
+
+  <h2 id="plano">Caso 1: el plano que mentía</h2>
+  <p>Todo el tráfico entre S1 y S2 va lento. Según el plano, los une un enlace Gigabit. Halimah lo compara con lo que dice el propio switch:</p>
+  <app-code title="Lo que dice el papel" lang="txt" [code]="plano" />
+  <app-code title="Lo que dice la red" lang="consola" [code]="vecinos" />
+  <p>Hay dos diferencias, y una es peor que la otra.</p>
+  <ul>
+    <li><strong>S2 está en Fas 0/24.</strong> Es un puerto de 100 Mbps. Alguien movió el cable, quizá para probar algo, y no lo devolvió. Esa es la lentitud.</li>
+    <li><strong>Existe un S9 que nadie documentó.</strong> Es un modelo muy antiguo, colgado de Fas 0/11. Puede ser de alguien a quien le faltaban enchufes. También puede ser algo que nadie autorizó.</li>
+  </ul>
+  <p><strong>Qué hace.</strong> Mueve el cable a Gi0/2 en S1 y a Gi0/1 en S2, en un horario sin uso. Después sigue el cable de Fas 0/11 hasta encontrar a S9. Y corrige el plano ese mismo día, con fecha.</p>
+  <app-note title="Lo que CDP no muestra">Solo aparecen los equipos que hablan <app-term t="CDP">CDP</app-term>: casi siempre, los de Cisco. Un switch barato de escritorio no se anuncia. Lo delatan varias direcciones MAC en un mismo puerto, como en el caso 3.</app-note>
+
+  <h2 id="wan">Caso 2: dónde poner dos enlaces</h2>
+  <p>La empresa tiene seis sitios: la sede central y cinco sucursales, en Lagos, Abuya, Kano, Warri y Enugu. Hoy es una estrella de 5 enlaces. Un proveedor ofrece una malla completa. El presupuesto alcanza para 2 enlaces más.</p>
+  <p><strong>La malla completa.</strong> Con 6 sitios son 6 × 5 ÷ 2 = 15 enlaces. Faltarían 10, no 2. Descartada.</p>
+  <p><strong>Los datos.</strong> Antes de elegir, Halimah pide el tráfico entre sucursales y pregunta cuánto cuesta una hora sin red en cada una:</p>
+  <app-code title="Mediciones" lang="txt" [code]="trafico" />
+  <p>Entre Lagos y Warri van 310 de 355 GB: el 87 %. Hoy todo eso cruza dos veces el router de la sede, una para entrar y otra para salir. El primer enlace es ese.</p>
+  <p>El segundo no sale de la tabla. Abuya casi no intercambia datos, pero atiende pacientes, y no puede quedarse aislada. Necesita un segundo camino, y se une con Kano, que es la más cercana.</p>
+  <p><strong>Resultado.</strong> Una malla parcial de 7 enlaces. Un enlace se eligió por volumen y el otro por riesgo. Un promedio no habría mostrado el segundo.</p>
+
+  <h2 id="aula">Caso 3: la caja debajo de la mesa</h2>
+  <p>En el aula 1, la red funciona por la mañana y se arrastra cuando llegan todos los alumnos. En S3, el puerto de esa mesa muestra esto:</p>
+  <app-code title="Puerto Fa0/5 de S3" lang="consola" [code]="mac" />
+  <ul>
+    <li>Cuatro direcciones MAC en un solo puerto: del otro lado hay algo que reparte la conexión.</li>
+    <li>Semidúplex negociado: ese algo no sabe trabajar de otra manera. Un switch sí sabría.</li>
+    <li>Muchas colisiones y ninguna tardía: el método funciona como debe. No hay nada roto.</li>
+  </ul>
+  <p><strong>Diagnóstico.</strong> Es un hub. Las cuatro portátiles compiten por un único medio de 100 Mbps. Con una sola encendida no se nota. Con las cuatro, sí.</p>
+  <p><strong>Solución.</strong> Reemplazarlo por un switch, usando los mismos cables. No hay que configurar nada, salvo comprobar que Fa0/5 pase a dúplex completo. Además, mejora la privacidad: con el hub, cada portátil recibía las tramas de las otras tres.</p>
+  <app-note title="El dato que evita un error">Con colisiones tardías, el diagnóstico sería otro: una discrepancia de dúplex. Cambiar el equipo no la arreglaría.</app-note>
+
+  <h2 id="sala">Caso 4: cuarenta y cinco portátiles y una antena</h2>
+  <p>La sala grande tiene un solo punto de acceso. En las videollamadas de todo el personal, la imagen se congela. La señal es excelente en todos los asientos. Alguien propone un punto de acceso más potente.</p>
+  <p>Halimah mide cuánto entrega el canal en total. Con dos portátiles, 240 Mbps. Con cuarenta y cinco, 130. Cada videollamada necesita 4.</p>
+  <p class="formula">130 Mbps ÷ 45 = 2.9 Mbps por portátil</p>
+  <p><strong>Por qué baja el total.</strong> Son los mismos equipos y la misma señal. Lo que aumentó son los sorteos que coinciden y las esperas. Es <app-term t="CSMA/CA">CSMA/CA</app-term> con demasiados participantes.</p>
+  <p><strong>Más potencia no ayuda.</strong> La señal ya era buena. Un punto de acceso más fuerte llega más lejos y suma todavía más equipos al mismo canal.</p>
+  <p><strong>Solución.</strong> Tres puntos de acceso en canales distintos de 5 GHz, con potencia moderada. Quedan 15 portátiles por canal. En la prueba, cada canal entrega 200 Mbps:</p>
+  <p class="formula">200 Mbps ÷ 15 = 13 Mbps por portátil</p>
+  <p>Y la computadora que proyecta, que no se mueve nunca, va por cable. Es una menos que compite.</p>
+
+  <h2 id="patron">Lo que se repite</h2>
+  <ul>
+    <li>Contrasta el plano con lo que informan los equipos. Si difieren, la red tiene razón.</li>
+    <li>Un enlace nuevo se justifica por volumen o por riesgo. Son dos preguntas distintas.</li>
+    <li>Si algo empeora con la cantidad de usuarios y no con la distancia, busca un medio compartido.</li>
+    <li>En los medios compartidos, la solución es compartir entre menos. No gritar más fuerte.</li>
+  </ul>
+</app-lesson>

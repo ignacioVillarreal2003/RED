@@ -1,0 +1,43 @@
+<app-lesson slug="comprobar-ipv6-en-un-router">
+  <p class="big">Configuraste las direcciones. Ahora hay que mirar qué entendió el router. Tres comandos alcanzan, y en cada uno hay un detalle que no estaba en IPv4.</p>
+
+  <h2 id="dos-comandos">Dos salidas para leer</h2>
+  <app-figure title="Pregúntale a la salida" hint="Contesta tocando la parte que corresponde."><lab-six-read /></app-figure>
+
+  <h2 id="brief">show ipv6 interface brief</h2>
+  <p>Muestra, por cada interfaz, su estado y todas sus direcciones. La primera es siempre la de enlace local. Entre corchetes va el estado de la capa 1 y el de la capa 2: los mismos datos que en IPv4 ocupan las columnas Status y Protocol.</p>
+  <p>Si no escribiste ninguna dirección de enlace local, la verás con <code>FF:FE</code>. Los routers Cisco la calculan con EUI-64. Una interfaz serie no tiene MAC, así que toma prestada la de una interfaz Ethernet. Por eso dos interfaces pueden mostrar la misma, y está bien: son enlaces distintos.</p>
+
+  <h2 id="route">show ipv6 route</h2>
+  <p>Las letras significan lo mismo que en <a routerLink="/leer-show-ip-route">show ip route</a>. Hay tres novedades:</p>
+  <ul>
+    <li><strong>La L lleva /128.</strong> Es una dirección sola, como el /32 de IPv4.</li>
+    <li><strong>No aparecen las fe80.</strong> No se enrutan, así que no tienen lugar en la tabla. Sí pueden aparecer después de «via», como siguiente salto.</li>
+    <li><strong>Hay una línea <code>FF00::/8</code> hacia Null0.</strong> Null0 es una interfaz que descarta. Dice que el router no reenvía multidifusión si nadie lo configuró para eso.</li>
+  </ul>
+  <p>Este comando muestra solo IPv6. Las rutas de IPv4 están en otra tabla, y una puede funcionar mientras la otra está vacía.</p>
+
+  <h2 id="grupos">Una interfaz en detalle</h2>
+  <app-code title="Lo que el resumen no cuenta" lang="consola" [code]="una" />
+  <p>La lista final son los grupos en los que está la interfaz. Es la mejor prueba de que el router se comporta como tal: si falta <code>FF02::2</code>, no se ejecutó <code>ipv6 unicast-routing</code>. El último grupo sale de su propia dirección, como verás en la próxima página.</p>
+
+  <h2 id="ping">ping, con una pregunta de más</h2>
+  <p>A una dirección global se le hace ping como siempre. Con una de enlace local, el router pregunta por qué interfaz salir, porque la misma dirección puede existir en varias:</p>
+  <app-code title="El nombre de la interfaz va completo" lang="consola" [code]="ping" />
+
+  <h2 id="orden">En qué orden mirar</h2>
+  <ol>
+    <li><code>show ipv6 interface brief</code>: ¿la interfaz está [up/up] y tiene la dirección correcta?</li>
+    <li><code>show ipv6 interface</code>: ¿está en FF02::2?</li>
+    <li><code>show ipv6 route</code>: ¿figura la red, con C y con L?</li>
+    <li><code>ping</code> a un vecino, y después a algo lejano.</li>
+  </ol>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Cada interfaz muestra su dirección fe80 y después las globales.</li>
+    <li>Las fe80 no están en la tabla de rutas.</li>
+    <li>El grupo FF02::2 indica que el router enruta IPv6.</li>
+    <li>Un ping a fe80 necesita la interfaz de salida.</li>
+  </ul>
+</app-lesson>

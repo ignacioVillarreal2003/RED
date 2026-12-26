@@ -1,0 +1,59 @@
+<app-lesson slug="cuando-el-arranque-se-detiene">
+  <p class="big">Alguien se fue de la empresa con la contraseña de R9. O una actualización dejó al router sin sistema. En los dos casos la solución está en el arranque, en un número de cuatro cifras que casi nadie mira.</p>
+
+  <h2 id="registro">El registro de configuración</h2>
+  <p>El <app-term t="Registro de configuración">registro de configuración</app-term> es un número de 16 bits guardado aparte de <code>startup-config</code>. Le dice al programa de arranque qué hacer.</p>
+  <app-code title="Dónde se ve" lang="consola" [code]="ver" />
+  <div class="tw"><table>
+    <thead><tr><th>Valor</th><th>Qué hace al arrancar</th></tr></thead>
+    <tbody>
+      <tr><th class="num">0x2102</th><td>Lo normal: carga el sistema de la flash y lee la NVRAM</td></tr>
+      <tr><th class="num">0x2142</th><td>Carga el sistema e ignora la configuración guardada</td></tr>
+      <tr><th class="num">0x2100</th><td>Se queda en ROMMON</td></tr>
+    </tbody>
+  </table></div>
+  <p>Entre 0x2102 y 0x2142 cambia un solo bit, el 6, contando desde cero. El 4 hexadecimal es 0100, y ese 1 significa «no leas la NVRAM». Los últimos cuatro bits eligen de dónde sale el sistema.</p>
+
+  <h2 id="clave">Entrar sin la contraseña</h2>
+  <p>La contraseña está en <code>startup-config</code>. Si el router arranca sin leerla, no la pide. El procedimiento exige estar al lado del equipo.</p>
+  <ol>
+    <li>Conecta la consola, apaga y enciende. Durante los primeros segundos envía la señal Break desde el programa de terminal. Quedas en ROMMON.</li>
+    <li>Cambia el registro y reinicia:</li>
+  </ol>
+  <app-code title="En ROMMON" lang="consola" [code]="rommon" />
+  <ol start="3">
+    <li>El router arranca vacío. Entra en modo privilegiado, recupera la configuración y cambia solo la contraseña:</li>
+  </ol>
+  <app-code title="Recuperar R9" lang="consola" [code]="clave" />
+  <p>Hay tres trampas en esos pasos:</p>
+  <ul>
+    <li>Es <code>copy startup-config running-config</code>. Al revés guardarías la configuración vacía sobre la buena.</li>
+    <li>Las interfaces quedan apagadas, porque así estaban antes de la copia. Hay que activarlas de a una.</li>
+    <li>Si no devuelves el registro a 0x2102, el próximo arranque volverá a ignorar la configuración.</li>
+  </ul>
+  <app-note title="Funciona para cualquiera">Quien puede tocar el router puede tomarlo. No es un defecto: sin esto, una clave olvidada inutilizaría el equipo. La defensa es una puerta con llave. Existe la orden <code>no service password-recovery</code>, que impide el procedimiento, a cambio de perder la configuración si olvidas la clave.</app-note>
+
+  <h2 id="sistema">Cambiar el sistema sin quedarse sin él</h2>
+  <app-code title="Una actualización prudente" lang="consola" [code]="sistema" />
+  <p>Cada línea evita un problema conocido:</p>
+  <ul>
+    <li><strong>show flash:</strong> comprueba que haya lugar. No borres la imagen actual para hacerlo, salvo que no quede otra opción.</li>
+    <li><strong>verify /md5</strong> compara la huella con la que publica el fabricante. Una copia incompleta se detecta aquí, y no a las tres de la mañana.</li>
+    <li><strong>boot system</strong>, dos veces. El router prueba en orden: si la nueva falla, carga la anterior.</li>
+  </ul>
+
+  <h2 id="tftp">Por qué se usa TFTP</h2>
+  <p><app-term t="TFTP">TFTP</app-term> es tan simple que cabe en la ROM. Ese es su mérito.</p>
+  <app-figure title="Una copia por TFTP" hint="Avanza mensaje por mensaje."><app-sequence [actors]="actors" [msgs]="msgs" alt="Transferencia de un archivo por TFTP, un bloque y una confirmación por vez" /></app-figure>
+  <p>También es su límite. Con una confirmación por bloque, el tiempo de ida y vuelta manda. Una imagen de 480 MB en bloques de 512 bytes son 937 500 idas y vueltas:</p>
+  <p class="formula">937 500 × 0.040 s = 37 500 s, más de 10 horas</p>
+  <p>Eso es con 40 ms hasta la sede. En la misma red, con 0.5 ms, son unos 8 minutos. Los sistemas actuales negocian bloques más grandes. Aun así, para copiar a distancia conviene SCP o HTTPS, que además cifran.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>0x2102 es normal. 0x2142 ignora la configuración guardada.</li>
+    <li>Recuperar una clave exige acceso físico, y termina devolviendo el registro.</li>
+    <li>Nunca reemplaces la única imagen que funciona.</li>
+    <li>TFTP no cifra, no autentica y sufre con la distancia.</li>
+  </ul>
+</app-lesson>

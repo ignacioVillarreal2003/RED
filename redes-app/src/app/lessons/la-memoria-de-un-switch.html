@@ -1,0 +1,36 @@
+<app-lesson slug="la-memoria-de-un-switch">
+  <p class="big">En el supermercado, una persona con un problema en la caja detiene a toda la fila. No importa que las otras cajas estén vacías. A un switch puede pasarle lo mismo.</p>
+
+  <h2 id="por-que">Por qué hace falta memoria</h2>
+  <p>Si dos tramas quieren salir por el mismo puerto a la vez, una espera. El lugar donde espera es un <app-term t="Búfer">búfer</app-term>. También hace falta cuando un puerto recibe más rápido de lo que el otro puede enviar.</p>
+
+  <h2 id="organizar">Dos maneras de organizarla</h2>
+  <app-figure title="La fila y la sala de espera" hint="Las cinco tramas ya entraron. Alarga la ocupación de la salida A y mira qué pasa con las que van a B y a C." note="Cada columna es un turno, el tiempo de enviar una trama. Las casillas rayadas son la salida A, ocupada por tráfico de otro puerto."><lab-head-line /></app-figure>
+  <dl>
+    <dt><app-term t="Memoria por puerto">Memoria por puerto</app-term></dt><dd>Cada puerto tiene su cola, y las tramas salen en orden. Si la primera no puede avanzar, detiene a las demás, aunque vayan a puertos libres. Se conoce como <app-term t="Bloqueo de cabeza de línea">bloqueo de cabeza de línea</app-term>.</dd>
+    <dt><app-term t="Memoria compartida">Memoria compartida</app-term></dt><dd>Todas las tramas van a un espacio común, y cada una queda anotada en la lista de su salida. Nadie espera por una salida ajena. Además, un puerto muy cargado puede usar la memoria que los otros no necesitan.</dd>
+  </dl>
+  <p>Hay una sutileza: con memoria compartida, las tramas no se copian de una cola a otra. Se guardan una vez y solo cambia de lista la nota que dice dónde están.</p>
+
+  <h2 id="asimetrica">De 10 a 1</h2>
+  <p>Un servidor está conectado a 10 Gbps y una computadora, a 1 Gbps. El servidor envía de golpe 1 MB. ¿Cuánta memoria hace falta para no perder nada?</p>
+  <ol>
+    <li>A 10 Gbps, 1 MB entra en 0.8 ms.</li>
+    <li>En 0.8 ms, a 1 Gbps, salen 0.1 MB.</li>
+    <li>Los 0.9 MB restantes tienen que caber en el switch.</li>
+  </ol>
+  <p class="formula">memoria = ráfaga × (1 − salida ÷ entrada)</p>
+  <p>Este reparto desigual de velocidades se llama <app-term t="Conmutación asimétrica">conmutación asimétrica</app-term>, y es lo normal en cualquier empresa. Con memoria por puerto, esos 0.9 MB tendrían que estar reservados justo ahí. Con memoria compartida, el puerto los toma del espacio común.</p>
+
+  <h2 id="llena">Cuando se llena</h2>
+  <p>Las tramas nuevas se descartan. El switch no avisa a nadie: TCP nota la falta y reduce la velocidad. En el contador del puerto aparece como <code>output drops</code>. Unos pocos son normales. Si crecen todo el día, la salida es demasiado lenta para lo que se le pide.</p>
+  <app-note title="Más memoria no es la solución">Un búfer absorbe ráfagas. Si el exceso es constante, se llena igual, solo que más tarde, y mientras tanto agrega demora a todos. Pruébalo en <a routerLink="/la-matriz-de-un-switch">La matriz de un switch</a>.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Las tramas esperan si la salida está ocupada o es más lenta.</li>
+    <li>Con una cola por puerto, la primera puede detener a todas.</li>
+    <li>La memoria compartida se reparte según la necesidad.</li>
+    <li>Un búfer sirve para ráfagas, no para un exceso permanente.</li>
+  </ul>
+</app-lesson>

@@ -1,0 +1,46 @@
+<app-lesson slug="tres-maneras-de-obtener-una-direccion">
+  <p class="big">El anuncio del router no trae una dirección. Trae instrucciones para conseguirla. Tres indicadores, activados o no, deciden todo lo demás.</p>
+
+  <h2 id="indicadores">Tres indicadores</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Indicador</th><th>Qué le dice al equipo</th><th>Valor de fábrica en Cisco</th></tr></thead>
+    <tbody>
+      <tr><th>A, autónomo</th><td>Arma tu dirección con este prefijo</td><td>Activado</td></tr>
+      <tr><th>O, otra configuración</th><td>Pide por DHCPv6 los demás datos</td><td>Desactivado</td></tr>
+      <tr><th>M, administrada</th><td>Pide por DHCPv6 tu dirección</td><td>Desactivado</td></tr>
+    </tbody>
+  </table></div>
+  <app-figure title="Lo que obtiene el equipo" hint="Prueba los tres métodos y después las combinaciones raras. ¿Qué pasa con A y M a la vez?"><lab-ra-flags /></app-figure>
+
+  <h2 id="metodos">Los tres métodos</h2>
+  <dl>
+    <dt>1. Solo SLAAC</dt><dd>El equipo usa el prefijo anunciado y pone el resto. Se llama <app-term t="SLAAC">configuración automática sin estado</app-term>. No hay ningún servidor.</dd>
+    <dt>2. SLAAC y DHCPv6 sin estado</dt><dd>La dirección se arma igual. Un <app-term t="DHCPv6 sin estado">servidor DHCPv6</app-term> agrega datos comunes, como el DNS y el nombre del dominio. No entrega direcciones.</dd>
+    <dt>3. DHCPv6 con estado</dt><dd>Un <app-term t="DHCPv6 con estado">servidor</app-term> entrega la dirección y anota a quién. Es lo más parecido al DHCP de IPv4.</dd>
+  </dl>
+  <app-code title="Método 2, en la interfaz de los equipos" lang="consola" [code]="dos" />
+  <app-code title="Método 3, en la misma interfaz" lang="consola" [code]="tres" />
+  <app-note kind="precision" title="El método 3 necesita dos órdenes">Activar M no apaga A. Si solo escribes la primera, muchos equipos obtienen dos direcciones: la del servidor y otra armada por su cuenta. La segunda orden les pide que no armen ninguna.</app-note>
+
+  <h2 id="gateway">La puerta de enlace llega siempre igual</h2>
+  <p>En los tres métodos sale del anuncio. DHCPv6 no tiene un campo para ella, ni con estado ni sin estado. Un servidor DHCPv6 perfecto, en una red donde el router no se anuncia, deja a los equipos con dirección y sin salida.</p>
+
+  <h2 id="elegir">Cuál elegir</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Situación</th><th>Método</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><th>Una casa o una red de invitados</th><td>1</td><td>Nada que mantener</td></tr>
+      <tr><th>Una empresa con dominio y DNS propios</th><td>1 con DNS en el anuncio, o 2</td><td>Los datos comunes llegan a todos</td></tr>
+      <tr><th>Hay que saber quién tenía cada dirección</th><td>3</td><td>El servidor guarda la lista</td></tr>
+    </tbody>
+  </table></div>
+  <app-note title="Los teléfonos cambian la respuesta">Android no pide su dirección a un servidor DHCPv6 común: sus autores decidieron no incluir esa función. En una red que use solo el método 3, esos teléfonos se quedan sin dirección global. Antes de elegirlo, piensa quién se va a conectar.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>A: arma tu dirección. O: pide otros datos. M: pide tu dirección.</li>
+    <li>SLAAC no lleva registro. DHCPv6 con estado, sí.</li>
+    <li>DHCPv6 sin estado reparte DNS y dominio, no direcciones.</li>
+    <li>La puerta de enlace viene siempre del anuncio.</li>
+  </ul>
+</app-lesson>

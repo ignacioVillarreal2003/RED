@@ -1,0 +1,36 @@
+<app-lesson slug="acordar-velocidad-y-duplex">
+  <p class="big">Enchufas un cable y, en un par de segundos, dos equipos que nunca se vieron acuerdan cómo hablar. Casi siempre sale bien. Cuando sale mal, la luz enciende igual.</p>
+
+  <h2 id="negociacion">El acuerdo</h2>
+  <p>Cada extremo anuncia qué velocidades y qué modos admite. Los dos aplican la misma lista de preferencias: primero la mayor velocidad en común, y dentro de ella, <app-term t="Dúplex completo">dúplex completo</app-term>. No hace falta discutir. Con los mismos datos y la misma regla, los dos llegan al mismo resultado.</p>
+  <app-figure title="Qué acuerdan los dos extremos" hint="Empieza con los dos en automático. Después fija solo uno en dúplex completo."><lab-nego /></app-figure>
+
+  <h2 id="un-lado">El problema de fijar un solo lado</h2>
+  <p>Un puerto fijo deja de anunciar. El otro, en automático, se queda sin respuesta. La velocidad la deduce de la forma de la señal. El dúplex no se puede deducir, y la norma indica qué hacer: usar <app-term t="Semidúplex">semidúplex</app-term>.</p>
+  <p>Si el extremo fijo estaba en completo, hay una <app-term t="Discrepancia de dúplex">discrepancia</app-term>. Uno envía cuando quiere y el otro lo interpreta como colisiones. Qué contadores lo delatan está en <a routerLink="/vlan-stp-y-duplex" fragment="duplex">VLAN, STP y dúplex</a>.</p>
+  <p class="formula">fijar un lado = desconfigurar el otro</p>
+
+  <h2 id="practica">Qué conviene hacer</h2>
+  <ul>
+    <li><strong>Los dos en automático.</strong> Es lo que viene de fábrica y lo recomendable hoy.</li>
+    <li><strong>Los dos fijos, con los mismos valores.</strong> Solo si un equipo antiguo no negocia bien. Déjalo anotado en la descripción del puerto.</li>
+    <li><strong>Nunca uno de cada.</strong></li>
+  </ul>
+  <app-note kind="precision" title="«Fija siempre dúplex completo»">Muchos manuales lo recomiendan. Era un buen consejo a fines de los noventa, cuando la negociación entre marcas fallaba. En 1 Gbps sobre cobre la negociación es obligatoria, porque también sirve para decidir cuál de los dos extremos marca el ritmo. Desactivarla allí causa más problemas de los que evita.</app-note>
+
+  <h2 id="mdix">El tercer acuerdo: los hilos</h2>
+  <p><app-term t="Auto-MDIX">Auto-MDIX</app-term> resuelve si el cable es directo o cruzado. Es independiente del dúplex, pero no del todo: en los switches Cisco necesita que la velocidad y el dúplex estén en automático para funcionar bien.</p>
+  <app-code title="Dejar un puerto como de fábrica" lang="consola" [code]="auto" />
+  <p>En los switches Cisco viene activado desde la versión 12.2(18)SE del sistema. Aun así, conviene saber qué cable corresponde: alguien pudo desactivarlo. Las reglas están en <a routerLink="/directos-cruzados-y-de-consola">Directos, cruzados y de consola</a>.</p>
+
+  <h2 id="gigabit">Los puertos Gigabit</h2>
+  <p>Un puerto 10/100/1000 trabaja a 1000 solo en dúplex completo. Si el otro extremo es de 100 Mbps, baja a 100, y ahí sí existe el semidúplex. Por eso un puerto moderno también puede terminar con una discrepancia.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Gana la mayor velocidad en común, en dúplex completo.</li>
+    <li>Un automático frente a un fijo elige semidúplex.</li>
+    <li>La luz encendida no prueba que coincidan.</li>
+    <li>Los dos en automático, salvo un motivo escrito.</li>
+  </ul>
+</app-lesson>

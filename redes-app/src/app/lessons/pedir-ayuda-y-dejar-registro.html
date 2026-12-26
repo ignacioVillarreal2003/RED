@@ -1,0 +1,44 @@
+<app-lesson slug="pedir-ayuda-y-dejar-registro">
+  <p class="big">Pedir ayuda no es rendirse. Rendirse es llamar diciendo «no anda». Pedir ayuda es entregar un problema a medio resolver.</p>
+
+  <h2 id="fuentes">Dónde buscar</h2>
+  <dl>
+    <dt>La documentación</dt><dd>La tuya primero: planos, configuraciones, casos anteriores. Después, la del fabricante.</dd>
+    <dt>Las preguntas frecuentes y las notas de versión</dt><dd>Si es un error conocido, ya está escrito. Busca con el modelo y la versión exactos.</dd>
+    <dt>Los foros</dt><dd>Copia el mensaje de error entre comillas. Mira la fecha de la respuesta, y no pegues comandos que no entiendes.</dd>
+    <dt>Los colegas</dt><dd>Explicarle el problema a otra persona obliga a ordenarlo. A veces la respuesta aparece a mitad de la explicación.</dd>
+  </dl>
+  <app-note title="Antes de publicar una configuración">Quita contraseñas, claves, direcciones públicas y el nombre de la empresa. Las contraseñas cifradas con <em>service password-encryption</em> también: se descifran en un segundo.</app-note>
+
+  <h2 id="reporte">Un reporte completo</h2>
+  <app-figure title="Lo que evita cada dato" hint="Agrega datos de a uno. Abajo quedan las preguntas que todavía te van a hacer."><lab-report /></app-figure>
+  <p>Si ya habías llamado, agrega el número de informe, la fecha y quién atendió. Y quédate cerca del equipo: van a pedirte que mires una luz o que ejecutes algo.</p>
+
+  <h2 id="niveles">Quién atiende del otro lado</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Nivel</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td>Recibe el caso, reúne los datos y resuelve lo conocido con una guía</td></tr>
+      <tr><th>2</th><td>Investiga lo que no está en la guía. Se conecta al equipo o envía a alguien</td></tr>
+      <tr><th>3</th><td>Conoce el producto por dentro. Puede hablar con quienes lo fabrican</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pasar un caso al nivel siguiente se llama <app-term t="Escalamiento">escalamiento</app-term>. Funciona si la información viaja con él. Si no, el nivel 2 vuelve a preguntar todo.</p>
+  <p>El canal también se elige. El correo sirve para lo que puede esperar. Con una sucursal detenida, se llama por teléfono.</p>
+
+  <h2 id="informe">Del informe a la orden de trabajo</h2>
+  <p>El <app-term t="Informe de incidente">informe de incidente</app-term> acompaña al caso de principio a fin. Cada persona que lo toca anota qué hizo. Si hay que ir al lugar, esa información se convierte en una <app-term t="Orden de trabajo">orden de trabajo</app-term>:</p>
+  <app-code title="Una orden de trabajo" lang="txt" [code]="orden" />
+  <p>La línea «Llevar» vale un segundo viaje. Al cerrar el caso, la solución se copia a la <app-term t="Base de conocimientos">base de conocimientos</app-term>, donde la encontrará quien tenga el mismo problema dentro de un año.</p>
+
+  <h2 id="remoto">Cuando toman el control de tu equipo</h2>
+  <p>El soporte puede pedir ver tu pantalla. Es normal, con tres condiciones: que <strong>tú</strong> hayas iniciado el contacto, por un número que ya conocías; que puedas ver todo lo que hacen; y que cierres el programa al terminar. Nadie de un soporte legítimo te llama sin aviso para pedirte acceso o una contraseña.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Busca con el mensaje exacto, el modelo y la versión.</li>
+    <li>Síntoma, alcance, hora, equipo, pruebas y cambios.</li>
+    <li>Anota fecha, número de informe, quién atendió y qué sigue.</li>
+    <li>El caso se cierra cuando la solución queda escrita.</li>
+  </ul>
+</app-lesson>

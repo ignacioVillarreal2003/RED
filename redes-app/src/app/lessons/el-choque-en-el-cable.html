@@ -1,0 +1,23 @@
+<app-lesson slug="el-choque-en-el-cable">
+  <p class="big">Lanzas una piedra a un lago desde una orilla. Alguien lanza otra desde la contraria. Las olas se cruzan, pero tú no lo sabrás hasta que la suya llegue a tus pies.</p>
+
+  <h2 id="escena">Dos señales en un cable</h2>
+  <app-figure title="Dos señales en un cable" hint="Cambia el largo, la trama y la velocidad. Mira qué ocurre primero: que A termine o que le llegue la noticia." note="Arriba, el cable en este instante. Abajo, la misma historia completa: la distancia va de izquierda a derecha y el tiempo, hacia abajo."><app-viz [def]="viz" /></app-figure>
+
+  <h2 id="experimentos">Experimentos</h2>
+  <p>Piensa primero qué va a pasar. Pruébalo arriba y después abre la explicación.</p>
+  <app-tries [items]="tries" />
+
+  <h2 id="explicacion">Cómo leer el dibujo de abajo</h2>
+  <p>Cada banda es una trama. Se inclina porque la señal necesita tiempo para avanzar: un cable más largo da una pendiente más tendida. El alto de la banda es lo que dura la transmisión.</p>
+  <p>El punto rojo marca dónde y cuándo se encuentran. Desde ahí, la señal de B sigue hacia A. Todo depende de si llega mientras la banda azul todavía está saliendo de A.</p>
+  <p class="formula">duración de la trama ≥ 2 × largo del cable ÷ velocidad de la señal</p>
+  <app-note kind="precision" title="Qué simplifica este modelo">Supone que B empieza justo antes de que le llegue la señal, que es casi el peor caso. No incluye repetidores, la demora de las placas ni la señal de atasco. En la realidad, al detectar el choque los equipos dejan de enviar datos.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Escuchar antes de hablar no evita el choque: la señal ajena puede estar en camino.</li>
+    <li>El que empezó primero es el último en enterarse.</li>
+    <li>La trama más corta debe durar más que la ida y vuelta.</li>
+  </ul>
+</app-lesson>

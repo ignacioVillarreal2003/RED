@@ -1,0 +1,46 @@
+<app-lesson slug="topologia-fisica-y-logica">
+  <p class="big">Una ciudad tiene un plano de calles y un mapa del metro. El del metro miente con las distancias y dibuja curvas donde hay rectas. Aun así, es el que usas para saber dónde bajarte.</p>
+
+  <h2 id="dos-preguntas">Dos preguntas distintas</h2>
+  <p>Una topología es la disposición de los equipos de una red y de las conexiones entre ellos. La misma red se puede dibujar de dos maneras, porque hay dos preguntas que responder:</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Topología física</th><th>Topología lógica</th></tr></thead>
+    <tbody>
+      <tr><th>Responde</th><td>¿Dónde está y con qué cable se une?</td><td>¿Por dónde viajan las tramas y qué red es cada parte?</td></tr>
+      <tr><th>Muestra</th><td>Edificio, sala, rack, estante, tipo y recorrido de los cables</td><td>Interfaces, direcciones IP, redes y límites entre ellas</td></tr>
+      <tr><th>La usas para</th><td>Ir a cambiar un equipo, tender un cable, planear energía</td><td>Diagnosticar, asignar direcciones, aplicar seguridad</td></tr>
+      <tr><th>Cambia cuando</th><td>Se mueve algo de lugar</td><td>Se modifica la configuración</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="misma-red">La misma red, dos dibujos</h2>
+  <p>Esta es la sede que administra Halimah: un router, cinco switches, tres servidores, la oficina de TI y tres aulas. Cambia de diagrama y sigue a un equipo con la vista.</p>
+  <app-figure title="La sede, por lugares y por redes" hint="Cambia entre físico y lógico. Selecciona un equipo para ver qué dice de él cada diagrama."><lab-two-maps /></app-figure>
+  <p>Mira a S3, S4 y S5. En el físico están juntos, en el mismo rack. En el lógico no tienen nada que ver: son tres redes separadas, y para ir de una a otra hay que pasar por R1. Al revés, S2 y la PC de TI están en salas distintas y pertenecen a la misma red.</p>
+  <app-note title="La regla que sale de ahí">Estar cerca no significa estar en la misma red. Y estar en la misma red no significa estar cerca.</app-note>
+
+  <h2 id="que-ve">Qué ve la capa de enlace</h2>
+  <p>La capa de enlace trabaja sobre la topología lógica. No sabe si el cable mide dos metros o cincuenta, ni en qué estante está el switch. Sabe si del otro lado hay un solo equipo o muchos, y con eso resuelve dos cosas:</p>
+  <ul>
+    <li><strong>El tipo de trama.</strong> Un enlace entre dos routers puede usar un formato muy simple. Una red con muchos equipos necesita direcciones.</li>
+    <li><strong>El control de acceso.</strong> Si el medio se comparte, hacen falta reglas para no hablar a la vez.</li>
+  </ul>
+  <h3>Pueden no coincidir</h3>
+  <p>Una red con un hub es el mejor ejemplo. Su forma física es una estrella, con un cable por equipo. Su comportamiento lógico es el de un bus: lo que envía uno les llega a todos. Con solo mirar los cables no te enterarías.</p>
+  <p>Pasa también con las <app-term t="VLAN">VLAN</app-term>. Dos PC enchufadas en puertos vecinos del mismo switch pueden estar en redes distintas, y no verse. El plano físico muestra un switch; el lógico, dos.</p>
+
+  <h2 id="dibujar">Qué anotar en cada uno</h2>
+  <dl>
+    <dt>En el físico</dt><dd>Sala, rack y estante de cada equipo. Tipo y longitud de cada cable. Qué toma de pared llega a qué puerto. Modelo y número de serie, o una referencia al inventario.</dd>
+    <dt>En el lógico</dt><dd>Nombre de cada equipo. Interfaz de cada extremo. Dirección de cada red, con su prefijo. VLAN. Dónde está el firewall.</dd>
+  </dl>
+  <p>El nombre del equipo es el puente entre los dos. Si en un diagrama se llama «S3» y en el otro «Switch aulas», quien esté de guardia a las tres de la mañana tendrá que adivinar.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>La topología física dice dónde está cada cosa. La lógica, cómo circulan los datos.</li>
+    <li>La capa de enlace trabaja sobre la lógica.</li>
+    <li>Una red puede ser estrella por fuera y bus por dentro.</li>
+    <li>Los nombres deben ser idénticos en los dos diagramas.</li>
+  </ul>
+</app-lesson>

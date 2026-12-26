@@ -1,0 +1,50 @@
+<app-lesson slug="cableado-utp-por-dentro">
+  <p class="big">El UTP no tiene ninguna pared contra la interferencia. Aun así lleva 10 Gbps pegado a otros veinte cables iguales. No bloquea el ruido: hace que se anule solo.</p>
+
+  <h2 id="cancelacion">Cancelación: dos campos que se restan</h2>
+  <p>Una corriente crea un campo magnético circular alrededor de su hilo. En un par, la corriente que va por un hilo vuelve por el otro. Los dos campos son iguales y giran en sentido contrario. Si los hilos están juntos, se anulan casi por completo. Es la <app-term t="Cancelación">cancelación</app-term>.</p>
+  <app-figure title="El campo que sale de un par" hint="Compara un hilo solo con el par. Después separa los hilos." note="Hilos rectos vistos de punta: el punto indica corriente que sale de la pantalla, y la cruz, que entra. Cuanto más tenue la flecha, más débil el campo."><lab-field /></app-figure>
+  <p>El efecto vale en los dos sentidos. Un par que no emite campo tampoco lo capta: el ruido externo entra por igual en los dos hilos, y el receptor, que solo mide la diferencia entre ellos, no lo ve.</p>
+
+  <h2 id="vueltas">Por qué trenzar, y por qué distinto</h2>
+  <p>Si los hilos solo fueran juntos, uno quedaría siempre un poco más cerca de la fuente de ruido. Al trenzarlos se turnan. En una vuelta completa, los dos pasaron el mismo tiempo de cada lado.</p>
+  <p>Queda un problema. Si dos pares vecinos giraran al mismo ritmo, el mismo hilo de uno tocaría siempre al mismo hilo del otro, y el turno no serviría. Por eso <strong>cada par tiene una cantidad distinta de vueltas por metro</strong>. Si abres un cable, lo ves a simple vista: el par naranja suele ir menos trenzado que el azul.</p>
+  <p>Puedes medir el efecto, vuelta por vuelta, en <a routerLink="/el-par-que-se-turna">El par que se turna</a>.</p>
+  <app-note title="La consecuencia práctica">El trenzado no es un adorno que se pueda deshacer para trabajar más cómodo. Cada centímetro destrenzado en la punta es un centímetro de cable sin protección.</app-note>
+
+  <h2 id="normas">Quién certifica qué</h2>
+  <p>La norma <app-term t="ANSI/TIA-568">ANSI/TIA-568</app-term> define los tipos de cable, las longitudes, los conectores, la <app-term t="Terminación">terminación</app-term> y los métodos de prueba. El IEEE define qué señales de Ethernet viajan por él. El encuentro entre las dos cosas son las categorías.</p>
+  <app-figure title="De la voz a los 40 Gbps" hint="Selecciona una categoría."><app-timeline [items]="cats" label="Categorías de cable" /></app-figure>
+  <app-note kind="precision" title="¿Y la categoría 7?">Se vende mucho, y la TIA nunca la reconoció. Es una clase de la norma internacional ISO/IEC 11801, pensada para conectores distintos del RJ-45. Un «Cat 7» con fichas RJ-45 comunes suele rendir como un Cat 6A blindado. Para comprar con garantía, busca Cat 6A certificado.</app-note>
+  <p>La categoría es del conjunto. Un cable Cat 6A con una toma Cat 5e es un enlace Cat 5e. La relación entre categoría, frecuencia y distancia está en <a routerLink="/categorias-y-presupuestos">Categorías y presupuestos</a>.</p>
+
+  <h2 id="conector">El conector y la toma</h2>
+  <p>El RJ-45 del cable es la parte macho: se engarza en la punta y sus ocho cuchillas atraviesan el aislamiento de cada hilo. La toma es la parte hembra: está en el equipo, en la pared o en un panel de conexiones.</p>
+  <p>Las tomas suelen tener impreso el código de colores de las dos normas, A y B, una al lado de la otra. Es una ayuda y también una trampa: basta con seguir la fila equivocada en una sola punta para armar un cable cruzado.</p>
+
+  <h2 id="terminacion">Una buena punta y una mala</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Qué mirar</th><th>Bien terminado</th><th>Mal terminado</th></tr></thead>
+    <tbody>
+      <tr><th>Cubierta</th><td>Entra en el conector y queda apretada por la pinza</td><td>Termina antes, y los hilos quedan a la vista</td></tr>
+      <tr><th>Trenzado</th><td>Se deshace solo lo necesario, 13 mm como máximo</td><td>Varios centímetros de hilos paralelos</td></tr>
+      <tr><th>Hilos</th><td>Los ocho llegan al fondo, en orden</td><td>Alguno queda corto o cruzado con su vecino</td></tr>
+      <tr><th>Consecuencia</th><td>Mantiene su categoría</td><td>Diafonía, errores que van y vienen, o un enlace a 100 Mbps</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una mala terminación no siempre impide que el enlace encienda, y eso la hace peligrosa. Funciona en la prueba y falla con tráfico.</p>
+  <h3>Tres pruebas, tres respuestas</h3>
+  <dl>
+    <dt>Probador de continuidad</dt><dd>Responde si cada hilo llega a su contacto. Cuesta poco y no dice nada sobre la calidad.</dd>
+    <dt>Verificador</dt><dd>Agrega la longitud y la distancia hasta un corte.</dd>
+    <dt>Certificador</dt><dd>Mide atenuación, diafonía y rebotes en toda la frecuencia, y dice si el enlace cumple una categoría. Es lo que se exige al recibir una obra.</dd>
+  </dl>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Los campos de los dos hilos de un par son opuestos y se cancelan.</li>
+    <li>El trenzado iguala la exposición, y cada par usa un ritmo distinto.</li>
+    <li>Cat 5e es el mínimo actual; Cat 6, lo recomendado; Cat 6A, para 10 Gbps a 100 m.</li>
+    <li>La mayoría de los problemas está en las puntas.</li>
+  </ul>
+</app-lesson>

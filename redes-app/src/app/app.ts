@@ -1,7 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { LESSONS, tone } from './data/curriculum';
+import { LESSONS, courseOf, tone } from './data/curriculum';
 import { Search } from './ui/search';
 
 @Component({
@@ -15,13 +15,16 @@ import { Search } from './ui/search';
         <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="open() ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'" /></svg>
         <span class="sr">{{ open() ? 'Cerrar índice' : 'Abrir índice' }}</span>
       </button>}
-      <a class="brand" routerLink="/"><img src="favicon.svg" width="26" height="26" alt=""><span>Redes<span class="lg">, desde el bit</span></span></a>
+      <a class="brand" routerLink="/"><img src="favicon.svg" width="26" height="26" alt=""><span>RED</span></a>
       <button class="find" type="button" (click)="search().show()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4 4" /></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
-      <a class="gl" routerLink="/glosario" routerLinkActive="on" ariaCurrentWhenActive="page">Glosario</a>
+      <a class="gl lb" routerLink="/cursos" routerLinkActive="on" ariaCurrentWhenActive="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6" /></svg><span>Cursos</span></a>
+      <a class="gl lb" routerLink="/laboratorios" routerLinkActive="on" ariaCurrentWhenActive="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v6l-5 8a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2l-5-8V4M7.5 15h9" /></svg><span>Laboratorios</span></a>
+      <a class="gl lb" routerLink="/glosario" routerLinkActive="on" ariaCurrentWhenActive="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v18H7.5A2.5 2.5 0 0 1 5 18.5zM5 18.5A2.5 2.5 0 0 1 7.5 16H19M9 7h6" /></svg><span>Glosario</span></a>
       <button class="ib" type="button" (click)="flip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16" /></svg><span class="sr">Cambiar entre tema claro y oscuro</span></button>
     </header>
     <div class="shell" [class.home]="!current()">
       @if (current(); as m) {<nav class="side" id="indice" [attr.aria-label]="m.title" [class.open]="open()">
+        <a class="cu" [routerLink]="'/cursos/' + course().slug">{{ course().title }}</a>
         <p class="mt">{{ m.title }}</p>
         <ol>
           @for (l of m.lessons; track l.slug) {
@@ -30,6 +33,7 @@ import { Search } from './ui/search';
             <li><a [routerLink]="'/' + l.slug" routerLinkActive="on" ariaCurrentWhenActive="page">{{ l.title }}</a></li>
           }
         </ol>
+        <a class="prac" routerLink="/laboratorios" [queryParams]="{ modulo: m.n }"><b>Laboratorio</b><span>Tres prácticas en el simulador</span></a>
       </nav>}
       @if (open()) { <div class="veil" (click)="open.set(false)"></div> }
       <main id="contenido" tabindex="-1" #main><router-outlet /></main>
@@ -47,8 +51,11 @@ import { Search } from './ui/search';
     .find{display:flex;align-items:center;gap:.55rem;height:48px;font-size:1.08rem;border:1px solid var(--line);background:var(--soft);color:var(--ink-2);border-radius:12px;padding:0 1rem;width:min(520px,46vw)}.find:hover{border-color:var(--ink-2)}.find svg{width:21px}
     kbd{font:500 .8rem var(--mono);margin-left:auto;white-space:nowrap}
     .gl{color:var(--ink);text-decoration:none;padding:.5rem .7rem;border-radius:8px}.gl:hover,.gl.on{background:var(--soft)}
+    .lb svg{display:none}
+    .prac{display:grid;gap:.15rem;margin:1.3rem 0 0;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.prac:hover{border-color:var(--acc);background:var(--tint)}.prac span{font-size:.9rem;color:var(--ink-2)}
     .shell{display:grid;grid-template-columns:290px minmax(0,1fr)}.shell.home{grid-template-columns:minmax(0,1fr)}
-    .side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;padding:1.4rem 1rem 3rem 1.25rem;border-right:1px solid var(--line);font-size:.97rem;line-height:1.35;scrollbar-width:thin}
+    .side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;padding:1.4rem 1rem 3rem 1.25rem;border-right:1px solid var(--line);font-size:.97rem;line-height:1.35}
+    .cu{display:block;margin:0 0 .7rem;font-size:.9rem;color:var(--ink-2);text-decoration:none}.cu:hover{color:var(--acc);text-decoration:underline}
     .mt{margin:0 0 .6rem;font-weight:700;font-size:1.08rem;color:var(--acc)}
     ol{list-style:none;margin:0;padding:0}
     li{position:relative;padding-left:.8rem}
@@ -64,7 +71,7 @@ import { Search } from './ui/search';
       .side.open{transform:none;visibility:visible}
       .veil{display:block;position:fixed;inset:var(--top) 0 0;background:rgb(10 18 26/.45);z-index:20}
     }
-    @media(max-width:680px){.lg{display:none}.top{padding:0 1rem;gap:.2rem}.find{width:42px;padding:0;justify-content:center;border:0;background:none;color:var(--ink)}.find span,kbd{display:none}.find svg{width:22px}}
+    @media(max-width:760px){.top{padding:0 1rem;gap:.2rem}.find{width:42px;padding:0;justify-content:center;border:0;background:none;color:var(--ink)}.find span,kbd{display:none}.find svg{width:22px}.gl.lb{display:grid;place-items:center;width:42px;height:42px;padding:0}.lb svg{display:block}.lb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
   `,
 })
 export class App {
@@ -76,6 +83,7 @@ export class App {
   private readonly path = computed(() => this.url().split(/[?#]/)[0]);
   /** Módulo abierto. Fuera de los temas no hay índice lateral. */
   protected readonly current = computed(() => LESSONS.find(l => l.path === this.path())?.module);
+  protected readonly course = computed(() => courseOf(this.current()?.n ?? 1));
   protected readonly mod = computed(() => tone(this.current()?.n ?? 1));
 
   constructor() {

@@ -1,0 +1,49 @@
+<app-lesson slug="repartir-un-medio">
+  <p class="big">Hay dos formas de ordenar una reunión. En una, habla quien encuentra un silencio. En la otra, solo quien tiene el micrófono. Las redes probaron las dos.</p>
+
+  <h2 id="multiacceso">Cuando el medio es de todos</h2>
+  <p>Una <app-term t="Red de acceso múltiple">red de acceso múltiple</app-term> tiene más de dos equipos sobre el mismo medio. Un canal Wi-Fi lo es. También lo fueron los buses coaxiales y los hubs. Si dos transmiten a la vez, las señales se mezclan y no se entiende ninguna.</p>
+  <p>Hacen falta reglas, y todas las que se inventaron pertenecen a una de dos familias.</p>
+  <dl>
+    <dt><app-term t="Acceso por contención">Acceso por contención</app-term></dt><dd>Nadie reparte turnos. Cada equipo escucha y, si hay silencio, transmite. Puede haber choques, y hay un procedimiento para resolverlos o evitarlos.</dd>
+    <dt><app-term t="Acceso controlado">Acceso controlado</app-term></dt><dd>Cada equipo tiene su turno. Nunca hay choques, pero hay que esperar aunque los demás no tengan nada que decir.</dd>
+  </dl>
+
+  <h2 id="comparar">Compáralas con la misma carga</h2>
+  <p>Cinco equipos comparten un medio. En la primera, compiten. En la segunda circula un <app-term t="Token">token</app-term>: un permiso que pasa de uno a otro, y solo transmite quien lo tiene.</p>
+  <app-figure title="Competir o esperar turno" hint="Empieza con un equipo activo y ve sumando. Mira cómo cambia el porcentaje útil de cada método." note="Los equipos activos siempre tienen una trama lista. Una trama ocupa tres turnos; un choque o el paso del token, uno."><lab-share /></app-figure>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Contención</th><th>Acceso controlado</th></tr></thead>
+    <tbody>
+      <tr><th>Con poca carga</th><td>Excelente: se transmite casi sin esperar</td><td>Se pierde tiempo ofreciendo turnos a quien no los usa</td></tr>
+      <tr><th>Con mucha carga</th><td>Los choques consumen cada vez más</td><td>Casi todo el tiempo lleva datos</td></tr>
+      <tr><th>Espera máxima</th><td>No está garantizada</td><td>Se puede calcular</td></tr>
+      <tr><th>Complejidad</th><td>Baja: no hay nada que administrar</td><td>Alta: ¿qué pasa si se pierde el token?</td></tr>
+      <tr><th>Ejemplos</th><td>Ethernet con hub (CSMA/CD), Wi-Fi (CSMA/CA)</td><td>Token Ring, FDDI, <app-term t="ARCNET">ARCNET</app-term></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="determinista">Qué quiere decir determinista</h2>
+  <p>Con turnos, puedes calcular el peor caso. Si hay 50 equipos y cada uno retiene el token 10 milisegundos como máximo, nadie espera más de 490, más lo que tarda en circular. Una red así se llama <app-term t="Red determinista">determinista</app-term>. Para el brazo de una fábrica, saber eso importa más que el promedio.</p>
+  <app-note kind="precision" title="¿Los turnos son ineficientes?">Suele decirse que sí, y con poca carga es cierto. Con mucha, ocurre lo contrario: una red de turnos aprovecha mejor el medio que una donde todos compiten.</app-note>
+
+  <h2 id="por-que-gano">Por qué ganó la contención</h2>
+  <p>Token Ring era más predecible y durante años rindió más. Pero sus placas eran más caras y su funcionamiento, más complicado. Alguien debía vigilar el anillo, reponer un token perdido y sacar tramas que daban vueltas para siempre. Ethernet era simple, barata y suficiente.</p>
+  <p>Y después llegó el <app-term t="Switch">switch</app-term>, que eliminó la pregunta. Con un cable por equipo y dúplex completo, no hay medio compartido y no hace falta ningún método de acceso. <strong>En la Ethernet conmutada de hoy no se usa ni contención ni token.</strong></p>
+
+  <h2 id="hoy">Los turnos volvieron por el aire</h2>
+  <p>Donde el medio sigue siendo compartido, la idea del turno está más viva que nunca:</p>
+  <ul>
+    <li><strong>Redes móviles.</strong> La antena les asigna a los teléfonos cuándo y en qué frecuencia transmitir.</li>
+    <li><strong>Fibra al hogar.</strong> Varias casas comparten una fibra hacia la central. La central reparte turnos para subir datos.</li>
+    <li><strong>Wi-Fi 6 y posteriores.</strong> Siguen compitiendo por el canal, pero quien gana, si es el punto de acceso, puede repartir ese tiempo entre varios equipos.</li>
+  </ul>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Más de dos equipos en un medio necesitan un método de acceso.</li>
+    <li>Contención: rápida con poca carga, sin garantías con mucha.</li>
+    <li>Acceso controlado: siempre hay que esperar, pero se sabe cuánto.</li>
+    <li>Un enlace de switch en dúplex completo no necesita ninguno.</li>
+  </ul>
+</app-lesson>

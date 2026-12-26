@@ -1,0 +1,40 @@
+<app-lesson slug="enrutamiento-dinamico">
+  <p class="big">En lugar de escribir un cartel en cada cruce, puedes hacer que los cruces se hablen. Cada uno cuenta qué tiene al lado, y entre todos arman el mapa.</p>
+
+  <h2 id="que-hace">Qué hace un protocolo de enrutamiento</h2>
+  <p>El administrador solo indica qué redes conectadas participan. A partir de ahí, los routers se encargan de cuatro cosas:</p>
+  <ul>
+    <li>Descubrir las redes remotas.</li>
+    <li>Mantener la información al día.</li>
+    <li>Elegir el mejor camino hacia cada red.</li>
+    <li>Buscar otro si el actual deja de funcionar.</li>
+  </ul>
+  <p>Los más usados dentro de una empresa son <app-term t="OSPF">OSPF</app-term>, un estándar abierto, y <app-term t="EIGRP">EIGRP</app-term>, creado por Cisco.</p>
+
+  <h2 id="conversacion">La conversación entre dos routers</h2>
+  <app-sequence [actors]="actors" [msgs]="msgs" alt="Dos routers se saludan e intercambian sus enlaces con OSPF" />
+  <p>Es una versión resumida de OSPF: faltan los acuses de recibo y la elección de un coordinador en las redes con más de dos routers. Del lado de quien configura, alcanza con esto:</p>
+  <app-code title="OSPF en R1" lang="consola" [code]="ospf" />
+  <p>La segunda línea dice: «usa OSPF en toda interfaz cuya dirección empiece con 10». <code>0.255.255.255</code> es una máscara comodín, donde el 0 significa «debe coincidir». Es lo contrario de una máscara de subred.</p>
+
+  <h2 id="trabajo">Lo que se ahorra</h2>
+  <app-figure title="Líneas que alguien tiene que escribir" hint="Aumenta la cantidad de routers y compara las tres maneras." note="Cada router tiene una red local. No se cuentan las direcciones de las interfaces, que hacen falta siempre."><lab-chore /></app-figure>
+  <p>La opción del medio explica por qué lo estático no murió: en una estrella simple es barata y fácil de entender. Lo que no ofrece es un segundo camino.</p>
+
+  <h2 id="que-cuesta">Lo que cuesta</h2>
+  <ul>
+    <li><strong>Mensajes, memoria y cálculo.</strong> En equipos actuales es poco, salvo en redes muy grandes.</li>
+    <li><strong>Menos previsible.</strong> El camino lo eligen los costos. Si no es el que quieres, hay que ajustarlos.</li>
+    <li><strong>Confianza.</strong> Un router cree lo que le cuentan. Por eso se exige una clave entre vecinos y se silencian las interfaces donde solo hay usuarios.</li>
+  </ul>
+  <app-note title="Lo habitual es mezclar">Una empresa típica usa OSPF entre sus routers y una ruta estática predeterminada hacia el proveedor. El router que la tiene se la anuncia a los demás por OSPF.</app-note>
+  <app-note kind="precision" title="Automático no quiere decir inteligente">El protocolo reacciona cuando un enlace cae, no cuando está lento o congestionado. Y no adivina: si dos routers no logran ser vecinos, cada uno sigue con lo que sabe, sin quejarse mucho.</app-note>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Los routers se cuentan qué redes conocen y calculan los caminos.</li>
+    <li>Ante un cambio, actualizan sus tablas sin intervención.</li>
+    <li>OSPF y EIGRP son los más comunes dentro de una organización.</li>
+    <li>Muchas redes combinan rutas dinámicas y estáticas.</li>
+  </ul>
+</app-lesson>

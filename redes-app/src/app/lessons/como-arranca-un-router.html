@@ -1,0 +1,48 @@
+<app-lesson slug="como-arranca-un-router">
+  <p class="big">Entre que presionas el botón y aparece el primer símbolo pasan varios minutos. El router está respondiendo tres preguntas, siempre en el mismo orden: ¿estoy sano?, ¿dónde está mi sistema?, ¿quién soy?</p>
+
+  <h2 id="instalar">Antes del botón</h2>
+  <ol>
+    <li>Montarlo en el armario, bien sujeto y con aire alrededor.</li>
+    <li>Conectar la tierra. Protege al equipo y a quien lo toca, y va antes que la alimentación.</li>
+    <li>Conectar la alimentación.</li>
+    <li>Conectar la consola y abrir el programa de terminal.</li>
+    <li>Encender con el interruptor.</li>
+    <li>Leer los mensajes mientras arranca.</li>
+  </ol>
+  <p>La guía de instalación rápida de cada modelo trae las advertencias de seguridad. Son cinco minutos de lectura.</p>
+
+  <h2 id="fases">Tres fases</h2>
+  <app-figure title="El camino hasta la línea de comandos" hint="Quita la imagen de la flash y mira dónde termina. Después ofrece una por TFTP."><lab-boot-path /></app-figure>
+  <dl>
+    <dt>1. Prueba y programa de arranque</dt><dd>Desde la <app-term t="ROM">ROM</app-term>, la <app-term t="POST">POST</app-term> revisa el hardware. Después se carga el <app-term t="Programa de arranque">programa de arranque</app-term>, <em>bootstrap</em> en inglés.</dd>
+    <dt>2. El sistema</dt><dd>El programa busca el IOS en la flash y lo carga en la RAM. Si no está, puede pedirlo a un servidor <app-term t="TFTP">TFTP</app-term>. Si tampoco, queda en <app-term t="ROMMON">ROMMON</app-term>, un modo de rescate.</dd>
+    <dt>3. La configuración</dt><dd>El IOS lee <code>startup-config</code> de la <app-term t="NVRAM">NVRAM</app-term>. Si no existe, puede buscarla en la red. Si no la encuentra, ofrece el asistente inicial.</dd>
+  </dl>
+
+  <h2 id="mensajes">Leer los mensajes</h2>
+  <app-code title="Fragmento del arranque de R9" lang="consola" [code]="mensajes" />
+  <p>Los numerales muestran que la imagen se está cargando. Las dos líneas largas son una comprobación: el router calcula la huella de la imagen y la compara con la esperada. Si un solo bit hubiera cambiado, serían distintas. La firma RSA agrega otra garantía: la imagen salió de Cisco y nadie la modificó.</p>
+  <p>Después aparecen líneas como <code>changed state to up</code>. Son las interfaces, que se activan a medida que se aplica la configuración. Si ves una tuya, el archivo se leyó.</p>
+
+  <h2 id="final">El final dice qué falló</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Dónde termina</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><th>Ningún mensaje</th><td>Energía, consola mal conectada o hardware dañado</td></tr>
+      <tr><th><code>rommon 1 &gt;</code></th><td>No encontró un sistema que pueda cargar</td></tr>
+      <tr><th>El asistente inicial</th><td>Hay sistema y no hay configuración</td></tr>
+      <tr><th><code>R9&gt;</code></th><td>Todo en su lugar</td></tr>
+    </tbody>
+  </table></div>
+  <app-note kind="precision" title="ROMMON no es un IOS pequeño">Es un monitor muy básico que está en la ROM, con órdenes propias para mirar memorias y copiar una imagen. No enruta ni entiende los comandos del IOS. La confusión viene de routers antiguos, que además guardaban en la ROM una versión reducida del sistema.</app-note>
+  <p>Para reiniciar sin tocar el equipo está <code>reload</code>. Puedes ver el recorrido completo en <a routerLink="/del-boton-al-primer-comando">Del botón al primer comando</a>, y qué hacer cuando se detiene en <a routerLink="/cuando-el-arranque-se-detiene">Cuando el arranque se detiene</a>.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Hardware, sistema y configuración, en ese orden.</li>
+    <li>ROM, flash y NVRAM: una memoria para cada pregunta.</li>
+    <li>Sin sistema, ROMMON. Sin configuración, el asistente.</li>
+    <li>El último mensaje indica en qué fase buscar.</li>
+  </ul>
+</app-lesson>

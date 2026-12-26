@@ -1,0 +1,56 @@
+import type { Practice } from './kit';
+
+export const LABS: Practice[] = [
+  {
+    id: '6-basico', mod: 6, level: 'básico', title: 'El cable correcto en cada lugar', min: 15,
+    goal: 'Elegir entre cable directo y cruzado según los equipos que se conectan.', skills: ['cable directo', 'cable cruzado', 'enlace físico'],
+    story: 'En un taller usan equipos viejos, que no se adaptan solos al tipo de cable. Un ayudante conectó todo y tres enlaces no encienden.\nLas direcciones están bien. Solo hay que cambiar cables.',
+    topo: { dev: 'R1 router 330 130;PC1 pc 130 130;H1 hub 330 300;PC2 pc 130 300;PC3 pc 330 430;R2 router 540 130;PC4 pc 720 130', wire: 'PC1 R1:g0/0 straight;R1:g0/1 H1:Ethernet0 straight;H1:Ethernet1 PC2 cross;H1:Ethernet2 PC3 straight;R1:g0/2 R2:g0/0 straight;R2:g0/1 PC4 cross', cfg: { PC1: 'ip 10.0.1.10/24\ngw 10.0.1.1', PC2: 'ip 10.0.2.10/24\ngw 10.0.2.1', PC3: 'ip 10.0.2.20/24\ngw 10.0.2.1', PC4: 'ip 10.0.4.10/24\ngw 10.0.4.1', R1: 'int g0/0\nip address 10.0.1.1 255.255.255.0\nno shutdown\nint g0/1\nip address 10.0.2.1 255.255.255.0\nno shutdown\nint g0/2\nip address 10.0.3.1 255.255.255.0\nno shutdown\nip route 10.0.4.0 255.255.255.0 10.0.3.2', R2: 'int g0/0\nip address 10.0.3.2 255.255.255.0\nno shutdown\nint g0/1\nip address 10.0.4.1 255.255.255.0\nno shutdown\nip route 0.0.0.0 0.0.0.0 10.0.3.1' } },
+    tasks: [
+      { text: 'Repara el enlace entre PC1 y R1.', check: c => c.linked('PC1', 'R1'), hints: ['Selecciona el cable y lee por qué no hay enlace.', 'Una PC y un router transmiten por los mismos hilos. El cable debe cruzarlos.', 'En las propiedades del cable hay un botón para cambiar el tipo.'] },
+      { text: 'Repara el enlace entre PC2 y el hub H1.', check: c => c.linked('PC2', 'H1'), hints: ['El hub ya cruza los pares por dentro. Si el cable también los cruza, vuelven a quedar enfrentados.', 'Compara con PC3, que está bien conectada al mismo hub.'] },
+      { text: 'Repara el enlace entre R1 y R2.', check: c => c.linked('R1', 'R2'), hints: ['Son dos equipos iguales. ¿Quién escucha en los hilos por los que habla el otro?'] },
+      { text: 'Comprueba que todas las PC se comunican.', check: c => c.pings('PC1>PC2', 'PC1>PC4', 'PC2>PC3'), hints: ['Usa la herramienta Ping: toca el origen y después el destino. El primer paquete puede perderse mientras se resuelve ARP.'] },
+    ],
+    result: 'Todas las puntas de los cables están en verde y las cuatro PC se responden.',
+    sol: [{ swap: 'PC1 cross' }, { swap: 'PC2 straight' }, { swap: 'R2:g0/0 cross' }],
+    why: 'En Ethernet de 10 y 100 Mbps, un par de hilos envía y otro recibe. PC y router envían por los hilos 1 y 2. Switch y hub, por el 3 y el 6.\nEquipos distintos se entienden con un cable directo. Entre equipos del mismo grupo hay que cruzar los pares en el cable. Casi todos los equipos actuales lo resuelven solos, con una función llamada Auto-MDIX.',
+    errors: [['Clasificar al router junto con el switch', 'Por sus pares de transmisión, el router pertenece al grupo de la PC.'], ['Probar direcciones con el enlace en rojo', 'Sin enlace físico, ninguna configuración puede funcionar.']],
+    read: ['cable-de-par-trenzado', 'tres-tipos-de-medios'],
+  },
+  {
+    id: '6-intermedio', mod: 6, level: 'intermedio', title: 'El edificio de al lado', min: 20,
+    goal: 'Reemplazar un cable que excede su distancia por el medio adecuado.', skills: ['fibra óptica', 'distancia máxima', 'puertos'],
+    story: 'Una escuela sumó un edificio a 180 metros. Tendieron un cable de cobre de categoría 6 entre los switches S1 y S2, por los puertos Fa0/24. El enlace no levanta.\nEl personal de mantenimiento ofrece agregar «un cable mejor». El problema no es la calidad.',
+    topo: { dev: 'PC1 pc 100 120;PC2 pc 100 320;S1 switch 270 220;S2 switch 540 220;PC3 pc 710 120;PC4 pc 710 320', wire: 'PC1 S1:f0/1;PC2 S1:f0/2;PC3 S2:f0/1;PC4 S2:f0/2;S1:f0/24 S2:f0/24 cross 180', cfg: { PC1: 'ip 172.20.0.11/16', PC2: 'ip 172.20.0.12/16', PC3: 'ip 172.20.0.13/16', PC4: 'ip 172.20.0.14/16' } },
+    tasks: [
+      { text: 'Retira el cable de cobre de 180 metros.', check: c => c.net.links.every(l => l.c === 'fiber' || (l.len ?? 5) <= 100) || c.fail('El cable de cobre largo sigue ahí.'), hints: ['Selecciónalo y pulsa Desconectar, o usa la herramienta Borrar.'] },
+      { text: 'Une los switches con fibra óptica y registra su longitud de 180 metros.', check: c => { const l = c.link('S1', 'S2'); return !!l && (l.c === 'fiber' || c.fail('El enlace entre los switches no es de fibra.')) && (l.len === 180 || c.fail('Falta indicar que mide 180 metros.')) && c.linked('S1', 'S2'); }, hints: ['Los puertos FastEthernet de este switch solo aceptan cobre. La fibra va en los Gigabit.', 'Une Gi0/1 con Gi0/1 y escribe 180 en la longitud del cable, en Propiedades.'] },
+      { text: 'Comprueba la comunicación entre los edificios.', check: c => c.pings('PC1>PC3', 'PC2>PC4'), hints: ['Haz ping de PC1 a 172.20.0.13.'] },
+    ],
+    result: 'El enlace de fibra está en verde y los equipos de los dos edificios se responden.',
+    sol: [{ unwire: 'S1:f0/24' }, { wire: 'S1:g0/1 S2:g0/1 fiber 180' }],
+    why: 'El par trenzado llega a 100 metros en cualquier categoría habitual. Una categoría mayor admite más velocidad, no más distancia. A 180 metros la señal llega tan débil que el receptor no la reconoce.\nLa fibra lleva luz, pierde muy poco y no conduce electricidad. Eso último también importa entre edificios: evita que un rayo o una diferencia de tierra dañen los equipos.',
+    errors: [['Poner un cable de categoría superior', 'El límite sigue siendo 100 metros.'], ['Agregar un switch a mitad de camino', 'Eléctricamente funciona, si hay un lugar protegido y con energía entre los edificios. Suele ser peor que tender fibra.']],
+    read: ['cable-de-fibra-optica', 'categorias-y-presupuestos', 'casos-elegir-y-probar-cables'],
+  },
+  {
+    id: '6-avanzado', mod: 6, level: 'avanzado', title: 'Un medio para cada distancia', min: 30,
+    goal: 'Elegir y tender los tres enlaces de una empresa según distancia, equipos y puertos disponibles.', skills: ['selección de medios', 'serial', 'fibra', 'coaxial'],
+    story: 'Una bodega debe unir cuatro lugares. Los equipos ya tienen su configuración, y usan OSPF para encontrar los caminos. Faltan los cables:\nR1 y R2 están en ciudades a 120 km. La empresa alquila una línea punto a punto que se entrega como serial, en el puerto Serial0/0/0 de cada router.\nR1 y R3 están en el mismo predio, a 800 m. Se unen por Gi0/2.\nEl depósito recibe Internet por el coaxial del barrio: hay 350 m entre MODEM y CENTRAL.',
+    topo: { dev: 'PC1 pc 100 330;R1 router 260 330;R2 router 260 120;PC2 pc 100 120;R3 router 480 330;DEPO pc 480 470;MODEM modem 480 120;CENTRAL isp 650 120;R4 router 650 270;WEB server 650 420;PC5 laptop 370 40', wire: 'PC1 R1:g0/0;R2:g0/0 PC2;R3:g0/0 DEPO;CENTRAL:GigabitEthernet0 R4:g0/0;R4:g0/1 WEB;PC5:FastEthernet0 MODEM:Ethernet0', cfg: { PC1: 'ip 10.1.0.10/24\ngw 10.1.0.1', PC2: 'ip 10.2.0.10/24\ngw 10.2.0.1', DEPO: 'ip 10.3.0.10/24\ngw 10.3.0.1', WEB: 'ip 203.0.113.10/24\ngw 203.0.113.1\nweb En linea', PC5: 'ip 198.51.100.20/24\ngw 198.51.100.1',
+      R1: 'int g0/0\nip address 10.1.0.1 255.255.255.0\nno shutdown\nint g0/2\nip address 10.0.13.1 255.255.255.252\nno shutdown\nint s0/0/0\nip address 10.0.12.1 255.255.255.252\nno shutdown\nrouter ospf 1\nnetwork 10.0.0.0 0.255.255.255 area 0',
+      R2: 'int g0/0\nip address 10.2.0.1 255.255.255.0\nno shutdown\nint s0/0/0\nip address 10.0.12.2 255.255.255.252\nno shutdown\nrouter ospf 1\nnetwork 10.0.0.0 0.255.255.255 area 0',
+      R3: 'int g0/0\nip address 10.3.0.1 255.255.255.0\nno shutdown\nint g0/2\nip address 10.0.13.2 255.255.255.252\nno shutdown\nrouter ospf 1\nnetwork 10.0.0.0 0.255.255.255 area 0', R4: 'int g0/0\nip address 198.51.100.1 255.255.255.0\nno shutdown\nint g0/1\nip address 203.0.113.1 255.255.255.0\nno shutdown' } },
+    tasks: [
+      { text: 'Une R1 y R2, con su longitud de 120000 metros.', check: c => { const l = c.link('R1', 'R2'); return !!l && (l.c === 'serial' || c.fail('Ese medio no es el que entrega la línea alquilada.')) && (l.len === 120000 || c.fail('Falta la longitud de 120000 metros.')) && c.ping('PC1', 'PC2'); }, hints: ['A 120 km no llegan el cobre ni la fibra de este catálogo. El enunciado nombra los puertos.', 'Usa cable serial entre Serial0/0/0 y Serial0/0/0. La longitud se escribe en sus propiedades.'] },
+      { text: 'Une R1 y R3 por Gi0/2, con su longitud de 800 metros.', check: c => { const l = c.link('R1', 'R3'); return !!l && (l.len === 800 || c.fail('Falta la longitud de 800 metros.')) && c.linked('R1', 'R3') && c.ping('PC1', 'DEPO'); }, hints: ['Son más de 100 metros, así que el cobre queda descartado.', 'Los puertos Gigabit de estos routers admiten fibra.'] },
+      { text: 'Une MODEM y CENTRAL, con 350 metros, y abre http://203.0.113.10 desde PC5.', check: c => { const l = c.link('MODEM', 'CENTRAL'); return !!l && (l.len === 350 || c.fail('Falta la longitud de 350 metros.')) && c.linked('MODEM', 'CENTRAL') && c.webOk('PC5', 'http://203.0.113.10'); }, hints: ['El puerto del módem se llama Coaxial0.'] },
+    ],
+    result: 'PC1 llega a PC2 y a DEPO, y PC5 abre la página «En linea».',
+    sol: [{ wire: 'R1:s0/0/0 R2:s0/0/0 serial 120000' }, { wire: 'R1:g0/2 R3:g0/2 fiber 800' }, { wire: 'MODEM:Coaxial0 CENTRAL:Coaxial0 coax 350' }],
+    why: 'Elegir un medio es cruzar cuatro datos: distancia, velocidad, entorno y puertos disponibles. La línea alquilada viene como serial porque el proveedor resuelve los 120 km con su propia red.\nEn el predio, 800 metros descartan el cobre y la fibra sobra en capacidad. En el barrio, el coaxial ya estaba tendido para la televisión, y eso decide.',
+    errors: [['Mirar solo la velocidad', 'Un medio rápido que no llega a la distancia no enciende.'], ['Olvidar la demora', 'En 120 km la señal tarda 0.6 ms de ida. No se nota en una página, pero se suma en cada pregunta y respuesta.']],
+    read: ['tres-tipos-de-medios', 'cable-coaxial', 'categorias-y-presupuestos'],
+  },
+];

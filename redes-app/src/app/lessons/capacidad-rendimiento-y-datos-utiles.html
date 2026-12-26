@@ -1,0 +1,59 @@
+<app-lesson slug="capacidad-rendimiento-y-datos-utiles">
+  <p class="big">Un gerente le muestra a Halimah una prueba de velocidad: 80 Mbps. «Pagamos 100. ¿Quién se queda con los otros 20?» La pregunta tiene respuesta, y se puede calcular.</p>
+
+  <h2 id="bits">Diez bits en un cable</h2>
+  <p>El <app-term t="Ancho de banda">ancho de banda</app-term> es cuántos bits se pueden enviar en un segundo. No es qué tan rápido viaja cada uno.</p>
+  <p>Supón que hay que enviar 10 bits. A 1 bit por segundo, el último sale a los 10 segundos. A 2 bits por segundo, sale a los 5. El cable es el mismo, y cada bit lo recorrió a la misma velocidad. Lo que cambió es cada cuánto salió uno nuevo.</p>
+  <p class="formula">tiempo de envío = bits ÷ ancho de banda</p>
+  <p>Con cifras reales, una trama de 1518 bytes, que son 12 144 bits, tarda 1.2 ms en salir a 10 Mbps y 0.12 ms a 100 Mbps. En ambos casos la señal avanza a unos 200 000 km por segundo. Puedes ver las dos cosas compitiendo en <a routerLink="/la-carrera-de-los-bits">La carrera de los bits</a>.</p>
+  <h3>Unidades</h3>
+  <p>Cada prefijo multiplica por mil: 1 kbps son 10<sup>3</sup> bps, 1 Mbps son 10<sup>6</sup>, 1 Gbps son 10<sup>9</sup> y 1 Tbps son 10<sup>12</sup>. En redes, kilo es siempre 1000, no 1024. Los archivos se miden en bytes: divide los Mbps por 8 para obtener megabytes por segundo.</p>
+
+  <h2 id="limites">Qué pone el límite</h2>
+  <p>El ancho de banda de un enlace sale de tres cosas: las propiedades del medio, la tecnología con que se envía y se detecta la señal, y las leyes de la física. Solo la segunda se cambia con dinero sin tocar los cables. Por eso el mismo Cat 5e que en 2001 llevaba 100 Mbps lleva hoy 1 Gbps, y a veces 2.5.</p>
+
+  <h2 id="tres">Tres medidas para un mismo enlace</h2>
+  <dl>
+    <dt>Ancho de banda</dt><dd>Lo que el enlace podría transportar. Es el número del contrato o del puerto.</dd>
+    <dt><app-term t="Rendimiento">Rendimiento</app-term></dt><dd>Los bits que de verdad pasaron en un período. Depende de cuánto tráfico hay, de qué tipo y de la demora que agregan los equipos del camino.</dd>
+    <dt><app-term t="Goodput">Capacidad de transferencia útil</app-term></dt><dd>Solo los bits que le sirven a la aplicación. Se obtiene restando al rendimiento la <app-term t="Sobrecarga">sobrecarga</app-term>: encabezados, inicio de sesiones, acuses de recibo y reenvíos.</dd>
+  </dl>
+  <p class="formula">transferencia útil &lt; rendimiento ≤ ancho de banda</p>
+
+  <h2 id="cuenta">La cuenta, byte por byte</h2>
+  <p>Aun en un enlace vacío y perfecto, no todo son datos. Cada trama lleva encabezados y necesita una pausa antes de la siguiente.</p>
+  <app-figure title="Adónde va la capacidad" hint="Cambia el tamaño de los datos y el transporte." note="Encabezados sin opciones y Ethernet sin VLAN. No incluye acuses de recibo ni reenvíos."><lab-overhead /></app-figure>
+  <p>Con tramas llenas, de 1460 bytes de datos, cada una ocupa 1538 bytes en el cable:</p>
+  <p class="formula">1460 ÷ 1538 = 94.9 %</p>
+  <p>En un enlace de 1 Gbps, lo máximo que verá una descarga por TCP ronda los 949 Mbps. Si Halimah mide 940, el enlace está perfecto. Si mide 95, está negociando a 100 Mbps.</p>
+  <p>Ahora baja los datos a 20 bytes, como los de una voz comprimida. La mayor parte de lo que viaja es envoltorio. Por eso un enlace puede saturarse con «pocos megas» de datos muy fragmentados.</p>
+
+  <h2 id="cuello">El tramo más lento decide</h2>
+  <p>En un camino con varios enlaces, el rendimiento no puede superar al del más lento. Ese tramo es el <app-term t="Cuello de botella">cuello de botella</app-term>.</p>
+  <app-figure title="De una PC de la sede a un servidor externo" note="Escala logarítmica. El rendimiento máximo de este camino es 50 Mbps."><app-bars [items]="camino" [log]="true" /></app-figure>
+  <p>Cambiar el switch por uno de 10 Gbps no movería un solo megabit. La única mejora útil está en el tramo de 50.</p>
+
+  <h2 id="latencia">Latencia: el tiempo que no se compra</h2>
+  <p>La <app-term t="Latencia">latencia</app-term> es lo que tardan los datos de un punto a otro, con todas las demoras incluidas. Un enlace puede tener muchísima capacidad y mucha latencia, como uno por satélite.</p>
+  <p>Las dos medidas se cruzan. TCP envía una cantidad de datos y espera la confirmación. Si la respuesta tarda, el enlace queda vacío durante la espera. Con una ventana de 64 KB y 100 ms de ida y vuelta:</p>
+  <p class="formula">65 535 bytes × 8 ÷ 0.1 s = 5.2 Mbps</p>
+  <p>No importa si el enlace es de 10 Mbps o de 10 Gbps. Los sistemas actuales usan ventanas mucho más grandes para evitarlo. Las partes de la demora están en <a routerLink="/de-que-esta-hecha-la-demora">De qué está hecha la demora</a>.</p>
+
+  <h2 id="prueba">La respuesta para el gerente</h2>
+  <app-code title="Resultado" lang="txt" [code]="prueba" />
+  <p>Halimah lee los tres números por separado.</p>
+  <ul>
+    <li><strong>80.78 de descarga.</strong> Una prueba mide datos útiles. El máximo de un plan de 100 es unos 95, y el resto se va en compartir el enlace con quien estaba trabajando en ese momento. Es un resultado razonable.</li>
+    <li><strong>8.78 de subida.</strong> No es una falla. Muchos planes son asimétricos y reservan más capacidad para bajar que para subir.</li>
+    <li><strong>14 ms.</strong> Buena latencia para llamadas y videoconferencias.</li>
+  </ul>
+  <p>Para saber si el proveedor cumple, repite la prueba con un cable, sin otros equipos conectados y en horarios distintos. Una sola medición no demuestra nada.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>El ancho de banda dice cuántos bits salen por segundo, no qué tan rápido viajan.</li>
+    <li>La transferencia útil es siempre menor que el rendimiento, y este no supera al ancho de banda.</li>
+    <li>Una descarga perfecta en 1 Gbps ronda los 949 Mbps.</li>
+    <li>El tramo más lento limita todo el camino, y la latencia no mejora con más capacidad.</li>
+  </ul>
+</app-lesson>

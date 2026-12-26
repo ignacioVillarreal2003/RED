@@ -1,0 +1,60 @@
+<app-lesson slug="las-partes-de-una-direccion-global">
+  <p class="big">Una dirección global tiene tres dueños. El principio lo decide el proveedor. El medio, tu organización. El final, cada equipo.</p>
+
+  <h2 id="tres-partes">Tres partes</h2>
+  <dl>
+    <dt>Prefijo de enrutamiento global</dt><dd>Lo entrega el proveedor. Internet entera usa <app-term t="Prefijo de enrutamiento global">este prefijo</app-term> para encontrar tu organización.</dd>
+    <dt>ID de subred</dt><dd>Lo repartes tú. Cada valor es una red distinta de tu organización: una oficina, un piso, una VLAN.</dd>
+    <dt>ID de interfaz</dt><dd>Identifica una interfaz dentro de esa red. Se dice «interfaz» y no «equipo» porque un equipo puede tener varias, cada una con varias direcciones.</dd>
+  </dl>
+  <app-figure title="Quién decide cada dígito" hint="Cambia el prefijo que entrega el proveedor y elige una subred. Fíjate en cómo se escribe el número en hexadecimal." note="Los tamaños indicados son costumbres, no reglas. Cada proveedor tiene su política."><lab-site-plan /></app-figure>
+
+  <h2 id="longitud">La longitud del prefijo</h2>
+  <p>IPv6 no usa máscaras con puntos. El tamaño de la red se escribe siempre con una barra: <code>2001:db8:50:11::/64</code>. El número va de 0 a 128 y dice cuántos bits, contados desde la izquierda, son la red.</p>
+  <p>Con un /48, el cálculo que se repite es este: 48 bits del proveedor más 16 de subred dan 64. Justo la mitad de la dirección. Como 16 bits son un grupo entero, <strong>el cuarto grupo es el número de subred</strong>, y se lee sin hacer cuentas.</p>
+
+  <h2 id="por-que-64">Por qué casi siempre /64</h2>
+  <ul>
+    <li>Los equipos que arman su propia dirección necesitan exactamente 64 bits para la interfaz. Con otro tamaño, el mecanismo no funciona.</li>
+    <li>Todas las redes miden lo mismo. Nadie vuelve a preguntar cuántos equipos entran.</li>
+    <li>El límite cae entre dos grupos, a la vista.</li>
+  </ul>
+  <p>En IPv4 se toman bits prestados a los equipos para crear subredes. Aquí no hay préstamo: el lugar para las subredes viene incluido.</p>
+  <app-note kind="precision" title="La excepción de los enlaces entre routers">En un enlace que une solo dos routers se usa a veces un /127, que tiene dos direcciones. Es válido, porque ahí nadie se configura solo.</app-note>
+
+  <h2 id="numeros">Cuánto lugar hay</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lo que recibes</th><th>Bits de subred</th><th>Redes /64</th></tr></thead>
+    <tbody>
+      <tr><th>/56</th><td>8</td><td>256</td></tr>
+      <tr><th>/48</th><td>16</td><td>65 536</td></tr>
+      <tr><th>/32</th><td>32</td><td>Unos 4300 millones: tantas como direcciones tiene IPv4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Y en cada red /64 caben unos 18 trillones de direcciones, un 18 seguido de 18 ceros. Los textos traducidos del inglés suelen decir «quintillones», porque en inglés los grandes números se nombran de otra manera. Es la misma cantidad.</p>
+
+  <h2 id="todo-ceros">Ni la primera ni la última se pierden</h2>
+  <p>En IPv4 la primera dirección de una red es su nombre y la última, la difusión. Ninguna se le puede dar a un equipo. En IPv6 no hay difusión, así que la de todos unos es una dirección común.</p>
+  <p>La de todos ceros, como <code>2001:db8:50:11::</code>, está reservada: significa «cualquier router de esta red». Es una dirección anycast que comparten los routers. Por eso conviene empezar a numerar en <code>::1</code>.</p>
+
+  <h2 id="plan">El plan de Halimah</h2>
+  <p>La empresa recibió <code>2001:db8:50::/48</code>. Halimah copió en el cuarto grupo los números que el equipo ya conocía de IPv4:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Red</th><th>IPv4</th><th>IPv6</th></tr></thead>
+    <tbody>
+      <tr><th>Oficina de la sede</th><td>10.50.11.0/24</td><td>2001:db8:50:11::/64</td></tr>
+      <tr><th>Servidores</th><td>10.50.100.0/24</td><td>2001:db8:50:100::/64</td></tr>
+      <tr><th>Lagos</th><td>10.61.0.0/24</td><td>2001:db8:50:61::/64</td></tr>
+      <tr><th>Kano</th><td>10.62.0.0/24</td><td>2001:db8:50:62::/64</td></tr>
+    </tbody>
+  </table></div>
+  <p>El 11 de IPv6 está en hexadecimal y equivale a 17 en decimal. No importa: nadie va a sumar con él. Lo que se busca es que una persona reconozca la red al verla.</p>
+
+  <h2 id="resumen">Lo esencial</h2>
+  <ul>
+    <li>Prefijo global del proveedor, subred tuya, interfaz del equipo.</li>
+    <li>/48 + 16 bits de subred = /64.</li>
+    <li>Una LAN usa /64.</li>
+    <li>La dirección de todos ceros se reserva para los routers.</li>
+  </ul>
+</app-lesson>
